@@ -5,6 +5,8 @@ from __future__ import annotations
 import cv2
 import numpy as np
 
+from ..params import EDGE_OP
+
 KERNELS = {
     "roberts": (np.array([[1, 0], [0, -1]], np.float32), np.array([[0, 1], [-1, 0]], np.float32)),
     "prewitt": (np.array([[-1, 0, 1]] * 3, np.float32), np.array([[-1, 0, 1]] * 3, np.float32).T),
@@ -14,7 +16,7 @@ KERNELS = {
 }
 
 
-def gradient_magnitude(gray: np.ndarray, op: str = "sobel") -> np.ndarray:
+def gradient_magnitude(gray: np.ndarray, op: str = EDGE_OP) -> np.ndarray:
     """Độ lớn gradient của ảnh xám (float32). Laplacian: lấy trị tuyệt đối đạo hàm bậc hai."""
     g = gray.astype(np.float32)
     kx, ky = KERNELS[op]
@@ -25,7 +27,7 @@ def gradient_magnitude(gray: np.ndarray, op: str = "sobel") -> np.ndarray:
     return np.sqrt(gx * gx + gy * gy)
 
 
-def edge_vector(img, op: str = "sobel"):
+def edge_vector(img, op: str = EDGE_OP):
     gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY) if img.ndim == 3 else img
     if gray.shape != (256, 256):
         gray = cv2.resize(gray, (256, 256), interpolation=cv2.INTER_AREA)

@@ -1,0 +1,210 @@
+% Báo cáo đồ án theo template LaTeX của UIT. Thân bài nằm ở main.tex, do `python -m src.reporting.build_latex`
+% sinh từ report/report.md: KHÔNG sửa tay main.tex, sửa nội dung ở report/report_template.md.
+% Biên dịch tay: pdflatex report.tex (chạy 2-3 lần để mục lục và bề rộng bảng ổn định).
+\documentclass[12pt,a4paper]{article}
+
+% Thông tin trang bìa (nhóm tự sửa tại đây)
+\newcommand{\giangvien}{TS. Mai Tiến Dũng}
+\newcommand{\tenmon}{Nhập môn Thị giác máy tính}
+\newcommand{\tendetai}{Nhận diện giống chuối từ ảnh}
+
+% Vietnamese language support packages
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+
+% Basic packages
+\usepackage{graphicx} % Chèn hình ảnh
+\usepackage{tabularx} % Bảng linh hoạt
+\usepackage{array} % Định dạng cột bảng
+\usepackage[top=2cm, bottom=1.5cm, left=2.5cm, right=2cm]{geometry} % Lề trang
+\usepackage{fancyhdr} % Đầu trang và chân trang
+\usepackage{tocloft} % Tùy chỉnh mục lục
+\usepackage[numbers,sort&compress]{natbib} % Quản lý tài liệu tham khảo
+\usepackage{float}
+\usepackage{amsmath} % Cho \text{} trong chế độ toán
+\usepackage{hyperref} % Cho URL và siêu liên kết
+
+% ---------- Bổ sung cho thân bài sinh từ Markdown bằng pandoc ----------
+\usepackage{longtable,booktabs,calc} % bảng của pandoc: longtable, \toprule, \real{}
+\usepackage{pdflscape} % xoay ngang trang cho bảng quá nhiều cột
+\hypersetup{hidelinks, pdftitle={\tendetai: Báo cáo đồ án CS231}, pdfauthor={Nhóm đồ án CS231}}
+\graphicspath{{../}} % hình trong report.md ghi đường dẫn tính từ thư mục report/
+\floatplacement{figure}{H} % hình nằm đúng chỗ nó xuất hiện trong bài
+\newcounter{none} % bảng không đánh số của pandoc
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% mọi hình rộng bằng bề ngang trang, không cao quá 80% trang
+\newcommand*{\pandocbounded}[1]{{\setkeys{Gin}{width=\linewidth,height=0.8\textheight,keepaspectratio}#1}}
+\setlength{\emergencystretch}{3em} % giảm dòng tràn lề do từ không ngắt được
+\setlength{\headheight}{15pt}
+
+% Ký tự Unicode ngoài bảng chữ tiếng Việt dùng trong report.md. src.reporting.build_latex cảnh báo
+% khi gặp ký tự chưa có ở đây: thêm một dòng \DeclareUnicodeCharacter tương ứng.
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}          % ±
+\DeclareUnicodeCharacter{0107}{\'c}                       % ć (tên tác giả Arandjelović)
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}       % ×
+\DeclareUnicodeCharacter{00F7}{\ensuremath{\div}}         % ÷
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^{\circ}}}     % °
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}        % ·
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}      % •
+\DeclareUnicodeCharacter{00B5}{\ensuremath{\mu}}          % µ
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}            % −
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}          % ≤
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}          % ≥
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}          % ≠
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}      % ≈
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}       % ≡
+\DeclareUnicodeCharacter{221D}{\ensuremath{\propto}}      % ∝
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}       % ∞
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}        % √
+\DeclareUnicodeCharacter{2016}{\ensuremath{\|}}           % ‖
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}          % ∈
+\DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}       % ∉
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}         % ∩
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}         % ∪
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}         % ∑
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}     % ∂
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}       % ∇
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}  % →
+\DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}   % ←
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}} % ↔
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}  % ⇒
+\DeclareUnicodeCharacter{2191}{\ensuremath{\uparrow}}     % ↑
+\DeclareUnicodeCharacter{2193}{\ensuremath{\downarrow}}   % ↓
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}       % α
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}        % β
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}       % γ
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}       % δ
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}  % ε
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}       % θ
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}      % λ
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}          % μ
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}          % π
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}         % ρ
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}       % σ
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}         % τ
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}      % φ
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}       % ω
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}       % Δ
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}       % Σ
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}       % Ω
+\DeclareUnicodeCharacter{2070}{\ensuremath{^{0}}}         % ⁰
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}         % ¹
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}         % ²
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^{3}}}         % ³
+\DeclareUnicodeCharacter{2074}{\ensuremath{^{4}}}         % ⁴
+\DeclareUnicodeCharacter{2075}{\ensuremath{^{5}}}         % ⁵
+\DeclareUnicodeCharacter{2076}{\ensuremath{^{6}}}         % ⁶
+\DeclareUnicodeCharacter{2077}{\ensuremath{^{7}}}         % ⁷
+\DeclareUnicodeCharacter{2078}{\ensuremath{^{8}}}         % ⁸
+\DeclareUnicodeCharacter{2079}{\ensuremath{^{9}}}         % ⁹
+\DeclareUnicodeCharacter{207A}{\ensuremath{^{+}}}         % ⁺
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}         % ⁻
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{1}}}         % ₁
+\DeclareUnicodeCharacter{2082}{\ensuremath{_{2}}}         % ₂
+\DeclareUnicodeCharacter{2083}{\ensuremath{_{3}}}         % ₃
+\DeclareUnicodeCharacter{0177}{\^{y}}                     % ŷ
+\DeclareUnicodeCharacter{00FC}{\"{u}}                     % ü
+\DeclareUnicodeCharacter{00EE}{\^{\i}}                    % î
+\DeclareUnicodeCharacter{00E7}{\c{c}}                     % ç
+\DeclareUnicodeCharacter{00F6}{\"{o}}                     % ö
+\DeclareUnicodeCharacter{00E4}{\"{a}}                     % ä
+\DeclareUnicodeCharacter{00EB}{\"{e}}                     % ë
+\DeclareUnicodeCharacter{00EF}{\"{\i}}                    % ï
+% ---------- Hết phần bổ sung ----------
+
+% Đặt độ sâu mục lục chỉ hiển thị section (không hiển thị subsection)
+\setcounter{tocdepth}{1}
+
+% Cài đặt đầu trang/chân trang
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\raisebox{-0.2\height}{\includegraphics[height=10pt]{uit.png}} \fontsize{8pt}{10pt} \selectfont \tenmon}
+\fancyfoot[L]{\fontsize{9pt}{11pt} \selectfont \tendetai}
+\fancyfoot[R]{\fontsize{9pt}{11pt} \selectfont \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+% Định dạng tên trường và khoa
+\begin{titlepage}
+\begin{center}
+{\fontsize{14pt}{16pt} \selectfont \textbf{\MakeUppercase{Đại Học Quốc Gia Thành Phố Hồ Chí Minh
+\vspace{2mm} \\ Trường Đại Học Công Nghệ Thông Tin
+\vspace{3mm} \\ Khoa Khoa Học Máy Tính}}}
+\end{center}
+
+% Định dạng logo trường
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=6.5cm]{uit.png}
+\end{center}
+\end{figure}
+
+% Định dạng các thành phần dự án: tên môn học, mã môn học, báo cáo đồ án, đề tài
+\begin{center}
+{\textbf{\fontsize{14pt}{16pt} \selectfont \MakeUppercase{\tenmon}}}
+\vspace{4mm}
+
+\rule{\textwidth}{0.4pt}
+\vspace{4mm}
+
+{\textbf{\fontsize{14pt}{16pt} \selectfont BÁO CÁO ĐỒ ÁN}}
+\vspace{3mm}
+
+{\textbf{\fontsize{22pt}{26pt} \selectfont \tendetai}}
+\vspace{4mm}
+
+\rule{\textwidth}{0.4pt}
+\end{center}
+
+% Định dạng thông tin giảng viên
+\vspace{6mm}
+\begin{center}
+{\fontsize{12pt}{12pt} \selectfont \textbf{\begin{tabular}{rl}
+Giảng viên hướng dẫn: & \giangvien\\
+[3mm]
+Lớp: & CS231.R12
+\end{tabular}}}
+\end{center}
+\vspace{3mm}
+
+
+% Định dạng bảng thông tin sinh viên
+\begin{center}
+\begin{tabular}{clcc}
+& \textbf{\fontsize{12pt}{14pt} \selectfont Họ và Tên} & \textbf{\fontsize{12pt}{14pt} \selectfont MSSV} \\
+[2mm]
+& {\fontsize{12pt}{14pt} \selectfont Hoàng Quốc Duy} & {\fontsize{12pt}{14pt} \selectfont 24520373} \\
+& {\fontsize{12pt}{14pt} \selectfont Nguyễn Thái Duy} & {\fontsize{12pt}{14pt} \selectfont 24520390} \\
+& {\fontsize{12pt}{14pt} \selectfont Nguyễn Anh Khoa} & {\fontsize{12pt}{14pt} \selectfont 24520819} \\
+\end{tabular}
+\end{center}
+
+
+% Định dạng ngày tháng và địa điểm
+\vfill
+\setlength{\footskip}{2cm}
+\begin{center}
+{\fontsize{10pt}{12pt} \selectfont \textit{Thành phố Hồ Chí Minh, Tháng 11 năm 2026}}
+\end{center}
+\end{titlepage}
+
+% Trang mới cho Mục lục, không đánh số trang
+\pagenumbering{gobble}
+\tocloftpagestyle{fancy}
+\newpage
+\fancyfoot[R]{}
+\tableofcontents
+
+% Trang mới cho nội dung, bật đánh số trang
+\newpage
+\fancyfoot[R]{\fontsize{8pt}{10pt} \selectfont Trang {\thepage}}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% Nội dung chính của báo cáo (gồm cả mục Tài liệu tham khảo viết tay, nên không dùng \bibliography)
+\input{main.tex}
+
+\end{document}

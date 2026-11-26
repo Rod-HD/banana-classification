@@ -516,35 +516,46 @@ select_traditional,truyền thống,"Hist H-S + HOG + Linear SVM C=10, chuẩn h
 CNN,CNN hướng A,a_dropout,clean,val,0.9399,,0.9461,,,168.0,,,
 CNN,CNN hướng A,a_dropout_aug,clean,val,0.948,,0.9542,,,194.0,,,
 CNN,CNN hướng A,a_dropout_nodrop,clean,val,0.9512,,0.9569,,,150.1,,,
+CNN,CNN hướng A,a_dropout_nodrop_aug,clean,val,0.9739,,0.9784,,,171.2,,,
 CNN,CNN hướng A,a_dropout_nodrop_seed43,clean,val,0.9601,,0.9677,,,234.0,,,
 CNN,CNN hướng A,a_dropout_nodrop_seed44,clean,val,0.9465,,0.9515,,,241.9,,,
 CNN,CNN hướng A,a_dropout_seed43,clean,val,0.9468,,0.9542,,,253.4,,,
 CNN,CNN hướng A,a_dropout_seed44,clean,val,0.9353,,0.9434,,,232.6,,,
 CNN,CNN hướng A,a_lenet,clean,val,0.9735,,0.9784,,,30.8,,,
+CNN,CNN hướng A,a_lenet_aug,clean,val,0.9653,,0.973,,,12.0,,,
 CNN,CNN hướng A,a_lenet_frac25,clean,val,0.9235,,0.9299,,,6.7,,,
 CNN,CNN hướng A,a_lenet_frac50,clean,val,0.95,,0.9569,,,8.3,,,
 CNN,CNN hướng A,a_lenet_s128,clean,val,0.9562,,0.9623,,,39.8,,,
+CNN,CNN hướng A,a_lenet_s128_aug,clean,val,0.9802,,0.9838,,,55.0,,,
 CNN,CNN hướng A,a_lenet_s32,clean,val,0.9543,,0.9596,,,9.1,,,
+CNN,CNN hướng A,a_lenet_s32_aug,clean,val,0.96,,0.965,,,13.5,,,
 CNN,CNN hướng A,a_vgg16,clean,val,0.9835,,0.9865,,,59.2,,,
 CNN,CNN hướng A,a_vgg16_frac25,clean,val,0.9673,,0.973,,,12.7,,,
 CNN,CNN hướng A,a_vgg16_frac50,clean,val,0.9628,,0.9677,,,23.4,,,
+CNN,CNN hướng A,a_vgg16_lr1e-2,clean,val,0.9907,,0.9919,,,81.3,,,
 CNN,CNN hướng A,a_vgg16_lr1e-3,clean,val,0.9895,,0.9919,,,93.9,,,
 CNN,CNN hướng A,a_vgg16_lr1e-3_cw,clean,val,0.9871,,0.9892,,,66.2,,,
 CNN,CNN hướng A,a_vgg16_lr1e-3_minaug,clean,val,0.9943,,0.9946,,,104.0,,,
 CNN,CNN hướng A,a_vgg16_lr1e-3_os,clean,val,0.9869,,0.9892,,,73.6,,,
+CNN,CNN hướng A,a_vgg16_lr1e-5,clean,val,0.9413,,0.9488,,,96.6,,,
 CNN,CNN hướng B,b_mobilenetv3,clean,val,0.993,,0.9946,,,341.1,,,
 CNN,CNN hướng B,b_mobilenetv3_frac25,clean,val,0.9745,,0.9784,,,124.1,,,
 CNN,CNN hướng B,b_mobilenetv3_frac50,clean,val,0.9743,,0.9784,,,113.6,,,
 CNN,CNN hướng B,b_mobilenetv3_lr1e-3,clean,val,0.9933,,0.9946,,,236.3,,,
+CNN,CNN hướng B,b_mobilenetv3_lr1e-3_noaug,clean,val,0.993,,0.9946,,,64.5,,,
 CNN,CNN hướng B,b_mobilenetv3_lr1e-4,clean,val,1.0,,1.0,,,323.2,,,
 CNN,CNN hướng B,b_mobilenetv3_lr1e-4_cw,clean,val,1.0,,1.0,,,211.5,,,
 CNN,CNN hướng B,b_mobilenetv3_lr1e-4_minaug,clean,val,1.0,,1.0,,,249.6,,,
+CNN,CNN hướng B,b_mobilenetv3_lr1e-4_noaug,clean,val,1.0,,1.0,,,71.1,,,
 CNN,CNN hướng B,b_mobilenetv3_lr1e-4_os,clean,val,1.0,,1.0,,,229.2,,,
 CNN,CNN hướng B,b_mobilenetv3_noaug,clean,val,0.9965,,0.9973,,,208.2,,,
 CNN,CNN hướng B,b_mobilenetv3_s1,clean,val,0.987,,0.9892,,,4.0,,,
 CNN,CNN hướng B,b_mobilenetv3_s1_frac25,clean,val,0.974,,0.9784,,,3.1,,,
 CNN,CNN hướng B,b_mobilenetv3_s1_frac50,clean,val,0.98,,0.9838,,,2.2,,,
 CNN,CNN hướng B,b_resnet50,clean,val,0.9976,,0.9973,,,729.6,,,
+CNN,CNN hướng B,b_resnet50_lr1e-4,clean,val,1.0,,1.0,,,608.9,,,
+CNN,CNN hướng B,b_resnet50_lr1e-4_noaug,clean,val,1.0,,1.0,,,480.1,,,
+CNN,CNN hướng B,b_resnet50_noaug,clean,val,1.0,,1.0,,,324.2,,,
 CNN,CNN hướng B,b_resnet50_s1,clean,val,0.9965,,0.9973,,,4.1,,,
 N2,CNN hướng A,a_lenet_frac25,clean,val,0.9235,,0.9299,,,6.7,,,
 N2,CNN hướng A,a_lenet_frac50,clean,val,0.95,,0.9569,,,8.3,,,
@@ -712,11 +723,11 @@ final,Truyền thống (màu),"Hist HSV (8,8,8) + LogReg C=0.1",clean,test,0.994
 final,Truyền thống (cạnh),"Cạnh Roberts + KNN k=1, Manhattan, ưu tiên điểm gần",clean,test,0.9641,,0.9677,,,,,0.9437,0.9824
 final,Truyền thống (HOG),HOG 64×128 + LogReg C=0.1,clean,test,0.9899,,0.9919,,,,,0.9765,1.0
 final,Truyền thống (ghép),"Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần",clean,test,1.0,,1.0,,,,,1.0,1.0
-final,CNN hướng A,a_lenet (biến thể: a_lenet),clean,test,0.9777,,0.9811,,,,,0.9597,0.993
-final,CNN hướng A,a_dropout (biến thể: a_dropout_aug),clean,test,0.9419,,0.9434,,,,,0.9174,0.9654
-final,CNN hướng A,a_vgg16 (biến thể: a_vgg16_lr1e-3),clean,test,0.9861,,0.9892,,,,,0.9712,0.9968
+final,CNN hướng A,a_lenet (biến thể: a_lenet_s128_aug),clean,test,0.9774,,0.9811,,,,,0.9588,0.9927
+final,CNN hướng A,a_dropout (biến thể: a_dropout_nodrop_aug),clean,test,0.9843,,0.9865,,,,,0.969,0.9966
+final,CNN hướng A,a_vgg16 (biến thể: a_vgg16_lr1e-2),clean,test,0.9836,,0.9865,,,,,0.9676,0.9966
 final,CNN hướng B,b_mobilenetv3 (biến thể: b_mobilenetv3_lr1e-4),clean,test,1.0,,1.0,,,,,1.0,1.0
-final,CNN hướng B,b_resnet50 (biến thể: b_resnet50),clean,test,0.9965,,0.9973,,,,,0.9884,1.0
+final,CNN hướng B,b_resnet50 (biến thể: b_resnet50_lr1e-4_noaug),clean,test,0.9968,,0.9973,,,,,0.9892,1.0
 so_sanh_nhanh,Nhánh G,Hist HSV + LogReg,clean,test,0.9941,,0.9946,,,,,,
 so_sanh_nhanh,Nhánh G,Cạnh Roberts + KNN,clean,test,0.9641,,0.9677,,,,,,
 so_sanh_nhanh,Nhánh G,HOG + LogReg,clean,test,0.9899,,0.9919,,,,,,

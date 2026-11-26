@@ -13,9 +13,7 @@ LOG_DIR = ROOT / "logs"
 
 CLASSES = ["bangla_kola", "champa_kola", "sabri_kola", "sagor_kola"]
 CLASS_NAMES = ["Bangla Kola", "Champa Kola", "Sabri Kola", "Sagor Kola"]
-SEED = 42
-IMG_SIZE = 256          # kích thước chuẩn cho đặc trưng thủ công
-N_FOLDS = 5
+from .params import IMG_SIZE, N_FOLDS, SEED   # noqa: F401  (giữ để `from .config import SEED` của code cũ vẫn chạy)
 
 for d in (CACHE_DIR, RESULTS_DIR, FIG_DIR, MODELS_DIR, CKPT_DIR, LOG_DIR):
     d.mkdir(parents=True, exist_ok=True)

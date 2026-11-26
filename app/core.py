@@ -24,10 +24,10 @@ import numpy as np
 import pandas as pd
 
 from src.config import CLASS_NAMES, MODELS_DIR, RESULTS_DIR, SEED
-from src.data import load_split, read_rgb
-from src.segmentation import banana_mask_v2
-from src.stress import STRESS, STRESS_LABEL, background_of, paste
-from src.transforms import apply_transform, gauss_noise, hflip, occlude, rotate, scale_v, to_gray
+from src.core.data import load_split, read_rgb
+from src.core.segmentation import banana_mask_v2
+from src.core.stress import STRESS, STRESS_LABEL, background_of, paste
+from src.core.transforms import apply_transform, gauss_noise, hflip, occlude, rotate, scale_v, to_gray
 
 APP_DIR = Path(__file__).resolve().parent
 INFO = json.loads((APP_DIR / "variety_info.json").read_text(encoding="utf-8"))
@@ -71,8 +71,8 @@ class Model:
             if len(x) == 1:
                 return self._one(x).numpy()
             return np.asarray(self.net.predict(x, batch_size=32, verbose=0))
-        from src.trad_config import features_of_images
-        X = features_of_images(self.pack["cfg"], imgs)
+        from src.models.traditional import TraditionalModel
+        X = TraditionalModel(self.pack["cfg"]).features_of(imgs)
         clf = self.pack["clf"]
         if hasattr(clf, "predict_proba"):
             return clf.predict_proba(X)
@@ -184,7 +184,7 @@ def test_background(i: int) -> tuple[np.ndarray, str]:
 
 def transform(img: np.ndarray, v: float = 1.0, noise: float = 0.0, angle: float = 0.0, occl: float = 0.0,
               gray: bool = False, flip: bool = False, bg: np.ndarray | None = None, seed: int = 0) -> np.ndarray:
-    """Áp lần lượt các phép của bộ kiểm tra khó (cùng hàm trong src/transforms.py, src/stress.py) lên một ảnh 256×256."""
+    """Áp lần lượt các phép của bộ kiểm tra khó (cùng hàm trong src/core/transforms.py, src/core/stress.py) lên một ảnh 256×256."""
     rng = np.random.default_rng([SEED, int(seed)])
     out = np.asarray(img, np.uint8).copy()
     if bg is not None:

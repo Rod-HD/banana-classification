@@ -257,3 +257,72 @@ Hai hướng:
 Mỗi hướng chấm theo ba giao thức: (i) như bài báo: bản Augmented, 5-fold phân tầng, không giữ nhóm; (ii) cùng dữ liệu nhưng 5-fold giữ các file cùng ảnh gốc trong một fold; (iii) giao thức của đồ án: học trên train+val gốc, chấm trên test gốc và bộ kiểm tra khó. (i) để so với số bài báo công bố; (i) - (ii) là mức thổi phồng do rò rỉ; (iii) để so với nhánh G.
 
 Bài báo không nêu tên checkpoint ViT, kernel và siêu tham số của SVM, kiến trúc của bộ phân lớp "CNN"; đồ án ghi rõ lựa chọn của mình cho từng chỗ thiếu và không tái hiện bộ phân lớp "CNN" trên đặc trưng vì không có mô tả. Cả hai bài báo đều không dùng YOLO.
+
+## 13. Lưới đầy đủ: mọi lựa chọn đều so với mọi phương án thay thế (L1-L3)
+
+Các thí nghiệm ở mục 6 đổi từng yếu tố một (ví dụ P1 chỉ đổi k, C5 chỉ đổi cách ghép trên một cặp đặc trưng), và bước chốt cấu hình truyền thống chỉ quét 8 bộ đặc trưng với k ∈ {1, 3, 5}. Cách đó trả lời "yếu tố này có tác dụng gì" nhưng chưa chứng minh được cấu hình đã chốt là tốt nhất trong mọi tổ hợp. Mục này bổ sung lưới đầy đủ (full factorial): mỗi lựa chọn được so với mọi phương án thay thế, trong khi các yếu tố còn lại cũng lần lượt nhận mọi giá trị.
+
+| # | Câu hỏi | Thí nghiệm |
+|---|---|---|
+| L1 | Trong mọi tổ hợp đặc trưng × bộ phân lớp × siêu tham số của nhóm truyền thống, tổ hợp nào tốt nhất? Cấu hình đã chốt ở bước 3 đứng ở đâu? Từng lựa chọn (bình chọn, độ đo, chuẩn hóa, cách ghép, k) có hơn phương án thay thế trên mọi cấu hình còn lại không? | 11 đặc trưng đơn (6 màu, 4 toán tử cạnh, HOG) và 30 cặp ghép (6 màu × 5 hình dạng), tức 41 bộ đặc trưng. Mỗi bộ: KNN với k ∈ {1, 3, 5, 7, 9} × độ đo và chuẩn hóa (Euclidean hoặc Manhattan trên z-score; Euclidean trên vector đơn vị; Hellinger cho đặc trưng dạng histogram) × hai cách bình chọn; Logistic Regression với C ∈ {0.01, 0.1, 1, 10, 100}; Linear SVM với C ∈ {0.001, 0.01, 0.1, 1, 10}. Đặc trưng ghép: mọi cấu hình chạy với cả hai cách ghép (z-score chung, chuẩn hóa từng phần). 5-fold CV trên train+val. So từng cặp phương án của một yếu tố trên mọi cặp cấu hình chỉ khác nhau ở yếu tố đó. |
+| L2 | Với từng CNN, tổ hợp cấu hình huấn luyện nào tốt nhất trên val? Có trùng với biến thể đã chốt ở bước 4-5 không? | Lưới đầy đủ của từng mô hình, cùng tập train, cùng seed: `a_lenet` (ảnh vào 32, 64, 128 × có/không tăng cường), `a_dropout` (có/không Dropout × có/không tăng cường), `a_vgg16` (learning rate 1e-2, 1e-3, 1e-4, 1e-5), `b_mobilenetv3` giai đoạn 2 (learning rate 1e-3, 1e-4, 1e-5 × có/không tăng cường), `b_resnet50` giai đoạn 2 (learning rate 1e-4, 1e-5 × có/không tăng cường). Chọn theo macro-F1 trên val; test chỉ chấm cho cấu hình được chọn. |
+| L3 | Vì sao chọn cấu hình theo cross-validation mà không theo tập test? | Mỗi cấu hình của L1 được học trên train+val rồi chấm thêm trên test. So cấu hình "chọn theo CV" với cấu hình "chọn theo test": chênh lệch điểm test giữa hai cách chọn là mức lạc quan nếu dùng test để chọn. Đo thêm tương quan hạng giữa điểm CV và điểm test. |
+| D2 | Vì sao dùng Version 2 của bộ dữ liệu mà không dùng Version 1 (2512 ảnh gốc)? | Tải ảnh gốc Version 1, tìm các ảnh chỉ có ở một phiên bản (md5), kiểm tra chúng có gần trùng ảnh Version 2 không (pHash), rồi thêm chúng vào phần huấn luyện của 4 cấu hình truyền thống đã chốt. Phần đánh giá giữ nguyên: fold giữ lại của 5-fold CV và tập test của Version 2. |
+
+Quy tắc:
+
+- L3 dùng tập test nhiều lần, nên **chỉ để kiểm chứng quy trình**. Mọi cấu hình đã chốt và mọi con số trong bảng kết quả chính vẫn được chọn theo CV hoặc val như mục 5.
+- Cấu hình đã chốt ở bước 3 và bước 4-5 chỉ bị thay nếu lưới đầy đủ tìm ra cấu hình hơn nó quá một độ lệch chuẩn (nhóm truyền thống) hoặc cao hơn trên val (CNN). Nếu chênh lệch nằm trong độ lệch chuẩn thì giữ cấu hình cũ và ghi rõ là "chưa đủ cơ sở phân biệt", để các nhánh mở rộng (mục 12) vẫn so được với pipeline gốc.
+- Các run CNN mới của L2 được huấn luyện trên máy khác với máy đã sinh các run cũ (Windows, CPU 10 nhân, so với Linux, CPU 4 nhân), cùng mã nguồn, cùng seed, cùng phiên bản thư viện. Bảng L2 vì vậy không so thời gian huấn luyện giữa các run.
+- Ghi chú thêm sau khi L2 chạy xong (bước 19 của nhật ký), không phải quy tắc đặt trước: quy tắc "cao hơn trên val thì đổi" được áp dụng nguyên văn cho bảng kết quả cuối, 4/5 CNN đổi biến thể. Quy tắc không có ngưỡng hòa và nhóm không thêm ngưỡng sau khi thấy số liệu. Các nhánh mở rộng (mục 12) và các thí nghiệm N6 đến N8, I1, I2, S2 giữ biến thể của bước 4-5, vì nhánh X và T đã huấn luyện theo công thức đó.
+- Với yếu tố "cách ghép", không kết luận từ phép so từng cặp cùng C: chuẩn hóa từng phần chia mỗi phần cho căn bậc hai số chiều, nên cùng một C nó ứng với mức điều chuẩn mạnh hơn nhiều. Hai cách ghép được so theo từng mức C (`table_fusion_by_c.md`) và ở siêu tham số tốt nhất của từng cách (`table_fusion_best.md`, `table_fusion_hog.md`).
+- Code: `src/experiments/chung/grid.py`, `src/experiments/quocduy/data_d2.py`; kết quả: `results/L1/`, `results/L2/`, `results/L3/`, `results/D2/`; chạy lại: `python -m src.run L1-QD L1-TD L1 L3 L2-QD L2-K L2`. Từ đợt v2, L1 ghi theo họ: L1-QD ghi `results/L1/records/mau.json`, L1-TD ghi `canh.json`, `hog.json`, `ghep.json`; bước chung `L1` nối 4 file thành `results/L1/metrics.json` rồi dựng bảng. L3 và `--tables` đọc bản ghi qua `load_l1()` (`src/experiments/chung/grid.py`): đủ 4 file trong `results/L1/records/` thì nối chúng theo thứ tự họ (cho đúng nội dung của `metrics.json`), thiếu thì đọc `results/L1/metrics.json`; nhờ vậy L3 chỉ cần chạy sau L1-QD và L1-TD, không phải đợi bước gộp. Dựng lại bảng của L1 và L3 mà không tính lại: `python -m src.experiments.chung.grid --only L1 --tables` rồi `python -m src.experiments.thaiduy.grid --only L3`.
+
+## 14. Thí nghiệm bổ sung L4-L9 và quy tắc chọn (ghi trước khi chạy)
+
+Mục này ghi ngày 26/11/2026, **trước khi chạy bất kỳ mã nào của L4-L9** (bài học của bước 19: ngưỡng hòa phải ghi trước khi thấy số liệu). Văn bản lấy từ kế hoạch v2 (mục A.3) và phần chốt của bản review G11. Sau khi chạy, quy tắc dưới đây được áp dụng nguyên văn; mọi ghi chú thêm sau khi thấy số liệu phải ghi rõ là ghi sau.
+
+| Mã | Yếu tố và các mức | Số cấu hình / run mới | Chủ |
+|---|---|---|---|
+| L4a | Mở rộng C: LogReg C ∈ {1000, 10000}; Linear SVM C ∈ {100, 1000}; trên cả 41 bộ đặc trưng của L1, bộ ghép chạy cả 2 cách ghép | 11×4 + 30×8 = 284 | thaiduy |
+| L4b | Ghép 3 phần: 6 màu × 4 toán tử cạnh × HOG = 24 bộ; thêm cạnh + HOG = 4 bộ. Mỗi bộ: lưới ghép của L1 (60) + C mở rộng (8) | 28 × 68 = 1904 | thaiduy |
+| L4c | Tham số HOG: kích thước {64×128, 128×128} × cell {8, 16} × bin {6, 9, 12} = 12 biến thể (1 đã có), mỗi biến thể lưới đặc trưng đơn (50) | 11 × 50 = 550 | thaiduy |
+| L5 | Vùng ảnh đưa vào rút đặc trưng: {toàn ảnh (= L1, không chạy lại); nền phẳng (mask Otsu trên khoảng cách màu, phương pháp S1 đã chọn); cắt theo khung bao của mask, lề 12%, giữ nền; nền phẳng + cắt} × 11 đặc trưng đơn + 6 cặp màu + HOG × lưới bộ phân lớp L1. Với cấu hình tốt nhất theo CV của mỗi mức: chấm thêm test gốc và test "nền hoán đổi" (không dùng để chọn) | 3 mức × (480 + 360) = 2520 | thaiduy |
+| L6 | Số bin histogram: Hist RGB {16, 32, 64} mỗi kênh; Hist HSV {(4,4,4), (8,8,8), (16,16,16)}; Hist H-S {(4,4), (8,8), (16,16)} = 9 biến thể (3 đã có) × lưới đặc trưng đơn (50) | 6 × 50 = 300 | quocduy |
+| L7 | a_lenet: ảnh vào {32, 64, 128} × tăng cường {không, có} × lr {1e-2, 1e-3, 1e-4} (18 ô, 6 đã có). a_dropout: Dropout {có, không} × tăng cường × lr {1e-2, 1e-3, 1e-4} (12 ô, 4 đã có). Sau đó vòng 2 nhiều seed | 12 + 8 = 20 run; vòng 2 ước tính không quá 16 run, không có trần | quocduy |
+| L8a | a_vgg16 đóng băng: lr {1e-2, 1e-3, 1e-4, 1e-5} × tăng cường {không, ngoại tuyến ×2} (mỗi ảnh train sinh 2 bản bằng lớp tăng cường của `models/cnn/models.augmentation`, seed cố định; đặc trưng VGG16 tính một lần) | 4 run | khoa |
+| L8b | a_vgg16 fine-tune block5 (đầu lấy từ run đóng băng tốt nhất của L8a theo val seed 42): lr {1e-4, 1e-5}, không tăng cường; cache đầu ra block4 | 2 run | khoa |
+| L8c | Hướng B, mức "đóng băng" (giai đoạn 1): lr {1e-2, 1e-3, 1e-4} cho MobileNetV3 và ResNet50 (lr 1e-3 đã có) | 4 run | khoa |
+| L8d | Vòng 2 nhiều seed cho a_vgg16 (ô của L8a + L8b), b_mobilenetv3, b_resnet50 (ô của L2 + L8c) | ≈ 6 + 6 + 8 run | khoa |
+| L9 | Embedding ImageNet đóng băng {VGG16 trung bình 7×7 (512), ResNet50 sau GAP (2048), MobileNetV3-Small sau GAP (576)} × lưới bộ phân lớp đặc trưng đơn của L1 (KNN 30, LogReg 5, SVM 5), 5-fold CV trên train+val, chấm test cho cấu hình chọn theo CV | 3 × 40 = 120 | khoa |
+
+Quy tắc chọn:
+
+- **Truyền thống (L4, L5, L6, L9):** giữ quy tắc mục 13. Chỉ thay cấu hình đã chốt nếu cấu hình mới hơn nó **quá** một độ lệch chuẩn CV của cấu hình đã chốt (0.0031 với cấu hình ghép). Chênh đúng bằng một độ lệch chuẩn là chưa quá. Không thì ghi "chưa đủ cơ sở phân biệt" và giữ. Với L9, embedding không phải đặc trưng thủ công: "thay" ở `results/L9/table_rule.md` đọc là "vượt quá một độ lệch chuẩn", không thay `trad_fusion`.
+- **CNN (L7, L8), hai vòng:**
+  - Vòng 1: mọi ô của lưới chạy seed 42.
+  - Vòng 2: mọi ô có macro-F1 val ≥ (cao nhất của mô hình đó − **0.006**) chạy thêm seed 43 và 44, tức **3 seed** (42, 43, 44). Ngưỡng 0.006 = độ lệch chuẩn giữa các seed đã đo ở N3 (`results/N3/table_seeds.md`).
+  - **Vòng 2 không có trần số run.** Con số "16 run" của L7 chỉ là ước tính. Lý do (Fable chốt): muốn đặt trần thì phải xếp hạng các ô trong cửa sổ theo macro-F1 seed 42, mà ngưỡng 0.006 nói chính thứ hạng đó là nhiễu; trần sẽ đưa lại đúng thiên lệch một seed mà vòng 2 sinh ra để bỏ (bài học bước 19). Thời gian bị chặn: xấu nhất lý thuyết khoảng 2 giờ cho L7, và chạy lại là chạy tiếp.
+  - Seed khác thì mọi phần học được đều học lại với seed đó: hướng B giai đoạn 2 lấy đầu từ run giai đoạn 1 cùng seed; a_vgg16 mở băng block5 lấy đầu từ run đóng băng cùng seed (cùng ô đóng băng đã làm đầu cho seed 42).
+  - Chọn ô có trung bình 3 seed cao nhất. Hai ô chênh nhau không quá độ lệch chuẩn (lấy ô lớn hơn trong hai ô, `np.std` như N3) thì coi là hòa; hòa tính so với ô đứng đầu. Trong nhóm hòa: giữ ô đang chốt (`final_run` hiện tại) nếu nó nằm trong nhóm, không thì lấy ô có loss val trung bình thấp hơn. Ô thiếu seed thì không chọn (code dừng).
+  - Bảng kết quả cuối chấm test bằng mô hình seed 42 của ô được chọn, kèm trung bình ± độ lệch chuẩn test của 3 seed (chỉ báo cáo, không dùng để chọn).
+- Nhánh X, T và các thí nghiệm N6–N8, I2, S2 vẫn giữ biến thể của bước 4–5 (như bước 19), không huấn luyện lại.
+- Không mã nào tự sửa `results/select_traditional/selected.json` hay `final_run`: quy tắc chỉ in bảng (`table_rule.md`, `table_<mô hình>.md`). Đổi cấu hình chốt là bước riêng, chạy lại `final_eval`, `error_figs`, `summarize`.
+
+Chỗ code (`src/experiments/chung/grid.py`, kiểm bằng số giả ở `tests/test_new_grids.py`):
+
+- `keep_or_replace(sel_f1, sel_std, new_f1)`: quy tắc truyền thống (so `> sel_std + 1e-12`, dung sai số thực); `rule_table` ghi `results/<mã>/table_rule.md`.
+- `round2_cells(f1, tol=SEED_TOL)`: ô vào vòng 2 (`SEED_TOL = 0.006`, `CNN_SEEDS = (42, 43, 44)` ở `src/params.py`).
+- `pick_cell(stats, chosen)`: chọn ô sau vòng 2, nhóm hòa, ô đang chốt.
+- `seeded(model, run, args, seed, args_of)`: lệnh huấn luyện seed 43, 44 (kể cả run khởi tạo cùng seed); `cnn_grid`: vòng 1, vòng 2, bảng, chấm test ô được chọn; `run_sets`: lưới truyền thống chạy tiếp được.
+- Lưới của từng người: `src/experiments/thaiduy/grid_l4_l5.py` (L4a, L4b, L4c, L5), `src/experiments/quocduy/grid_l6_l7.py` (L6, L7), `src/experiments/khoa/grid_l8_l9.py` (L8a–L8d, L9).
+- Chạy: `python -m src.run --who <người> --new [--dry-run]`. L8b cần L8a xong; L8d cần L8a–L8c. Bỏ vòng 2 của ResNet50 (mục "nên"): `python -m src.experiments.khoa.grid_l8_l9 --only L8d --skip b_resnet50`.
+
+Hai lưới tùy chọn của kế hoạch v2 (mục A.3, mức "nên") **chưa có code lưới**, ghi ở đây để không bị thêm vào sau khi thấy số liệu (review G6/G7, lỗi 13):
+
+| Mã | Yếu tố và các mức (nguyên văn A.3) | Số cấu hình / run | Chủ |
+|---|---|---|---|
+| L5 (tùy chọn) | Thêm mức "nền phẳng bằng mask k-means" (phương pháp thứ hai của T12) | ≈ 840 | thaiduy |
+| L7 (tùy chọn) | a_lenet kênh màu {RGB, xám} × 3 kích thước, lr tốt nhất | 3 run | quocduy |
+
+Nếu làm, hai lưới này dùng đúng quy tắc chọn ở trên (L5: quy tắc truyền thống; L7: hai vòng của CNN) và phải có code, số cấu hình kiểm bằng `tests/test_new_grids.py`, trước khi chạy. Cờ `--gray` của `src/models/cnn/train.py` đã có (G11).

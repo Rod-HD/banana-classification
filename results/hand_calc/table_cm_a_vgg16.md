@@ -2,7 +2,7 @@
 
 | Thực tế \ Dự đoán | Bangla Kola | Champa Kola | Sabri Kola | Sagor Kola |
 |---|---|---|---|---|
-| Bangla Kola | 65 | 0 | 0 | 2 |
+| Bangla Kola | 64 | 1 | 0 | 2 |
 | Champa Kola | 0 | 149 | 0 | 0 |
-| Sabri Kola | 2 | 0 | 75 | 0 |
+| Sabri Kola | 1 | 0 | 75 | 1 |
 | Sagor Kola | 0 | 0 | 0 | 78 |

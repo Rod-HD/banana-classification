@@ -1,19 +1,19 @@
 {
-  "accuracy": 0.9892183288409704,
-  "macro_f1": 0.9860832827866,
-  "macro_precision": 0.9862873134328358,
-  "macro_recall": 0.9860438069393294,
+  "accuracy": 0.9865229110512129,
+  "macro_f1": 0.9835816672066187,
+  "macro_precision": 0.9852279202279202,
+  "macro_recall": 0.9823124636557472,
   "per_class": {
     "Bangla Kola": {
-      "precision": 0.9701492537313433,
-      "recall": 0.9701492537313433,
-      "f1": 0.9701492537313433,
+      "precision": 0.9846153846153847,
+      "recall": 0.9552238805970149,
+      "f1": 0.9696969696969697,
       "support": 67
     },
     "Champa Kola": {
-      "precision": 1.0,
+      "precision": 0.9933333333333333,
       "recall": 1.0,
-      "f1": 1.0,
+      "f1": 0.9966555183946488,
       "support": 149
     },
     "Sabri Kola": {
@@ -23,16 +23,16 @@
       "support": 77
     },
     "Sagor Kola": {
-      "precision": 0.975,
+      "precision": 0.9629629629629629,
       "recall": 1.0,
-      "f1": 0.9873417721518988,
+      "f1": 0.9811320754716981,
       "support": 78
     }
   },
   "confusion_matrix": [
     [
-      65,
-      0,
+      64,
+      1,
       0,
       2
     ],
@@ -43,10 +43,10 @@
       0
     ],
     [
-      2,
+      1,
       0,
       75,
-      0
+      1
     ],
     [
       0,
@@ -55,20 +55,20 @@
       78
     ]
   ],
-  "config": "a_vgg16 (biến thể: a_vgg16_lr1e-3)",
+  "config": "a_vgg16 (biến thể: a_vgg16_lr1e-2)",
   "group": "CNN hướng A",
   "eval_set": "test (371 ảnh)",
   "macro_f1_ci95": [
-    0.97119927674393,
-    0.9967843080061125
+    0.9675687559585869,
+    0.9966170114019541
   ],
   "accuracy_ci95": [
-    0.9784366576819407,
+    0.9730458221024259,
     0.9973045822102425
   ],
-  "n_errors": 4,
-  "dev_score": "0.990",
+  "n_errors": 5,
+  "dev_score": "0.991",
   "dev_score_kind": "Macro-F1 lúc chọn (5-fold CV hoặc val)",
-  "run": "a_vgg16_lr1e-3",
+  "run": "a_vgg16_lr1e-2",
   "n_train": 1729
 }

@@ -1,0 +1,37 @@
+{
+  "a_lenet": {
+    "n_cells": 6,
+    "n_expected": 6,
+    "best_on_val": "a_lenet_s128_aug",
+    "chosen_before": "a_lenet",
+    "same": false
+  },
+  "a_dropout": {
+    "n_cells": 4,
+    "n_expected": 4,
+    "best_on_val": "a_dropout_nodrop_aug",
+    "chosen_before": "a_dropout_aug",
+    "same": false
+  },
+  "a_vgg16": {
+    "n_cells": 4,
+    "n_expected": 4,
+    "best_on_val": "a_vgg16_lr1e-2",
+    "chosen_before": "a_vgg16_lr1e-3",
+    "same": false
+  },
+  "b_mobilenetv3": {
+    "n_cells": 6,
+    "n_expected": 6,
+    "best_on_val": "b_mobilenetv3_lr1e-4",
+    "chosen_before": "b_mobilenetv3_lr1e-4",
+    "same": true
+  },
+  "b_resnet50": {
+    "n_cells": 4,
+    "n_expected": 4,
+    "best_on_val": "b_resnet50_lr1e-4_noaug",
+    "chosen_before": "b_resnet50",
+    "same": false
+  }
+}

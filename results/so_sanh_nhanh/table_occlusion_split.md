@@ -2,11 +2,11 @@
 
 | Nhánh | Cấu hình | Quả bị che ≥ 90% (40 ảnh) | Quả bị che 30-90% (286 ảnh) | Quả bị che < 30% (45 ảnh) |
 |---|---|---|---|---|
-| G | b_mobilenetv3 | 0.175 | 0.699 | 0.911 |
-| G | Hist H-S + HOG + LogReg | 0.950 | 0.965 | 0.978 |
-| X-a | b_mobilenetv3 | 0.125 | 0.451 | 0.667 |
-| X-a | Hist H-S + HOG + LogReg | 0.750 | 0.850 | 0.844 |
-| X-b | b_mobilenetv3 | 0.125 | 0.448 | 0.822 |
-| X-b | Hist H-S + HOG + LogReg | 0.975 | 0.815 | 0.933 |
-| T | b_mobilenetv3 | 0.550 | 0.717 | 1.000 |
-| T | Hist H-S + HOG + LogReg | 0.975 | 0.962 | 1.000 |
+| G | b_mobilenetv3 | 0.1750 | 0.6993 | 0.9111 |
+| G | Hist H-S + HOG + LogReg | 0.9500 | 0.9650 | 0.9778 |
+| X-a | b_mobilenetv3 | 0.1250 | 0.4510 | 0.6667 |
+| X-a | Hist H-S + HOG + LogReg | 0.7500 | 0.8497 | 0.8444 |
+| X-b | b_mobilenetv3 | 0.1250 | 0.4476 | 0.8222 |
+| X-b | Hist H-S + HOG + LogReg | 0.9750 | 0.8147 | 0.9333 |
+| T | b_mobilenetv3 | 0.5500 | 0.7168 | 1.0000 |
+| T | Hist H-S + HOG + LogReg | 0.9750 | 0.9615 | 1.0000 |

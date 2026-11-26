@@ -1,0 +1,73 @@
+{
+  "rows": [
+    {
+      "Nhóm": "màu",
+      "Số cấu hình": 270,
+      "Chọn theo CV": "Hist HSV + LogReg C=0.1",
+      "CV của nó": "0.9913",
+      "Test của nó": "0.9941",
+      "Chọn theo test": "Hist H-S + KNN k=1, Euclidean, bình chọn số đông",
+      "CV": "0.9835",
+      "Test": "0.9976",
+      "Mức lạc quan (test chọn theo test - test chọn theo CV)": "+0.0035",
+      "Số cấu hình có test cao hơn cấu hình chọn theo CV": 6,
+      "Tương quan hạng CV và test (Spearman)": "0.7873"
+    },
+    {
+      "Nhóm": "cạnh",
+      "Số cấu hình": 160,
+      "Chọn theo CV": "Cạnh Roberts + KNN k=1, Manhattan, bình chọn số đông",
+      "CV của nó": "0.9550",
+      "Test của nó": "0.9641",
+      "Chọn theo test": "Cạnh Laplacian + KNN k=1, Manhattan, bình chọn số đông",
+      "CV": "0.9406",
+      "Test": "0.9731",
+      "Mức lạc quan (test chọn theo test - test chọn theo CV)": "+0.0090",
+      "Số cấu hình có test cao hơn cấu hình chọn theo CV": 7,
+      "Tương quan hạng CV và test (Spearman)": "0.9535"
+    },
+    {
+      "Nhóm": "HOG",
+      "Số cấu hình": 50,
+      "Chọn theo CV": "HOG + LogReg C=0.1",
+      "CV của nó": "0.9861",
+      "Test của nó": "0.9899",
+      "Chọn theo test": "HOG + LogReg C=0.01",
+      "CV": "0.9841",
+      "Test": "0.9933",
+      "Mức lạc quan (test chọn theo test - test chọn theo CV)": "+0.0035",
+      "Số cấu hình có test cao hơn cấu hình chọn theo CV": 6,
+      "Tương quan hạng CV và test (Spearman)": "0.8704"
+    },
+    {
+      "Nhóm": "ghép",
+      "Số cấu hình": 1800,
+      "Chọn theo CV": "Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần",
+      "CV của nó": "0.9964",
+      "Test của nó": "1.0000",
+      "Chọn theo test": "Hist RGB + HOG + LogReg C=10, chuẩn hóa từng phần",
+      "CV": "0.9935",
+      "Test": "1.0000",
+      "Mức lạc quan (test chọn theo test - test chọn theo CV)": "+0.0000",
+      "Số cấu hình có test cao hơn cấu hình chọn theo CV": 0,
+      "Tương quan hạng CV và test (Spearman)": "0.9345"
+    },
+    {
+      "Nhóm": "tất cả",
+      "Số cấu hình": 2280,
+      "Chọn theo CV": "Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần",
+      "CV của nó": "0.9964",
+      "Test của nó": "1.0000",
+      "Chọn theo test": "Hist RGB + HOG + LogReg C=10, chuẩn hóa từng phần",
+      "CV": "0.9935",
+      "Test": "1.0000",
+      "Mức lạc quan (test chọn theo test - test chọn theo CV)": "+0.0000",
+      "Số cấu hình có test cao hơn cấu hình chọn theo CV": 0,
+      "Tương quan hạng CV và test (Spearman)": "0.9302"
+    }
+  ],
+  "n_configs": 2280,
+  "mean_test_minus_cv": 0.013238068225858886,
+  "std_test_minus_cv": 0.011888809867106317,
+  "n_perfect_on_test": 73
+}

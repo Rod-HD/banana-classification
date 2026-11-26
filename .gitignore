@@ -27,3 +27,9 @@ slides/*.out
 slides/*.snm
 slides/*.toc
 slides/*.vrb
+report/latex/*.aux
+report/latex/*.log
+report/latex/*.out
+report/latex/*.toc
+# bản PDF trung gian, bản chính thức là report/report.pdf
+report/latex/report.pdf

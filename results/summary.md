@@ -1,20 +1,20 @@
 # Tổng hợp kết quả
 
-File này do `python -m src.summarize` sinh ra từ các file trong `results/`. Bảng đầy đủ mọi cấu hình: [`summary.csv`](summary.csv) (968 dòng). Số trong bảng dùng dấu chấm thập phân.
+File này do `python -m src.experiments.chung.summarize` sinh ra từ các file trong `results/`. Bảng đầy đủ mọi cấu hình: [`summary.csv`](summary.csv) (979 dòng). Số trong bảng dùng dấu chấm thập phân.
 
 ## 1. Kết quả chính: đánh giá cuối trên tập test
 
 | Nhóm | Mô hình | Macro-F1 test | KTC 95% (bootstrap) | Accuracy test | Số ảnh sai / 371 | Recall thấp nhất | Macro-F1 lúc chọn (5-fold CV hoặc val) |
 |---|---|---|---|---|---|---|---|
-| Truyền thống (màu) | Hist HSV (8,8,8) + LogReg C=0.1 | 0.994 | [0.984; 1.000] | 0.995 | 2 | 0.985 (Bangla) | 0.991 ± 0.005 |
-| Truyền thống (cạnh) | Cạnh Roberts + KNN k=1, Manhattan, ưu tiên điểm gần | 0.964 | [0.944; 0.982] | 0.968 | 12 | 0.885 (Sagor) | 0.955 ± 0.015 |
-| Truyền thống (HOG) | HOG 64×128 + LogReg C=0.1 | 0.990 | [0.977; 1.000] | 0.992 | 3 | 0.985 (Bangla) | 0.986 ± 0.007 |
-| Truyền thống (ghép) | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần | 1.000 | [1.000; 1.000] | 1.000 | 0 | 1.000 (Bangla) | 0.996 ± 0.003 |
-| CNN hướng A | a_lenet (biến thể: a_lenet) | 0.978 | [0.960; 0.993] | 0.981 | 7 | 0.955 (Bangla) | 0.973 |
-| CNN hướng A | a_dropout (biến thể: a_dropout_aug) | 0.942 | [0.917; 0.965] | 0.943 | 21 | 0.872 (Sagor) | 0.948 |
-| CNN hướng A | a_vgg16 (biến thể: a_vgg16_lr1e-3) | 0.986 | [0.971; 0.997] | 0.989 | 4 | 0.970 (Bangla) | 0.990 |
-| CNN hướng B | b_mobilenetv3 (biến thể: b_mobilenetv3_lr1e-4) | 1.000 | [1.000; 1.000] | 1.000 | 0 | 1.000 (Bangla) | 1.000 |
-| CNN hướng B | b_resnet50 (biến thể: b_resnet50) | 0.997 | [0.988; 1.000] | 0.997 | 1 | 0.987 (Sabri) | 0.998 |
+| Truyền thống (màu) | Hist HSV (8,8,8) + LogReg C=0.1 | 0.9941 | [0.9844; 1.0000] | 0.9946 | 2 | 0.9851 (Bangla) | 0.9913 ± 0.0051 |
+| Truyền thống (cạnh) | Cạnh Roberts + KNN k=1, Manhattan, ưu tiên điểm gần | 0.9641 | [0.9437; 0.9824] | 0.9677 | 12 | 0.8846 (Sagor) | 0.9550 ± 0.0147 |
+| Truyền thống (HOG) | HOG 64×128 + LogReg C=0.1 | 0.9899 | [0.9765; 1.0000] | 0.9919 | 3 | 0.9851 (Bangla) | 0.9861 ± 0.0069 |
+| Truyền thống (ghép) | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần | 1.0000 | [1.0000; 1.0000] | 1.0000 | 0 | 1.0000 (Bangla) | 0.9964 ± 0.0031 |
+| CNN hướng A | a_lenet (biến thể: a_lenet_s128_aug) | 0.9774 | [0.9588; 0.9927] | 0.9811 | 7 | 0.9403 (Bangla) | 0.9802 |
+| CNN hướng A | a_dropout (biến thể: a_dropout_nodrop_aug) | 0.9843 | [0.9690; 0.9966] | 0.9865 | 5 | 0.9552 (Bangla) | 0.9739 |
+| CNN hướng A | a_vgg16 (biến thể: a_vgg16_lr1e-2) | 0.9836 | [0.9676; 0.9966] | 0.9865 | 5 | 0.9552 (Bangla) | 0.9907 |
+| CNN hướng B | b_mobilenetv3 (biến thể: b_mobilenetv3_lr1e-4) | 1.0000 | [1.0000; 1.0000] | 1.0000 | 0 | 1.0000 (Bangla) | 1.0000 |
+| CNN hướng B | b_resnet50 (biến thể: b_resnet50_lr1e-4_noaug) | 0.9968 | [0.9892; 1.0000] | 0.9973 | 1 | 0.9870 (Sabri) | 1.0000 |
 
 Chi tiết từng mô hình (classification report, confusion matrix): `results/final/<tên>/`. So sánh từng cặp: [`final/table_pairs.md`](final/table_pairs.md). Ảnh sai: [`final/errors.csv`](final/errors.csv).
 
@@ -22,48 +22,59 @@ Chi tiết từng mô hình (classification report, confusion matrix): `results/
 
 | Vai trò | Cấu hình | Macro-F1 (5-fold) | Accuracy |
 |---|---|---|---|
-| trad_color | Hist HSV (8,8,8) + LogReg C=0.1 | 0.991 ± 0.005 | 0.992 |
-| trad_edge | Cạnh Roberts + KNN k=1, Manhattan, ưu tiên điểm gần | 0.955 ± 0.015 | 0.959 |
-| trad_hog | HOG 64×128 + LogReg C=0.1 | 0.986 ± 0.007 | 0.989 |
-| trad_fusion | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần | 0.996 ± 0.003 | 0.997 |
+| trad_color | Hist HSV (8,8,8) + LogReg C=0.1 | 0.9913 ± 0.0051 | 0.9924 |
+| trad_edge | Cạnh Roberts + KNN k=1, Manhattan, ưu tiên điểm gần | 0.9550 ± 0.0147 | 0.9590 |
+| trad_hog | HOG 64×128 + LogReg C=0.1 | 0.9861 ± 0.0069 | 0.9886 |
+| trad_fusion | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần | 0.9964 ± 0.0031 | 0.9967 |
 
 ## 3. Các lần huấn luyện CNN (chấm trên val)
 
 | Run | Mô hình | Ảnh vào | Số ảnh train | lr | Tăng cường | Tham số huấn luyện | Epoch chọn / tổng | Macro-F1 val | Accuracy val | Accuracy train | Giây / epoch | Thời gian huấn luyện (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| a_dropout | a_dropout | 128×128 | 1729 | 0.001 | không | 1746260 | 25 / 40 | 0.940 | 0.946 | 0.999 | 4.2 | 168 |
-| a_dropout_aug | a_dropout | 128×128 | 1729 | 0.001 | có | 1746260 | 25 / 40 | 0.948 | 0.954 | 0.967 | 4.8 | 194 |
-| a_dropout_nodrop | a_dropout | 128×128 | 1729 | 0.001 | không | 1746260 | 33 / 40 | 0.951 | 0.957 | 1.000 | 3.8 | 150 |
-| a_dropout_nodrop_seed43 | a_dropout | 128×128 | 1729 | 0.001 | không | 1746260 | 18 / 40 | 0.960 | 0.968 | 1.000 | 5.8 | 234 |
-| a_dropout_nodrop_seed44 | a_dropout | 128×128 | 1729 | 0.001 | không | 1746260 | 37 / 40 | 0.947 | 0.951 | 1.000 | 6.0 | 242 |
-| a_dropout_seed43 | a_dropout | 128×128 | 1729 | 0.001 | không | 1746260 | 22 / 40 | 0.947 | 0.954 | 0.997 | 6.3 | 253 |
-| a_dropout_seed44 | a_dropout | 128×128 | 1729 | 0.001 | không | 1746260 | 39 / 40 | 0.935 | 0.943 | 0.999 | 5.8 | 233 |
-| a_lenet | a_lenet | 64×64 | 1729 | 0.001 | không | 337976 | 40 / 50 | 0.973 | 0.978 | 1.000 | 0.6 | 31 |
-| a_lenet_frac25 | a_lenet | 64×64 | 432 | 0.001 | không | 337976 | 22 / 32 | 0.924 | 0.930 | 1.000 | 0.2 | 7 |
-| a_lenet_frac50 | a_lenet | 64×64 | 864 | 0.001 | không | 337976 | 13 / 23 | 0.950 | 0.957 | 0.995 | 0.4 | 8 |
-| a_lenet_s128 | a_lenet | 128×128 | 1729 | 0.001 | không | 1628216 | 13 / 23 | 0.956 | 0.962 | 1.000 | 1.7 | 40 |
-| a_lenet_s32 | a_lenet | 32×32 | 1729 | 0.001 | không | 61496 | 20 / 30 | 0.954 | 0.960 | 0.984 | 0.3 | 9 |
-| a_vgg16 | a_vgg16 | 224×224 | 1729 | 0.0001 | không | 25954564 | 7 / 15 | 0.984 | 0.987 | 1.000 | 3.9 | 59 |
-| a_vgg16_frac25 | a_vgg16 | 224×224 | 432 | 0.0001 | không | 25954564 | 3 / 11 | 0.967 | 0.973 | 0.995 | 1.2 | 13 |
-| a_vgg16_frac50 | a_vgg16 | 224×224 | 864 | 0.0001 | không | 25954564 | 3 / 11 | 0.963 | 0.968 | 1.000 | 2.1 | 23 |
-| a_vgg16_lr1e-3 | a_vgg16 | 224×224 | 1729 | 0.001 | không | 25954564 | 16 / 24 | 0.990 | 0.992 | 0.999 | 3.9 | 94 |
-| a_vgg16_lr1e-3_cw | a_vgg16 | 224×224 | 1729 | 0.001 | không | 25954564 | 8 / 16 | 0.987 | 0.989 | 0.999 | 4.1 | 66 |
-| a_vgg16_lr1e-3_minaug | a_vgg16 | 224×224 | 2780 | 0.001 | không | 25954564 | 9 / 17 | 0.994 | 0.995 | 0.999 | 6.1 | 104 |
-| a_vgg16_lr1e-3_os | a_vgg16 | 224×224 | 2780 | 0.001 | không | 25954564 | 4 / 12 | 0.987 | 0.989 | 0.997 | 6.1 | 74 |
-| b_mobilenetv3 | b_mobilenetv3 | 224×224 | 1729 | 1e-05 | có | 917204 | 12 / 17 | 0.993 | 0.995 | 0.997 | 20.1 | 341 |
-| b_mobilenetv3_frac25 | b_mobilenetv3 | 224×224 | 432 | 1e-05 | có | 917204 | 12 / 17 | 0.975 | 0.978 | 0.998 | 7.3 | 124 |
-| b_mobilenetv3_frac50 | b_mobilenetv3 | 224×224 | 864 | 1e-05 | có | 917204 | 2 / 7 | 0.974 | 0.978 | 0.994 | 16.2 | 114 |
-| b_mobilenetv3_lr1e-3 | b_mobilenetv3 | 224×224 | 1729 | 0.001 | có | 917204 | 4 / 9 | 0.993 | 0.995 | 0.998 | 26.3 | 236 |
-| b_mobilenetv3_lr1e-4 | b_mobilenetv3 | 224×224 | 1729 | 0.0001 | có | 917204 | 7 / 12 | 1.000 | 1.000 | 1.000 | 26.9 | 323 |
-| b_mobilenetv3_lr1e-4_cw | b_mobilenetv3 | 224×224 | 1729 | 0.0001 | có | 917204 | 8 / 13 | 1.000 | 1.000 | 1.000 | 16.3 | 212 |
-| b_mobilenetv3_lr1e-4_minaug | b_mobilenetv3 | 224×224 | 2780 | 0.0001 | có | 917204 | 5 / 10 | 1.000 | 1.000 | 0.999 | 25.0 | 250 |
-| b_mobilenetv3_lr1e-4_os | b_mobilenetv3 | 224×224 | 2780 | 0.0001 | có | 917204 | 3 / 8 | 1.000 | 1.000 | 0.998 | 28.6 | 229 |
-| b_mobilenetv3_noaug | b_mobilenetv3 | 224×224 | 1729 | 1e-05 | không | 917204 | 4 / 9 | 0.997 | 0.997 | 0.999 | 23.1 | 208 |
-| b_mobilenetv3_s1 | b_mobilenetv3 | 224×224 | 1729 | 0.001 | không | 2308 | 21 / 31 | 0.987 | 0.989 | 0.997 | 0.1 | 4 |
-| b_mobilenetv3_s1_frac25 | b_mobilenetv3 | 224×224 | 432 | 0.001 | không | 2308 | 41 / 51 | 0.974 | 0.978 | 1.000 | 0.1 | 3 |
-| b_mobilenetv3_s1_frac50 | b_mobilenetv3 | 224×224 | 864 | 0.001 | không | 2308 | 17 / 27 | 0.980 | 0.984 | 0.993 | 0.1 | 2 |
-| b_resnet50 | b_resnet50 | 224×224 | 1729 | 1e-05 | có | 14961668 | 3 / 8 | 0.998 | 0.997 | 1.000 | 91.2 | 730 |
-| b_resnet50_s1 | b_resnet50 | 224×224 | 1729 | 0.001 | không | 8196 | 10 / 20 | 0.996 | 0.997 | 1.000 | 0.2 | 4 |
+| a_dropout | a_dropout | 128×128 | 1729 | 0.001 | không | 1746260 | 25 / 40 | 0.9399 | 0.9461 | 0.9994 | 4.2 | 168 |
+| a_dropout_aug | a_dropout | 128×128 | 1729 | 0.001 | có | 1746260 | 25 / 40 | 0.9480 | 0.9542 | 0.9670 | 4.8 | 194 |
+| a_dropout_nodrop | a_dropout | 128×128 | 1729 | 0.001 | không | 1746260 | 33 / 40 | 0.9512 | 0.9569 | 1.0000 | 3.8 | 150 |
+| a_dropout_nodrop_aug | a_dropout | 128×128 | 1729 | 0.001 | có | 1746260 | 18 / 40 | 0.9739 | 0.9784 | 0.9867 | 4.3 | 171 |
+| a_dropout_nodrop_seed43 | a_dropout | 128×128 | 1729 | 0.001 | không | 1746260 | 18 / 40 | 0.9601 | 0.9677 | 1.0000 | 5.8 | 234 |
+| a_dropout_nodrop_seed44 | a_dropout | 128×128 | 1729 | 0.001 | không | 1746260 | 37 / 40 | 0.9465 | 0.9515 | 1.0000 | 6.0 | 242 |
+| a_dropout_seed43 | a_dropout | 128×128 | 1729 | 0.001 | không | 1746260 | 22 / 40 | 0.9468 | 0.9542 | 0.9971 | 6.3 | 253 |
+| a_dropout_seed44 | a_dropout | 128×128 | 1729 | 0.001 | không | 1746260 | 39 / 40 | 0.9353 | 0.9434 | 0.9994 | 5.8 | 233 |
+| a_lenet | a_lenet | 64×64 | 1729 | 0.001 | không | 337976 | 40 / 50 | 0.9735 | 0.9784 | 1.0000 | 0.6 | 31 |
+| a_lenet_aug | a_lenet | 64×64 | 1729 | 0.001 | có | 337976 | 9 / 19 | 0.9653 | 0.9730 | 0.9803 | 0.6 | 12 |
+| a_lenet_frac25 | a_lenet | 64×64 | 432 | 0.001 | không | 337976 | 22 / 32 | 0.9235 | 0.9299 | 1.0000 | 0.2 | 7 |
+| a_lenet_frac50 | a_lenet | 64×64 | 864 | 0.001 | không | 337976 | 13 / 23 | 0.9500 | 0.9569 | 0.9954 | 0.4 | 8 |
+| a_lenet_s128 | a_lenet | 128×128 | 1729 | 0.001 | không | 1628216 | 13 / 23 | 0.9562 | 0.9623 | 1.0000 | 1.7 | 40 |
+| a_lenet_s128_aug | a_lenet | 128×128 | 1729 | 0.001 | có | 1628216 | 25 / 35 | 0.9802 | 0.9838 | 0.9867 | 1.6 | 55 |
+| a_lenet_s32 | a_lenet | 32×32 | 1729 | 0.001 | không | 61496 | 20 / 30 | 0.9543 | 0.9596 | 0.9838 | 0.3 | 9 |
+| a_lenet_s32_aug | a_lenet | 32×32 | 1729 | 0.001 | có | 61496 | 23 / 33 | 0.9600 | 0.9650 | 0.9618 | 0.4 | 14 |
+| a_vgg16 | a_vgg16 | 224×224 | 1729 | 0.0001 | không | 25954564 | 7 / 15 | 0.9835 | 0.9865 | 1.0000 | 3.9 | 59 |
+| a_vgg16_frac25 | a_vgg16 | 224×224 | 432 | 0.0001 | không | 25954564 | 3 / 11 | 0.9673 | 0.9730 | 0.9954 | 1.2 | 13 |
+| a_vgg16_frac50 | a_vgg16 | 224×224 | 864 | 0.0001 | không | 25954564 | 3 / 11 | 0.9628 | 0.9677 | 1.0000 | 2.1 | 23 |
+| a_vgg16_lr1e-2 | a_vgg16 | 224×224 | 1729 | 0.01 | không | 25954564 | 6 / 14 | 0.9907 | 0.9919 | 0.9977 | 5.8 | 81 |
+| a_vgg16_lr1e-3 | a_vgg16 | 224×224 | 1729 | 0.001 | không | 25954564 | 16 / 24 | 0.9895 | 0.9919 | 0.9994 | 3.9 | 94 |
+| a_vgg16_lr1e-3_cw | a_vgg16 | 224×224 | 1729 | 0.001 | không | 25954564 | 8 / 16 | 0.9871 | 0.9892 | 0.9988 | 4.1 | 66 |
+| a_vgg16_lr1e-3_minaug | a_vgg16 | 224×224 | 2780 | 0.001 | không | 25954564 | 9 / 17 | 0.9943 | 0.9946 | 0.9989 | 6.1 | 104 |
+| a_vgg16_lr1e-3_os | a_vgg16 | 224×224 | 2780 | 0.001 | không | 25954564 | 4 / 12 | 0.9869 | 0.9892 | 0.9968 | 6.1 | 74 |
+| a_vgg16_lr1e-5 | a_vgg16 | 224×224 | 1729 | 1e-05 | không | 25954564 | 11 / 19 | 0.9413 | 0.9488 | 1.0000 | 5.1 | 97 |
+| b_mobilenetv3 | b_mobilenetv3 | 224×224 | 1729 | 1e-05 | có | 917204 | 12 / 17 | 0.9930 | 0.9946 | 0.9965 | 20.1 | 341 |
+| b_mobilenetv3_frac25 | b_mobilenetv3 | 224×224 | 432 | 1e-05 | có | 917204 | 12 / 17 | 0.9745 | 0.9784 | 0.9977 | 7.3 | 124 |
+| b_mobilenetv3_frac50 | b_mobilenetv3 | 224×224 | 864 | 1e-05 | có | 917204 | 2 / 7 | 0.9743 | 0.9784 | 0.9942 | 16.2 | 114 |
+| b_mobilenetv3_lr1e-3 | b_mobilenetv3 | 224×224 | 1729 | 0.001 | có | 917204 | 4 / 9 | 0.9933 | 0.9946 | 0.9983 | 26.3 | 236 |
+| b_mobilenetv3_lr1e-3_noaug | b_mobilenetv3 | 224×224 | 1729 | 0.001 | không | 917204 | 2 / 7 | 0.9930 | 0.9946 | 0.9983 | 9.2 | 64 |
+| b_mobilenetv3_lr1e-4 | b_mobilenetv3 | 224×224 | 1729 | 0.0001 | có | 917204 | 7 / 12 | 1.0000 | 1.0000 | 1.0000 | 26.9 | 323 |
+| b_mobilenetv3_lr1e-4_cw | b_mobilenetv3 | 224×224 | 1729 | 0.0001 | có | 917204 | 8 / 13 | 1.0000 | 1.0000 | 1.0000 | 16.3 | 212 |
+| b_mobilenetv3_lr1e-4_minaug | b_mobilenetv3 | 224×224 | 2780 | 0.0001 | có | 917204 | 5 / 10 | 1.0000 | 1.0000 | 0.9993 | 25.0 | 250 |
+| b_mobilenetv3_lr1e-4_noaug | b_mobilenetv3 | 224×224 | 1729 | 0.0001 | không | 917204 | 1 / 6 | 1.0000 | 1.0000 | 0.9977 | 11.9 | 71 |
+| b_mobilenetv3_lr1e-4_os | b_mobilenetv3 | 224×224 | 2780 | 0.0001 | có | 917204 | 3 / 8 | 1.0000 | 1.0000 | 0.9982 | 28.6 | 229 |
+| b_mobilenetv3_noaug | b_mobilenetv3 | 224×224 | 1729 | 1e-05 | không | 917204 | 4 / 9 | 0.9965 | 0.9973 | 0.9988 | 23.1 | 208 |
+| b_mobilenetv3_s1 | b_mobilenetv3 | 224×224 | 1729 | 0.001 | không | 2308 | 21 / 31 | 0.9870 | 0.9892 | 0.9965 | 0.1 | 4 |
+| b_mobilenetv3_s1_frac25 | b_mobilenetv3 | 224×224 | 432 | 0.001 | không | 2308 | 41 / 51 | 0.9740 | 0.9784 | 1.0000 | 0.1 | 3 |
+| b_mobilenetv3_s1_frac50 | b_mobilenetv3 | 224×224 | 864 | 0.001 | không | 2308 | 17 / 27 | 0.9800 | 0.9838 | 0.9931 | 0.1 | 2 |
+| b_resnet50 | b_resnet50 | 224×224 | 1729 | 1e-05 | có | 14961668 | 3 / 8 | 0.9976 | 0.9973 | 1.0000 | 91.2 | 730 |
+| b_resnet50_lr1e-4 | b_resnet50 | 224×224 | 1729 | 0.0001 | có | 14961668 | 4 / 9 | 1.0000 | 1.0000 | 0.9988 | 67.7 | 609 |
+| b_resnet50_lr1e-4_noaug | b_resnet50 | 224×224 | 1729 | 0.0001 | không | 14961668 | 5 / 10 | 1.0000 | 1.0000 | 1.0000 | 48.0 | 480 |
+| b_resnet50_noaug | b_resnet50 | 224×224 | 1729 | 1e-05 | không | 14961668 | 1 / 6 | 1.0000 | 1.0000 | 1.0000 | 54.0 | 324 |
+| b_resnet50_s1 | b_resnet50 | 224×224 | 1729 | 0.001 | không | 8196 | 10 / 20 | 0.9965 | 0.9973 | 1.0000 | 0.2 | 4 |
 
 ## 4. Danh mục 30 thí nghiệm kiểm chứng
 
@@ -108,28 +119,28 @@ Chi tiết: `results/so_sanh_nhanh/`, `results/E1_xu_ly/`, `results/E2_aug_tac_g
 
 | Nhánh | Cấu hình đại diện | Điểm lúc chọn | Macro-F1 test | KTC 95% | Số ảnh sai / 371 | Điểm bền |
 |---|---|---|---|---|---|---|
-| G: pipeline gốc | b_mobilenetv3 | 1.000 (macro-F1 trên val) | 1.000 | [1.000; 1.000] | 0 | 0.875 |
-| X-a: xử lý dữ liệu, tiền xử lý lúc suy luận | b_mobilenetv3 | 1.000 (macro-F1 trên val) | 0.995 | [0.987; 1.000] | 2 | 0.881 |
-| X-b: xử lý dữ liệu, tăng cường có thay nền | b_mobilenetv3 | 1.000 (macro-F1 trên val) | 1.000 | [1.000; 1.000] | 0 | 0.883 |
-| T: Augmented của tác giả (không rò rỉ) | b_mobilenetv3 | 1.000 (macro-F1 trên val) | 0.998 | [0.991; 1.000] | 1 | 0.909 |
-| B1: bài báo, trong phạm vi môn học (CNN + bộ phân lớp) | MobileNetV3-Small + SVM tuyến tính | 0.996 (5-fold trên train+val) | 0.993 | [0.982; 1.000] | 2 | 0.836 |
-| B2: bài báo, đúng phương pháp (ViT + SVM) | ViT-B/16 + SVM | 0.994 (5-fold trên train+val) | 0.997 | [0.989; 1.000] | 1 | 0.919 |
+| G: pipeline gốc | b_mobilenetv3 | 1.0000 (macro-F1 trên val) | 1.0000 | [1.0000; 1.0000] | 0 | 0.8753 |
+| X-a: xử lý dữ liệu, tiền xử lý lúc suy luận | b_mobilenetv3 | 1.0000 (macro-F1 trên val) | 0.9951 | [0.9875; 1.0000] | 2 | 0.8814 |
+| X-b: xử lý dữ liệu, tăng cường có thay nền | b_mobilenetv3 | 1.0000 (macro-F1 trên val) | 1.0000 | [1.0000; 1.0000] | 0 | 0.8833 |
+| T: Augmented của tác giả (không rò rỉ) | b_mobilenetv3 | 1.0000 (macro-F1 trên val) | 0.9976 | [0.9909; 1.0000] | 1 | 0.9091 |
+| B1: bài báo, trong phạm vi môn học (CNN + bộ phân lớp) | MobileNetV3-Small + SVM tuyến tính | 0.9959 (5-fold trên train+val) | 0.9930 | [0.9815; 1.0000] | 2 | 0.8360 |
+| B2: bài báo, đúng phương pháp (ViT + SVM) | ViT-B/16 + SVM | 0.9936 (5-fold trên train+val) | 0.9968 | [0.9892; 1.0000] | 1 | 0.9195 |
 
 **Từng cấu hình qua các nhánh G (gốc), X (xử lý dữ liệu), T (bản Augmented của tác giả, không rò rỉ)** ([`so_sanh_nhanh/table_models.md`](so_sanh_nhanh/table_models.md)):
 
 | Cấu hình | G: macro-F1 test | G: số ảnh sai | G: điểm bền | X-a: macro-F1 test | X-a: số ảnh sai | X-a: điểm bền | X-b: macro-F1 test | X-b: số ảnh sai | X-b: điểm bền | T: macro-F1 test | T: số ảnh sai | T: điểm bền |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Hist HSV + LogReg | 0.994 | 2 | 0.487 | 0.993 | 2 | 0.683 | 0.988 | 4 | 0.574 | 0.997 | 1 | 0.555 |
-| Cạnh Roberts + KNN | 0.964 | 12 | 0.654 | 0.842 | 56 | 0.719 | 0.960 | 14 | 0.648 | 0.948 | 18 | 0.689 |
-| HOG + LogReg | 0.990 | 3 | 0.617 | 0.828 | 63 | 0.704 | 0.953 | 16 | 0.664 | 0.972 | 8 | 0.620 |
-| Hist H-S + HOG + LogReg | 1.000 | 0 | 0.728 | 0.982 | 5 | 0.890 | 0.984 | 6 | 0.773 | 0.989 | 4 | 0.745 |
-| a_lenet | 0.978 | 7 | 0.837 | 0.922 | 26 | 0.778 | - | - | - | 0.966 | 10 | 0.780 |
-| a_dropout | 0.942 | 21 | 0.769 | 0.959 | 15 | 0.816 | - | - | - | 0.963 | 13 | 0.796 |
-| a_vgg16 | 0.986 | 4 | 0.886 | 0.958 | 16 | 0.857 | 0.977 | 8 | 0.874 | 0.985 | 5 | 0.905 |
-| b_mobilenetv3 | 1.000 | 0 | 0.875 | 0.995 | 2 | 0.881 | 1.000 | 0 | 0.883 | 0.998 | 1 | 0.909 |
-| b_resnet50 | 0.997 | 1 | 0.895 | 0.997 | 1 | 0.885 | - | - | - | 0.997 | 1 | 0.924 |
-| **Trung bình 9 cấu hình** | **0.983** | **5.6** | **0.750** | **0.942** | **20.7** | **0.801** | - | - | - | **0.979** | **6.8** | **0.769** |
-| **Trung bình 6 cấu hình có ở mọi nhánh** | **0.989** | **3.5** | **0.708** | **0.933** | **24.0** | **0.789** | **0.977** | **8.0** | **0.736** | **0.981** | **6.2** | **0.737** |
+| Hist HSV + LogReg | 0.9941 | 2 | 0.4870 | 0.9930 | 2 | 0.6835 | 0.9881 | 4 | 0.5741 | 0.9965 | 1 | 0.5554 |
+| Cạnh Roberts + KNN | 0.9641 | 12 | 0.6535 | 0.8415 | 56 | 0.7193 | 0.9598 | 14 | 0.6479 | 0.9480 | 18 | 0.6888 |
+| HOG + LogReg | 0.9899 | 3 | 0.6169 | 0.8279 | 63 | 0.7037 | 0.9534 | 16 | 0.6641 | 0.9724 | 8 | 0.6202 |
+| Hist H-S + HOG + LogReg | 1.0000 | 0 | 0.7276 | 0.9824 | 5 | 0.8896 | 0.9839 | 6 | 0.7729 | 0.9889 | 4 | 0.7452 |
+| a_lenet | 0.9777 | 7 | 0.8367 | 0.9224 | 26 | 0.7782 | - | - | - | 0.9663 | 10 | 0.7797 |
+| a_dropout | 0.9419 | 21 | 0.7693 | 0.9586 | 15 | 0.8160 | - | - | - | 0.9628 | 13 | 0.7960 |
+| a_vgg16 | 0.9861 | 4 | 0.8855 | 0.9578 | 16 | 0.8568 | 0.9766 | 8 | 0.8742 | 0.9848 | 5 | 0.9052 |
+| b_mobilenetv3 | 1.0000 | 0 | 0.8753 | 0.9951 | 2 | 0.8814 | 1.0000 | 0 | 0.8833 | 0.9976 | 1 | 0.9091 |
+| b_resnet50 | 0.9965 | 1 | 0.8953 | 0.9968 | 1 | 0.8848 | - | - | - | 0.9968 | 1 | 0.9240 |
+| **Trung bình 9 cấu hình** | **0.9834** | **5.6** | **0.7497** | **0.9417** | **20.7** | **0.8015** | - | - | - | **0.9793** | **6.8** | **0.7693** |
+| **Trung bình 6 cấu hình có ở mọi nhánh** | **0.9890** | **3.5** | **0.7076** | **0.9330** | **24.0** | **0.7890** | **0.9770** | **8.0** | **0.7361** | **0.9814** | **6.2** | **0.7373** |
 
 **Nhánh B: phương pháp của bài báo trên bản Augmented, 5-fold như bài báo so với 5-fold giữ nhóm theo ảnh gốc** ([`E3_bai_bao/table_protocols.md`](E3_bai_bao/table_protocols.md)):
 
@@ -160,32 +171,32 @@ Chi tiết: `results/so_sanh_nhanh/`, `results/E1_xu_ly/`, `results/E2_aug_tac_g
 
 | Thí nghiệm | Số cấu hình | Macro-F1 cao nhất (ảnh gốc) | Cấu hình đạt cao nhất |
 |---|---|---|---|
-| M1 | 24 | 0.991 | hsv_hist + logreg (5-fold CV (train+val)) |
-| M2 | 18 | 0.991 | hsv_hist + logreg (5-fold CV (train+val)) |
-| M3 | 20 | 0.992 | hsv_hist bins=(16,16,16) + logreg (5-fold CV (train+val)) |
-| M4 | 21 | 0.991 | hsv_hist + logreg (5-fold CV (train+val)) |
-| M5 | 8 | 0.975 | ccv + logreg (5-fold CV (train+val)) |
-| M6 | 42 | 0.991 | hsv_hist+logreg (5-fold CV (train+val)) |
-| C1 | 40 | 0.932 | edge[roberts] + logreg (5-fold CV (train+val)) |
-| C2 | 12 | 0.985 | HOG, chuẩn hóa block L2 + logreg (5-fold CV (train+val)) |
-| C3 | 42 | 0.986 | hog 128x128_c8_b9 + logreg (5-fold CV (train+val)) |
-| C4 | 24 | 0.991 | hsv_hist + logreg (5-fold CV (train+val)) |
-| C5 | 27 | 0.993 | Hist HSV + HOG (chuẩn hóa từng phần rồi ghép) + logreg (5-fold CV (train+val)) |
-| P1 | 48 | 0.977 | moments + knn k=1 (5-fold CV (train+val)) |
-| P2 | 26 | 0.978 | hog + knn k=5 Manhattan / chuẩn hóa none (5-fold CV (train+val)) |
-| P3 | 12 | 0.972 | moments + knn k=5 weights=distance (5-fold CV (train+val)) |
-| P5 | 9 | 0.991 | hsv_hist + logreg (5-fold CV (train+val)) |
-| select_traditional | 141 | 0.996 | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần (5-fold CV (train+val)) |
-| CNN | 33 | 1.000 | b_mobilenetv3_lr1e-4 (val) |
-| N2 | 9 | 0.993 | b_mobilenetv3 (val) |
-| N3 | 2 | 0.951 | a_dropout_nodrop (val) |
-| N4 | 6 | 1.000 | b_mobilenetv3_lr1e-4 (val) |
-| N5 | 4 | 0.997 | b_mobilenetv3_noaug (val) |
-| N6 | 5 | 1.000 | b_mobilenetv3_lr1e-4 (val) |
-| N7 | 14 | 1.000 | b_mobilenetv3_lr1e-4, sau GAP (đã fine-tune) + knn (val (học trên train)) |
-| N8 | 91 | 1.000 | Hướng B tốt nhất: b_mobilenetv3_lr1e-4 (val (học trên train)) |
-| I2 | 16 | 1.000 | Hướng B tốt nhất: b_mobilenetv3_lr1e-4 | Không xử lý (val) |
-| S2 | 15 | 0.996 | Hist H-S + HOG + LogReg C=100 [truyền thống tốt nhất] | Toàn ảnh (5-fold CV (train+val)) |
-| final | 9 | 1.000 | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần (test) |
-| so_sanh_nhanh | 231 | 1.000 | Hist H-S + HOG + LogReg (test) |
-| E3 | 19 | 1.000 | vit_b16 + svm_linear (test) |
+| M1 | 24 | 0.9913 | hsv_hist + logreg (5-fold CV (train+val)) |
+| M2 | 18 | 0.9913 | hsv_hist + logreg (5-fold CV (train+val)) |
+| M3 | 20 | 0.9916 | hsv_hist bins=(16,16,16) + logreg (5-fold CV (train+val)) |
+| M4 | 21 | 0.9913 | hsv_hist + logreg (5-fold CV (train+val)) |
+| M5 | 8 | 0.9752 | ccv + logreg (5-fold CV (train+val)) |
+| M6 | 42 | 0.9913 | hsv_hist+logreg (5-fold CV (train+val)) |
+| C1 | 40 | 0.9316 | edge[roberts] + logreg (5-fold CV (train+val)) |
+| C2 | 12 | 0.9853 | HOG, chuẩn hóa block L2 + logreg (5-fold CV (train+val)) |
+| C3 | 42 | 0.9861 | hog 128x128_c8_b9 + logreg (5-fold CV (train+val)) |
+| C4 | 24 | 0.9913 | hsv_hist + logreg (5-fold CV (train+val)) |
+| C5 | 27 | 0.9933 | Hist HSV + HOG (chuẩn hóa từng phần rồi ghép) + logreg (5-fold CV (train+val)) |
+| P1 | 48 | 0.9772 | moments + knn k=1 (5-fold CV (train+val)) |
+| P2 | 26 | 0.9782 | hog + knn k=5 Manhattan / chuẩn hóa none (5-fold CV (train+val)) |
+| P3 | 12 | 0.9721 | moments + knn k=5 weights=distance (5-fold CV (train+val)) |
+| P5 | 9 | 0.9913 | hsv_hist + logreg (5-fold CV (train+val)) |
+| select_traditional | 141 | 0.9964 | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần (5-fold CV (train+val)) |
+| CNN | 44 | 1.0000 | b_mobilenetv3_lr1e-4 (val) |
+| N2 | 9 | 0.9930 | b_mobilenetv3 (val) |
+| N3 | 2 | 0.9512 | a_dropout_nodrop (val) |
+| N4 | 6 | 1.0000 | b_mobilenetv3_lr1e-4 (val) |
+| N5 | 4 | 0.9965 | b_mobilenetv3_noaug (val) |
+| N6 | 5 | 1.0000 | b_mobilenetv3_lr1e-4 (val) |
+| N7 | 14 | 1.0000 | b_mobilenetv3_lr1e-4, sau GAP (đã fine-tune) + knn (val (học trên train)) |
+| N8 | 91 | 1.0000 | Hướng B tốt nhất: b_mobilenetv3_lr1e-4 (val (học trên train)) |
+| I2 | 16 | 1.0000 | Hướng B tốt nhất: b_mobilenetv3_lr1e-4 | Không xử lý (val) |
+| S2 | 15 | 0.9964 | Hist H-S + HOG + LogReg C=100 [truyền thống tốt nhất] | Toàn ảnh (5-fold CV (train+val)) |
+| final | 9 | 1.0000 | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần (test) |
+| so_sanh_nhanh | 231 | 1.0000 | Hist H-S + HOG + LogReg (test) |
+| E3 | 19 | 1.0000 | vit_b16 + svm_linear (test) |

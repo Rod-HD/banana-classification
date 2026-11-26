@@ -1,0 +1,38 @@
+{
+  "n_configs": 2280,
+  "n_feature_sets": 41,
+  "best": {
+    "feature": "Hist H-S + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=100, chuẩn hóa từng phần",
+    "macro_f1": 0.9964090526967864,
+    "macro_f1_std": 0.003115400207913416,
+    "accuracy": 0.9966666666666667,
+    "accuracy_std": 0.002857142857142847,
+    "n_features": 3844,
+    "fit_time_s": 0.5782346999993024,
+    "predict_ms_per_image": 0.042756190476731196,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0
+  },
+  "selected": {
+    "feature": "Hist H-S + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=100, chuẩn hóa từng phần",
+    "macro_f1": 0.9964090526967864,
+    "macro_f1_std": 0.003115400207913416,
+    "accuracy": 0.9966666666666667,
+    "accuracy_std": 0.002857142857142847,
+    "n_features": 3844,
+    "fit_time_s": 0.5782346999993024,
+    "predict_ms_per_image": 0.042756190476731196,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0
+  },
+  "selected_rank": 1,
+  "n_within_one_std_of_best": 17
+}

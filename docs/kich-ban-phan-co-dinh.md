@@ -1,130 +1,246 @@
-## 3. Kịch bản demo (khoảng 2 phút)
+## 3. Kịch bản demo (80 giây, trang {{trang:chung-demo}})
+
+Lời nói của demo nằm ở trang {{trang:chung-demo}} phía trên (các chỉ dẫn thao tác trong ngoặc vuông). Mục này là phần chuẩn bị và cách xử lý khi bị yêu cầu chạy ảnh khác.
 
 Chuẩn bị trước buổi báo cáo:
 
-- Mở sẵn chương trình bằng lệnh `python app/app.py` và mở trình duyệt ở địa chỉ http://127.0.0.1:7860. Lần dự đoán đầu tiên của mỗi mô hình mất vài giây để nạp mô hình, nên bấm thử một lần trước khi lên trình bày.
+- Mở sẵn chương trình bằng `python app/app.py`, mở trình duyệt ở http://127.0.0.1:7860. Lần dự đoán đầu của mỗi mô hình mất vài giây để nạp, nên bấm thử một lần trước khi lên trình bày.
 - Ở tab 6, bấm sẵn **Tính metric** một lần cho tập test để lần bấm trên lớp ra kết quả ngay.
-- Chỉ dùng các ảnh ví dụ có sẵn trong demo (4 ảnh lấy từ tập test). Đây là những ảnh nhóm đã chạy thử và biết chắc kết quả.
+- Chỉ dùng các ảnh ví dụ có sẵn trong demo (4 ảnh lấy từ tập test), là những ảnh nhóm đã chạy thử và biết chắc kết quả.
 
-Các bước demo và lời nói:
-
-| Bước | Thao tác | Lời nói |
+| Bước | Thao tác | Ý chính khi nói |
 |---|---|---|
-| 1 | Tab **1. Dự đoán**: bấm ảnh ví dụ Sabri Kola, bấm **Dự đoán** | "Đây là một ảnh trong tập test. Chương trình trả về giống Sabri Kola, kèm xác suất của bốn lớp và thời gian dự đoán. Mô hình đang dùng là MobileNetV3-Small đã fine-tune." |
-| 2 | Tab **2. So sánh mô hình**: bấm ảnh ví dụ Champa Kola, bấm **Chạy tất cả mô hình** | "Cùng một ảnh chạy qua cả bốn mô hình: hai CNN, mô hình có thay nền lúc huấn luyện và mô hình truyền thống. Cả bốn cùng trả về Champa Kola." |
-| 3 | Tab **3. Giải thích (Grad-CAM)**: bấm ảnh ví dụ Bangla Kola, bấm **Tạo bản đồ nhiệt** | "Grad-CAM cho biết mô hình dựa vào vùng nào của ảnh. Vùng màu đỏ là vùng ảnh hưởng mạnh nhất tới kết quả." |
-| 4 | Tab **6. Đánh giá theo metric**: chọn mô hình LeNet, bấm **Tính metric** | "Tab này tính lại các độ đo trên toàn bộ tập test. Với LeNet: accuracy 0.9811, macro-F1 0.9777, sai 7 trên 371 ảnh, đúng bằng con số trong báo cáo. Bên dưới là precision, recall, F1 của từng lớp, ma trận nhầm lẫn và các ảnh bị đoán sai." |
-
-Nếu còn thời gian thì mở thêm tab **4. Thử độ bền**, chọn mẫu "Nhiễu σ=10" để cho thấy dự đoán không đổi khi ảnh bị nhiễu.
+| 1 | Tab **1. Dự đoán**: ảnh ví dụ Sabri Kola, bấm **Dự đoán** | tên giống, xác suất bốn lớp, thời gian; mô hình MobileNetV3-Small |
+| 2 | Tab **2. So sánh mô hình**: ảnh ví dụ Champa Kola, bấm **Chạy tất cả mô hình** | bốn mô hình cùng trả về Champa Kola |
+| 3 | Tab **3. Giải thích (Grad-CAM)**: ảnh ví dụ Bangla Kola, bấm **Tạo bản đồ nhiệt** | vùng đỏ là vùng ảnh hưởng mạnh nhất |
+| 4 | Tab **6. Đánh giá theo metric**: chọn LeNet, bấm **Tính metric** | độ đo tính lại trên test, khớp bảng kết quả trên test (LeNet của demo là biến thể đã chốt: ảnh 128, có tăng cường) |
+| thêm | Tab **4. Thử độ bền**, mẫu "Nhiễu σ=10" (chỉ khi còn thời gian) | dự đoán không đổi khi ảnh bị nhiễu |
 
 **Khi thầy hoặc các bạn yêu cầu chạy một ảnh khác:**
 
-1. Trước khi chạy, nói trước dự đoán của mình. Nếu là ảnh chuối thuộc 4 giống, chụp một quả trên nền trơn: "Em dự đoán chương trình sẽ nhận đúng." Nếu là ảnh ngoài phạm vi (giống khác, quả khác, con vật, nải chuối, nền phức tạp): "Ảnh này nằm ngoài phạm vi bài toán. Chương trình vẫn chạy được và sẽ trả về một trong bốn giống, vì đầu ra của bài toán chỉ có bốn lớp."
+1. Nói trước dự đoán của mình. Ảnh chuối thuộc 4 giống, một quả trên nền trơn: "Em dự đoán chương trình sẽ nhận đúng." Ảnh ngoài phạm vi (giống khác, quả khác, con vật, nải chuối, nền phức tạp): "Ảnh này nằm ngoài phạm vi bài toán. Chương trình vẫn chạy và sẽ trả về một trong bốn giống, vì đầu ra của bài toán chỉ có bốn lớp."
 2. Chạy ảnh. Chương trình không báo lỗi với bất kỳ ảnh nào.
-3. Khi được hỏi kết quả đúng hay sai với ảnh ngoài phạm vi: "Chương trình chạy đúng theo phát biểu bài toán: output là một trong bốn giống. Còn ảnh này không thuộc tập nhãn của bài toán nên em không đánh giá đúng sai cho nó được. Muốn chương trình trả lời là không phải bốn giống này thì phải phát biểu lại bài toán với lớp thứ năm, phần đó nhóm em chưa làm và đã ghi trong hạn chế."
-4. Không nói rằng ảnh ngoài phạm vi sẽ có xác suất thấp. Nhóm đã thử: ảnh logo của trường cho ra Sagor Kola với xác suất 0.988. Mô hình chỉ biết chia xác suất cho 4 lớp, nên xác suất cao không có nghĩa là ảnh thuộc phạm vi bài toán. Dòng nhắc "mô hình không chắc chắn" trong demo chỉ hiện khi xác suất cao nhất dưới 0.6.
+3. Khi được hỏi kết quả đúng hay sai với ảnh ngoài phạm vi: "Chương trình chạy đúng theo phát biểu bài toán: output là một trong bốn giống. Ảnh này không thuộc tập nhãn nên không có nhãn đúng để so. Muốn chương trình trả lời 'không phải bốn giống này' thì phải phát biểu lại bài toán với lớp thứ năm; phần đó nhóm em chưa làm và đã ghi trong hạn chế."
+4. Không nói rằng ảnh ngoài phạm vi sẽ có xác suất thấp: mô hình chỉ chia xác suất cho 4 lớp, nên ảnh ngoài phạm vi vẫn có thể ra xác suất rất cao. Dòng nhắc "mô hình không chắc chắn" trong demo chỉ hiện khi xác suất cao nhất dưới ngưỡng {{code:app/core.py#LOW_CONF}}; ngưỡng này là quy ước của demo, không rút ra từ thí nghiệm.
 5. Không tự chọn ảnh khó để chạy. Chỉ chạy ảnh ngoài kịch bản khi được yêu cầu.
 
-## 4. Nếu thiếu thời gian
+## 4. Nếu thiếu thời gian (bản rút khoảng 22 phút, review G8-G12 mục 4.1)
 
-- Còn khoảng 10 phút: slide 4 (hình minh họa) chỉ nói một câu; slide 14 (điểm khác biệt) chỉ đọc dòng đầu và dòng cuối của bảng; gộp slide 18 và 19 mỗi slide một câu; demo chỉ làm bước 1 và bước 4.
-- Còn khoảng 7 phút: mỗi cặp slide "là gì" và "dùng như thế nào" chỉ nói slide "dùng như thế nào"; bỏ slide 18, 19, 21; demo chỉ làm bước 1.
-- Không bỏ các slide: lý do (2), phát biểu bài toán (3), hình minh họa (4), dataset (15), độ đo (16), kết quả (17), demo (22), kết luận (24). Mỗi slide này ứng với một mục chấm điểm trong phiếu đánh giá.
+Các trang dưới đây vẫn để trên màn hình, chỉ nói đúng câu ở cột cuối rồi chuyển trang; các trang khác nói như mục 2. Số giây còn lại theo phần và độ lệch giữa ba phần riêng tính ở dòng dưới bảng. Trang tài liệu tham khảo không rút (câu khai báo AI cần đủ 5 giây).
+
+{{BANG_CAT_GIO}}
+
+Không rút các trang sau, vì chúng ứng với mục chấm trong phiếu đánh giá hoặc là chỗ cho thấy mỗi lựa chọn đều có thực nghiệm: lý do ({{trang:chung-reason}}), phát biểu bài toán ({{trang:chung-problem}}), dataset ({{trang:chung-data}}), độ đo ({{trang:chung-metric}}), các trang "chọn cấu hình" ({{trang:qd-color-dev}}, {{trang:qd-lenet-dev}}, {{trang:td-shape-dev}}, {{trang:td-fusion-dev}}, {{trang:k-vgg16-dev}}, {{trang:k-b-dev}}), so sánh trên test ({{trang:chung-compare}}), khác tài liệu tham khảo ({{trang:chung-vs-paper}}), kết luận ({{trang:chung-conclusion}}).
+
+Nếu còn trễ hơn nữa: ở các trang "ý tưởng" còn lại chỉ nói câu đầu; mục "Nếu thầy hỏi" để dành cho phần hỏi đáp.
 
 ## 5. Câu hỏi dự trù
 
-Các câu dưới đây là những câu dễ bị hỏi nhất. Danh sách đầy đủ hơn (kèm đường dẫn tới bảng số liệu) nằm ở `docs/hoi-dap-bao-ve.md`. Khi trả lời có thể mở slide phụ lục tương ứng.
+Mỗi câu trả lời có con số (đọc từ `results/` lúc dựng file này) và **chỗ trong code** dạng `file:dòng`. Khi thầy bảo mở code, mở đúng dòng đó; tham số nằm ở `src/params.py`. Bảng số liệu ở các trang phụ lục ghi trong câu trả lời. Danh sách dài hơn: `docs/hoi-dap-bao-ve.md`.
 
-### 5.1 Về bài toán và chương trình demo
+Nguyên tắc khi trả lời: trả lời bằng số và chỉ vào bảng hoặc dòng code; câu nào chưa có thực nghiệm thì nói thật là chưa có và chỉ thí nghiệm bổ sung tương ứng; đã trả lời đúng thì giữ câu trả lời khi bị hỏi vặn lại, chỉ đổi khi người hỏi đưa ra số liệu hay lập luận mới.
 
-**1. Đưa vào ảnh con sư tử (hoặc quả táo, hoặc giống chuối khác) thì chương trình ra gì? Như vậy là đúng hay sai?**
-Chương trình vẫn chạy và trả về một trong bốn giống, vì theo phát biểu bài toán, output chỉ gồm bốn lớp. Xét theo ràng buộc đó thì chương trình không sai. Còn ảnh đó không thuộc tập nhãn nên không có nhãn đúng để so. Nếu muốn chương trình trả lời "không phải bốn giống này" thì bài toán phải có thêm lớp thứ năm và dữ liệu cho lớp đó. Nhóm em chưa làm phần này và đã ghi trong hạn chế. Xác suất trả về cũng không dùng để phát hiện ảnh ngoài phạm vi được: nhóm em thử ảnh logo của trường thì mô hình trả về Sagor Kola với xác suất 0.988.
+### 5.1 Chung cho cả ba người (ai cũng phải trả lời được)
 
-**2. Ảnh chuối chụp ngoài thực tế, ví dụ cả nải chuối hoặc chuối để trên bàn, thì có nhận đúng không?**
-Nhóm em chưa có dữ liệu như vậy để đo nên không khẳng định được. Mô hình chỉ học ảnh một quả chuối trên nền trơn. Thí nghiệm của nhóm em cho thấy mô hình dựa một phần vào nền: khi ghép quả chuối lên nền của ảnh lớp khác, macro-F1 của MobileNetV3 giảm từ 1.000 xuống 0.794. Nên với ảnh ngoài thực tế, em dự đoán kết quả sẽ kém hơn trên bộ dữ liệu.
+**C1. Bài toán này là phân loại hay phát hiện đối tượng? Ảnh có hai quả thì sao?**
+Phân loại ảnh tĩnh: input là một ảnh chụp một quả chuối, output là một trong bốn giống kèm xác suất bốn lớp. Nhóm em không định vị quả, không có khung bao. Ảnh hai quả nằm ngoài giả định, chương trình vẫn trả về đúng một nhãn. Bốn nhãn: {{code:src/config.py#CLASS_NAMES}}.
 
-**3. Kết quả 100% như vậy có đáng tin không? Có bị quá khớp không?**
-Tập test chỉ dùng một lần ở cuối, mọi lựa chọn đều làm trên train và val, nên đây không phải quá khớp vào tập test. Nhưng con số này chỉ đúng trên bộ dữ liệu này, vì hai lý do nhóm em đo được: dữ liệu thiên lệch theo nền (chỉ nhìn nền vẫn đạt 0.93 đến 0.99), và mỗi quả được chụp bốn mặt nên ảnh của cùng một quả có thể nằm ở cả train lẫn test. Với 0 ảnh sai trên 371 ảnh, tỉ lệ lỗi thật vẫn có thể tới khoảng 0.8%.
+**C2. Ảnh đưa vào mô hình đang ở thang 0-255 hay 0-1?**
+Tùy thành phần; bảng dưới lấy từ dòng code làm việc đó (bảng gốc: {{code:src/params.py#INPUT_SCALE}}). Nhớ ba trường hợp CNN: LeNet chia 255 trong mô hình; VGG16 và ResNet50 trừ trung bình ImageNet, không chia 255; MobileNetV3 nhận 0-255 và tự đưa về -1…1.
 
-**4. Dataset này nhóm tự thu thập hay lấy có sẵn?**
-Dataset có sẵn: BananaImageBD của Ferdaus và cộng sự, công bố trên Mendeley Data, giấy phép CC BY 4.0. Nhóm em chỉ chia lại thành train, val, test.
+{{BANG_THANG_GIA_TRI}}
 
-**5. Đề tài của nhóm khác gì so với bài báo đã có trên bộ dữ liệu này?**
-Bài báo dùng Vision Transformer kết hợp SVM và báo cáo accuracy 99.70% theo 5-fold trên bản Augmented. Nhóm em khác ở ba điểm: dùng các phương pháp trong môn học (đặc trưng thủ công, KNN, CNN); chia dữ liệu trên ảnh gốc trước rồi mới tăng cường để tránh rò rỉ; và kiểm tra thêm mô hình nhìn quả hay nhìn nền, độ bền khi ảnh thay đổi. Nhóm em cũng chạy lại phương pháp của bài báo và đạt 99.49%.
+**C3. Tham số này đặt ở đâu? Seed bao nhiêu, chia tập thế nào, vì sao 70/15/15, vì sao 5 fold?**
+Mọi tham số ở `src/params.py`. Seed {{p:SEED}} ({{code:src/params.py#SEED}}), tỉ lệ {{p:SPLIT}} ({{code:src/params.py#SPLIT}}), phân tầng theo lớp; lệnh chia thật ở {{code:src/experiments/chung/split_data.py#train_test_split(df, test_size=0.30}} (giá trị trong params là bản ghi lại, test_params kiểm hai chỗ trùng nhau). Val đủ lớn để chọn cấu hình CNN mà test vẫn đủ để chấm; {{p:N_FOLDS}} fold ({{code:src/params.py#N_FOLDS}}) cho độ lệch chuẩn giữa các fold để làm thước đo "chưa đủ cơ sở phân biệt", mà mỗi fold vẫn đủ ảnh của cả bốn lớp.
 
-### 5.2 Về khái niệm cơ bản
+**C4. Cross-validation làm thế nào?**
+Hướng truyền thống: {{p:N_FOLDS}}-fold phân tầng, xáo trộn với seed cố định, trên train + val ({{code:src/core/cv.py#StratifiedKFold(n_splits, shuffle=True, random_state=seed)}}). Mỗi fold học lại cả bước chuẩn hóa lẫn bộ phân lớp, vì z-score nằm trong pipeline ({{code:src/models/traditional.py#return make_pipeline(*steps)}}), nên trung bình và độ lệch chuẩn của z-score chỉ tính trên phần huấn luyện của fold đó. Điểm báo cáo là trung bình ± độ lệch chuẩn macro-F1 qua các fold ({{code:src/core/cv.py#"macro_f1_std": float(np.std(f1["clean"]))}}). CNN không chạy CV (quá tốn trên CPU): học trên train, chọn trên val.
 
-**6. Feature vector khác embedding như thế nào?**
-Feature vector là vector mà mình hiểu ý nghĩa và cách tính của từng phần tử. Ví dụ phần tử thứ i của histogram là tỉ lệ điểm ảnh có màu rơi vào khoảng thứ i. Embedding là vector lấy ra từ mạng học sâu, mình không giải thích được ý nghĩa của từng phần tử. Trong đồ án, histogram màu, moment màu, HOG là feature vector, còn vector 576 chiều của MobileNetV3 là embedding.
+**C5. Có rò rỉ tập test không?**
+Không có cấu hình nào được chọn theo test. Truyền thống chọn bằng CV trên train + val, CNN chọn theo val (dừng sớm cũng theo val: {{code:src/models/cnn/train.py#class F1Checkpoint}}); test chỉ chấm cấu hình đã chọn ({{code:src/experiments/chung/final_eval.py#def main}}). Chuẩn hóa học trong từng fold (câu C4); tăng cường chỉ áp lên ảnh train. Hai điều nhóm em tự khai: thí nghiệm L3 có chấm cả lưới trên test nhưng chỉ để kiểm chứng cách chọn, làm sau khi đã chốt ({{PL:L3}}); và mỗi quả chụp nhiều mặt nên ảnh cùng một quả có thể ở cả train lẫn test ({{PL:X1}}). Rò rỉ kiểu bản Augmented (tăng cường trước khi chia) thì nhóm em đã đo và tránh ({{PL:D1}}).
 
-**7. Đặc trưng toàn cục và đặc trưng cục bộ khác nhau thế nào? HOG và CNN thuộc loại nào?**
-Khác nhau ở cách tính mỗi phần tử. Nếu mỗi phần tử được tính từ toàn bộ ảnh thì là toàn cục, ví dụ histogram màu. Nếu mỗi phần tử chỉ tính từ một vùng nhỏ của ảnh thì là cục bộ. HOG là cục bộ vì mỗi giá trị tính trên một cell. Đặc trưng của CNN cũng là cục bộ vì mỗi giá trị tính trên một cửa sổ tích chập. Vision Transformer tính tương quan giữa mọi mảnh của ảnh nên là toàn cục.
+**C6. Vì sao dùng macro-F1 làm chỉ số chính?**
+Dữ liệu lệch lớp (Champa Kola {{v:D2/table_versions.md#Lớp=Champa Kola#Version 2}} ảnh, Bangla Kola {{v:D2/table_versions.md#Lớp=Bangla Kola#Version 2}} ảnh). Bộ phân lớp luôn đoán lớp đông nhất có accuracy {{v:I1/metrics.json#Luôn đoán lớp đông nhất (Champa Kola)#accuracy}} nhưng macro-F1 chỉ {{v:I1/metrics.json#Luôn đoán lớp đông nhất (Champa Kola)#macro_f1}}. Macro-F1 là trung bình F1 của bốn lớp, mỗi lớp trọng số như nhau ({{code:src/core/metrics.py#"macro_f1": float(f1_score(y_true, y_pred, average="macro"}}), nên lớp ít ảnh bị nhận kém sẽ lộ ra. Ví dụ đọc ma trận nhầm lẫn: {{PL:metric-example}}.
 
-**8. Tại sao phải chuẩn hóa vector trước khi tính khoảng cách?**
-Vì hai vector cùng hướng nhưng khác độ lớn thì độ tương đồng là 100%, nhưng nếu không chuẩn hóa thì khoảng cách Euclidean giữa chúng lại khác 0. Chuẩn hóa về vector đơn vị thì hai vector đó trùng nhau và khoảng cách bằng 0. Nhóm em kiểm chứng ở thí nghiệm P2: sau khi chuẩn hóa, Euclidean và cosine cho cùng 10 láng giềng ở 100% ảnh truy vấn.
+**C7. Khoảng tin cậy bootstrap tính thế nào? Vì sao cần? (độ đo nhóm thêm, phải giải thích được)**
+Lấy mẫu lại có hoàn lại {{v:so_sanh_nhanh/G/a_lenet/metrics.json#n_test}} ảnh test {{p:BOOTSTRAP_N}} lần ({{code:src/params.py#BOOTSTRAP_N}}), mỗi lần tính macro-F1, lấy phân vị 2.5% và 97.5% làm khoảng tin cậy 95% ({{code:src/experiments/chung/final_eval.py#def bootstrap_ci}}; seed {{p:SEED}}). Cần vì tập test nhỏ: hai mô hình chênh một hai ảnh có thể chỉ do ảnh nào rơi vào test. Hai quy ước nhóm tự đặt: (1) trên CV, chênh lệch nhỏ hơn độ lệch chuẩn giữa các fold thì nói "chưa đủ cơ sở phân biệt"; (2) với thí nghiệm bổ sung, chỉ thay cấu hình đã chốt khi cấu hình mới hơn quá một độ lệch chuẩn ({{code:src/experiments/chung/grid.py#def keep_or_replace}}). Khi mô hình đúng hết test thì khoảng bootstrap suy biến thành [1; 1]; lúc đó nói theo quy tắc 3/n: với 0 lỗi trên n ảnh, cận trên 95% của tỉ lệ lỗi thật là khoảng 3/n.
 
-**9. Ý nghĩa của một con số trong ma trận nhầm lẫn?**
-Hàng là lớp thật, cột là lớp dự đoán. Ví dụ với a_vgg16 trên test, hàng Bangla Kola cột Sagor Kola bằng 2, nghĩa là có 2 ảnh Bangla Kola bị đoán nhầm thành Sagor Kola. Nếu chia theo tổng hàng (67 ảnh) thì được 0.030, tức 3.0% số ảnh Bangla Kola bị đoán nhầm thành Sagor Kola. Ô trên đường chéo là 65 trên 67, bằng 0.970, chính là recall của lớp Bangla Kola. Khi chia theo hàng thì tổng mỗi hàng bằng 1.
+**Nếu thầy hỏi "điểm bền tính thế nào?"** (độ đo nhóm tự định nghĩa cho phần mở rộng, {{PL:ext}} trở đi): điểm bền là trung bình macro-F1 trên 6 phiên bản biến đổi của tập test: nền hoán đổi (quả ghép lên nền của ảnh lớp khác), V × 0.6, V × 1.4, nhiễu Gauss σ = 10, xoay +30°, che 25% (danh sách phép: {{code:src/core/stress.py#STRESS = }}; công thức: {{code:src/experiments/chung/pipeline.py#"robust_score": float(np.mean(}}). Mỗi phép có trọng số như nhau; đây là biến đổi tổng hợp, không thay được ảnh chụp thật ở bối cảnh khác (báo cáo mục 5.13).
 
-**10. Precision và recall khác nhau thế nào? Vì sao chọn macro-F1 mà không chọn accuracy?**
-Precision của lớp c là trong các ảnh mô hình gọi là c, bao nhiêu phần đúng. Recall của lớp c là trong các ảnh thật sự là c, mô hình tìm ra bao nhiêu phần. Dữ liệu của nhóm em lệch lớp, Champa Kola gấp 2.2 lần Bangla Kola. Một bộ phân lớp luôn đoán Champa Kola vẫn có accuracy 0.402 nhưng macro-F1 chỉ 0.143. Macro-F1 tính mỗi lớp trọng số như nhau nên lớp ít ảnh bị nhận kém sẽ lộ ra.
+**C8. Kết quả 1.0000 có đáng tin không? Có quá khớp không?**
+Đáng tin trên bộ dữ liệu này: hai mô hình độc lập (truyền thống và CNN) cùng đúng hết, và test không dùng để chọn. Nhưng không có nghĩa là mô hình nhận giống chuối hoàn hảo: chỉ nhìn vùng nền, cấu hình ghép vẫn đạt {{v:S2/metrics.json#Hist H-S + HOG + LogReg C=100 [truyền thống tốt nhất]|Chỉ vùng nền#macro_f1}} (S2), và MobileNetV3 trên ảnh nền hoán đổi còn {{v:so_sanh_nhanh/G/b_mobilenetv3/metrics.json#stress#swapbg#macro_f1}}.
 
-**11. Ảnh 64 × 128 của HOG thì số nào là chiều rộng, số nào là chiều cao?**
-Khi nói kích thước ảnh thì chiều rộng đứng trước: rộng 64, cao 128. Khi lưu thành ma trận thì số hàng đứng trước, nên ma trận có 128 hàng và 64 cột.
+**C9. Phần của em khác tài liệu tham khảo ở đâu?**
+Mỗi người một ý (trang {{trang:chung-vs-paper}}). Quốc Duy: đo rò rỉ khi tăng cường trước khi chia (D1, nhánh T). Thái Duy: lưới {{v:L1/summary.json#n_configs}} cấu hình và kiểm tra thiên lệch nền bằng tách nền (S2). Khoa: tái hiện bài báo với 5-fold giữ nhóm theo ảnh gốc, ViT + SVM đạt {{v:E3_bai_bao/metrics.json#vit_b16|svm_rbf#paper_protocol#accuracy|%.2f}}% (bài báo: {{v:E3_bai_bao/table_protocols.md#Bộ rút đặc trưng=ViT#Bộ phân lớp=SVM (RBF#Bài báo công bố: accuracy (%)}}%), cùng Grad-CAM và phép thay nền trên CNN.
 
-**12. Vector HOG 3780 chiều tính ra như thế nào?**
-Ảnh 64 × 128 chia thành cell 8 × 8 được 8 × 16 cell. Block gồm 2 × 2 cell, trượt mỗi lần 1 cell, nên có 7 × 15 = 105 block. Mỗi block có 4 cell, mỗi cell 9 bin, tức 36 số. Tổng là 105 × 36 = 3780.
+**C10. Em dùng AI vào việc gì? Dòng code này làm gì?**
+Nói đúng như mục 7.3 của báo cáo (tóm tắt ở trang {{trang:chung-refs}}): Claude Code và Codex CLI. AI đề xuất kế hoạch đợt sửa, thiết kế thí nghiệm bổ sung L4-L9 và quy tắc chọn, dàn ý slide, câu hỏi dự trù; hỗ trợ viết và tổ chức lại code, chạy thí nghiệm, soạn nháp báo cáo, slide; rà soát chéo kết quả. Nhóm xem xét mọi đề xuất rồi mới dùng; số liệu do code chạy trên máy nhóm. Mỗi người phải tự đọc hết các file trong thư mục của mình (`src/experiments/<tên>/`, các file đặc trưng hoặc mô hình mình trình bày) để giải thích được từng dòng khi được chỉ vào.
 
-### 5.3 Về phương pháp và kết quả
+**C11. Dataset nhóm tự thu thập hay có sẵn?**
+Có sẵn: BananaImageBD Version 2 của Ferdaus và cộng sự, Mendeley Data, giấy phép CC BY 4.0. Nhóm em chỉ chia lại thành train, val, test; danh sách ảnh từng tập ở `data/splits/`.
 
-**13. MobileNetV3 (hoặc ResNet, VGG) bên trong gồm những thành phần nào?**
-Em chưa tìm hiểu kỹ chi tiết bên trong, vì nhóm em chỉ sử dụng nó làm phần thân rút đặc trưng. Chi tiết kiến trúc có trong bài báo gốc mà nhóm em để link ở slide. Phần em nắm là cách nhóm em dùng: phiên bản Small, trọng số ImageNet của Keras, ảnh vào 224 × 224, đầu ra sau GlobalAveragePooling là vector 576 chiều, nhóm em thay lớp phân loại 1000 lớp bằng lớp Softmax 4 lớp rồi fine-tune hai giai đoạn.
+### 5.2 Hoàng Quốc Duy
 
-**14. Tại sao dùng MobileNetV3-Small mà không dùng phiên bản Large hay mạng lớn hơn?**
-Nhóm em chỉ có CPU và dữ liệu chỉ có 2471 ảnh. Phiên bản Small đã đạt macro-F1 1.000 trên val nên nhóm em không thử phiên bản Large. Nhóm em có thử một mạng lớn hơn là ResNet50, kết quả 0.997 trên test, không hơn MobileNetV3-Small mà file nặng hơn khoảng 22 lần (95 MB so với 4.3 MB).
+**Q1. Vì sao histogram HSV dùng 8 bin mỗi kênh? 16 bin thì sao?**
+{{p:HSV_BINS}} bin ({{code:src/params.py#HSV_BINS}}). Thí nghiệm M3 (bộ phân lớp cố định): 4 bin mỗi kênh kém rõ; 16 bin mỗi kênh là 4096 chiều, phần lớn phần tử bằng 0 nên KNN giảm ({{PL:M3}}). Lưới đầy đủ số bin × bộ phân lớp là thí nghiệm bổ sung L6 ({{p:COLOR_BINS_GRID#hsv_hist}}, {{code:src/params.py#COLOR_BINS_GRID}}).
 
-**15. Vì sao không dùng bản Augmented có sẵn của tác giả để có nhiều dữ liệu hơn?**
-Bản Augmented chứa ảnh gốc và các bản tăng cường của nó. Nếu chia ngẫu nhiên bản này thì bản sao của ảnh test nằm trong train. Thí nghiệm D1 của nhóm em đo được accuracy bị thổi phồng khoảng 0.02 với histogram màu và KNN. Nhóm em chia trên ảnh gốc trước, rồi chỉ tăng cường phần huấn luyện. Ở phần mở rộng, nhóm em có thử huấn luyện bằng bản Augmented theo cách không rò rỉ, kết quả trên ảnh gốc không tốt hơn.
+**Q2. Kênh H của OpenCV chạy từ đâu tới đâu? Vì sao bỏ kênh V?**
+H của OpenCV với ảnh 8 bit là 0-179 (chia đôi độ), S và V 0-255; khoảng histogram khai báo ở {{code:src/features/color.py#[0, 180, 0, 256, 0, 256]}}. Bỏ V vì V là độ sáng: M2 nhân V với 0.6 thì Hist HSV sụt mạnh, Hist H-S gần như không đổi ({{PL:M1-M2}}). Hist H-S: {{code:src/features/color.py#def hs_hist}}.
 
-**16. Vì sao KNN tốt nhất với k = 1?**
-Các lớp tách nhau khá rõ, và mỗi quả có nhiều ảnh gần giống nhau, nên láng giềng gần nhất hầu như luôn cùng lớp. Tăng k chỉ kéo thêm các điểm ở xa, phần nhiều thuộc lớp đông nhất. Kết quả này chọn bằng 5-fold cross-validation chứ không phải chọn theo test.
+**Q3. Histogram có chuẩn hóa không? Chuẩn hóa trước hay sau khi ghép?**
+Hai bước. Mỗi histogram chia cho tổng nên tổng bằng 1 ({{code:src/features/color.py#h / max(h.sum(), 1e-9)}}). Trước bộ phân lớp, z-score từng chiều trong pipeline ({{code:src/models/traditional.py#[StandardScaler()]}}). Khi ghép với HOG thì dùng chuẩn hóa từng phần của bạn Thái Duy ({{code:src/models/traditional.py#class BlockScaler}}).
 
-**17. Vì sao Dropout không giúp ở mô hình a_dropout?**
-Đây là kết quả trái với dự đoán của nhóm em. Qua 3 seed, bản có Dropout đạt 0.941, bản không có đạt 0.953. Nhóm em giải thích: 99% tham số của mô hình nằm ở lớp Dense ngay sau Flatten, đứng trước lớp Dropout. Lớp này vẫn khớp tập train gần 100%, nên Dropout đặt phía sau không chặn được quá khớp ở đó. Tăng cường ảnh thì giúp rõ hơn, vì nó tác động vào đầu vào.
+**Q4. Màu chủ đạo: vì sao k = 3? k-means có ngẫu nhiên không?**
+k = {{p:DOMINANT_K}} ({{code:src/params.py#DOMINANT_K}}) trên ảnh thu nhỏ {{p:DOMINANT_SIZE}} × {{p:DOMINANT_SIZE}}: đủ cho màu quả, màu nền và vùng thâm. Khởi tạo k-means++ và cố định seed của OpenCV nên lặp lại được ({{code:src/features/color.py#cv2.setRNGSeed(42)}}, {{code:src/features/color.py#cv2.KMEANS_PP_CENTERS}}). k chưa có lưới riêng; nói thật đây là lựa chọn theo ý nghĩa, đặc trưng này cũng không được chọn.
 
-**18. Vì sao phải đóng băng BatchNorm khi fine-tune?**
-Lần đầu nhóm em để BatchNorm mở, accuracy trên train ở epoch đầu chỉ còn khoảng 0.36. Khi BatchNorm ở chế độ huấn luyện, nó dùng thống kê của từng lô ảnh thay cho thống kê đã học trên ImageNet, nên embedding thay đổi trên 80% và lớp Softmax học ở giai đoạn 1 không còn dùng được. Giữ BatchNorm đóng băng thì hết hiện tượng này.
+**Q5. CCV khác histogram ở đâu? Ngưỡng τ bao nhiêu?**
+CCV tách mỗi màu thành phần "liên kết" (nằm trong vùng liên thông lớn) và "không liên kết", nên nhạy với bố cục, histogram thì không. τ = {{p:CCV_TAU|num}} diện tích ảnh ({{code:src/params.py#CCV_TAU}}, dùng ở {{code:src/features/color.py#coherent = sizes[lab] >= tau}}), {{p:CCV_LEVELS}} mức mỗi kênh.
 
-**19. Vì sao HOG dùng ảnh 64 × 128 trong khi ảnh gốc là hình vuông?**
-Nhóm em dùng cấu hình của bài giảng và của bài báo gốc. Nhóm em có thử thêm ảnh 128 × 128 và các cỡ cell, số bin khác ở thí nghiệm C3: phần lớn cấu hình cho kết quả ngang nhau, chênh lệch nhỏ hơn độ lệch chuẩn giữa các fold, nên nhóm em giữ cấu hình của bài giảng.
+**Q6. Vì sao KNN dùng k = 1? Bài giảng nói k nhỏ nhạy nhiễu?**
+k không đặt trước mà chọn bằng CV trong lưới ({{code:src/params.py#KNN_K}}, lưới ở {{code:src/experiments/chung/grid.py#def clf_grid}}). So từng cặp cấu hình chỉ khác k: k = 3 kém k = 1 ở {{v:L1/table_factors.md#Yếu tố=Số láng giềng k=3 so với k=1#B tốt hơn}} số cặp, k = 9 ở {{v:L1/table_factors.md#Yếu tố=Số láng giềng k=9 so với k=1#B tốt hơn}} ({{PL:L1-factors}}). Điều kiện: dữ liệu ít nhiễu nhãn và mỗi quả chụp nhiều mặt, nên láng giềng gần nhất thường là ảnh khác của chính quả đó; với quả chưa từng thấy, k tốt nhất có thể khác.
 
-**20. Grad-CAM là gì?**
-Là cách xem CNN dựa vào vùng nào của ảnh để ra quyết định. Lấy bản đồ đặc trưng của lớp tích chập cuối, tính gradient của điểm lớp theo bản đồ đó, lấy trung bình gradient làm trọng số cho từng kênh, rồi cộng các kênh lại và giữ phần dương. Nhóm em tự cài đặt theo bài báo của Selvaraju và cộng sự năm 2017.
+**Q7. Vì sao Manhattan? Hellinger là gì? KNN có cần chuẩn hóa không?**
+Có, vì các chiều khác thang. Lưới thử 4 cách chuẩn hóa + độ đo ({{code:src/params.py#KNN_SCALINGS}}). Manhattan hơn Euclidean (cùng z-score) ở {{v:L1/table_factors.md#Yếu tố=Độ đo KNN (z-score)#A tốt hơn}} số cặp. Hellinger: căn bậc hai của histogram rồi tính Euclidean ({{code:src/models/traditional.py#def _sqrt_l1}}), chỉ dùng cho đặc trưng histogram vì cần giá trị không âm.
 
-**21. Vision Transformer là gì, hoạt động ra sao?**
-Vision Transformer nằm ngoài nội dung môn học, nhóm em chưa tìm hiểu kỹ. Nhóm em chỉ dùng mô hình ViT-B/16 có sẵn của torchvision làm bộ rút đặc trưng 768 chiều, đúng như bài báo mô tả, để đối chiếu kết quả. Chi tiết có trong bài báo của Dosovitskiy và cộng sự năm 2021.
+**Q8. KNN có "huấn luyện" không? Có dùng K-D Tree không?**
+Không học tham số: chỉ lưu đặc trưng ảnh train, tính khoảng cách lúc dự đoán. Nhóm em tìm láng giềng trực tiếp (brute force, {{code:src/params.py#KNN_DEFAULT}}). K-D Tree cho cùng kết quả, chỉ đổi tốc độ, và với vector nhiều chiều thì chậm hơn brute force ({{PL:P4-P6}}).
 
-**22. Thời gian chạy của các mô hình?**
-Trên CPU 4 nhân: MobileNetV3-Small dự đoán một ảnh mất 12.5 ms, a_vgg16 mất 130 ms. Chạy lại toàn bộ thí nghiệm với trọng số có sẵn mất khoảng 2.5 giờ, huấn luyện lại từ đầu mất khoảng 8 giờ.
+**Q9. LeNet của bài giảng nhận ảnh xám 32 × 32, sao nhóm dùng ảnh màu?**
+Màu là đặc trưng mạnh của bài toán (Hist HSV đứng đầu đặc trưng đơn). Kích thước ảnh có lưới 32, 64, 128 ({{code:src/params.py#CNN_INPUT_SIZE}}, mô hình {{code:src/models/cnn/models.py#def a_lenet}}). Nói thật: chưa có thực nghiệm huấn luyện trên ảnh xám; L7 có cờ `--gray` để làm việc này.
 
-### 5.4 Về cách làm việc của nhóm
+**Q10. Lớp tích chập thứ hai của a_lenet có bao nhiêu tham số?**
+Công thức (F × F × C + 1) × K: {{v:N1/table.md#Công thức=(5×5×6+1)×16#Công thức}} = {{v:N1/table.md#Công thức=(5×5×6+1)×16#Tính tay}}, khớp `model.summary()` ({{PL:N1-N2}}). Lớp ở {{code:src/models/cnn/models.py#layers.Conv2D(16, 5, activation="relu", name="conv2")}}.
 
-Các câu này nhóm tự chuẩn bị câu trả lời theo đúng thực tế, vì có thể bị yêu cầu mở lên cho xem:
+**Q11. Vì sao learning rate 1e-3, lô 32? Bao nhiêu epoch, dừng theo gì?**
+lr {{p:CNN_TRAIN#a_lenet#0|num}}, tối đa {{p:CNN_TRAIN#a_lenet#1}} epoch, dừng sớm sau {{p:CNN_TRAIN#a_lenet#2}} epoch không tăng macro-F1 val ({{code:src/params.py#CNN_TRAIN}}); lô {{p:BATCH}} ({{code:src/params.py#BATCH}}). Nói thật: lr và lô là mặc định thường dùng của Adam, chưa có lưới; lưới lr là L7 ({{p:SCRATCH_LRS}}, {{code:src/params.py#SCRATCH_LRS}}). Dừng sớm: {{code:src/models/cnn/train.py#class F1Checkpoint}}.
+
+**Q12. Dropout 0.5 đặt ở đâu? Vì sao có Dropout lại kém hơn?**
+Sau lớp Dense 128 ({{code:src/models/cnn/models.py#layers.Dropout(0.5, seed=SEED, name="dropout")}}; ghi lại ở {{code:src/params.py#DROPOUT}}). Qua 3 seed (N3): có Dropout {{v:N3/table_seeds.md#Cấu hình=Có Dropout(0.5)#Macro-F1 val (TB ± ĐLC)}}, không Dropout {{v:N3/table_seeds.md#Cấu hình=Không Dropout#Macro-F1 val (TB ± ĐLC)}} (bảng gốc 3 chữ số, {{PL:N3-N5}}). Số liệu cho thấy bỏ Dropout cao hơn ở cả hai mức tăng cường (lưới L2, trang {{trang:qd-lenet-dev}}) và qua 3 seed (N3). Nhóm em chưa có thí nghiệm tách nguyên nhân; một khả năng là dừng sớm theo val (cộng tăng cường ở các ô có tăng cường) đã đủ điều chuẩn, nên Dropout 0.5 là điều chuẩn thừa. Nếu bị vặn "phần lớn tham số nằm ở Dense trước Dropout": Dropout đặt sau Dense 128 tắt ngẫu nhiên đầu ra của chính lớp đó, nên vẫn tác động lên trọng số của lớp đó; nhóm em không dùng lập luận này để giải thích.
+
+**Q13. Tăng cường ảnh gồm những phép nào, áp lúc nào?**
+Lật ngang và dọc, xoay ±{{p:AUGMENT#rotation_deg}}°, phóng to thu nhỏ ±{{p:AUGMENT#zoom|%.0f}}% ({{code:src/models/cnn/models.py#def augmentation}}, ghi lại ở {{code:src/params.py#AUGMENT}}). Đây là lớp Keras nằm trong mô hình, chỉ hoạt động khi huấn luyện; lúc chấm val và test thì không biến đổi ảnh.
+
+**Q14. Vì sao không dùng bản Augmented có sẵn của tác giả? Rò rỉ dữ liệu là gì?**
+Bản Augmented sinh từ cùng ảnh gốc; chia ngẫu nhiên thì bản sao của ảnh test nằm trong train, điểm bị thổi phồng (D1, {{PL:D1}}). Nhóm em chia trên ảnh gốc trước rồi mới tăng cường phần train. Nhánh T dùng bản Augmented theo cách không rò rỉ: không tốt hơn trên ảnh gốc ({{PL:T}}). Code: `src/experiments/quocduy/data_d1.py`, `src/experiments/quocduy/arm_t.py`.
+
+### 5.3 Nguyễn Thái Duy
+
+**T1. Mặt nạ Sobel, Prewitt, Roberts khác nhau ở đâu? Laplacian là đạo hàm bậc mấy?**
+Roberts 2 × 2 (đường chéo), Prewitt và Sobel 3 × 3 (Sobel có trọng số 2 ở giữa nên làm trơn hơn), Laplacian là đạo hàm bậc hai, một mặt nạ. Mặt nạ ở {{code:src/features/edge.py#KERNELS}}; độ lớn gradient {{code:src/features/edge.py#return np.sqrt(gx * gx + gy * gy)}}.
+
+**T2. Vector cạnh 512 chiều gồm những gì?**
+Tổng độ lớn gradient theo {{p:IMG_SIZE}} hàng và {{p:IMG_SIZE}} cột của ảnh xám ({{code:src/features/edge.py#return np.concatenate([mag.sum(1), mag.sum(0)])}}). Ảnh xám giữ thang 0-255, z-score trước bộ phân lớp.
+
+**T3. Vì sao chọn Roberts trong khi C1 cho thấy Roberts nhạy nhiễu?**
+Chọn theo điểm CV trên ảnh sạch: Roberts {{v:L1/table_single.md#Đặc trưng=Cạnh Roberts#KNN}}, Prewitt {{v:L1/table_single.md#Đặc trưng=Cạnh Prewitt#KNN}}, Sobel {{v:L1/table_single.md#Đặc trưng=Cạnh Sobel#KNN}}: chênh nhỏ hơn độ lệch chuẩn, chưa phân biệt được. C1 đo khi thêm nhiễu Gauss, ảnh gốc không có nhiễu đó; nếu ảnh thật có nhiễu thì nên dùng Prewitt hoặc Sobel ({{PL:C1-C2}}). Danh sách toán tử: {{code:src/params.py#EDGE_OPS}}.
+
+**T4. HOG: vì sao 64 × 128, cell 8, 9 bin? 3780 tính thế nào?**
+Tham số của bài giảng và bài báo gốc ({{code:src/params.py#HOG}}). 64 × 128 với cell 8 cho 8 × 16 cell; block 2 × 2 trượt 1 cell cho 7 × 15 block; mỗi block 4 cell × 9 bin = 36 số; 7 × 15 × 36 = 3780 ({{code:src/features/hog.py#def hog_dim}}). C3 (bộ phân lớp cố định): số bin không tạo khác biệt ({{PL:C3-C5}}); lưới tham số HOG × bộ phân lớp là L4c ({{code:src/params.py#HOG_GRID}}).
+
+**T5. Hướng gradient có dấu hay không dấu? "Chia phiếu cho hai bin" là gì?**
+Không dấu, 0-180° ({{code:src/features/hog.py#% 180.0}}). Mỗi điểm ảnh góp độ lớn gradient cho hai bin gần nhất, tỉ lệ theo khoảng cách tới tâm bin, như bài giảng ({{code:src/features/hog.py#if soft:}}).
+
+**T6. HOG tự cài có khớp thư viện không? Chuẩn hóa block để làm gì?**
+Có: chạy `python -m src.features.hog` thì so với `skimage.feature.hog` trên 20 ảnh, lệch nhỏ cỡ 10⁻⁷ ({{code:src/features/hog.py#from skimage.feature import hog as sk_hog}}). Chuẩn hóa L2 theo block ({{code:src/features/hog.py#v = v / np.sqrt((v ** 2).sum(-1, keepdims=True)}}) khử thay đổi độ sáng dạng nhân; C2 bỏ bước này thì khi ảnh tối đi điểm sụt mạnh ({{PL:C1-C2}}).
+
+**T7. C trong Logistic Regression là gì? Vì sao Hist HSV dùng C = 0.1 còn cấu hình ghép dùng C = 100?**
+C là nghịch đảo độ mạnh điều chuẩn L2: C lớn thì điều chuẩn yếu. Lưới C: {{p:LOGREG_C}} ({{code:src/params.py#LOGREG_C}}); mỗi bộ đặc trưng chọn C riêng bằng CV. Cấu hình ghép cần C lớn vì chuẩn hóa từng phần chia mỗi phần cho √d, tương đương làm nhỏ C đi d lần ({{PL:L1-fusion-by-c}}).
+
+**T8. C = 100 là mức lớn nhất của lưới, sao biết không có C tốt hơn?**
+Nói thật: chưa biết, đây là hạn chế đã ghi. Thí nghiệm bổ sung L4a mở rộng C tới {{p:LOGREG_C_EXT}} ({{code:src/params.py#LOGREG_C_EXT}}), quy tắc thay cấu hình ghi trước ({{code:src/experiments/chung/grid.py#def keep_or_replace}}).
+
+**T9. Linear SVM khác Logistic Regression ở đâu? Vì sao chọn LogReg?**
+Cùng biên tuyến tính; Linear SVM tối đa lề với hinge loss bình phương (mặc định của `LinearSVC`), LogReg tối ưu log-loss và cho xác suất. Trên Hist H-S + HOG hai bộ chênh nhỏ hơn độ lệch chuẩn; nhóm em chọn LogReg vì demo và phân tích lỗi cần xác suất. Code: {{code:src/models/traditional.py#steps.append(LinearSVC(**p))}}, lưới C của SVM {{code:src/params.py#SVM_C}}.
+
+**T10. "Chuẩn hóa từng phần" là công thức gì? Vì sao chia cho căn số chiều?**
+z-score từng chiều, rồi nhân mỗi phần với 1/√d, d là số chiều của phần đó ({{code:src/models/traditional.py#np.full(d, 1.0 / np.sqrt(d))}}). Sau z-score mỗi chiều có phương sai 1, nên một phần d chiều góp khoảng d vào bình phương khoảng cách; chia √d thì mỗi phần góp khoảng 1, HOG {{v:L1/table_single.md#Đặc trưng=HOG#Số chiều}} chiều không còn lấn át Hist H-S {{v:L1/table_single.md#Đặc trưng=Hist H-S#Số chiều}} chiều. So với z-score chung khi mỗi cách dùng C tốt nhất của nó: {{PL:L1-fusion-best}}.
+
+**T11. Vì sao ghép màu với HOG mà không với vector cạnh? Ghép cả ba thì sao?**
+Ghép với HOG tăng điểm ở mọi đặc trưng màu, ghép với vector cạnh hầu như không giúp ({{PL:L1-fusion-hog}}). Ghép cả ba là L4b (đang bổ sung).
+
+**T12. Chọn cấu hình theo CV, sao không lấy cấu hình có điểm test cao nhất?**
+Chọn theo test cho con số lạc quan. L3 đo được: trong từng họ đặc trưng đơn, chọn theo test cao hơn chọn theo CV {{v:L3/metrics.json#rows#0#Mức lạc quan (test chọn theo test - test chọn theo CV)}} (màu), {{v:L3/metrics.json#rows#1#Mức lạc quan (test chọn theo test - test chọn theo CV)}} (cạnh), {{v:L3/metrics.json#rows#2#Mức lạc quan (test chọn theo test - test chọn theo CV)}} (HOG) ({{PL:L3}}).
+
+**T13. Otsu chọn ngưỡng thế nào (ngoài bài giảng)? Vì sao không dùng ngưỡng cố định 127? Đánh giá mask bằng gì?**
+Otsu chọn ngưỡng làm cực đại phương sai giữa hai lớp điểm ảnh. Nhóm em áp Otsu lên khoảng cách màu Lab tới màu nền lấy từ viền {{p:SEGMENT#border_ring}} px ({{code:src/core/segmentation.py#def otsu_color_distance}}). Ngưỡng cố định ({{code:src/params.py#SEGMENT}}) cắt nhầm vết thâm thành nền. Chưa có nhãn mask nên chưa tính được IoU; S1 so bằng số mảnh rời và số lỗ thủng ({{PL:S1}}).
+
+**T14. Tách nền rồi kết quả tăng hay giảm? Vì sao?**
+S2: chỉ vùng chuối thấp hơn toàn ảnh ({{v:S2/metrics.json#Hist H-S + HOG + LogReg C=100 [truyền thống tốt nhất]|Chỉ vùng chuối#macro_f1}} so với {{v:S2/metrics.json#Hist H-S + HOG + LogReg C=100 [truyền thống tốt nhất]|Toàn ảnh#macro_f1}}), vì mô hình đang dùng cả thông tin nền ({{PL:S2}}). L5 đưa nền phẳng và cắt theo quả vào lưới ({{code:src/params.py#L5_LEVELS}}).
+
+**T15. Có định vị quả chuối không? Sao không dùng sliding window hay hồi quy khung bao?**
+Không: phát biểu bài toán là phân loại một ảnh một quả, dữ liệu không có nhãn khung bao. Mặt nạ tách nền cho khung bao thô, chỉ dùng ở mức "cắt theo quả" của L5 ({{code:src/params.py#L5_CROP_MARGIN}}).
+
+**T16. Vì sao không dùng Canny?**
+Canny cho bản đồ cạnh nhị phân sau bước lọc cực đại và ngưỡng kép, thêm hai ngưỡng phải chọn. Vector cạnh của nhóm em cộng độ lớn gradient theo hàng và cột ({{code:src/features/edge.py#return np.concatenate([mag.sum(1), mag.sum(0)])}}), nên dùng thẳng 4 toán tử gradient ({{code:src/params.py#EDGE_OPS}}) thay vì cạnh nhị phân. Nói thật: chưa có thực nghiệm với Canny.
+
+### 5.4 Nguyễn Anh Khoa
+
+**K1. Learning rate của VGG16 là bao nhiêu? Đặt ở đâu?**
+Có ba con số ở ba chỗ, phải nói rõ chỗ nào. (1) Mặc định của lệnh huấn luyện khi không truyền `--lr`: {{p:CNN_TRAIN#a_vgg16#0|num}} ({{code:src/params.py#CNN_TRAIN}}, đọc ở {{code:src/models/cnn/train.py#DEFAULTS[key][0]}}); đó là lr của run gốc `a_vgg16` trong lưới L2, không phải biến thể chốt. (2) `CNN_CFG`: {{p:CNN_CFG#a_vgg16#1|num}} ({{code:src/params.py#CNN_CFG}}), lr của các nhánh mở rộng T, X, G, giữ đúng công thức chốt ở bước 4-5. (3) Biến thể dùng trong bảng kết quả cuối và trên slide: run `{{p:CNN_FINAL#a_vgg16#0}}`, lr {{p:CNN_FINAL#a_vgg16#1|num}} ({{code:src/params.py#CNN_FINAL}}), cao nhất trên val trong lưới L2; lr thật của run ghi trong `results/cnn/a_vgg16_lr1e-2/metrics.json` là {{v:cnn/a_vgg16_lr1e-2/metrics.json#lr|num}}. Câu trả lời ngắn khi bị hỏi dồn: "mô hình VGG16 trong bảng kết quả dùng lr {{p:CNN_FINAL#a_vgg16#1|num}}".
+
+**K2. Transfer learning là gì? Đóng băng nghĩa là gì trong code?**
+Dùng lại thân mạng đã học trên ImageNet làm bộ rút đặc trưng, chỉ học phần đầu mới. Đóng băng là `trainable = False`: trọng số thân không cập nhật ({{code:src/models/cnn/models.py#m.trainable = False}}).
+
+**K3. VGG16 cần ảnh ở thang nào? Vì sao trừ trung bình mà không chia 255? RGB hay BGR?**
+Ảnh 0-255, trừ trung bình ImageNet từng kênh {{p:IMAGENET_MEAN_RGB}} ({{code:src/params.py#IMAGENET_MEAN_RGB}}, lớp {{code:src/models/cnn/models.py#layers.Normalization(mean=IMAGENET_MEAN_RGB}}), không chia 255, vì trọng số gốc học với ảnh xử lý kiểu "caffe". Trọng số gốc học trên ảnh BGR nên nhóm em đảo trục kênh của kernel tích chập đầu ({{code:src/models/cnn/models.py#w[0] = w[0][:, :, ::-1, :]}}) để đưa thẳng ảnh RGB vào.
+
+**K4. Đầu phân lớp gồm những lớp nào, bao nhiêu tham số được học?**
+Flatten → Dense(1024) → Dense(256) → Softmax(4), như ví dụ bài giảng ({{code:src/models/cnn/models.py#def a_vgg16_head}}): {{v:N1/table_totals.md#Mô hình=a_vgg16#Tham số được huấn luyện}} tham số được học trên tổng {{v:N1/table_totals.md#Mô hình=a_vgg16#Tổng số tham số}} ({{PL:N1-N2}}).
+
+**K5. Vì sao lr 1e-2 cho VGG16 nhưng 1e-4 khi fine-tune MobileNetV3? lr 1e-3 khi fine-tune thì sao?**
+Hai việc khác nhau: VGG16 chỉ học phần đầu mới (khởi tạo ngẫu nhiên) nên chịu được lr lớn; fine-tune sửa trọng số ImageNet đã tốt nên cần lr nhỏ. N4: fine-tune MobileNetV3 với lr 1e-3 dao động mạnh trên val, lr 1e-4 ổn định ({{PL:N4}}). lr chốt: {{p:CNN_FINAL#b_mobilenetv3#1|num}} ({{code:src/params.py#CNN_FINAL}}).
+
+**K6. Vì sao MobileNetV3-Small? Kích thước file, thời gian dự đoán?**
+Máy chỉ có CPU: bản Small fine-tune được toàn mạng và đủ nhẹ cho demo. N6: {{v:N6/metrics.json#b_mobilenetv3#params_total}} tham số, file {{v:N6/metrics.json#b_mobilenetv3#file_mb|.1f}} MB, dự đoán {{v:N6/metrics.json#b_mobilenetv3#predict_ms_single_image|.1f}} ms một ảnh; VGG16 {{v:N6/metrics.json#a_vgg16#file_mb|.1f}} MB, {{v:N6/metrics.json#a_vgg16#predict_ms_single_image|.1f}} ms ({{PL:N6}}). Thân mạng: {{code:src/models/cnn/models.py#def b_backbone}}.
+
+**K7. ResNet50: đường tắt để làm gì? Vì sao chỉ mở băng conv5?**
+Đường tắt cộng đầu vào vào đầu ra, khối chỉ học phần chênh nên gradient đi qua được nhiều lớp. Chỉ mở conv5 vì CPU: fine-tune toàn mạng ResNet50 quá chậm, và khối cuối là phần đặc trưng gần với bài toán nhất ({{code:src/models/cnn/models.py#l.trainable = l.name.startswith("conv5")}}).
+
+**K8. Vì sao phải đóng băng BatchNorm khi fine-tune?**
+Ở chế độ huấn luyện, BatchNorm dùng thống kê của từng lô nhỏ thay cho thống kê ImageNet, embedding đổi hẳn và đầu phân lớp của giai đoạn 1 không dùng được nữa (N4, {{PL:N4}}). Code: {{code:src/models/cnn/models.py#if isinstance(l, layers.BatchNormalization):}}.
+
+**K9. Fine-tune hơn đóng băng bao nhiêu? Có đáng không?**
+Trên val: MobileNetV3 đóng băng đạt {{v:N4/metrics.json#b_mobilenetv3_s1#metrics#macro_f1}}, fine-tune (lr 1e-4) đạt {{v:N4/metrics.json#b_mobilenetv3_lr1e-4#metrics#macro_f1}}; ResNet50 đóng băng {{v:N4/metrics.json#b_resnet50_s1#metrics#macro_f1}}. Mức tăng nhỏ vì giai đoạn 1 đã cao, mỗi ô một seed nên chênh vài ảnh nằm trong nhiễu; nhóm em vẫn dùng fine-tune vì lưới chọn nó trên val (trang {{trang:k-b-dev}}).
+
+**K10. VGG16 có thử tăng cường ảnh không?**
+Nói thật: chưa, vì đặc trưng thân được tính sẵn một lần nên không áp tăng cường trực tiếp được. Thí nghiệm bổ sung L8a tăng cường ngoại tuyến {{p:OFFLINE_AUG}} bản mỗi ảnh ({{code:src/params.py#OFFLINE_AUG}}), L8b mở băng block5 ({{code:src/params.py#FT5_LRS}}).
+
+**K11. Mỗi cấu hình chạy mấy seed? Chênh 0.001 trên val có ý nghĩa không?**
+Nói thật: lưới L2 mỗi ô một seed ({{p:SEED}}). Nhiễu giữa các seed đo ở N3 khoảng {{p:SEED_TOL|num}}, nên chênh 0.001 chưa có ý nghĩa. L8d chạy thêm seed {{p:CNN_SEEDS}} cho các ô gần ô cao nhất ({{code:src/params.py#CNN_SEEDS}}, {{code:src/params.py#SEED_TOL}}), chọn theo trung bình ({{code:src/experiments/chung/grid.py#def pick_cell}}).
+
+**K12. Dữ liệu lệch lớp thì xử lý thế nào? Vì sao cuối cùng không dùng?**
+Thử trọng số lớp, lấy mẫu lại và tăng cường riêng lớp ít, chỉ trên phần huấn luyện ({{code:src/models/cnn/train.py#if a.class_weight:}}). I2: với MobileNetV3 cả bốn cách đều 1.0000 trên val, nên không có lý do thêm vào mô hình cuối; ở mô hình yếu chúng chỉ đổi precision lấy recall ({{PL:I1-I2}}).
+
+**K13. Grad-CAM tính thế nào?**
+Lấy bản đồ đặc trưng A của lớp tích chập cuối, gradient của điểm lớp (trước softmax) theo A, trung bình gradient theo không gian làm trọng số mỗi kênh, cộng có trọng số rồi lấy phần dương ({{code:app/core.py#def gradcam}}, trọng số ở {{code:app/core.py#w = tf.reduce_mean(g, axis=(1, 2))}}).
+
+**K14. Mô hình đúng 371/371 thì có chắc tốt không? Đổi nền thì sao?**
+Chưa chắc: xóa quả, MobileNetV3 vẫn đạt {{v:S2/cnn_metrics.json#b_mobilenetv3_lr1e-4|Chỉ vùng nền#macro_f1}}; ghép quả lên nền ảnh lớp khác còn {{v:so_sanh_nhanh/G/b_mobilenetv3/metrics.json#stress#swapbg#macro_f1}}. Thêm ảnh train có nền thay ngẫu nhiên (nhánh X-b) thì nền hoán đổi lên {{v:E1_xu_ly/pipeline_b/b_mobilenetv3/metrics.json#stress#swapbg#macro_f1}} ({{PL:X-b}}).
+
+**K15. Nhóm tái hiện bài báo thế nào, ra bao nhiêu?**
+Rút đặc trưng ViT-B/16 ImageNet rồi SVM, chấm 5-fold theo đúng giao thức bài báo: {{v:E3_bai_bao/metrics.json#vit_b16|svm_rbf#paper_protocol#accuracy|%.2f}}% so với {{v:E3_bai_bao/table_protocols.md#Bộ rút đặc trưng=ViT#Bộ phân lớp=SVM (RBF#Bài báo công bố: accuracy (%)}}% công bố. Khi giữ nhóm theo ảnh gốc thì còn {{v:E3_bai_bao/metrics.json#vit_b16|svm_rbf#group_protocol#accuracy|%.2f}}% ({{PL:B}}; code {{code:src/experiments/khoa/papers.py#"vit_b16": ("B2"}}).
+
+**K16. Lấy embedding CNN đưa vào KNN hay SVM thì sao?**
+N7: embedding MobileNetV3 đã fine-tune cộng KNN rất cao; embedding VGG16 ImageNet chưa học trên chuối thì kém đặc trưng màu ({{PL:N7-N8}}). Lưới đầy đủ embedding ImageNet × bộ phân lớp là L9 ({{code:src/params.py#EMBEDDINGS}}).
+
+### 5.5 Về cách làm việc của nhóm
+
+Các câu này nhóm tự chuẩn bị theo đúng thực tế, vì có thể bị yêu cầu mở lên cho xem:
 
 - Nhóm trao đổi qua kênh nào, họp ở đâu, bao lâu một lần?
-- Ai làm phần nào? Ai là người ghép code?
-- Phần nào nhóm tự viết, phần nào tham khảo, tham khảo từ đâu? (xem mục 7.2 và 7.3 của báo cáo)
-- Mã nguồn nằm ở đâu, tổ chức thư mục như thế nào? (mở trang GitHub, file README mô tả cấu trúc thư mục)
+- Ai làm phần nào? Ai ghép code? (bảng chủ sở hữu ở `results/OWNERS.md`, lệnh chạy từng phần ở README)
+- Phần nào nhóm tự viết, phần nào tham khảo, tham khảo từ đâu? (mục 7 của báo cáo)
+- Mã nguồn tổ chức thế nào? (README: `src/core`, `src/features`, `src/models`, `src/experiments/<người>`, `src/reporting`; tham số ở `src/params.py`)
 
 ## 6. Những điểm cần nhớ khi báo cáo
 
-- Slide đầu chỉ có tên đề tài và thành viên, không ghi tên giảng viên hướng dẫn. Không cần slide mục lục.
 - Thứ tự: lý do, phát biểu bài toán, phương pháp, rồi mới tới dataset, độ đo, kết quả. Không nói dataset ngay sau phát biểu bài toán.
-- Phương pháp có sẵn: nói ngắn nó là gì, chỉ vào link tài liệu gốc, rồi nói kỹ nhóm dùng như thế nào (phiên bản nào, bao nhiêu chiều, sửa gì cho bài toán 4 lớp).
-- Slide độ đo phải có, nhưng chỉ cần nói một câu vì đây là các độ đo cơ bản đã học.
-- Ai làm phần nào thì tự trình bày phần đó ở mục phương pháp. Phần chung một bạn đại diện trình bày.
-- Demo chỉ chạy ảnh đã chuẩn bị. Khi được yêu cầu chạy ảnh khác thì nói dự đoán trước rồi mới chạy.
-- Cuối phần kết luận có câu: nhóm đã cố gắng và dành nhiều thời gian, tuy nhiên vẫn còn những phần chưa đạt.
-- Khi nhóm khác báo cáo thì nên đặt câu hỏi.
-- Nộp bài: file báo cáo (`report/report.pdf`) và link GitHub của mã nguồn, không nén mã nguồn để nộp.
-- Trong báo cáo, mục 7.3 (công cụ và sự hỗ trợ khác) và hai cột "Công việc phụ trách", "Mức độ hoàn thành" ở mục 1 do nhóm tự điền trước khi nộp.
+- Phương pháp đã học: chỉ nói ngắn nó là gì và nhóm dùng thế nào, khác bài giảng ở đâu (nói lại bài giảng bị trừ điểm). Phương pháp ngoài bài giảng (Linear SVM, Otsu, Dropout, tăng cường, MobileNetV3, fine-tune, BatchNorm, Grad-CAM, bootstrap): nói nó là gì, vì sao dùng, chỉ vào link tài liệu gốc trên slide.
+- Độ đo đã học không giải thích lại; thứ nhóm tự thêm (khoảng tin cậy bootstrap, quy ước "chưa đủ cơ sở phân biệt", điểm bền của bộ kiểm tra khó) thì phải nói được cách tính (câu C7 và đoạn "điểm bền" ngay sau nó).
+- Mỗi lựa chọn đều chỉ được vào bảng thực nghiệm trên slide hoặc phụ lục. Khi so sánh, đọc số 4 chữ số thập phân.
+- Thầy hỏi tham số ở đâu thì mở `src/params.py` hoặc đúng dòng code ghi trong mục 5; mỗi người tự mở thử trước buổi báo cáo.
+- Đã trả lời đúng thì không rút lại khi bị hỏi vặn; chỉ đổi khi có số liệu mới. Chưa có thực nghiệm thì nói thật là chưa có và chỉ thí nghiệm bổ sung.
+- Câu hỏi có thể đến từ cả thầy lẫn sinh viên khác; trả lời các bạn cũng bằng số như với thầy. Khi nhóm khác báo cáo thì nên đặt câu hỏi.
+- Khai báo dùng AI đúng như mục 7 của báo cáo; không nói khác báo cáo.
+- Trước buổi báo cáo: đặt `SHOW_PENDING = False` trong `src/reporting/slides/helpers.py` rồi dựng lại slide; nếu L4-L9 đã chạy thì dựng lại để có câu "khi đã có kết quả" ở các trang chờ.
+- Nộp bài: `report/report.pdf` và link GitHub của mã nguồn.

@@ -58,7 +58,7 @@
       \usebeamerfont{footline}\insertshorttitle
     \end{beamercolorbox}%
     \begin{beamercolorbox}[wd=.14\paperwidth,ht=2.4ex,dp=1ex,rightskip=4mm]{footline}%
-      \usebeamerfont{footline}\hfill\insertframenumber{} / \inserttotalframenumber
+      \usebeamerfont{footline}\hfill\ifdefined\inappendix PL~\insertframenumber\else\insertframenumber{} / \inserttotalframenumber\fi
     \end{beamercolorbox}}%
   \vskip0pt%
 }

@@ -6,7 +6,7 @@
 
 Các tab: 1. Dự đoán · 2. So sánh mô hình · 3. Giải thích (Grad-CAM) · 4. Thử độ bền · 5. Nhiều ảnh ·
 6. Đánh giá theo metric (accuracy, precision, recall, F1, ma trận nhầm lẫn trên val/test) · 7. Kết quả thực nghiệm.
-Mô hình nằm trong models/ (tạo bằng `python -m src.export_demo`); phần xử lý nằm trong app/core.py.
+Mô hình nằm trong models/ (tạo bằng `python -m src.experiments.chung.export_demo`); phần xử lý nằm trong app/core.py.
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ INTRO = ("# Nhận diện giống chuối từ ảnh\n"
 GRADCAM_NOTE = """**Grad-CAM** tô màu vùng ảnh mà CNN dựa vào nhiều nhất để cho điểm lớp được chọn (đỏ = ảnh hưởng mạnh, xanh = yếu).
 Cách tính: lấy bản đồ đặc trưng A của lớp tích chập cuối, tính gradient của điểm lớp (trước softmax) theo A,
 lấy trung bình gradient trên mỗi kênh làm trọng số, cộng có trọng số các kênh rồi giữ phần dương (ReLU), phóng về kích thước ảnh.
-Bản đồ của MobileNetV3 chỉ có 7×7 ô nên thô; của LeNet là 26×26 ô. Mô hình truyền thống (HOG + histogram màu) không có Grad-CAM."""
+Bản đồ của MobileNetV3 chỉ có 7×7 ô nên thô; của LeNet (ảnh 128×128) là 58×58 ô. Mô hình truyền thống (HOG + histogram màu) không có Grad-CAM."""
 
 METRIC_NOTE = """**Các metric cơ bản** (tính trên từng lớp c, coi c là lớp dương, 3 lớp còn lại là âm):
 - TP = ảnh lớp c đoán đúng là c; FP = ảnh lớp khác bị đoán là c; FN = ảnh lớp c bị đoán thành lớp khác.

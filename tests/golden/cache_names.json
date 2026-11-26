@@ -1,0 +1,35 @@
+{
+ "Hist RGB": [
+  "feat_rgb_hist_all256_clean_b67e2d26cb.npy"
+ ],
+ "Hist HSV": [
+  "feat_hsv_hist_all256_clean_0cb731d75e.npy"
+ ],
+ "Hist H-S": [
+  "feat_hs_hist_all256_clean_2050ac9bb9.npy"
+ ],
+ "Moment màu": [
+  "feat_moments_all256_clean_8e0c5f67d8.npy"
+ ],
+ "Màu chủ đạo": [
+  "feat_dominant_all256_clean_c5f815e946.npy"
+ ],
+ "CCV": [
+  "feat_ccv_all256_clean_8cb3d46217.npy"
+ ],
+ "Cạnh Roberts": [
+  "feat_edge_all256_clean_4dfc224cb0.npy"
+ ],
+ "Cạnh Prewitt": [
+  "feat_edge_all256_clean_532649570a.npy"
+ ],
+ "Cạnh Sobel": [
+  "feat_edge_all256_clean_e440ce23d3.npy"
+ ],
+ "Cạnh Laplacian": [
+  "feat_edge_all256_clean_51c79cdb07.npy"
+ ],
+ "HOG": [
+  "feat_hog_all256_clean_39f2a25c18.npy"
+ ]
+}

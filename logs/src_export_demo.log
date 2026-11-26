@@ -1,0 +1,9 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795201111.270681   16600 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795201113.703672   16600 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+{'key': 'b_mobilenetv3', 'label': 'CNN hướng B: MobileNetV3-Small fine-tune', 'type': 'keras', 'file': 'b_mobilenetv3.keras', 'input_size': 224, 'run': 'b_mobilenetv3_lr1e-4', 'size_mb': 4.34, 'test': {'macro_f1_test': 1.0, 'accuracy_test': 1.0}}
+{'key': 'a_lenet', 'label': 'CNN hướng A: LeNet huấn luyện từ đầu', 'type': 'keras', 'file': 'a_lenet.keras', 'input_size': 64, 'run': 'a_lenet', 'size_mb': 1.39, 'test': {'macro_f1_test': 0.9777, 'accuracy_test': 0.9811}}
+{'key': 'b_mobilenetv3_thay_nen', 'label': 'CNN hướng B: MobileNetV3-Small, huấn luyện có thay nền ngẫu nhiên (nhánh X-b)', 'type': 'keras', 'file': 'b_mobilenetv3_thay_nen.keras', 'input_size': 224, 'run': 'Xb__b_mobilenetv3', 'size_mb': 4.34, 'test': {'macro_f1_test': 1.0, 'accuracy_test': 1.0}}
+{'key': 'trad_best', 'label': 'Truyền thống: Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần', 'type': 'joblib', 'file': 'trad_best.joblib', 'input_size': 256, 'size_mb': 0.15, 'test': {'macro_f1_test': 1.0, 'accuracy_test': 1.0}}

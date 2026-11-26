@@ -97,11 +97,11 @@ Nhãn dùng trong nhật ký:
 **Mục tiêu.** Có ba tập train/val/test cố định; biết trong dữ liệu có bao nhiêu ảnh gần trùng nằm vắt qua các tập; kiểm chứng bằng số liệu lý do không dùng bản "Augmented" có sẵn (giả thuyết D1).
 
 **Đã làm.**
-- `src/config.py`, `src/data.py`: đường dẫn, tên lớp, seed; đọc ảnh nhận cả `.jpg` lẫn `.JPG`, luôn resize về 256×256; cache toàn bộ ảnh vào `data/cache/images_256.npy`.
-- `python -m src.split_data`: chia stratified 70/15/15 với `seed=42`, ghi `data/splits/{train,val,test}.csv`; tính perceptual hash (pHash 64 bit) cho 2471 ảnh, đếm số cặp ảnh có khoảng cách Hamming nhỏ theo từng ngưỡng; vẽ thống kê.
-- `python -m src.env_info`: ghi phiên bản thư viện vào `results/environment.txt`.
-- `src/features/` (màu, cạnh, HOG tự cài), `src/transforms.py`, `src/classical.py` (5-fold CV trên train+val), `src/metrics.py`: khung dùng chung cho các bước sau. HOG tự cài (để có phiên bản bỏ chuẩn hóa block cho C2) được đối chiếu với `skimage.feature.hog`: `python -m src.features.hog` cho sai khác tuyệt đối lớn nhất 2.2·10⁻⁷ trên 20 ảnh, cùng 3780 chiều.
-- `python -m src.exp_d1`: thí nghiệm D1 và phần phụ D1b.
+- `src/config.py`, `src/data.py` (nay là `src/core/data.py`): đường dẫn, tên lớp, seed; đọc ảnh nhận cả `.jpg` lẫn `.JPG`, luôn resize về 256×256; cache toàn bộ ảnh vào `data/cache/images_256.npy`.
+- `python -m src.split_data` (nay là `src.experiments.chung.split_data`): chia stratified 70/15/15 với `seed=42`, ghi `data/splits/{train,val,test}.csv`; tính perceptual hash (pHash 64 bit) cho 2471 ảnh, đếm số cặp ảnh có khoảng cách Hamming nhỏ theo từng ngưỡng; vẽ thống kê.
+- `python -m src.env_info` (nay là `src.experiments.chung.env_info`): ghi phiên bản thư viện vào `results/environment.txt`.
+- `src/features/` (màu, cạnh, HOG tự cài), `src/transforms.py` (nay là `src/core/transforms.py`), `src/classical.py` (nay là `src/core/cv.py + src/models/traditional.py`) (5-fold CV trên train+val), `src/metrics.py` (nay là `src/core/metrics.py`): khung dùng chung cho các bước sau. HOG tự cài (để có phiên bản bỏ chuẩn hóa block cho C2) được đối chiếu với `skimage.feature.hog`: `python -m src.features.hog` cho sai khác tuyệt đối lớn nhất 2.2·10⁻⁷ trên 20 ảnh, cùng 3780 chiều.
+- `python -m src.exp_d1` (nay là `src.experiments.quocduy.data_d1`): thí nghiệm D1 và phần phụ D1b.
 
 **Lý do chọn cách này.**
 - D1 chạy hoàn toàn trong tập phát triển (train+val, 2100 ảnh), tập "test" của D1 là 20% tách ra từ tập phát triển, lặp 5 lần với 5 seed. Làm vậy vì mục 5 của kế hoạch quy định tập test chính thức chỉ dùng một lần ở cuối. **[lập luận]**
@@ -172,8 +172,8 @@ D1b: macro-F1 5-fold, chia thường so với chia giữ nhóm ảnh gần trùn
 
 **Đã làm.**
 - `src/features/color.py`: histogram RGB từng kênh, histogram HSV 3 chiều, histogram H-S, moment màu (9 chiều), màu chủ đạo k-means (k=3, 12 chiều), CCV và histogram cùng mức lượng tử hóa (64 màu).
-- `src/transforms.py`: xáo trộn lưới 4×4, nhân kênh V, chuyển xám, nhiễu Gauss, che 25%, xoay. Mỗi ảnh có bộ sinh số ngẫu nhiên riêng theo (seed, tên phép, chỉ số ảnh).
-- `python -m src.exp_color` (M1-M6) và `python -m src.exp_classifier` (P1-P6). Mỗi thí nghiệm ghi `results/<mã>/metrics.json`, `results/<mã>/table.md` và hình `results/figures/<mã>_*.png`.
+- `src/transforms.py` (nay là `src/core/transforms.py`): xáo trộn lưới 4×4, nhân kênh V, chuyển xám, nhiễu Gauss, che 25%, xoay. Mỗi ảnh có bộ sinh số ngẫu nhiên riêng theo (seed, tên phép, chỉ số ảnh).
+- `python -m src.exp_color` (nay là `src.experiments.quocduy.color`) (M1-M6) và `python -m src.exp_classifier` (nay là `src.experiments.quocduy.knn + src.experiments.thaiduy.linear`) (P1-P6). Mỗi thí nghiệm ghi `results/<mã>/metrics.json`, `results/<mã>/table.md` và hình `results/figures/<mã>_*.png`.
 - `scripts/run_all.sh`: chạy lại toàn bộ các bước theo thứ tự (`bash scripts/run_all.sh`, hoặc `bash scripts/run_all.sh 2` cho riêng bước này).
 
 **Lý do chọn cách này.**
@@ -385,9 +385,9 @@ Giải thích các điểm trái dự đoán:
 **Đã làm.**
 - `src/features/edge.py`: Roberts, Prewitt, Sobel, Laplacian; vector 512 chiều (tổng độ lớn gradient theo 256 hàng và 256 cột).
 - `src/features/hog.py`: HOG theo các bước của bài giảng, có tùy chọn bỏ chuẩn hóa block, phiếu cứng/chia phiếu, ảnh xám/ảnh màu.
-- `python -m src.exp_shape` (C1-C5): `results/C1` … `results/C5`, hình `results/figures/C*_*.png`.
-- `python -m src.exp_select`: quét k ∈ {1, 3, 5} và độ đo (Euclidean, Manhattan, Hellinger) cho KNN; C cho Logistic Regression và Linear SVM; ghi `results/select_traditional/` (bảng, `selected.json`, confusion matrix out-of-fold của 4 cấu hình đã chốt).
-- `src/trad_config.py`: một cấu hình truyền thống được mô tả bằng dict (đặc trưng, cách ghép, bộ phân lớp) để các bước sau và demo dựng lại đúng mô hình đã chốt.
+- `python -m src.exp_shape` (nay là `src.experiments.thaiduy.shape`) (C1-C5): `results/C1` … `results/C5`, hình `results/figures/C*_*.png`.
+- `python -m src.exp_select` (nay là `src.experiments.thaiduy.select`): quét k ∈ {1, 3, 5} và độ đo (Euclidean, Manhattan, Hellinger) cho KNN; C cho Logistic Regression và Linear SVM; ghi `results/select_traditional/` (bảng, `selected.json`, confusion matrix out-of-fold của 4 cấu hình đã chốt).
+- `src/trad_config.py` (nay là `src/models/traditional.py`): một cấu hình truyền thống được mô tả bằng dict (đặc trưng, cách ghép, bộ phân lớp) để các bước sau và demo dựng lại đúng mô hình đã chốt.
 
 **Lý do chọn cách này.**
 - C1 thêm mức nhiễu σ = 2 ngoài ba mức 5, 10, 20 của kế hoạch. **[đo]** `results/C1/table.md`: từ σ = 10 mọi toán tử đều rơi về mức đoán mò (macro-F1 ≈ 0.09), nên ba mức gốc không phân biệt được các toán tử; ở σ = 2 mới thấy khác biệt (Prewitt/Sobel sụt 0.02 đến 0.23, Roberts 0.46 đến 0.67, Laplacian 0.60 đến 0.83).
@@ -576,10 +576,10 @@ Giải thích các điểm trái dự đoán:
 **Mục tiêu.** Huấn luyện ba mô hình hướng A theo bài giảng (`a_lenet`, `a_dropout`, `a_vgg16`) và hai mô hình hướng B lớn hơn (`b_mobilenetv3`, `b_resnet50`); kiểm chứng các giả thuyết N1-N8 (mục 6.5); chốt một biến thể cho mỗi mô hình để đánh giá cuối.
 
 **Đã làm.**
-- `src/cnn/models.py`: năm kiến trúc. Hướng A đúng mô tả của kế hoạch. Hướng B: thân ImageNet → GlobalAveragePooling → Dropout(0.2) → Softmax(4). Mọi mô hình nhận ảnh RGB 0-255; phần chuẩn hóa nằm trong mô hình. VGG16 và ResNet50 dùng lớp `Normalization` trừ trung bình ImageNet và đảo trục kênh của kernel tích chập đầu tiên (trọng số gốc học trên ảnh BGR). Cách này tương đương `preprocess_input`: sai khác lớn nhất ở đầu ra thân mạng là 1.5·10⁻⁴ (VGG16, giá trị lớn nhất 228.7) và 8.7·10⁻⁵ (ResNet50).
-- `src/cnn/train.py`: Adam, cross-entropy, dừng sớm theo macro-F1 trên val (giữ trọng số tốt nhất), checkpoint mỗi epoch trong `checkpoints/<run>/`, `--resume`. Mô hình có thân đóng băng (`a_vgg16`, giai đoạn 1 của hướng B) tính trước đầu ra thân mạng một lần (`data/cache/cnnfeat_*.npy`) rồi chỉ huấn luyện phần đầu. Giai đoạn 2 của hướng B nạp đầu phân lớp của giai đoạn 1 rồi mở băng thân mạng.
+- `src/cnn/models.py` (nay là `src/models/cnn/models.py`): năm kiến trúc. Hướng A đúng mô tả của kế hoạch. Hướng B: thân ImageNet → GlobalAveragePooling → Dropout(0.2) → Softmax(4). Mọi mô hình nhận ảnh RGB 0-255; phần chuẩn hóa nằm trong mô hình. VGG16 và ResNet50 dùng lớp `Normalization` trừ trung bình ImageNet và đảo trục kênh của kernel tích chập đầu tiên (trọng số gốc học trên ảnh BGR). Cách này tương đương `preprocess_input`: sai khác lớn nhất ở đầu ra thân mạng là 1.5·10⁻⁴ (VGG16, giá trị lớn nhất 228.7) và 8.7·10⁻⁵ (ResNet50).
+- `src/cnn/train.py` (nay là `src/models/cnn/train.py`): Adam, cross-entropy, dừng sớm theo macro-F1 trên val (giữ trọng số tốt nhất), checkpoint mỗi epoch trong `checkpoints/<run>/`, `--resume`. Mô hình có thân đóng băng (`a_vgg16`, giai đoạn 1 của hướng B) tính trước đầu ra thân mạng một lần (`data/cache/cnnfeat_*.npy`) rồi chỉ huấn luyện phần đầu. Giai đoạn 2 của hướng B nạp đầu phân lớp của giai đoạn 1 rồi mở băng thân mạng.
 - Các lệnh huấn luyện nằm ở bước 4 và 5 của `scripts/run_all.sh` (`bash scripts/run_all.sh 4 5`); kết quả mỗi lần ở `results/cnn/<run>/` (metrics.json, confusion matrix, history.json, curves.png). Bảng tổng hợp: `results/cnn/table_runs.md`.
-- `python -m src.exp_cnn`: các phép đo N1-N8 (`results/N1` … `results/N8`, hình `results/figures/N*_*.png`).
+- `python -m src.exp_cnn` (nay là `src.experiments.quocduy.cnn_scratch + src.experiments.khoa.cnn_pretrained`): các phép đo N1-N8 (`results/N1` … `results/N8`, hình `results/figures/N*_*.png`).
 
 **Lý do chọn cách này.**
 - `a_lenet` dùng ảnh vào 64×64. **[đo]** `results/cnn/table_runs.md`: 32×32 cho 0.954; 64×64 cho 0.973; 128×128 cho 0.956 (macro-F1 trên val).
@@ -593,7 +593,7 @@ Giải thích các điểm trái dự đoán:
 | b_resnet50 | BN mở (trainable=True) | 0.838 | 1.000 | 0.125 |
 | b_resnet50 | BN đóng băng (cách đồ án dùng) | 0.000 | 1.000 | 1.000 |
 
-- Biến thể chốt cho đánh giá cuối được chọn theo macro-F1 trên val: `a_lenet`, `a_dropout_aug`, `a_vgg16_lr1e-3`, `b_mobilenetv3_lr1e-4`, `b_resnet50` (`src/exp_cnn.py`, hàm `final_run`). **[đo]** `results/cnn/table_runs.md`. Lưu ý: val chỉ có 371 ảnh và các mô hình tốt nhất đều trên 0.99, nên con số trên val của biến thể được chọn là lạc quan; con số không thiên lệch là kết quả trên test ở bước 8.
+- Biến thể chốt cho đánh giá cuối được chọn theo macro-F1 trên val: `a_lenet`, `a_dropout_aug`, `a_vgg16_lr1e-3`, `b_mobilenetv3_lr1e-4`, `b_resnet50` (`src/exp_cnn.py` (nay là `src/experiments/quocduy/cnn_scratch.py + src/experiments/khoa/cnn_pretrained.py`), hàm `final_run`). **[đo]** `results/cnn/table_runs.md`. Lưu ý: val chỉ có 371 ảnh và các mô hình tốt nhất đều trên 0.99, nên con số trên val của biến thể được chọn là lạc quan; con số không thiên lệch là kết quả trên test ở bước 8.
 - Thời gian dự đoán trong N6 đo bằng hàm đã biên dịch (`tf.function`) và đo khi máy không chạy tác vụ khác. **[đo]** Lần đo đầu gọi mô hình ở chế độ eager và đo trong lúc máy đang huấn luyện song song: MobileNetV3 ra 137 ms mỗi ảnh, gần bằng VGG16 (159 ms). Đó là chi phí điều phối từng lớp nhỏ chứ không phải chi phí tính toán; đo lại bằng hàm đã biên dịch còn 12.5 ms (`results/N6/metrics.json`).
 - `b_resnet50` chạy được giai đoạn 2 (mở băng khối conv5, 15 triệu tham số) trên CPU: khoảng 61 s mỗi epoch khi máy rảnh, 8 epoch. **[đo]** `results/N6/table.md`.
 
@@ -770,9 +770,9 @@ Giải thích các điểm trái dự đoán:
 **Mục tiêu.** Kiểm chứng I1, I2 (mục 6.6) và S1, S2 (mục 6.7): accuracy có che khuất lớp ít ảnh không; các cách xử lý mất cân bằng tác động thế nào; mô hình dựa vào quả chuối hay vào nền ảnh.
 
 **Đã làm.**
-- `python -m src.exp_imbalance`: I1 trên các mô hình chưa xử lý mất cân bằng (out-of-fold 5-fold cho nhóm truyền thống, val cho CNN). I2 thử bốn cách: không xử lý, class weight, oversampling (`RandomOverSampler`, lặp ảnh lớp ít), tăng cường ảnh cho lớp ít (lật/xoay ảnh của các lớp chưa bằng lớp đông nhất). Áp dụng trên mô hình tốt nhất của nhóm truyền thống (trong từng fold, chỉ lấy mẫu lại phần huấn luyện), của hướng A (`a_vgg16_lr1e-3`) và của hướng B (`b_mobilenetv3_lr1e-4`), mỗi CNN huấn luyện lại 3 lần (`--class-weight`, `--oversample`, `--minority-aug`; lệnh ở bước 6 của `scripts/run_all.sh`).
-- `src/segmentation.py`: ngưỡng toàn cục (T = 127), Otsu trên ảnh xám, ngưỡng thích nghi (Gauss, cửa sổ 51), k-means màu Lab (k = 2), Otsu trên khoảng cách màu tới màu nền ở viền ảnh, và hậu xử lý (đóng/mở hình thái, giữ vùng liên thông lớn nhất, lấp lỗ).
-- `python -m src.exp_segment`: S1 (hình định tính và các chỉ số không cần nhãn mask trên 400 ảnh), S2 (đặc trưng trên toàn ảnh / chỉ vùng chuối / chỉ vùng nền, các phép thử chỉ dùng nền, và CNN dự đoán trên ảnh đã bỏ quả chuối).
+- `python -m src.exp_imbalance` (nay là `src.experiments.khoa.imbalance`): I1 trên các mô hình chưa xử lý mất cân bằng (out-of-fold 5-fold cho nhóm truyền thống, val cho CNN). I2 thử bốn cách: không xử lý, class weight, oversampling (`RandomOverSampler`, lặp ảnh lớp ít), tăng cường ảnh cho lớp ít (lật/xoay ảnh của các lớp chưa bằng lớp đông nhất). Áp dụng trên mô hình tốt nhất của nhóm truyền thống (trong từng fold, chỉ lấy mẫu lại phần huấn luyện), của hướng A (`a_vgg16_lr1e-3`) và của hướng B (`b_mobilenetv3_lr1e-4`), mỗi CNN huấn luyện lại 3 lần (`--class-weight`, `--oversample`, `--minority-aug`; lệnh ở bước 6 của `scripts/run_all.sh`).
+- `src/segmentation.py` (nay là `src/core/segmentation.py`): ngưỡng toàn cục (T = 127), Otsu trên ảnh xám, ngưỡng thích nghi (Gauss, cửa sổ 51), k-means màu Lab (k = 2), Otsu trên khoảng cách màu tới màu nền ở viền ảnh, và hậu xử lý (đóng/mở hình thái, giữ vùng liên thông lớn nhất, lấp lỗ).
+- `python -m src.exp_segment` (nay là `src.experiments.thaiduy.segment + src.experiments.khoa.segment_cnn`): S1 (hình định tính và các chỉ số không cần nhãn mask trên 400 ảnh), S2 (đặc trưng trên toàn ảnh / chỉ vùng chuối / chỉ vùng nền, các phép thử chỉ dùng nền, và CNN dự đoán trên ảnh đã bỏ quả chuối).
 
 **Lý do chọn cách này.**
 - I1 thêm các mô hình yếu (KNN k = 31, moment màu, cạnh) và một bộ phân lớp "luôn đoán lớp đông nhất". Các mô hình tốt nhất có accuracy trên 0.99 nên không thể hiện được hiện tượng accuracy che khuất lớp kém. **[đo]** `results/I1/table.md`.
@@ -907,10 +907,10 @@ S2: CNN (`results/S2/table_cnn.md`):
 **Mục tiêu.** Dùng tập test (371 ảnh) đúng một lần cho các cấu hình đã chốt; phân tích ảnh bị đoán sai; gom mọi kết quả vào `results/summary.csv` và `results/summary.md`; xuất mô hình cho demo.
 
 **Đã làm.**
-- `python -m src.final_eval`: 4 cấu hình truyền thống (`results/select_traditional/selected.json`, học lại trên train+val) và 5 CNN (biến thể chốt ở bước 4-5, học trên train) dự đoán trên test. Mỗi mô hình có `results/final/<tên>/` (metrics.json, classification_report.txt, confusion matrix) kèm khoảng tin cậy 95% bằng bootstrap (2000 lần lấy mẫu lại ảnh test). Dự đoán lưu ở `results/final/test_predictions.npz`.
-- `python -m src.error_analysis`: phân tích lỗi từ dự đoán đã lưu, không chạy lại mô hình.
-- `python -m src.summarize`: `results/summary.csv` (718 dòng, mọi cấu hình và điều kiện của 30 thí nghiệm) và `results/summary.md`.
-- `python -m src.export_demo`: `models/b_mobilenetv3.keras` (11.7 MB), `models/a_lenet.keras` (4.1 MB), `models/trad_best.joblib` (0.15 MB) và `models/models.json`. Demo `app/app.py` chạy được cả trên dòng lệnh lẫn giao diện web (ảnh chụp `results/figures/demo_screenshot.png`).
+- `python -m src.final_eval` (nay là `src.experiments.chung.final_eval`): 4 cấu hình truyền thống (`results/select_traditional/selected.json`, học lại trên train+val) và 5 CNN (biến thể chốt ở bước 4-5, học trên train) dự đoán trên test. Mỗi mô hình có `results/final/<tên>/` (metrics.json, classification_report.txt, confusion matrix) kèm khoảng tin cậy 95% bằng bootstrap (2000 lần lấy mẫu lại ảnh test). Dự đoán lưu ở `results/final/test_predictions.npz`.
+- `python -m src.error_analysis` (nay là `src.experiments.chung.error_analysis`): phân tích lỗi từ dự đoán đã lưu, không chạy lại mô hình.
+- `python -m src.summarize` (nay là `src.experiments.chung.summarize`): `results/summary.csv` (718 dòng, mọi cấu hình và điều kiện của 30 thí nghiệm) và `results/summary.md`.
+- `python -m src.export_demo` (nay là `src.experiments.chung.export_demo`): `models/b_mobilenetv3.keras` (11.7 MB), `models/a_lenet.keras` (4.1 MB), `models/trad_best.joblib` (0.15 MB) và `models/models.json`. Demo `app/app.py` chạy được cả trên dòng lệnh lẫn giao diện web (ảnh chụp `results/figures/demo_screenshot.png`).
 
 **Lý do chọn cách này.**
 - Mô hình đại diện mỗi nhóm (dùng để so sánh từng cặp và phân tích lỗi) được chọn theo điểm lúc phát triển (5-fold CV hoặc val), không theo điểm test. **[lập luận]**: chọn theo test thì phần so sánh sẽ thiên lệch. Đại diện: `trad_fusion`, `a_vgg16`, `b_mobilenetv3`.
@@ -998,9 +998,9 @@ Phân tích lỗi (`results/final/table_error_pairs.md`, `results/final/table_er
 **Mục tiêu.** Hoàn thiện các sản phẩm phải nộp theo mục 3 và mục 8 của kế hoạch; bảo đảm người khác chạy lại được toàn bộ mà không phải làm thêm gì.
 
 **Đã làm.**
-- `report/report_template.md` → `python -m src.build_report` → `report/report.md` và `report/report.docx`. Báo cáo viết lại từ nhật ký theo đúng 7 mục của kế hoạch; mỗi thí nghiệm trình bày theo trình tự tính chất → dự đoán → kết quả đo → kết luận. Bảng số liệu không gõ tay: chỗ `{{T:đường_dẫn}}` trong file mẫu được thay bằng bảng trong `results/`. Bảng thành viên để trống.
-- `python -m src.hand_calc`: số liệu cho ba ví dụ tính tay (Precision/Recall từ Confusion Matrix, khoảng cách giữa hai vector moment màu, số tham số lớp tích chập) trong `results/hand_calc/`.
-- `python -m src.make_slides` → `slides/bao-cao-do-an.pptx`: 28 slide, cả 28 slide có ghi chú thuyết trình; bảng trên slide đọc trực tiếp từ `results/`.
+- `report/report_template.md` → `python -m src.build_report` (nay là `src.reporting.build_report`) → `report/report.md` và `report/report.docx`. Báo cáo viết lại từ nhật ký theo đúng 7 mục của kế hoạch; mỗi thí nghiệm trình bày theo trình tự tính chất → dự đoán → kết quả đo → kết luận. Bảng số liệu không gõ tay: chỗ `{{T:đường_dẫn}}` trong file mẫu được thay bằng bảng trong `results/`. Bảng thành viên để trống.
+- `python -m src.hand_calc` (nay là `src.experiments.chung.hand_calc`): số liệu cho ba ví dụ tính tay (Precision/Recall từ Confusion Matrix, khoảng cách giữa hai vector moment màu, số tham số lớp tích chập) trong `results/hand_calc/`.
+- `python -m src.make_slides` (nay là `src.reporting.slides.build (+ src.reporting.script)`) → `slides/bao-cao-do-an.pptx`: 28 slide, cả 28 slide có ghi chú thuyết trình; bảng trên slide đọc trực tiếp từ `results/`.
 - `docs/hoi-dap-bao-ve.md`: 36 câu hỏi, mỗi câu dẫn tới bảng hoặc hình cụ thể.
 - `README.md`: cách cài đặt, cách chạy lại (cả 9 bước hoặc từng bước), demo, bảng kết quả chính, cảnh báo về thiên lệch nền.
 - `requirements.txt`: ghim đúng phiên bản thư viện đã dùng để sinh `results/`.
@@ -1026,7 +1026,7 @@ Phân tích lỗi (`results/final/table_error_pairs.md`, `results/final/table_er
 
 **Kết quả và kết luận.** Các sản phẩm theo mục 3 đã đủ. Phần truyền thống tái lập chính xác từng con số. Phần CNN cố định seed và bật chế độ tính toán tất định của TensorFlow, nhưng chưa chạy lại toàn bộ để đối chiếu (mất khoảng 2 giờ); trên máy khác hoặc phiên bản thư viện khác, số liệu CNN có thể lệch nhẹ.
 
-**Ảnh hưởng tới bước sau.** Khi thêm thí nghiệm mới, sửa `report/report_template.md` và `src/make_slides.py` rồi chạy lại bước 9 của `scripts/run_all.sh`.
+**Ảnh hưởng tới bước sau.** Khi thêm thí nghiệm mới, sửa `report/report_template.md` và `src/make_slides.py` (nay là `src/reporting/slides/build.py (+ src/reporting/script.py)`) rồi chạy lại bước 9 của `scripts/run_all.sh`.
 
 ## Bước 10: Chuẩn bị phần mở rộng: ba nhánh độc lập, bộ kiểm tra khó, nhánh G (12/11/2026)
 
@@ -1034,9 +1034,9 @@ Phân tích lỗi (`results/final/table_error_pairs.md`, `results/final/table_er
 
 **Đã làm.**
 - Sửa kế hoạch trước khi viết code: thêm mục 12 (ba nhánh, quy tắc chung, bộ kiểm tra khó) và sửa mục 8 (slide chính là Beamer LaTeX style UIT).
-- `src/stress.py`: bộ kiểm tra khó gồm 6 phiên bản biến đổi của tập chấm: nền hoán đổi, V×0.6, V×1.4, nhiễu Gauss σ = 10, xoay +30°, che 25%. Hình minh họa: `results/figures/E_stress_examples.png` (`python -m src.stress`).
-- `src/pipeline.py`: chạy 9 cấu hình đã chốt của bước 8 trên một bộ dữ liệu bất kỳ (ảnh train/val/test dạng mảng), cùng siêu tham số; ghi `results/<nhánh>/<mô hình>/` và `table.md`. `python -m src.pipeline` chấm lại nhánh G trên test và bộ kiểm tra khó (dùng lại các CNN đã huấn luyện ở bước 4-5).
-- `src/segmentation.py`: thêm mask theo **mô hình nền bậc hai** (`banana_mask_v2`): khớp một mặt bậc hai theo (x, y) cho từng kênh Lab của nền, bắt đầu từ vành ngoài ảnh, rồi tách ngưỡng Otsu trên khoảng cách màu tới mặt đó.
+- `src/stress.py` (nay là `src/core/stress.py`): bộ kiểm tra khó gồm 6 phiên bản biến đổi của tập chấm: nền hoán đổi, V×0.6, V×1.4, nhiễu Gauss σ = 10, xoay +30°, che 25%. Hình minh họa: `results/figures/E_stress_examples.png` (`python -m src.stress` (nay là `src.core.stress`)).
+- `src/pipeline.py` (nay là `src/experiments/chung/pipeline.py`): chạy 9 cấu hình đã chốt của bước 8 trên một bộ dữ liệu bất kỳ (ảnh train/val/test dạng mảng), cùng siêu tham số; ghi `results/<nhánh>/<mô hình>/` và `table.md`. `python -m src.pipeline` (nay là `src.experiments.chung.pipeline`) chấm lại nhánh G trên test và bộ kiểm tra khó (dùng lại các CNN đã huấn luyện ở bước 4-5).
+- `src/segmentation.py` (nay là `src/core/segmentation.py`): thêm mask theo **mô hình nền bậc hai** (`banana_mask_v2`): khớp một mặt bậc hai theo (x, y) cho từng kênh Lab của nền, bắt đầu từ vành ngoài ảnh, rồi tách ngưỡng Otsu trên khoảng cách màu tới mặt đó.
 - `scripts/download_data.sh augmented`: tải bản Augmented của tác giả (kiểm tra SHA-256), không commit vào repo (`data/aug_author/` nằm trong `.gitignore`).
 
 **Lý do chọn cách này.**
@@ -1069,7 +1069,7 @@ Phân tích lỗi (`results/final/table_error_pairs.md`, `results/final/table_er
 - Nền hoán đổi làm mọi cấu hình tụt: HOG còn 0.145, Hist H-S + HOG còn 0.410, các CNN còn 0.66 đến 0.86. HOG tụt sâu nhất vì nó mô tả cả kết cấu và độ sáng không đều của nền. Đây là xác nhận thứ hai, bằng một phép đo khác, cho kết luận của S2.
 - Nhóm truyền thống gần như mất hết với nhiễu σ = 10 (0.09 đến 0.48), còn CNN giữ 0.94 đến 0.99; khớp N8.
 
-**Ảnh hưởng tới bước sau.** Ba nhánh X, T, B dùng chung `src/pipeline.py`, bộ kiểm tra khó và mask mới. Kết quả từng nhánh nằm ở `results/E1_xu_ly/`, `results/E2_aug_tac_gia/`, `results/E3_bai_bao/`; bảng so sánh ở `results/so_sanh_nhanh/`.
+**Ảnh hưởng tới bước sau.** Ba nhánh X, T, B dùng chung `src/pipeline.py` (nay là `src/experiments/chung/pipeline.py`), bộ kiểm tra khó và mask mới. Kết quả từng nhánh nằm ở `results/E1_xu_ly/`, `results/E2_aug_tac_gia/`, `results/E3_bai_bao/`; bảng so sánh ở `results/so_sanh_nhanh/`.
 
 ## Bước 11: Nhánh T: chạy pipeline với bản Augmented của tác giả bộ dữ liệu (12/11/2026)
 
@@ -1077,13 +1077,13 @@ Phân tích lỗi (`results/final/table_error_pairs.md`, `results/final/table_er
 
 **Đã làm.**
 - Tải bản Augmented từ Mendeley Data (SHA-256 `e56e2f87…240ea2`). Đây là bản xuất từ Roboflow: 7413 file, tên dạng `<tên ảnh gốc>_jpg.rf.<mã>.jpg`. Ánh xạ được 7413/7413 file về ảnh gốc; mỗi ảnh gốc có đúng 3 file: 1 bản gần như nguyên gốc và 2 bản tăng cường (lật, xoay bội số 90°, xoay nhỏ có góc đen, đổi sáng, làm mờ, nhiễu muối tiêu).
-- `python -m src.exp_arm_t`:
+- `python -m src.exp_arm_t` (nay là `src.experiments.quocduy.arm_t`):
   - **T-kr (không rò rỉ):** train = 3 file của mỗi ảnh gốc thuộc tập train của G (5187 ảnh); val và test = ảnh gốc của G. Chạy đủ 9 cấu hình, chấm trên test gốc và bộ kiểm tra khó.
   - **T-tl (theo thông lệ):** gộp 7413 file, chia ngẫu nhiên phân tầng 70/15/15 (seed 42) không quan tâm ảnh gốc: 5189 / 1112 / 1112. Chạy 7 cấu hình.
 
 **Lý do chọn cách này.**
 - Chạy cả hai cách dùng. T-kr trả lời "bản tăng cường của tác giả có giúp mô hình không" trên cùng tập test với G. T-tl là cách dùng trực tiếp nhất (lấy bộ 7413 ảnh rồi chia), cũng là cách bài báo của Ergün dùng (bước 12), nên cần biết nó cho ra con số gì. **[lập luận]**
-- T-tl bỏ `a_dropout` và `b_resnet50` (hai mô hình huấn luyện lâu nhất trên 5189 ảnh). T-tl chỉ để đo mức rò rỉ, không dùng cho bảng so sánh bốn nhánh. **[lập luận]** (giới hạn thời gian trên CPU; lệnh chạy đủ có trong `python -m src.exp_arm_t --help`).
+- T-tl bỏ `a_dropout` và `b_resnet50` (hai mô hình huấn luyện lâu nhất trên 5189 ảnh). T-tl chỉ để đo mức rò rỉ, không dùng cho bảng so sánh bốn nhánh. **[lập luận]** (giới hạn thời gian trên CPU; lệnh chạy đủ có trong `python -m src.exp_arm_t --help` (nay là `src.experiments.quocduy.arm_t`)).
 
 **Phương án khác và vì sao không chọn.**
 - Chấm T-tl trên tập test gốc của G để so trực tiếp: không làm được một cách có nghĩa, vì tập train của T-tl chứa bản tăng cường (và một phần bản gốc) của chính các ảnh test đó. **[đo]** bảng mức trùng nguồn bên dưới.
@@ -1166,7 +1166,7 @@ T-tl: chia ngẫu nhiên theo thông lệ, chấm trên tập test của chính 
   - Ferdaus và cộng sự (2025), *Data in Brief* 58, 111239: bài báo mô tả dữ liệu. Chuối được đặt trên giấy trắng dưới đèn LED trắng, **mỗi quả chụp từ bốn mặt** bằng iPhone 13 Pro Max; ảnh được loại trùng, lọc ảnh kém, resize 256×256, làm nét ảnh mờ; bản Augmented gồm ảnh gốc và 2 bản tăng cường mỗi ảnh. **Bài báo không huấn luyện mô hình nào và không công bố kết quả phân loại**; phần xử lý dữ liệu của bài báo đã được kiểm chứng ở nhánh T.
   - Ergün (2025), *Scientific Reports* 15, 10366: rút đặc trưng bằng Vision Transformer (ViT) pretrained rồi phân lớp bằng SVM; so với đặc trưng ResNet, SqueezeNet và các bộ phân lớp GBM, MLP, CNN. Dùng bản Augmented (7413 ảnh), ảnh 224×224, 5-fold cross-validation. Kết quả công bố tốt nhất trên BananaImageBD: ViT + SVM, accuracy 99.70%, F1 0.9965.
   - Cả hai bài báo đều **không dùng YOLO**.
-- `python -m src.exp_papers` (cần PyTorch cho ViT và SqueezeNet):
+- `python -m src.exp_papers` (nay là `src.experiments.khoa.papers`) (cần PyTorch cho ViT và SqueezeNet):
   - **B1: trong phạm vi môn học:** bộ rút đặc trưng là CNN pretrained ImageNet: ResNet50 (2048 chiều), MobileNetV3-Small (576 chiều), SqueezeNet 1.1 (512 chiều); bộ phân lớp: SVM (RBF và tuyến tính), Logistic Regression, KNN, MLP (một lớp ẩn 256).
   - **B2: đúng như bài báo:** ViT-B/16 pretrained ImageNet, vector 768 chiều của token phân lớp; bộ phân lớp: SVM (RBF và tuyến tính), MLP, GBM.
   - Ba giao thức chấm: (i) như bài báo: bản Augmented, 5-fold phân tầng; (ii) cùng dữ liệu, 5-fold giữ 3 file của cùng ảnh gốc trong một fold; (iii) giao thức của đồ án: học trên train+val gốc (2100 ảnh), chấm trên test gốc (371 ảnh) và bộ kiểm tra khó.
@@ -1251,11 +1251,11 @@ Thời gian rút đặc trưng mỗi ảnh trên CPU (`results/E3_bai_bao/summar
 **Hiện trạng của pipeline gốc.** Chỉ resize ảnh về 256×256 và chuẩn hóa giá trị điểm ảnh bên trong mô hình. Không làm sạch, không cân bằng trắng, không tách nền. Tăng cường ảnh chỉ bật lúc huấn luyện cho `a_dropout` và hai mô hình hướng B; nhóm truyền thống không có (trừ thí nghiệm I2).
 
 **Đã làm.**
-- `python -m src.exp_arm_x --only X1`: kiểm tra và làm sạch dữ liệu; kiểm tra dấu vết "mỗi quả chụp bốn mặt".
-- `src/preprocess.py`: năm mức tiền xử lý: không xử lý; cân bằng trắng theo nền; nền phẳng; cân bằng trắng + nền phẳng; thêm cắt theo quả. `src/augment.py`: ba mức tăng cường chỉ trên train: không; hình học + quang học (2 bản mỗi ảnh); thêm thay nền ngẫu nhiên.
-- `python -m src.exp_arm_x --only X2`: chấm 12 tổ hợp trên val bằng hai mô hình đại diện, 7 phép thử, bootstrap 1000 lần cho sai số của điểm chọn.
-- `python -m src.exp_arm_x --only RUN`: chạy lại pipeline cho hai biến thể: **X-a** (điểm chọn cao nhất) đủ 9 cấu hình; **X-b** (tốt nhất trong nhóm không xử lý ảnh lúc suy luận) cho 6 cấu hình đại diện.
-- `python -m src.exp_arm_x --only X3`: phép đo riêng về cân bằng trắng. `python -m src.exp_segment --only S2V2`: chạy lại S2 với mask mới.
+- `python -m src.exp_arm_x --only X1` (nay là `src.experiments.thaiduy.arm_x`): kiểm tra và làm sạch dữ liệu; kiểm tra dấu vết "mỗi quả chụp bốn mặt".
+- `src/preprocess.py` (nay là `src/core/preprocess.py`): năm mức tiền xử lý: không xử lý; cân bằng trắng theo nền; nền phẳng; cân bằng trắng + nền phẳng; thêm cắt theo quả. `src/augment.py` (nay là `src/core/augment.py`): ba mức tăng cường chỉ trên train: không; hình học + quang học (2 bản mỗi ảnh); thêm thay nền ngẫu nhiên.
+- `python -m src.exp_arm_x --only X2` (nay là `src.experiments.thaiduy.arm_x`): chấm 12 tổ hợp trên val bằng hai mô hình đại diện, 7 phép thử, bootstrap 1000 lần cho sai số của điểm chọn.
+- `python -m src.exp_arm_x --only RUN` (nay là `src.experiments.thaiduy.arm_x`): chạy lại pipeline cho hai biến thể: **X-a** (điểm chọn cao nhất) đủ 9 cấu hình; **X-b** (tốt nhất trong nhóm không xử lý ảnh lúc suy luận) cho 6 cấu hình đại diện.
+- `python -m src.exp_arm_x --only X3` (nay là `src.experiments.thaiduy.arm_x`): phép đo riêng về cân bằng trắng. `python -m src.exp_segment --only S2V2` (nay là `src.experiments.thaiduy.segment + src.experiments.khoa.segment_cnn`): chạy lại S2 với mask mới.
 
 **Lý do chọn cách này.**
 - Tiêu chí chọn là điểm trên 7 phép thử (ảnh gốc và 6 phép khó) chứ không riêng ảnh gốc. **[đo]** Trên ảnh gốc, tổ hợp "không xử lý" đã đạt 1.000 / 0.993 trên val; nếu chỉ nhìn ảnh gốc thì mọi bước xử lý đều "làm kém đi" và không bước nào được chọn (`results/E1_xu_ly/table_selection.md`).
@@ -1267,7 +1267,7 @@ Thời gian rút đặc trưng mỗi ảnh trên CPU (`results/E3_bai_bao/summar
 - **Cân bằng trắng theo nền:** không chọn. Hệ số cân bằng tính từ màu nền rồi nhân vào cả quả chuối; khi nền đổi, màu quả lệch trung bình 12.9 đơn vị Lab (không cân bằng trắng: 0.0), và histogram HSV + LogReg sụt 0.351 ở phép nền hoán đổi (chỉ nền phẳng: 0.023). Bước này không khử thông tin của nền mà chuyển nó vào màu quả. **[đo]** `results/E1_xu_ly/table_wb_leak.md`.
 - **Cắt theo quả:** không chọn; điểm chọn 0.804 đến 0.813, và phép che 25% còn 0.20 đến 0.30 vì ô đen bị coi là vật thể nên khung cắt sai. **[đo]** `results/E1_xu_ly/table_selection.md`.
 - **Chia lại tập theo quả/đợt chụp:** chưa làm. X1 cho thấy chia ngẫu nhiên lạc quan hơn chia theo khối ảnh liên tiếp 0.024 đến 0.069, nhưng dữ liệu không có nhãn "quả nào", và đổi cách chia sẽ làm mọi kết quả trước không so được với nhau. Ghi vào hạn chế. **[đo]** `results/E1_xu_ly/table_blocked_cv.md`.
-- **Chạy đủ 9 cấu hình cho X-b:** chưa chạy `a_lenet`, `a_dropout`, `b_resnet50` (giới hạn thời gian trên CPU; lệnh: `python -m src.exp_arm_x --only RUN --xb-all`). **[lập luận]**
+- **Chạy đủ 9 cấu hình cho X-b:** chưa chạy `a_lenet`, `a_dropout`, `b_resnet50` (giới hạn thời gian trên CPU; lệnh: `python -m src.exp_arm_x --only RUN --xb-all` (nay là `src.experiments.thaiduy.arm_x`)). **[lập luận]**
 - **Loại ảnh mờ, sửa nhãn:** không làm. 18 ảnh có độ nét dưới 1/4 trung vị được liệt kê ở `results/E1_xu_ly/low_sharpness.csv` nhưng giữ lại; không ảnh nào bị cả hai mô hình kiểm tra cùng đoán sai nên không có ứng viên sai nhãn. **[đo]** `results/E1_xu_ly/table_cleaning.md`.
 
 **Bằng chứng.**
@@ -1400,10 +1400,10 @@ S2 chạy lại với mask mới (`results/S2/table_mask_v2.md`, `results/S2/tab
 **Mục tiêu.** Đặt bốn nhánh G, X, T, B cạnh nhau trên cùng tập test và bộ kiểm tra khó; đưa kết quả phần mở rộng vào các sản phẩm phải nộp; chuyển slide sang Beamer LaTeX theo style UIT.
 
 **Đã làm.**
-- `python -m src.compare_arms`: `results/so_sanh_nhanh/table_models.md` (từng cấu hình qua các nhánh), `table_arms.md` và `table_stress.md` (cấu hình đại diện mỗi nhánh), `table_occlusion_split.md`; hình `results/figures/E_compare_arms.png`, `E_compare_stress.png`.
-- Báo cáo: thêm mục 4.4 và mục 5.13 (bốn nhánh), cập nhật hạn chế, hướng phát triển và tài liệu tham khảo; `src/md2docx.py` đưa bảng từ 11 cột trở lên sang trang ngang.
-- Slide: `src/beamer_builder.py` và `slides/beamerthemeUIT.sty` (màu xanh và cam lấy từ logo chính thức của trường, trang bìa có logo, mục lục, chân trang tên trường). `python -m src.make_slides` sinh từ một danh sách slide duy nhất: `slides/bao-cao-do-an.tex` và `.pdf` (39 slide), `bao-cao-do-an-ghi-chu.pdf` (kèm trang ghi chú thuyết trình sau mỗi slide) và bản `.pptx` cùng nội dung.
-- `docs/hoi-dap-bao-ve.md`: thêm 15 câu về phần mở rộng (tổng 51 câu). `README.md`: phần mở rộng, các bước 10-14, cách cài PyTorch và LaTeX; bảng trong README được làm mới từ `results/` khi chạy `python -m src.build_report`.
+- `python -m src.compare_arms` (nay là `src.experiments.chung.compare_arms`): `results/so_sanh_nhanh/table_models.md` (từng cấu hình qua các nhánh), `table_arms.md` và `table_stress.md` (cấu hình đại diện mỗi nhánh), `table_occlusion_split.md`; hình `results/figures/E_compare_arms.png`, `E_compare_stress.png`.
+- Báo cáo: thêm mục 4.4 và mục 5.13 (bốn nhánh), cập nhật hạn chế, hướng phát triển và tài liệu tham khảo; `src/md2docx.py` (nay là `src/reporting/md2docx.py`) đưa bảng từ 11 cột trở lên sang trang ngang.
+- Slide: `src/beamer_builder.py` (nay là `src/reporting/beamer_builder.py`) và `slides/beamerthemeUIT.sty` (màu xanh và cam lấy từ logo chính thức của trường, trang bìa có logo, mục lục, chân trang tên trường). `python -m src.make_slides` (nay là `src.reporting.slides.build (+ src.reporting.script)`) sinh từ một danh sách slide duy nhất: `slides/bao-cao-do-an.tex` và `.pdf` (39 slide), `bao-cao-do-an-ghi-chu.pdf` (kèm trang ghi chú thuyết trình sau mỗi slide) và bản `.pptx` cùng nội dung.
+- `docs/hoi-dap-bao-ve.md`: thêm 15 câu về phần mở rộng (tổng 51 câu). `README.md`: phần mở rộng, các bước 10-14, cách cài PyTorch và LaTeX; bảng trong README được làm mới từ `results/` khi chạy `python -m src.build_report` (nay là `src.reporting.build_report`).
 - Demo: thêm mô hình `b_mobilenetv3_thay_nen` (nhánh X-b) vào `models/`.
 - `scripts/run_all.sh`: các bước 10-14; bước 9 (demo, báo cáo, slide) chạy sau cùng.
 
@@ -1470,11 +1470,11 @@ Cấu hình đại diện của mỗi nhánh (`results/so_sanh_nhanh/table_arms.
 **Mục tiêu.** Người clone repo có sẵn mọi thứ để xem, kiểm tra và chạy lại kết quả mà không phải huấn luyện lại CNN: trọng số của 54 lần huấn luyện, bản Augmented của tác giả, log của các lần chạy. Trước bước này ba thứ đó chỉ nằm trên máy chạy thí nghiệm.
 
 **Đã làm.**
-- `python -m src.cnn.checkpoints --slim`: lưu lại `checkpoints/<run>/best.keras` của 54 run ở dạng chỉ gồm kiến trúc và trọng số, bỏ trạng thái của bộ tối ưu Adam; so từng mảng trọng số với bản cũ (và với `best.weights.h5`) rồi mới xóa bản cũ. Bảng: `results/cnn/table_slim.md`.
-- `src/cnn/train.py`: huấn luyện xong thì `fit_loop` lưu `best.keras` ở dạng trên (`save_inference`); run đã xong thì `--resume` nạp `best.keras`, không huấn luyện lại. `src/cnn/predict.py`, `src/exp_cnn.py`: đầu phân lớp giai đoạn 1 đọc từ `best.keras`.
-- `python -m src.cnn.checkpoints`: nạp từng `best.keras`, dự đoán lại và so với kết quả đã ghi. Bảng: `results/cnn/table_checkpoints.md`.
-- Đo lại dung lượng file mô hình trên file mới: cột "File mô hình (MB)" của N6 (`results/N6/table.md`, `results/figures/N6_a_vs_b.png`), trường `best_model_file_mb` của 33 run trong `results/cnn/`, mô hình demo trong `models/` (`python -m src.export_demo`). `src/exp_cnn.py` tách `full_model_file` và `n6_render` để bảng và hình N6 dựng lại được từ `results/N6/metrics.json`; các số đo thời gian của N6 giữ nguyên, không đo lại.
-- `src/pipeline.py`: các nhánh mở rộng mặc định tính lại mọi cấu hình, CNN dùng lại trọng số trong `checkpoints/` và không chuẩn bị dữ liệu train khi run đã xong; `SKIP_DONE=1` bỏ qua cấu hình đã có kết quả. `scripts/run_all.sh`: thêm `RETRAIN=1` (xóa `checkpoints/` để huấn luyện lại từ đầu).
+- `python -m src.cnn.checkpoints --slim` (nay là `src.models.cnn.checkpoints`): lưu lại `checkpoints/<run>/best.keras` của 54 run ở dạng chỉ gồm kiến trúc và trọng số, bỏ trạng thái của bộ tối ưu Adam; so từng mảng trọng số với bản cũ (và với `best.weights.h5`) rồi mới xóa bản cũ. Bảng: `results/cnn/table_slim.md`.
+- `src/cnn/train.py` (nay là `src/models/cnn/train.py`): huấn luyện xong thì `fit_loop` lưu `best.keras` ở dạng trên (`save_inference`); run đã xong thì `--resume` nạp `best.keras`, không huấn luyện lại. `src/cnn/predict.py` (nay là `src/models/cnn/predict.py`), `src/exp_cnn.py` (nay là `src/experiments/quocduy/cnn_scratch.py + src/experiments/khoa/cnn_pretrained.py`): đầu phân lớp giai đoạn 1 đọc từ `best.keras`.
+- `python -m src.cnn.checkpoints` (nay là `src.models.cnn.checkpoints`): nạp từng `best.keras`, dự đoán lại và so với kết quả đã ghi. Bảng: `results/cnn/table_checkpoints.md`.
+- Đo lại dung lượng file mô hình trên file mới: cột "File mô hình (MB)" của N6 (`results/N6/table.md`, `results/figures/N6_a_vs_b.png`), trường `best_model_file_mb` của 33 run trong `results/cnn/`, mô hình demo trong `models/` (`python -m src.export_demo` (nay là `src.experiments.chung.export_demo`)). `src/exp_cnn.py` (nay là `src/experiments/quocduy/cnn_scratch.py + src/experiments/khoa/cnn_pretrained.py`) tách `full_model_file` và `n6_render` để bảng và hình N6 dựng lại được từ `results/N6/metrics.json`; các số đo thời gian của N6 giữ nguyên, không đo lại.
+- `src/pipeline.py` (nay là `src/experiments/chung/pipeline.py`): các nhánh mở rộng mặc định tính lại mọi cấu hình, CNN dùng lại trọng số trong `checkpoints/` và không chuẩn bị dữ liệu train khi run đã xong; `SKIP_DONE=1` bỏ qua cấu hình đã có kết quả. `scripts/run_all.sh`: thêm `RETRAIN=1` (xóa `checkpoints/` để huấn luyện lại từ đầu).
 - `.gitignore`: commit `checkpoints/<run>/best.keras` và `state.json`, `data/aug_author/` (7413 ảnh), `logs/` (64 file). `data/cache/` vẫn không commit.
 - Sửa con số dung lượng trong báo cáo, slide, hỏi đáp, README; README thêm mục "Những gì có sẵn trong repo"; kế hoạch mục 8 thêm `checkpoints/`, `data/aug_author/`, `logs/`.
 
@@ -1530,7 +1530,7 @@ Dựng lại bảng N6 từ `results/N6/metrics.json` bằng `n6_render` trướ
 
 Chạy lại lệnh huấn luyện khi đã có trọng số (5 lệnh của bước 4-5 với `--resume`: `a_lenet`, `a_vgg16_lr1e-3`, `b_mobilenetv3_s1`, `b_mobilenetv3_lr1e-4`, `b_resnet50`): cả 5 in "run đã hoàn tất … dùng lại trọng số đã lưu", tổng 88 giây. So với bản đã ghi: `history.json`, `classification_report.txt`, `confusion_matrix.png`, `curves.png` trùng từng byte; trong `metrics.json` chỉ khác trường thời gian `predict_ms_per_image_batched_val`.
 
-Chạy lại cả nhánh T-kr (`python -m src.exp_arm_t --only kr`, 9 cấu hình, 5 CNN dùng lại trọng số): 401 giây; `git status results/E2_aug_tac_gia` không có file nào thay đổi, tức `metrics.json`, `predictions.npz`, bảng và hình của cả 9 cấu hình trùng từng byte với bản đã commit.
+Chạy lại cả nhánh T-kr (`python -m src.exp_arm_t --only kr` (nay là `src.experiments.quocduy.arm_t`), 9 cấu hình, 5 CNN dùng lại trọng số): 401 giây; `git status results/E2_aug_tac_gia` không có file nào thay đổi, tức `metrics.json`, `predictions.npz`, bảng và hình của cả 9 cấu hình trùng từng byte với bản đã commit.
 
 Clone mới từ GitHub sau khi push (`git clone`, nhánh `dev`): 80 giây, tải 1.5 GB, chiếm 3.2 GB trên đĩa; có đủ 54 file `best.keras`, 7413 ảnh trong `data/aug_author/`, 64 file log; mã băm SHA-256 của `checkpoints/b_mobilenetv3_lr1e-4/best.keras` trùng file trên máy chạy thí nghiệm. Clone không kèm `checkpoints/` và `data/aug_author/` (lệnh ở README, mục "Tải repo"): 6 giây, 123 MB.
 
@@ -1546,7 +1546,7 @@ Clone mới từ GitHub sau khi push (`git clone`, nhánh `dev`): 80 giây, tả
 
 ## Bước 15 (bổ sung): Chạy lại toàn bộ trong một bản clone mới, không huấn luyện lại (13/11/2026)
 
-**Mục tiêu.** Kiểm tra lời hứa "clone về là chạy lại được": lấy repo từ GitHub về một thư mục trống (không có `data/cache/`), chạy `python -m src.cnn.checkpoints` rồi `bash scripts/run_all.sh` cho bước 1-8 và 10-14, đo thời gian từng bước và so mọi file sinh ra với bản đã commit.
+**Mục tiêu.** Kiểm tra lời hứa "clone về là chạy lại được": lấy repo từ GitHub về một thư mục trống (không có `data/cache/`), chạy `python -m src.cnn.checkpoints` (nay là `src.models.cnn.checkpoints`) rồi `bash scripts/run_all.sh` cho bước 1-8 và 10-14, đo thời gian từng bước và so mọi file sinh ra với bản đã commit.
 
 **Đã làm.**
 - Clone `dev` (commit `5889e1b`) vào một thư mục riêng; chạy từng bước, ghi thời gian và log của mỗi bước.
@@ -1566,7 +1566,7 @@ Thời gian (CPU 4 nhân, không huấn luyện lại):
 
 | Bước | Thời gian |
 |---|---|
-| Kiểm tra trọng số (`src.cnn.checkpoints`) | 267 s |
+| Kiểm tra trọng số (`src.cnn.checkpoints` (nay là `src.models.cnn.checkpoints`)) | 267 s |
 | 1 | 92 s |
 | 2 | 303 s |
 | 3 | 1129 s |
@@ -1665,10 +1665,10 @@ Thời gian dự đoán một ảnh (CPU, trung bình 10 lần):
 **Mục tiêu.** Trình bày lại báo cáo và slide theo phiếu đánh giá đồ án và theo hướng dẫn báo cáo của giảng viên trên lớp, soạn kịch bản thuyết trình. Không làm thêm thí nghiệm, không đổi số liệu.
 
 **Đã làm.**
-- Báo cáo (`report/report_template.md`, dựng bằng `python -m src.build_report`): thêm trang bìa có tên đề tài và ba thành viên; mục 2 thêm cơ sở thực hiện và mục tiêu; mục 3 phát biểu bài toán theo dạng "Cho, Tìm", có Input, Output, ràng buộc và hình minh họa; mục 4 viết lại theo kiểu mỗi phương pháp có sẵn gồm hai ý "là gì, đề xuất ở đâu" và "nhóm dùng như thế nào", thêm bảng điểm khác biệt giữa các phương pháp; mục 5 thêm cách đọc ma trận nhầm lẫn theo tỉ lệ hàng và bảng "thực nghiệm khác với tài liệu tham khảo"; mục 6 thêm nhận xét và kết luận; mục 7 tăng từ 20 lên 40 tài liệu, thêm nguồn của dữ liệu, hình, mô hình huấn luyện sẵn và thư viện.
-- `src/build_report.py`, `src/md2docx.py`: giữ dấu chấm thập phân của `results/`, trang bìa, số trang, đánh số hình, xuất thêm `report/report.pdf` bằng LibreOffice.
-- `src/fig_overview.py`: hai hình mới `results/figures/problem_io.png` (ảnh vào, mô hình, xác suất và nhãn ra) và `method_overview.png` (sơ đồ hai hướng giải quyết).
-- Slide (`src/make_slides.py`, `src/beamer_builder.py`): 26 slide chính theo thứ tự của phiếu đánh giá; các slide chi tiết của từng thí nghiệm chuyển sang `src/slides_detail.py` làm phụ lục.
+- Báo cáo (`report/report_template.md`, dựng bằng `python -m src.build_report` (nay là `src.reporting.build_report`)): thêm trang bìa có tên đề tài và ba thành viên; mục 2 thêm cơ sở thực hiện và mục tiêu; mục 3 phát biểu bài toán theo dạng "Cho, Tìm", có Input, Output, ràng buộc và hình minh họa; mục 4 viết lại theo kiểu mỗi phương pháp có sẵn gồm hai ý "là gì, đề xuất ở đâu" và "nhóm dùng như thế nào", thêm bảng điểm khác biệt giữa các phương pháp; mục 5 thêm cách đọc ma trận nhầm lẫn theo tỉ lệ hàng và bảng "thực nghiệm khác với tài liệu tham khảo"; mục 6 thêm nhận xét và kết luận; mục 7 tăng từ 20 lên 40 tài liệu, thêm nguồn của dữ liệu, hình, mô hình huấn luyện sẵn và thư viện.
+- `src/build_report.py` (nay là `src/reporting/build_report.py`), `src/md2docx.py` (nay là `src/reporting/md2docx.py`): giữ dấu chấm thập phân của `results/`, trang bìa, số trang, đánh số hình, xuất thêm `report/report.pdf` bằng LibreOffice.
+- `src/fig_overview.py` (nay là `src/reporting/fig_overview.py`): hai hình mới `results/figures/problem_io.png` (ảnh vào, mô hình, xác suất và nhãn ra) và `method_overview.png` (sơ đồ hai hướng giải quyết).
+- Slide (`src/make_slides.py` (nay là `src/reporting/slides/build.py (+ src/reporting/script.py)`), `src/beamer_builder.py` (nay là `src/reporting/beamer_builder.py`)): 26 slide chính theo thứ tự của phiếu đánh giá; các slide chi tiết của từng thí nghiệm chuyển sang `src/slides_detail.py` (nay là `src/reporting/slides/appendix.py`) làm phụ lục.
 - `docs/kich-ban-thuyet-trinh.md` (sinh từ cùng danh sách slide) và `docs/kich-ban-phan-co-dinh.md`: lời thuyết trình cho từng slide, kịch bản demo, câu hỏi dự trù, những điểm cần nhớ.
 - Quy ước viết số và dấu câu: số thập phân dùng dấu chấm, số hàng nghìn viết liền, không dùng gạch dài. Áp dụng cho báo cáo, slide, README, kế hoạch, nhật ký, tài liệu hỏi đáp, nhãn trong demo, và cho tiêu đề bảng, tiêu đề hình trong code (25 file trong `src/`, `app/`, `scripts/`).
 
@@ -1702,7 +1702,7 @@ Bốn hình có ghi số đo thời gian (`M4_color_features.png`, `P4_knn_algor
 
 **Kết quả và kết luận.** Báo cáo, slide và kịch bản đã theo cấu trúc được yêu cầu, số liệu giữ nguyên. Các hình còn lại trong `results/figures/` vẫn mang tiêu đề cũ cho tới khi bản chạy lại trong clone hoàn tất và được chép sang.
 
-**Ảnh hưởng tới bước sau.** Bước 9 của `scripts/run_all.sh` giờ chạy thêm `src.fig_overview` và sinh thêm `report/report.pdf`, `docs/kich-ban-thuyet-trinh.md`. Trong báo cáo, hai cột "Công việc phụ trách", "Mức độ hoàn thành" ở mục 1 và mục 7.3 để nhóm tự điền. Tên người trình bày từng phần điền ở biến `PRESENTERS` trong `src/make_slides.py`.
+**Ảnh hưởng tới bước sau.** Bước 9 của `scripts/run_all.sh` giờ chạy thêm `src.fig_overview` (nay là `src.reporting.fig_overview`) và sinh thêm `report/report.pdf`, `docs/kich-ban-thuyet-trinh.md`. Trong báo cáo, hai cột "Công việc phụ trách", "Mức độ hoàn thành" ở mục 1 và mục 7.3 để nhóm tự điền. Tên người trình bày từng phần điền ở biến `PRESENTERS` trong `src/make_slides.py` (nay là `src/reporting/slides/build.py (+ src/reporting/script.py)`).
 
 ## Bước 17 (tiếp): Sinh lại hình và bảng với tiêu đề mới, đối chiếu số liệu (13/11/2026)
 
@@ -1729,7 +1729,7 @@ Bốn hình có ghi số đo thời gian (`M4_color_features.png`, `P4_knn_algor
 | Hình của bước 1 đến 8 | 40 hình khác bản cũ, đã chép sang (31 hình trong `results/figures/`, 9 ma trận nhầm lẫn trong `results/final/`) |
 | Hình khác bản cũ trên vùng rộng | 2 hình: `N3_dropout.png` (chú giải đổi "Dropout(0,5)" thành "Dropout(0.5)") và `N8_robustness.png` (nhãn trục đổi "V×0,6" thành "V×0.6") |
 | Bước 10 đến 14 chạy lại trong clone | 5/5 bước kết thúc với mã thoát 0, tổng 3275 s (bước 12 dùng lại `metrics.json` đã có, chỉ dựng lại bảng và hình) |
-| Toàn bộ file bảng và số liệu trong `results/` (385 file) | 295 file giống hệt, 89 file chỉ khác số đo thời gian, 1 file không được sinh lại trong lần chạy này (`results/cnn/table_checkpoints.md`, do lệnh `python -m src.cnn.checkpoints` ghi, lệnh này không nằm trong `run_all.sh`; trong repo chính file này chỉ đổi tiêu đề và ký hiệu ô trống) |
+| Toàn bộ file bảng và số liệu trong `results/` (385 file) | 295 file giống hệt, 89 file chỉ khác số đo thời gian, 1 file không được sinh lại trong lần chạy này (`results/cnn/table_checkpoints.md`, do lệnh `python -m src.cnn.checkpoints` (nay là `src.models.cnn.checkpoints`) ghi, lệnh này không nằm trong `run_all.sh`; trong repo chính file này chỉ đổi tiêu đề và ký hiệu ô trống) |
 | Hình của bước 10 đến 14 | 46 hình khác bản cũ, đã chép sang (thư mục `results/E1_xu_ly/`, `E2_aug_tac_gia/`, `so_sanh_nhanh/` và 8 hình trong `results/figures/`) |
 | Hình khác bản cũ trên vùng rộng ở phần mở rộng | 2 hình: `E1_selection.png` (tiêu đề, nhãn cột) và `E_compare_arms.png` (chú giải tên nhánh) |
 | Báo cáo dựng trong repo chính so với báo cáo clone tự dựng (`report/report.md`) | khác 40 dòng, đều là dòng của các bảng có cột thời gian |
@@ -1741,14 +1741,272 @@ Bốn hình có ghi số đo thời gian (`M4_color_features.png`, `P4_knn_algor
 
 **Ảnh hưởng tới bước sau.** Không đổi kết quả thí nghiệm. Báo cáo và slide đã nhúng hình mới.
 
+## Bước 18: Lưới đầy đủ L1-L3 và thí nghiệm D2: mỗi lựa chọn so với mọi phương án thay thế (21/11/2026)
+
+**Mục tiêu.** Giảng viên yêu cầu mỗi quyết định chọn hoặc không chọn một cách làm đều phải có thực nghiệm so sánh. Rà Bảng quyết định thì còn ba loại lỗ hổng: (1) dòng còn nhãn [lập luận] dù đo được (phiên bản dữ liệu ở bước 0.1, chọn theo CV hay theo test ở bước 0.3 và bước 8); (2) dòng có nhãn [đo] nhưng mới đo trên vài cấu hình, mỗi lần đổi một yếu tố (k, độ đo, cách bình chọn, cách ghép ở bước 2 và 3; bước chốt cấu hình chỉ quét 8 bộ đặc trưng với k ∈ {1, 3, 5}); (3) biến thể CNN mới đổi từng yếu tố một (bước 4-5). Bước này lấp cả ba loại, theo mục 13 của kế hoạch.
+
+**Đã làm.**
+- `src/exp_d2.py` (nay là `src/experiments/quocduy/data_d2.py`) (D2): tải ảnh gốc Version 1 của bộ dữ liệu từ Mendeley Data vào `data/cache/`, kiểm tra SHA-256, so md5 với Version 2, tính pHash của các ảnh chỉ có ở Version 1, rồi thêm chúng vào phần huấn luyện của 4 cấu hình truyền thống đã chốt (đánh giá trên cùng fold giữ lại và cùng tập test của Version 2). Kết quả: `results/D2/`.
+- `src/exp_grid.py` (nay là `src/experiments/chung/grid.py + src/experiments/thaiduy/grid.py + src/experiments/quocduy/color_grid.py`), L1: 41 bộ đặc trưng (11 đặc trưng đơn, 30 cặp ghép màu × hình dạng) × mọi cấu hình KNN (k ∈ {1, 3, 5, 7, 9} × chuẩn hóa và độ đo × hai cách bình chọn), Logistic Regression (5 mức C), Linear SVM (5 mức C); cặp ghép chạy với cả hai cách ghép. Tổng 2280 cấu hình, 5-fold CV trên train+val. Lệnh: `python -m src.exp_grid --only L1 L3` (nay là `src.experiments.chung.grid + src.experiments.thaiduy.grid + src.experiments.quocduy.color_grid`). Kết quả: `results/L1/` (số liệu thô từng cấu hình ở `metrics.json`).
+- L3: mỗi cấu hình của L1 học lại trên train+val rồi chấm trên test; so "chọn theo CV" với "chọn theo test". Kết quả: `results/L3/`, hình `results/figures/L3_cv_vs_test.png`.
+- L2: lưới giai thừa của từng CNN (24 run, định nghĩa ở `CNN_RUNS`), lệnh `python -m src.exp_grid --only L2 --train` (nay là `src.experiments.chung.grid + src.experiments.thaiduy.grid + src.experiments.quocduy.color_grid`). Tới lúc ghi mục này các run còn thiếu đang được huấn luyện; kết quả sẽ ghi bổ sung.
+- Bảng dựng thêm từ `results/L1/metrics.json` để diễn giải (lệnh `python -m src.exp_grid --only L1 L3 --tables` (nay là `src.experiments.chung.grid + src.experiments.thaiduy.grid + src.experiments.quocduy.color_grid`), không tính lại): `table_fusion_by_c.md` (hai cách ghép theo từng mức C), `table_fusion_best.md` (mỗi cách ghép dùng siêu tham số tốt nhất của nó), `table_fusion_hog.md` (cặp ghép với HOG so với từng phần dùng riêng), `table_knn_scale.md` (KNN theo chuẩn hóa và độ đo), `results/L3/table_short.md`.
+- Báo cáo: thêm mục 5.15 (lưới đầy đủ) và thí nghiệm D2 vào mục 5.4; mục 4 và 5.2 bỏ phần nhắc lại nội dung đã học, chỉ giữ "nhóm dùng thế nào, khác bài giảng ở đâu", thêm giới thiệu ngắn, lý do và nguồn cho các phương pháp ngoài bài giảng; sửa kết luận của C5, P1, P2, P3, P6 và mục 5.7 theo số liệu của L1. Hỏi đáp: thêm mục H.
+
+**Lý do chọn cách này.**
+- Chạy lưới đầy đủ thay vì thêm vài thí nghiệm đổi từng yếu tố: chỉ lưới đầy đủ mới trả lời được "cấu hình đã chốt có tốt nhất trong mọi tổ hợp không" và "kết luận về một yếu tố có còn đúng khi yếu tố khác đổi không". **[lập luận]**
+- So từng cặp cấu hình chỉ khác nhau ở một yếu tố (bảng `table_factors.md`): mỗi yếu tố được so trên hàng trăm cặp thay vì vài cặp, nên biết được cả độ lớn lẫn dấu của tác động. **[lập luận]**
+- Giữ quy tắc của kế hoạch: chỉ thay cấu hình đã chốt nếu lưới tìm ra cấu hình hơn nó quá một độ lệch chuẩn, để các nhánh mở rộng (bước 10 đến 14) vẫn so được với pipeline gốc. **[lập luận]**
+- Với cách ghép, so ở siêu tham số tốt nhất của từng cách thay vì so từng cặp cùng C. **[đo]** `results/L1/table_fusion_by_c.md`: ở cùng C, chuẩn hóa từng phần kém z-score chung 0.2597 (LogReg, C=0.01) nhưng hơn 0.0121 (C=100); trung bình trên mọi C cho con số âm (-0.0554) chỉ vì lưới C dùng chung chứa các mức quá nhỏ đối với chuẩn hóa từng phần.
+- D2 giữ nguyên phần đánh giá (fold giữ lại và tập test của Version 2), chỉ thêm ảnh vào phần huấn luyện, để hai cột so được trực tiếp. **[lập luận]**
+
+**Phương án khác và vì sao không chọn.**
+- Dùng Version 1 (2512 ảnh) thay cho Version 2: không chọn. **[đo]** `results/D2/table.md`: thêm 41 ảnh chỉ có ở Version 1 làm CV đổi -0.0019 đến +0.0005, nhỏ hơn độ lệch chuẩn ở cả 4 cấu hình; trên test không cấu hình nào tốt lên (cấu hình ghép từ 0 thành 1 ảnh sai).
+- Chọn cấu hình theo điểm test: không chọn. **[đo]** `results/L3/table.md`: chọn theo test cho điểm test lạc quan +0.0035 (màu), +0.0090 (cạnh), +0.0035 (HOG); chọn theo CV vẫn đạt 1.0000 trên test ở nhóm "tất cả".
+- Đổi cấu hình đã chốt sang Hist HSV + HOG hoặc sang Linear SVM: không đổi. **[đo]** `results/L1/table_top.md`: các cấu hình này kém cấu hình đã chốt chưa tới 0.001, nằm trong một độ lệch chuẩn (0.0031). Giữa LogReg và Linear SVM, chọn LogReg vì bài toán yêu cầu vector xác suất. **[lập luận]**
+- Ghép thẳng rồi z-score chung: không chọn. **[đo]** `results/L1/table_fusion_best.md`: khi mỗi cách dùng siêu tham số tốt nhất của nó, chuẩn hóa từng phần tốt hơn ở 26/30 (KNN), 26/30 (LogReg), 28/30 (Linear SVM) cặp đặc trưng, hơn quá một độ lệch chuẩn ở 17, 10, 14 cặp; chiều ngược lại không có cặp nào.
+- Ghép màu với vector cạnh thay cho HOG: không chọn. **[đo]** `results/L1/table_fusion.md`: ghép với HOG tăng 0.0031 đến 0.0103 so với phần tốt hơn ở 6/6 đặc trưng màu; ghép với vector cạnh đổi -0.0063 đến +0.0041 ở 5/6 đặc trưng màu.
+- KNN với k lớn hơn 1: không chọn. **[đo]** `results/L1/table_knn.md`, `table_factors.md`: k = 1 tốt nhất trên 11/11 đặc trưng đơn; k = 3, 5, 7, 9 kém k = 1 ở 89.8%, 96.2%, 96.8%, 97.5% số cặp cấu hình.
+- KNN với Euclidean, vector đơn vị hoặc Hellinger làm mặc định: không chọn. **[đo]** `results/L1/table_factors.md`, `table_knn_scale.md`: Manhattan hơn Euclidean ở 92.1% trong 710 cặp (+0.0230); vector đơn vị kém z-score ở 85.5% trong 110 cặp (-0.0253), ngoại lệ là HOG; Hellinger hơn z-score + Euclidean ở 97.5% trong 40 cặp nhưng chỉ hơn z-score + Manhattan trên Hist HSV.
+- Bình chọn số đông: không chọn. **[đo]** `results/L1/table_factors.md`: ưu tiên điểm gần tốt hơn ở 78.1%, bằng ở 20.4% (các cấu hình k = 1), kém ở 1.5% trong 785 cặp; trung bình +0.0022.
+- Đổi cấu hình họ cạnh từ Roberts sang Prewitt hoặc Sobel (bền nhiễu hơn theo C1): không đổi. **[đo]** `results/L1/table_single.md`: Roberts 0.9550, Prewitt 0.9527, Sobel 0.9524, Laplacian 0.9406; chênh giữa ba toán tử đầu nhỏ hơn độ lệch chuẩn (0.012 đến 0.015), nên giữ cấu hình có điểm CV cao nhất theo quy tắc chọn đã đặt.
+- Mở rộng lưới C lên trên 100 cho chuẩn hóa từng phần: chưa làm. C tốt nhất của cách ghép này nằm ở mức cao nhất của lưới ở 23/30 cặp (LogReg), nên lưới chưa bao hết phía C lớn; ghi là hạn chế trong báo cáo. **[lập luận]**
+
+**Bằng chứng.** **[đo]**
+
+| Câu hỏi | Kết quả | File |
+|---|---|---|
+| Cấu hình đã chốt ở bước 3 đứng thứ mấy? | Hạng 1/2280 theo CV: 0.9964 ± 0.0031. 17 cấu hình nằm trong một độ lệch chuẩn của nó; 15 cấu hình đầu bảng đều là histogram màu hoặc CCV ghép với HOG, bộ phân lớp tuyến tính | `results/L1/table_top.md`, `summary.json` |
+| Cấu hình đã chốt của từng họ có đứng đầu họ không? | Có, cả 4 họ: màu 0.9913 (270 cấu hình), cạnh 0.9550 (160), HOG 0.9861 (50), ghép 0.9964 (1800) | `results/L3/table.md` |
+| Bộ phân lớp nào tốt nhất? | KNN đứng đầu ở 19/41 bộ đặc trưng, LogReg 13, Linear SVM 9. Trên Hist H-S + HOG: LogReg 0.996, Linear SVM 0.996, KNN 0.990 | `results/L1/table_clf.md`, `table_top_features.md` |
+| Hai cách ghép, so cùng C | LogReg: -0.2597 (C=0.01), -0.0378, -0.0008, +0.0091, +0.0121 (C=100). Linear SVM: -0.2807 (C=0.001) đến +0.0130 (C=10) | `results/L1/table_fusion_by_c.md` |
+| Hai cách ghép, mỗi cách dùng siêu tham số tốt nhất | Chuẩn hóa từng phần hơn +0.0095 (KNN), +0.0062 (LogReg), +0.0081 (Linear SVM). C tốt nhất hay gặp nhất: 0.1 → 100 (LogReg), 0.01 → 10 (Linear SVM) | `results/L1/table_fusion_best.md` |
+| z-score chung có để HOG lấn át không? | Với KNN: có. 6 cặp màu + HOG cho 0.9829 đến 0.9850, gần trùng HOG dùng riêng (0.9831), dù phần màu dùng riêng đạt từ 0.9601 đến 0.9875. Chuẩn hóa từng phần: 0.9844 đến 0.9922 | `results/L1/table_fusion_hog.md` |
+| Chọn theo CV hay theo test | Mức lạc quan của chọn theo test: +0.0035 / +0.0090 / +0.0035 / 0.0000 / 0.0000 (màu / cạnh / HOG / ghép / tất cả). Spearman giữa hạng CV và hạng test: 0.787 đến 0.954. 73/2280 cấu hình đúng 371/371 ảnh test. Trung bình điểm test cao hơn điểm CV 0.0132 | `results/L3/table.md`, `metrics.json` |
+| Version 1 hay Version 2 | Version 1 thừa 41 ảnh Champa Kola, không ảnh nào gần trùng ảnh Version 2 (Hamming nhỏ nhất 6). Thêm vào phần huấn luyện: chênh CV -0.0019 đến +0.0005 | `results/D2/table_versions.md`, `table.md` |
+
+Lập luận giải thích vì sao chuẩn hóa từng phần cần C lớn hơn **[lập luận, khớp với số đo ở trên]**: cách ghép này chia mỗi phần cho căn bậc hai số chiều d. Với bộ phân lớp tuyến tính có điều chuẩn L2, chia đặc trưng cho √d tương đương giữ nguyên đặc trưng và chia C của phần đó cho d. Với Hist H-S + HOG, C = 100 tương đương C ≈ 0.026 cho phần HOG (3780 chiều) và C ≈ 1.6 cho phần màu (64 chiều); C = 0.01 tương đương khoảng 0.000003 cho phần HOG, tức điều chuẩn quá mạnh. Bước 3 đã dùng lưới C cao hơn cho chuẩn hóa từng phần (`src/exp_select.py` (nay là `src/experiments/thaiduy/select.py`): 1, 10, 100) nên không gặp hiện tượng này; L1 dùng chung một lưới cho hai cách ghép nên nó lộ ra.
+
+**Kết quả và kết luận.**
+- Không cấu hình đã chốt nào phải thay. Cấu hình truyền thống tốt nhất đứng hạng 1/2280; ba cấu hình đại diện của họ màu, cạnh, HOG cũng đứng đầu họ của chúng.
+- Mỗi lựa chọn của hướng truyền thống giờ có bảng so với mọi phương án thay thế (mục 5.15.5 của báo cáo tổng hợp từng lựa chọn).
+- Ba kết luận cũ phải đọc lại. (1) Cách ghép: "chuẩn hóa từng phần tốt hơn" đúng với cả ba bộ phân lớp, nhưng với bộ phân lớp tuyến tính thì chỉ khi chọn lại C; ở C mặc định nó kém hơn (đã thấy ở cột Linear SVM của C5 nhưng lúc đó chưa giải thích). Cơ chế "HOG lấn át" đúng với KNN; với LogReg cơ chế là mức điều chuẩn khác nhau cho hai phần. (2) P3: "ưu tiên điểm gần" không còn là "chưa đủ cơ sở phân biệt" về dấu (78.1% so với 1.5%), dù độ lớn vẫn nhỏ (+0.0022). (3) P6: khoảng cách "LogReg hơn KNN 0.027 và 0.039 ở đặc trưng nhiều chiều" phần lớn do P6 dùng KNN k = 5, Euclidean; với KNN tốt nhất chỉ còn 0.004 và 0.003; vector cạnh 512 chiều lại hợp KNN hơn (hơn LogReg 0.024 đến 0.061).
+- Quy trình "chọn theo CV, test dùng một lần" được kiểm chứng: chọn theo test lạc quan thật ở các họ chưa chạm trần, còn chọn theo CV không mất điểm.
+- Quyết định "dùng Version 2" ở bước 0.1 chuyển từ [lập luận] sang [đo].
+
+**Ảnh hưởng tới bước sau.**
+- L3 đã chấm 2280 cấu hình trên test, nên từ đây tập test không còn là tập chưa từng được nhìn đối với hướng truyền thống. Không cấu hình nào được chọn theo L3; mọi lựa chọn sau này cho hướng truyền thống vẫn phải theo CV.
+- Khi L2 chạy xong: điền kết quả vào mục 5.15.6 của báo cáo (chỗ đánh dấu `L2-CHO-KET-QUA`), vào câu hỏi về CNN ở mục H của tài liệu hỏi đáp, và cập nhật các dòng CNN của Bảng quyết định.
+- Slide và kịch bản thuyết trình cần thêm phần lưới đầy đủ và D2.
+
+## Bước 19: Kết quả lưới L2 và việc đổi biến thể CNN của bảng kết quả cuối (21/11/2026)
+
+**Mục tiêu.** L2 đã chạy đủ 24/24 ô. Ở 4/5 mô hình, ô cao nhất trên val không phải biến thể đã chốt ở bước 4-5. Cần quyết định xử lý theo quy tắc đã ghi trước ở mục 13 của kế hoạch ("CNN: thay nếu lưới tìm ra cấu hình cao hơn trên val"), và xác định thay đổi lan tới đâu.
+
+**Đã làm.**
+- `src/exp_grid.py` (nay là `src/experiments/chung/grid.py + src/experiments/thaiduy/grid.py + src/experiments/quocduy/color_grid.py`): tách quy tắc chọn thành hàm `l2_pick(model)` (cao nhất trên val; hòa thì giữ run đã chốt, rồi tới loss val thấp hơn; đúng quy tắc đã có trong code trước khi L2 chạy xong). `python -m src.exp_grid --only L2` (nay là `src.experiments.chung.grid + src.experiments.thaiduy.grid + src.experiments.quocduy.color_grid`) chạy lại cho ra các bảng giống hệt từng byte.
+- `src/exp_cnn.py` (nay là `src/experiments/quocduy/cnn_scratch.py + src/experiments/khoa/cnn_pretrained.py`): `final_run(model)` giờ trả về run do `l2_pick` chọn; thêm `step45_run(model)` trả về biến thể chốt ở bước 4-5.
+- `src/final_eval.py` (nay là `src/experiments/chung/final_eval.py`) dùng `final_run`. Các thí nghiệm đã chạy trước L2 chuyển sang `step45_run` để code vẫn sinh lại đúng kết quả đang có: N6, N7, N8 (`src/exp_cnn.py` (nay là `src/experiments/quocduy/cnn_scratch.py + src/experiments/khoa/cnn_pretrained.py`)), I1, I2 (`src/exp_imbalance.py` (nay là `src/experiments/khoa/imbalance.py`)), S2 với CNN (`src/exp_segment.py` (nay là `src/experiments/thaiduy/segment.py + src/experiments/khoa/segment_cnn.py`)), nhánh G (`src/pipeline.py` (nay là `src/experiments/chung/pipeline.py`)), mô hình `a_lenet` của demo (`src/export_demo.py` (nay là `src/experiments/chung/export_demo.py`)).
+- Chạy lại: `python -m src.final_eval` (nay là `src.experiments.chung.final_eval`) (90 giây), `src.error_analysis` (nay là `src.experiments.chung.error_analysis`), `src.summarize` (nay là `src.experiments.chung.summarize`), `src.hand_calc` (nay là `src.experiments.chung.hand_calc`), `src.export_demo` (nay là `src.experiments.chung.export_demo`), rồi `src.build_report` (nay là `src.reporting.build_report`), `src.build_latex` (nay là `src.reporting.build_latex`). Không huấn luyện thêm CNN.
+- Báo cáo: điền mục 5.15.6; sửa mục 4.3.1, ví dụ tính tay 1 ở mục 5.2 (ma trận nhầm lẫn của `a_vgg16` đổi), mục 5.8, 5.11, 5.12, 5.13, 6.1, 6.3. Hỏi đáp: câu 21, 33, 66 đến 69.
+
+**Lý do chọn cách này.**
+- Áp dụng đúng quy tắc đã ghi trước, không thêm ngưỡng hòa: quy tắc được viết trước khi có số liệu; một ngưỡng thêm vào sau khi đã thấy số liệu (và đã thấy cả điểm test của hai phía) là chọn theo kết quả. **[lập luận]**
+- Vẫn đổi `a_vgg16` sang lr 1e-2 dù trên test nó sai nhiều hơn 1 ảnh: giữ lr 1e-3 vì điểm test là chọn theo test, điều L3 đã đo là lạc quan. **[đo]** `results/L3/table.md`; `results/L2/table_a_vgg16.md`.
+- Chỉ lan thay đổi tới bảng kết quả cuối và phân tích lỗi, không lan tới nhánh mở rộng: nhánh X và T đã huấn luyện lại CNN theo công thức của bước 4-5 (`pipeline.CNN_CFG`); nếu chỉ nhánh G đổi thì các nhánh khác nhau ở hai thứ. Kế hoạch mục 13 cũng nêu mục đích giữ cho các nhánh mở rộng so được với pipeline gốc. **[lập luận]**
+- Demo giữ `a_lenet` bản 64×64: ảnh chụp giao diện trong báo cáo (`demo_metric.png`) và phép đối chiếu số liệu của bước 16 làm trên bản này; mô hình chính của demo (`b_mobilenetv3`) không đổi sau L2. **[lập luận]**
+
+**Phương án khác và vì sao không chọn.**
+- Giữ nguyên toàn bộ biến thể của bước 4-5, chỉ báo cáo L2 như một phép kiểm tra: không chọn, vì trái với quy tắc đã ghi trước, và bỏ qua lần đổi có ý nghĩa của `a_dropout`. **[đo]** `results/L2/table_a_dropout.md`: 0.9739 so với 0.9480 trên val (9 ảnh), test 5 so với 21 ảnh sai.
+- Thêm ngưỡng hòa (chỉ đổi khi chênh vượt nhiễu giữa các seed, khi đó chỉ `a_dropout` đổi): không chọn, vì là quy tắc đặt sau khi đã thấy số liệu. Ghi lại như bài học: ngưỡng hòa phải ghi trước khi chạy lưới. **[lập luận]**
+- Đổi biến thể ở mọi nơi (N6 đến N8, I2, S2, nhánh G, X, T, demo): không làm. I2 cần huấn luyện lại 3 run của `a_vgg16` với lr mới; nhánh T và X cần huấn luyện lại, khoảng 100 và 130 phút trên CPU theo bảng thời gian của README; N6 đo thời gian trên máy 4 nhân, đo lại trên máy khác sẽ đổi mọi số đo thời gian đã dẫn. **[lập luận]**
+- Chỉ đổi nhánh G (không cần huấn luyện, khoảng 10 phút) mà giữ X, T: không chọn, vì làm hỏng tính "mỗi nhánh chỉ đổi một thứ". **[lập luận]**
+
+**Bằng chứng.** **[đo]** `results/L2/table.md`, `results/final/table.md`.
+
+| Mô hình | Biến thể bước 4-5: val / test | Biến thể chốt sau L2: val / test | Chênh trên val |
+|---|---|---|---|
+| a_lenet | 64×64, không tăng cường: 0.9735 / 0.9777 (7 ảnh sai) | 128×128, có tăng cường: 0.9802 / 0.9774 (7 ảnh sai) | +0.0067 (2 ảnh) |
+| a_dropout | có Dropout, có tăng cường: 0.9480 / 0.9419 (21 ảnh sai) | không Dropout, có tăng cường: 0.9739 / 0.9843 (5 ảnh sai) | +0.0259 (9 ảnh) |
+| a_vgg16 | lr 1e-3: 0.9895 / 0.9861 (4 ảnh sai) | lr 1e-2: 0.9907 / 0.9836 (5 ảnh sai) | +0.0012 (0 ảnh) |
+| b_mobilenetv3 | lr 1e-4, có tăng cường: 1.0000 / 1.0000 (0 ảnh sai) | không đổi | 0 |
+| b_resnet50 | lr 1e-5, có tăng cường: 0.9976 / 0.9965 (1 ảnh sai) | lr 1e-4, không tăng cường: 1.0000 / 0.9968 (1 ảnh sai) | +0.0024 (1 ảnh) |
+
+Các số khác đổi theo sau khi chạy lại bước 8:
+
+| Số liệu | Trước | Sau | File |
+|---|---|---|---|
+| Ảnh test bị ít nhất 1/9 mô hình đoán sai | 41 | 25 | `results/final/summary.json` |
+| Ảnh Sagor Kola bị ít nhất 1 mô hình đoán sai | 23/78 | 11/78 | `results/final/table_error_context.md` |
+| Cặp nhầm nhiều nhất (cộng trên 9 mô hình) | Sagor → Champa, 16 lượt | Bangla → Sagor, 7 lượt | `results/final/table_error_pairs.md` |
+| Diện tích quả của ảnh Sagor bị sai so với ảnh Sagor đúng | 0.181 so với 0.244 | 0.172 so với 0.234 | `results/final/table_error_context.md` |
+| Ma trận nhầm lẫn của `a_vgg16` (ví dụ tính tay 1): TP, FP, FN của Bangla Kola | 65, 2, 2 | 64, 1, 3 | `results/hand_calc/table_cm_a_vgg16.md` |
+| Ảnh chỉ `a_vgg16` sai khi so với hai mô hình đúng hết | 4 | 5 | `results/final/table_pairs.md` |
+| Số dòng `results/summary.csv` | 968 | 968 | `results/summary.csv` |
+| 4 cấu hình truyền thống và `b_mobilenetv3` trong bảng kết quả cuối | | không đổi | `results/final/table.md` |
+| `models/` (mô hình demo) | | không đổi | `models/models.json` |
+
+Mức nhiễu để so: N3 đo 3 seed của `a_dropout`, độ lệch chuẩn 0.005 đến 0.006 (`results/N3/table_seeds.md`). Chỉ lần đổi của `a_dropout` (+0.0259) vượt rõ mức này.
+
+**Kết quả và kết luận.**
+- Bảng kết quả cuối dùng biến thể chọn theo val trong lưới L2. Hai mô hình đúng 371/371 ảnh test (truyền thống tốt nhất, `b_mobilenetv3`) không đổi; mô hình tốt nhất hướng A vẫn là `a_vgg16` (0.984, 5 ảnh sai).
+- Thay đổi có ý nghĩa duy nhất: `a_dropout` bỏ lớp Dropout, test từ 0.942 lên 0.984. Kết luận của N3 (Dropout không giúp) được lặp lại ở cả hai mức tăng cường.
+- Phát hiện mới của lưới giai thừa: với `a_lenet`, kích thước ảnh và tăng cường tương tác với nhau (64 tốt nhất khi không tăng cường, 128 tốt nhất khi có), điều mà cách đổi từng yếu tố ở bước 4-5 không thấy.
+- Ba lần đổi còn lại (`a_lenet`, `a_vgg16`, `b_resnet50`) là hệ quả của quy tắc không có ngưỡng hòa; chúng không phân biệt được với nhiễu và được ghi rõ như vậy.
+
+**Ảnh hưởng tới bước sau.**
+- Hai tập biến thể cùng tồn tại: `final_run` (bảng kết quả cuối) và `step45_run` (N6 đến N8, I1, I2, S2, nhánh G, X, T, demo). Với 4 CNN đã đổi, số ở mục 5.13 của báo cáo không trùng số ở mục 5.11; báo cáo ghi rõ điều này ở mục 5.13 và 6.3.
+- Hạn chế còn lại: chưa huấn luyện lại nhánh X, T theo công thức mới; mỗi ô của L2 chỉ có một seed; run mới và run cũ huấn luyện trên hai máy khác nhau; tập test đã được chấm cho hai bộ biến thể CNN.
+- `scripts/run_all.sh` chạy `final_eval` ở bước 8, trước khi bước 15 huấn luyện các run của L2. Khi chạy lại với trọng số có sẵn thì không sao (đủ 24 run), nhưng nếu huấn luyện lại từ đầu thì phải chạy lại bước 8 sau bước 15.
+- Slide và kịch bản thuyết trình cần cập nhật các số của bảng kết quả cuối và phân tích lỗi.
+
+## Bước 20: Rà báo cáo lần cuối, đối chiếu với slide, sửa bố cục (21/11/2026)
+
+**Mục tiêu.** Báo cáo và slide phải cùng một bộ số liệu; báo cáo không còn chỗ nhắc lại nội dung đã học, không còn lỗi bố cục dễ thấy. Không chạy thêm thí nghiệm, không đổi số liệu.
+
+**Đã làm.**
+- Đối chiếu `slides/bao-cao-do-an.tex` (dựng lúc 12:46) với `report/report_template.md`: bảng kết quả cuối, L1, L2, L3, D2, phân tích lỗi, ví dụ tính tay `a_vgg16`.
+- `src/build_latex.py` (nay là `src/reporting/build_latex.py`): thêm dòng chú thích `<!-- table-size: ... -->` đặt trước một bảng trong báo cáo để ép cỡ chữ nhỏ hơn cho riêng bảng đó.
+- `report/report_template.md`: bảng I2 và bảng chọn tổ hợp của nhánh X dùng chú thích trên; đưa hình và kết luận của N8 lên trước bảng ngang; đưa đoạn nhận xét của mục 5.13.1 lên trước bảng ngang; gom ba bảng ngang của nhánh X về một chỗ; bỏ dấu nháy ngược bên trong chữ đậm và chú thích hình; rút đoạn "thuật ngữ" ở mục 4.1 và đoạn tính chất bộ phân lớp ở mục 4.5; thêm một hạn chế ở mục 6.3.
+- Dựng lại bằng `src.build_report` (nay là `src.reporting.build_report`), `src.build_latex` (nay là `src.reporting.build_latex`); xuất `report/report.docx` sang PDF bằng Word để xem.
+
+**Lý do chọn cách này.**
+- Ép cỡ chữ theo từng bảng thay vì đổi cỡ chữ của mọi bảng ngang: chỉ hai bảng bị tràn, các bảng khác giữ nguyên cách trình bày. **[lập luận]**
+- Đổi thứ tự chữ và bảng thay vì sửa lệnh xoay trang: môi trường `landscape` luôn ngắt trang trước bảng, nên phần chữ ngắn đứng ngay trước bảng ngang để lại gần một trang trống. **[đo]** xem số liệu ở dưới.
+
+**Phương án khác và vì sao không chọn.**
+- Bọc bảng ngang trong `\afterpage` để phần chữ phía sau lấp trang hiện tại: đã thử, pdflatex báo lỗi `Misplaced \noalign` khi lệnh này kích hoạt giữa một bảng dọc đang ngắt trang; đã trả code về như cũ. **[đo]**
+- Sửa chỗ tràn lề 3.6pt (ô công thức `(5×5×32+1)×16` của bảng N1): không sửa, vì phải đổi bảng trong `results/`; 3.6pt khoảng 1.3 mm, không thấy bằng mắt. **[lập luận]**
+
+**Bằng chứng.** **[đo]**
+
+| Kiểm tra | Trước | Sau |
+|---|---|---|
+| Số trang `report/report.pdf` | 104 | 100 |
+| Bảng I2 (trang ngang) | 3 trang, trang cuối chỉ có 1 hàng | 2 trang |
+| Bảng chọn tổ hợp của nhánh X | 2 trang ngang | 1 trang ngang |
+| Trang dọc có nội dung chưa tới 30% trang (không kể mục lục, trang cuối) | 4 trang (trước N8, 5.13.1, X4, X-b) | 2 trang (5.13.1: 20%; cuối phần chữ của nhánh X: 26%) |
+| Số chỗ tràn lề, chỗ lớn nhất | 8 chỗ, 3.6pt | 5 chỗ, 3.6pt |
+| `report/report.docx` mở bằng Word | chưa kiểm tra | 95 trang, 97 bảng, 38 hình; 9 đoạn in nguyên dấu nháy ngược đã sửa hết |
+| Số liệu lệch giữa slide chính và báo cáo | | 0 |
+
+**Kết quả và kết luận.** Slide chính và báo cáo khớp nhau ở mọi con số đã đối chiếu. Báo cáo còn 100 trang, 96 bảng, 38 hình.
+
+**Ảnh hưởng tới bước sau.** Còn ba chỗ nhóm phải tự điền trong báo cáo: tên giảng viên trên bìa bản PDF, bảng phân công ở mục 1, mục 7.3.
+
+## Bước 21: Đợt v2: tổ chức lại code theo người phụ trách, 4 chữ số thập phân, slide, kịch bản và báo cáo mới, code L4-L9 (26-27/11/2026)
+
+**Mục tiêu.** Sửa đồ án theo các góp ý trình bày của môn học mà không đổi kết quả nào đã có: (1) mỗi người có phần code và phần thí nghiệm riêng, chạy được riêng; (2) mọi siêu tham số nằm ở một chỗ; (3) bảng in 4 chữ số thập phân; (4) mỗi mô hình có hình ảnh sai thật, mỗi phương pháp có hình ý tưởng; (5) slide, kịch bản, báo cáo theo dàn ý mới; (6) bổ sung thực nghiệm cho các lựa chọn còn thiếu (L4-L9), ghi quy tắc chọn trước khi chạy. Không huấn luyện, không chạy thí nghiệm mới nào trong đợt này.
+
+**Đã làm.**
+- Bản đối chứng và golden (G0): chép `results/` trước khi sửa code ra `../_v1_snapshot_2026-11-26/results`; `tests/golden/` (đặc trưng trên 8 ảnh, tên file cache, slide và báo cáo cũ). `tests/test_equivalence.py` (G1): T1-T8, T10 so code mới với code cũ.
+- `src/params.py` (G2): mọi siêu tham số và thang giá trị, mỗi khóa ghi slide dùng nó; code đọc giá trị từ đây (`tests/test_params.py`).
+- Tổ chức lại theo người (G3-G5): `src/core/`, `src/features/`, `src/models/`, `src/experiments/{quocduy,thaiduy,khoa,chung}/`, `src/reporting/`. Mỗi mã thí nghiệm đăng ký bằng `@experiment` trong đúng một module (registry ở `src/core/experiment.py`); `src/run.py` chạy theo người hoặc theo mã (`--who`, `--new`, `--list`, `--owners`, `--dry-run`); `results/OWNERS.md` sinh từ registry. L1 ghi bản ghi theo họ vào `results/L1/records/{mau,canh,hog,ghep}.json`, bước chung nối thành `results/L1/metrics.json` (giống từng byte bản cũ); L3 đọc thẳng `records/`.
+- Code L4-L9 (G11): `src/experiments/thaiduy/grid_l4_l5.py`, `src/experiments/quocduy/grid_l6_l7.py`, `src/experiments/khoa/grid_l8_l9.py`, hàm chung trong `src/experiments/chung/grid.py`; cờ `--offline-aug`, `--unfreeze`, `--gray`, `--init-from` của `src/models/cnn/train.py`. Thiết kế và quy tắc chọn ghi trước ở mục 14 của kế hoạch. **Đã có code, chưa chạy** (thời gian ước tính ở README).
+- 4 chữ số thập phân (G6, phần ghi ngày 26/11 ở dưới) và các bảng chung dựng lại ở G12 (dưới).
+- Hình (G7): `results/figures/errors_<mô hình>.png` (9 hình, 6 ảnh sai thật; trad_fusion dùng ảnh sai out-of-fold vì không sai ảnh test nào; b_mobilenetv3 dùng 6 ảnh có xác suất lớp đúng thấp nhất), 3 hình đủ ảnh `errors_{trad_edge,a_lenet,trad_fusion}_all.png` cho phụ lục, 9 hình ý tưởng `idea_*.png`; xác suất test của MobileNetV3 ở `results/final/test_probs_b_mobilenetv3.npz` (khóa `run` để phát hiện file cũ).
+- Slide (G8): 64 trang chính theo dàn ý mới + 50 trang phụ lục, mỗi phương pháp một slide ý tưởng và một slide cách áp dụng; `tests/test_slides.py`. Kịch bản (G9): `docs/kich-ban-thuyet-trinh.md` theo thứ tự slide, lời nói trong giới hạn thời gian, câu "Nếu thầy hỏi", hỏi đáp theo người; `tests/test_script.py`. Báo cáo (G10): mục 4 tách ý tưởng và cách áp dụng, 5.3, 5.11, 5.14, 5.16 mới (L4-L9, "(chưa chạy)"), tài liệu tham khảo bổ sung, khai báo dùng AI ở 7.3; `tests/test_report.py`.
+- G12 (27/11): dựng lại bảng chung sang 4 chữ số; siết `tests/check_g6.py`; `tests/check_g13.py`; `khoa.py` đọc `.npz`, xóa `.npy`; hình `idea_knn` vẽ đúng k = 1 và khoảng cách Manhattan của KNN đã chốt (`trad_edge`) thay vì k = 5; viết lại README; mục 14 kế hoạch thêm 2 lưới tùy chọn chưa có code; chú thích "(nay là ...)" sau tên module cũ trong nhật ký này.
+
+**Bảng đổi tên file** (đầy đủ: mục E.2 của kế hoạch v2; các bước 0.1-20 ở trên giữ tên cũ, kèm chú thích "(nay là ...)").
+
+| Cũ | Mới |
+|---|---|
+| `src/data.py`, `metrics.py`, `report_utils.py`, `transforms.py`, `stress.py`, `segmentation.py`, `preprocess.py`, `augment.py` | `src/core/<cùng tên>` |
+| `src/classical.py` | `src/core/cv.py` (CV) + `src/models/traditional.py` (bộ phân lớp) |
+| `src/trad_config.py` | `src/models/traditional.py` (lớp `TraditionalModel`) |
+| `src/exp_common.py` | `src/core/experiment.py` (thêm registry `@experiment`) |
+| `src/features/__init__.py` | `src/features/base.py` |
+| `src/cnn/*` | `src/models/cnn/*` (thêm `runs.py`: `meta`, `final_run`, `step45_run`) |
+| `src/exp_color.py`, `exp_d1.py`, `exp_d2.py`, `exp_arm_t.py` | `src/experiments/quocduy/color.py`, `data_d1.py`, `data_d2.py`, `arm_t.py` |
+| `src/exp_classifier.py` | `src/experiments/quocduy/knn.py` (P1-P4) + `src/experiments/thaiduy/linear.py` (P5-P6) |
+| `src/exp_shape.py`, `exp_select.py`, `exp_arm_x.py` | `src/experiments/thaiduy/shape.py`, `select.py`, `arm_x.py` |
+| `src/exp_segment.py` | `src/experiments/thaiduy/segment.py` + `src/experiments/khoa/segment_cnn.py` |
+| `src/exp_cnn.py` | `src/experiments/quocduy/cnn_scratch.py` + `src/experiments/khoa/cnn_pretrained.py` |
+| `src/exp_imbalance.py`, `exp_papers.py` | `src/experiments/khoa/imbalance.py`, `papers.py` |
+| `src/exp_grid.py` | `src/experiments/chung/grid.py` + `src/experiments/thaiduy/grid.py` + `src/experiments/quocduy/color_grid.py` |
+| `src/pipeline.py`, `compare_arms.py`, `final_eval.py`, `error_analysis.py`, `summarize.py`, `hand_calc.py`, `export_demo.py`, `split_data.py`, `env_info.py` | `src/experiments/chung/<cùng tên>` |
+| `src/make_slides.py`, `slides_*.py` | `src/reporting/slides/{build,common,quocduy,thaiduy,khoa,appendix,helpers}.py`; kịch bản: `src/reporting/script.py` |
+| `src/beamer_builder.py`, `pptx_builder.py`, `build_report.py`, `build_latex.py`, `md2docx.py`, `fig_overview.py` | `src/reporting/<cùng tên>` |
+| `scripts/run_all.sh` (danh sách lệnh) | `python -m src.run --who <phần>` cho 5 phần |
+
+**Lý do chọn cách này.**
+- Chứng minh "không đổi kết quả" bằng so sánh với code cũ thay vì chạy lại thí nghiệm: đặc trưng so từng bit, dự đoán và CV của các cấu hình đã chốt so với file đã lưu, bảng dựng lại so với bản đối chứng. Chạy lại toàn bộ mất 2.5 giờ và không phân biệt được lỗi code với nhiễu. **[lập luận]**
+- 4 chữ số chỉ đổi ở bảng dựng lại được từ JSON đã lưu; bảng phải chạy lại thí nghiệm thì đợi chủ chạy (không ai chạy thí nghiệm của người khác). **[lập luận]**
+- Bảng `cnn/table_runs.md` dựng lại có thêm 11 run của lưới L2 (bản cũ dựng ở bước 4-5, trước L2, nên thiếu); hệ quả: `cnn/summary_rows.json`, `summary.csv` thêm 11 dòng (979 dòng thay vì 968), mọi dòng cũ giữ nguyên. Giữ bản thiếu thì `chung-sau` lần tới cũng sẽ thêm các dòng này. **[đo]** `tests/check_g6.py` luật 5.
+
+**Phương án khác và vì sao không chọn.**
+- Làm tròn mọi số về 3 chữ số rồi so từng byte với golden: golden làm tròn một lần, bản mới làm tròn hai lần (4 rồi 3), lệch 0.001 ở 26 dòng slide và 22 dòng báo cáo. **[đo]**
+- `check_g6` cũ cho phép số đổi là bất kỳ giá trị nào của các bản ghi nguồn của dòng: cài 174 lỗi giả trong dung sai thì lọt 2 (review G6/G7). Nay mỗi ô so với đúng khóa JSON của cột. **[đo]** dưới.
+
+**Bằng chứng.** **[đo]**
+
+Kiểm tra cuối (27/11/2026, sau G12; không chạy thí nghiệm nào):
+
+```
+T1 qua: 16 đặc trưng × 8 ảnh trùng từng bit | T2 qua: 11 tên file cache trùng golden
+T3 qua (165 s): trad_color 0.9913; trad_edge 0.9550; trad_hog 0.9861; trad_fusion 0.9964
+T4 qua (41 s): a_lenet sai 7; a_dropout sai 5; a_vgg16 sai 5; b_mobilenetv3 sai 0; b_resnet50 sai 1
+T5 qua (234 s): 100 cấu hình trùng results/L1/metrics.json tới 1e-12
+T6 qua (28 s): 10 lệnh; 328 file giống bản đối chứng từng byte; 19 file G6 + 2 file thêm dòng: 1012 giá trị đổi đều trùng JSON nguồn, 443 giữ nguyên
+T7 qua (146 s): 9 file của results/L2 giống từng byte | T8 bỏ qua có lý do (thay bằng test_slides, test_report) | T10 qua: macro-F1 1.0000
+T9 (test_smoke) qua (19 s): import 87 module, --help 38 module | T11 (test_registry) ok: 64 mã; 712 file trong results/; L1 gộp 2280 bản ghi giống từng byte
+test_params ok | test_exp_grid ok | test_new_grids ok
+check_g6 ok: 19 file + 2 file thêm dòng; 1012 giá trị đổi sang 4 chữ số đều trùng JSON nguồn của đúng ô; 443 giá trị giữ nguyên
+check_g13 ok: 45 mục được phép; 48 file khác hoặc mới so với bản đối chứng
+test_slides ok: 64 trang chính, 50 phụ lục; 258 số khớp nguồn; PDF 114 trang
+test_script ok: 64 trang; giây chung 450, QD 345, TD 366, K 350; 31 số khớp nguồn; 101 chỗ file:dòng đúng dòng
+test_report ok: 179 số khớp nguồn; 57 tài liệu đều được trích; 22 chỗ "(chưa chạy)"; không còn tên module cũ
+```
+
+Thử cài lỗi giả vào bản dựng lại trong thư mục tạm (đổi số trong dung sai của bản 3 chữ số, đổi một chữ số, đổi chỗ hai số cùng dòng, để lại 3 chữ số; 592 lần trên 21 file): `check_g6` bắt hết, trừ 13 lần ở `final/table_error_context.md`. Bảng này (diện tích quả theo mask) không có JSON nguồn nên chỉ kiểm "3 → 4 chữ số, lệch không quá 0.0005" như review G6/G7 đã chốt; T6 dựng lại nó từ code. Hai bảng accuracy không có JSON (`table_near_duplicates`, `table_occlusion_split`) được kiểm bằng "đúng bằng k/n", nên không lọt lần nào.
+
+`results/` so với bản đối chứng (`python -m tests.check_g13`): chỉ khác ở 45 mục được phép (`../_v2_work/G13_allowed.md`): 10 bảng G6, 9 bảng chung, 2 file thêm dòng run, `L1/records/`, `OWNERS.md`, 21 hình, `final/test_probs_b_mobilenetv3.npz`.
+
+**Bảng còn 3 chữ số** (sau G12; số trong ngoặc: số giá trị 3 chữ số; đếm bằng `_three` của `tests/check_g6.py`). Chỉ đổi được khi chủ chạy lại thí nghiệm của mình:
+- M (màu, quocduy): `M1/table.md` (72), `M2/table.md` (60), `M3/table.md` (40), `M4/table.md` (70), `M5/table.md` (24), `M6/table.md` (98)
+- C (cạnh/HOG, thaiduy): `C1/table.md` (80), `C2/table.md` (60), `C2/table_saturation.md` (6), `C3/table.md` (72), `C3/table_variants.md` (12), `C4/table.md` (72), `C4/table_hist_scaling.md` (54), `C5/table.md` (54)
+- P (bộ phân lớp, quocduy/thaiduy): `P1/table.md` (27), `P1/table_all_k.md` (96), `P2/table.md` (52), `P3/table.md` (60), `P5/table.md` (18), `P6/table.md` (21)
+- N (CNN, quocduy/khoa): `N2/table.md` (12), `N3/table.md` (6), `N3/table_seeds.md` (18), `N4/table.md` (24), `N4/table_batchnorm.md` (12), `N5/table.md` (12), `N6/table.md` (10), `N7/table.md` (14), `N8/table.md` (91)
+- I (lệch lớp, khoa): `I1/table.md` (136), `I2/table.md` (120), `I2/table_per_class.md` (128)
+- S (tách nền, thaiduy/khoa): `S1/table.md` (18), `S2/table.md` (36), `S2/table_background_stats.md` (4), `S2/table_background_stats_mask_v2.md` (4), `S2/table_cnn.md` (9), `S2/table_cnn_mask_v2.md` (9), `S2/table_corners.md` (8), `S2/table_corners_mask_v2.md` (8), `S2/table_extreme.md` (16), `S2/table_extreme_mask_v2.md` (16), `S2/table_mask_v2.md` (36)
+- E (ba nhánh mở rộng): `E1_xu_ly/pipeline/table.md` (108), `E1_xu_ly/pipeline_b/table.md` (72), `E1_xu_ly/table_blocked_cv.md` (20), `E1_xu_ly/table_selection.md` (249), `E1_xu_ly/table_wb_leak.md` (12), `E2_aug_tac_gia/khong_ro_ri/table.md` (108), `E2_aug_tac_gia/table_leak_accuracy.md` (14), `E2_aug_tac_gia/thong_le/table.md` (35), `E3_bai_bao/table_test.md` (228)
+- Khác: `D1/table.md` (70), `D1/table_near_duplicates.md` (40) (quocduy), `select_traditional/table.md` (120) (thaiduy). `L1/table_fusion_by_c.md` có một số `0.001` là giá trị C, không phải độ đo.
+- Đã sang 4 chữ số ở G12: `summary.md`, `cnn/table_runs.md`, `final/table_error_context.md`, `final/table_near_duplicates.md`, `so_sanh_nhanh/table_{arms,models,stress,occlusion_split}.md`, `so_sanh_nhanh/G/table.md`. Văn bản báo cáo và hỏi đáp còn trích vài số 3 chữ số từ các bảng trên (đúng khi làm tròn, chỉ khác số chữ số).
+
+**Kết quả và kết luận.** Code mới cho đúng kết quả của code cũ ở mọi phép so (T1-T11). `results/` chỉ đổi ở các file được phép. L4-L9 **đã có code nhưng chưa chạy**: `results/L4a/` ... `results/L9/` chưa có, báo cáo mục 5.16 in "(chưa chạy)", slide chính in dòng xám "(đang bổ sung: ...)".
+
+**Ảnh hưởng tới bước sau.**
+- Chạy L4-L9 theo người (`python -m src.run --who <người> --new`), áp quy tắc chọn ở mục 14 của kế hoạch nguyên văn; chạy xong thì dựng lại báo cáo, slide, kịch bản. Nếu quy tắc đổi cấu hình chốt: chạy lại `final_eval`, `error_figs`, rồi `summarize` (khi đó `results/final/test_probs.npz` mới có).
+- Mỗi người chạy lại thí nghiệm của mình thì bảng tương ứng sang 4 chữ số.
+- Trước buổi báo cáo: `SHOW_PENDING = False` (`src/reporting/slides/helpers.py`); nhóm điền các chỗ `NHOM-XAC-NHAN` trong `report/report_template.md`.
+
+### Phần G6 (ghi ngày 26/11/2026)
+
+- `pm` (`src/core/report_utils.py`) và `fmt` (`src/core/cv.py`) mặc định 4 chữ số. Bảng mới sinh ra có 4 chữ số; bảng đã lưu chỉ đổi khi được dựng lại.
+- Dựng lại từ JSON đã lưu, không chạy lại thí nghiệm nào: `python -m src.experiments.chung.grid --only L1 --tables`, `python -m src.experiments.thaiduy.grid --only L3`, `python -m src.experiments.chung.final_eval --tables` (mới), `python -m src.experiments.thaiduy.select --tables` (mới). 10 file đổi: `results/final/table.md`, `results/select_traditional/table_selected.md`, `results/L1/table_{knn,matrix,single,top,top_features}.md`, `results/L3/{table.md,table_short.md,metrics.json}`.
+- Đối chiếu: `python -m tests.check_g6`: 521 giá trị đổi sang 4 chữ số đều trùng JSON nguồn của đúng dòng (ô "trung bình ± ĐLC" là cặp của cùng một bản ghi); phần chữ giống bản cũ từng byte.
+- Danh sách bảng còn 3 chữ số lúc đó có thêm nhóm "khác" của bước chung (`cnn/table_runs.md`, `final/table_error_context.md`, `final/table_near_duplicates.md`, `so_sanh_nhanh/*`, `summary.md`); các bảng này đã dựng lại ở G12 (danh sách mới ở trên).
+
+### Phần G12 (ghi ngày 27/11/2026)
+
+- `summary.md` chép nguyên văn `final/table.md` và các bảng khác, nên phải dựng sau chúng. `tests/test_equivalence.py` (T6) trước đây chạy `summarize` trước `final_eval --tables`, nên `summary.md` cũ (3 chữ số) vẫn qua. Nay `summarize` đứng cuối danh sách `REBUILD`, theo thứ tự `STEPS_SAU`.
+- Thêm cách dựng lại không chạy thí nghiệm: `final_eval --tables` dựng thêm `table_near_duplicates.md` (từ `test_predictions.npz` và khoảng cách pHash trong cache), `pipeline --tables` (nhánh G, từ `G/*/metrics.json`), `compare_arms --tables` (chỉ bảng và JSON; không vẽ lại hình, vì hình vẽ lại khác font với bản đã commit). Định dạng 4 chữ số cho `grid --only RUNS`, `error_analysis`, `compare_arms`, `pipeline`, mục 6 của `summarize`.
+- `tests/check_g6.py` viết lại: mỗi ô có nguồn phải bằng đúng khóa JSON của cột (ví dụ `final/table.md`: macro-F1, KTC, accuracy, recall thấp nhất, điểm lúc chọn); ô không có nguồn thì giữ nguyên số; `summary.md`: mỗi dòng có số phải có nguyên văn trong bảng nguồn hiện tại và mọi dòng của bảng nguồn phải có mặt, mục 6 tính lại từ `summary.csv`.
+
+### Sửa sau review G8-G12 (ghi ngày 27/11/2026)
+
+- Mô hình `a_lenet` của demo đổi sang biến thể chốt sau L2 (`a_lenet_s128_aug`, ảnh 128 có tăng cường): `models/a_lenet.keras` xuất lại từ `checkpoints/a_lenet_s128_aug/best.keras` (không huấn luyện), `export_demo` dùng `final_run`. Tab 6 của demo tính lại trên test: macro-F1 0.9774, accuracy 0.9811, 7 ảnh sai, trùng `results/final/a_lenet/metrics.json`. Lý do: lời nói demo không còn phải giải thích "demo giữ biến thể chốt ban đầu" (review G8-G12 lỗi 2.6). Dòng "`a_lenet` của demo giữ biến thể của bước 4-5" trong bảng quyết định dưới đây không còn đúng cho demo; nhánh G, X, T và N6-N8, I1, I2, S2 vẫn giữ.
+- Slide: bảng "điểm khác biệt giữa các phương pháp" chuyển từ phụ lục lên trang 30 (phần chung); bộ slide chính thành 65 trang, tổng giây theo người không đổi.
+
 ## Bảng quyết định
 
 | Quyết định | Phương án thay thế | Bằng chứng | Nhãn |
 |---|---|---|---|
-| Dùng ảnh gốc Version 2 | Bản Augmented; Version 1 | Bước 0.1; chờ D1 | [lập luận] |
+| Dùng ảnh gốc Version 2 | Bản Augmented; Version 1 | Bước 0.1. Bản Augmented: bước 1, `results/D1/table.md`. Version 1: bước 18, `results/D2/table.md`: thêm 41 ảnh chỉ có ở Version 1 vào phần huấn luyện làm CV đổi -0.0019 đến +0.0005 (nhỏ hơn độ lệch chuẩn), test không tốt lên | [đo] |
 | TensorFlow/Keras cho CNN | PyTorch | Bước 0.2 | [lập luận] |
-| Chia 70/15/15, test dùng một lần | Chỉ train/test; cross-validation cho CNN | Bước 0.3 | [lập luận] |
-| macro-F1 là chỉ số chính | Accuracy | Bước 0.3; chờ I1 | [lập luận] |
+| Chia 70/15/15, test dùng một lần | Chỉ train/test (chọn siêu tham số trên test); cross-validation cho CNN | Bước 0.3. Chọn trên test: bước 18, `results/L3/table.md`: điểm test lạc quan +0.0035 (màu), +0.0090 (cạnh), +0.0035 (HOG); chọn theo CV vẫn đạt 1.0000 trên test | [đo] (riêng cross-validation cho CNN không làm vì giới hạn CPU: [lập luận]) |
+| macro-F1 là chỉ số chính | Accuracy | Bước 0.3; bước 6-7, `results/I1/table.md`: bộ phân lớp luôn đoán lớp đông nhất có accuracy 0.402 nhưng macro-F1 0.143 | [đo] |
 | Không dùng bản Augmented; chỉ tăng cường phần huấn luyện | Tăng cường rồi chia | Bước 1, `results/D1/table.md`: thổi phồng +0.021 (HSV + KNN), +0.009 (HSV + LogReg); ≈ 0 với HOG | [đo] |
 | D1 và các phép biến đổi kiểm chứng chấm trên fold giữ lại / val, không dùng test | Dùng tập test chính thức | Bước 1 | [lập luận] |
 | Giữ cách chia stratified ngẫu nhiên | Chia theo nhóm ảnh gần trùng | Bước 1, `results/D1/table_near_duplicates.md`: chênh ≤ 0.007, nhỏ hơn độ lệch chuẩn | [đo] |
@@ -1757,23 +2015,23 @@ Bốn hình có ghi số đo thời gian (`M4_color_features.png`, `P4_knn_algor
 | Chấm mỗi đặc trưng bằng cả KNN và LogReg | Chỉ một bộ phân lớp | Bước 2, `results/M4/table.md`: thứ hạng đặc trưng đổi theo bộ phân lớp | [đo] |
 | Đặc trưng bền với độ sáng: histogram H-S (bỏ V) | Histogram HSV đủ 3 kênh | Bước 2, `results/M2/table.md`: sụt ≤ 0.027 so với 0.33 đến 0.67 | [đo] |
 | Histogram HSV dùng (8,8,8) bin | 2, 4, 16 bin mỗi kênh | Bước 2, `results/M3/table.md`: 8 bin đạt 0.991 (LogReg); 16 bin ngang nhưng 4096 chiều và KNN giảm còn 0.917 | [đo] |
-| k của KNN chọn bằng cross-validation | Quy tắc k = số lớp + 1 | Bước 2, `results/P1/table.md`: k=1 hơn k=5 từ 0.006 đến 0.020 | [đo] |
+| k của KNN chọn bằng cross-validation, kết quả là k = 1 | Quy tắc k = số lớp + 1; k = 3, 5, 7, 9 | Bước 2, `results/P1/table.md`: k=1 hơn k=5 từ 0.006 đến 0.020. Bước 18, `results/L1/table_knn.md`, `table_factors.md`: k=1 tốt nhất trên 11/11 đặc trưng đơn; k = 3, 5, 7, 9 kém k=1 ở 89.8% đến 97.5% số cặp cấu hình | [đo] |
 | KNN dùng Brute Force | K-D Tree, Ball Tree | Bước 2, `results/P4/table.md`: brute nhanh nhất với 1680 ảnh tham chiếu, kết quả trùng nhau | [đo] |
-| Đặc trưng nhiều chiều dùng bộ phân lớp tuyến tính, đặc trưng ít chiều dùng KNN | Một bộ phân lớp cho mọi đặc trưng | Bước 2, `results/P6/table.md` | [đo] |
+| Bộ phân lớp chọn riêng cho từng đặc trưng (tuyến tính cho Hist HSV, HOG và cặp ghép với HOG; KNN cho đặc trưng ít chiều và vector cạnh) | Một bộ phân lớp cho mọi đặc trưng | Bước 2, `results/P6/table.md`. Bước 18, `results/L1/table_single.md`, `table_clf.md`: KNN đứng đầu ở 19/41 bộ đặc trưng, LogReg 13, Linear SVM 9; số chiều không phải yếu tố duy nhất (vector cạnh 512 chiều: KNN hơn LogReg 0.024 đến 0.061) | [đo] |
 | HOG 64×128, cell 8×8, 9 bin, ảnh xám, chia phiếu hai bin | 11 cấu hình kích thước/cell/bin khác; ảnh màu; phiếu cứng | Bước 3, `results/C3/table.md`: 9/12 cấu hình trong 0.982 đến 0.986 (LogReg), chênh < độ lệch chuẩn; cell 16×16 trên 64×128 kém (0.959) | [đo] |
-| Ghép đặc trưng: chuẩn hóa từng phần rồi ghép | Ghép thẳng, z-score chung | Bước 3, `results/C5/table.md`: KNN 0.977 so với 0.948; LogReg ngang nhau | [đo] |
-| Cấu hình truyền thống tốt nhất: Hist H-S + HOG + LogReg C=100 | Màu riêng (0.991), HOG riêng (0.986), cạnh (0.955); KNN, Linear SVM | Bước 3, `results/select_traditional/table.md` | [đo] |
+| Ghép đặc trưng: chuẩn hóa từng phần rồi ghép, C chọn lại cho cách ghép này | Ghép thẳng, z-score chung | Bước 3, `results/C5/table.md`: KNN 0.977 so với 0.948. Bước 18, `results/L1/table_fusion_best.md`: khi mỗi cách dùng siêu tham số tốt nhất, chuẩn hóa từng phần tốt hơn ở 26/30 (KNN), 26/30 (LogReg), 28/30 (Linear SVM) cặp đặc trưng; `table_fusion_by_c.md`: nếu so cùng C thì kém hơn ở C nhỏ (LogReg C=0.01: -0.2597) và hơn ở C lớn (C=100: +0.0121) | [đo] |
+| Cấu hình truyền thống tốt nhất: Hist H-S + HOG + LogReg C=100 | Màu riêng (0.991), HOG riêng (0.986), cạnh (0.955); KNN, Linear SVM; 2279 cấu hình khác của lưới đầy đủ | Bước 3, `results/select_traditional/table.md`. Bước 18, `results/L1/table_top.md`: hạng 1/2280 (0.9964 ± 0.0031); 17 cấu hình nằm trong một độ lệch chuẩn, không cấu hình nào hơn | [đo] |
 | Thêm mức nhiễu σ = 2 cho C1 | Chỉ σ = 5, 10, 20 | Bước 3, `results/C1/table.md`: từ σ = 10 mọi toán tử đều về mức đoán mò | [đo] |
-| `a_lenet` dùng ảnh vào 64×64 | 32×32, 128×128 | Bước 4-5, `results/cnn/table_runs.md`: 0.973 so với 0.954 và 0.956 | [đo] |
+| `a_lenet` dùng ảnh vào 64×64 (bước 4-5); sau L2 bảng kết quả cuối dùng 128×128 có tăng cường | 32×32, 64×64, 128×128 × có/không tăng cường | Bước 4-5, `results/cnn/table_runs.md`: 0.973 so với 0.954 và 0.956 khi không tăng cường. Bước 19, `results/L2/table_a_lenet.md`: 128×128 có tăng cường 0.9802, cao hơn 0.0067 (2 ảnh val); test cùng 7 ảnh sai | [đo] |
 | Fine-tune với BatchNormalization đóng băng | Mở băng cả BN | Bước 4-5, `results/N4/table_batchnorm.md` | [đo] |
-| Biến thể CNN chốt theo macro-F1 trên val | Cấu hình mặc định | Bước 4-5, `results/cnn/table_runs.md` | [đo] |
-| Giai đoạn 2 hướng B: lr 1e-4 | 1e-5, 1e-3 | Bước 4-5, `results/N4/table.md`: 1.000 / 0.993 / 0.993; lr 1e-3 dao động xuống 0.917 | [đo] |
+| Biến thể CNN chốt theo macro-F1 trên val, trong lưới đầy đủ L2 | Cấu hình mặc định; biến thể của bước 4-5 | Bước 4-5, `results/cnn/table_runs.md`. Bước 19, `results/L2/table.md`: 4/5 mô hình có ô cao hơn biến thể của bước 4-5; chỉ `a_dropout` chênh vượt nhiễu (+0.0259, 9 ảnh val) | [đo] |
+| Giai đoạn 2 hướng B: lr 1e-4 | 1e-5, 1e-3; có/không tăng cường | Bước 4-5, `results/N4/table.md`: 1.000 / 0.993 / 0.993; lr 1e-3 dao động xuống 0.917. Bước 19, `results/L2/table_huong_b.md`: `b_mobilenetv3` giữ nguyên (lr 1e-4 có tăng cường, 1.0000); `b_resnet50` đổi sang lr 1e-4 không tăng cường (1.0000 so với 0.9976, 1 ảnh val) | [đo] |
 | Demo dùng `b_mobilenetv3` | `a_vgg16` | Bước 4-5, `results/N6/table.md`: 11.7 MB so với 370 MB (giới hạn 50 MB) | [đo] |
 | Không thêm bước xử lý mất cân bằng vào cấu hình cuối | Class weight, oversampling, tăng cường lớp ít | Bước 6-7, `results/I2/table.md`: không cách nào cải thiện vượt độ lệch chuẩn ở mô hình mạnh | [đo] |
 | Mask cho S2: Otsu trên khoảng cách màu tới nền + hậu xử lý | Ngưỡng toàn cục, Otsu xám, ngưỡng thích nghi, k-means | Bước 6-7, `results/S1/table.md` | [đo] |
 | Bản "chỉ nền" dùng mask nới rộng 12 px + inpainting | Tô vùng chuối bằng màu phẳng | Bước 6-7, `results/S2/table_leak.md`, `results/figures/S2_versions.png` | [đo] |
 | Ghi thiên lệch bối cảnh chụp là hạn chế chính | - | Bước 6-7, `results/S2/table_corners.md`, `results/S2/table_cnn.md` | [đo] |
-| Đại diện mỗi nhóm chọn theo điểm CV/val | Chọn theo điểm test | Bước 8 | [lập luận] |
+| Đại diện mỗi nhóm chọn theo điểm CV/val | Chọn theo điểm test | Bước 8. Bước 18, `results/L3/table.md`: chọn theo test lạc quan +0.0035 đến +0.0090 ở ba họ đặc trưng đơn; hạng theo CV và theo test tương quan 0.787 đến 0.954 (Spearman) | [đo] |
 | Báo cáo KTC 95% bootstrap trên test | Chỉ báo cáo điểm | Bước 8, `results/final/table.md` | [lập luận] |
 | So sánh các nhánh bằng cả ảnh gốc lẫn bộ kiểm tra khó (điểm bền) | Chỉ dùng điểm trên ảnh test gốc | Bước 10, `results/so_sanh_nhanh/G/table.md`: hai cấu hình đã đúng 371/371 ảnh gốc | [đo] |
 | Mask theo mô hình nền bậc hai cho phần mở rộng | Mask của bước S1 | Bước 10 và 13, `results/E1_xu_ly/table_cleaning.md`: mask cũ tràn nền ở 5.2% ảnh | [đo] |
@@ -1797,3 +2055,14 @@ Bốn hình có ghi số đo thời gian (`M4_color_features.png`, `P4_knn_algor
 | Demo 7 tab; tab metric tính lại từ ảnh và mô hình | Chỉ dự đoán một ảnh; đọc sẵn số từ `results/` | Bước 16: số tính lại khớp số đã ghi cho 4 mô hình; bộ kiểm tra khó sinh lại giống hệt | [đo] |
 | Slide chính theo thứ tự phiếu đánh giá; slide chi tiết từng thí nghiệm chuyển xuống phụ lục | Giữ bộ slide đi theo từng thí nghiệm | Bước 17 | [lập luận] |
 | Số thập phân dùng dấu chấm, không dùng gạch dài, kể cả tiêu đề hình và bảng do code sinh | Giữ dấu phẩy thập phân | Bước 17: 0 gạch dài trong `report/report.md` và trong code | [đo] |
+| KNN: độ đo Manhattan trên đặc trưng đã z-score | Euclidean; chuẩn hóa về vector đơn vị; Hellinger | Bước 18, `results/L1/table_factors.md`, `table_knn_scale.md`: Manhattan hơn Euclidean ở 92.1% trong 710 cặp (+0.0230); vector đơn vị kém z-score ở 85.5% trong 110 cặp (ngoại lệ: HOG); Hellinger chỉ hơn z-score + Manhattan trên Hist HSV | [đo] |
+| KNN: bình chọn ưu tiên điểm gần | Bình chọn số đông | Bước 2, `results/P3/table.md`: từng phép so chênh ≤ 0.006. Bước 18, `results/L1/table_factors.md`: tốt hơn 78.1%, bằng 20.4% (k=1), kém 1.5% trong 785 cặp; +0.0022 | [đo] |
+| Toán tử cạnh của cấu hình họ cạnh: Roberts | Prewitt, Sobel, Laplacian | Bước 18, `results/L1/table_single.md`: 0.9550 so với 0.9527, 0.9524, 0.9406; chênh với Prewitt và Sobel nhỏ hơn độ lệch chuẩn, giữ Roberts vì điểm CV cao nhất | [đo] |
+| Ghép màu với HOG, không ghép với vector cạnh | 24 cặp màu + vector cạnh | Bước 18, `results/L1/table_fusion.md`: ghép với HOG tăng 0.0031 đến 0.0103 ở 6/6 đặc trưng màu; ghép với vector cạnh đổi -0.0063 đến +0.0041 ở 5/6 đặc trưng màu | [đo] |
+| Cấu hình ghép dùng Logistic Regression | KNN; Linear SVM | Bước 18, `results/L1/table_top_features.md`: trên Hist H-S + HOG, LogReg 0.996, Linear SVM 0.996, KNN 0.990. LogReg ngang Linear SVM; chọn LogReg vì cho ra xác suất | [đo] (chọn giữa LogReg và Linear SVM: [lập luận]) |
+| So hai cách ghép ở siêu tham số tốt nhất của từng cách | So từng cặp cấu hình cùng C | Bước 18, `results/L1/table_fusion_by_c.md`: cùng C thì chênh lệch đổi dấu theo C (-0.2597 đến +0.0121 với LogReg), vì chuẩn hóa từng phần cần C lớn hơn | [đo] |
+| L3 chỉ dùng để kiểm chứng quy trình, không dùng để chọn cấu hình | Lấy cấu hình có điểm test cao nhất của L3 | Bước 18; kế hoạch mục 13 | [lập luận] |
+| `a_dropout` trong bảng kết quả cuối: bỏ lớp Dropout, có tăng cường | Có Dropout; không tăng cường | Bước 19, `results/L2/table_a_dropout.md`: 0.9739 so với 0.9480 (có Dropout, có tăng cường), 0.9512, 0.9399; test 0.9843 (5 ảnh sai) so với 0.9419 (21 ảnh sai) | [đo] |
+| `a_vgg16` trong bảng kết quả cuối: lr 1e-2 | 1e-3, 1e-4, 1e-5 | Bước 19, `results/L2/table_a_vgg16.md`: 0.9907 / 0.9895 / 0.9835 / 0.9413 trên val; 1e-2 và 1e-3 cùng 3 ảnh val sai, test 5 so với 4 ảnh sai (không phân biệt được) | [đo] |
+| Áp dụng đúng quy tắc "cao hơn trên val thì đổi", không thêm ngưỡng hòa | Thêm ngưỡng hòa sau khi thấy số liệu; giữ nguyên biến thể cũ | Bước 19; kế hoạch mục 13 (quy tắc ghi trước khi chạy L2) | [lập luận] |
+| Nhánh G, X, T, các thí nghiệm N6 đến N8, I1, I2, S2 và `a_lenet` của demo giữ biến thể của bước 4-5 | Đổi theo biến thể chốt sau L2 | Bước 19: nhánh X, T đã huấn luyện theo công thức của bước 4-5, huấn luyện lại cần khoảng 100 và 130 phút; `b_mobilenetv3`, mô hình đại diện của các nhánh, không đổi sau L2 | [lập luận] |

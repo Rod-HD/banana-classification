@@ -9,6 +9,8 @@ from __future__ import annotations
 import cv2
 import numpy as np
 
+from ..params import HOG
+
 
 def _resize_batch(imgs, size, color):
     w, h = size
@@ -23,7 +25,7 @@ def _resize_batch(imgs, size, color):
     return out
 
 
-def hog_cells(x, cell=8, bins=9, soft=True):
+def hog_cells(x, cell=HOG["cell"], bins=HOG["bins"], soft=True):
     """x: (N, H, W, C) float32. Trả về histogram hướng của từng cell: (N, H/cell, W/cell, bins)."""
     gx = np.zeros_like(x); gy = np.zeros_like(x)
     gx[:, :, 1:-1] = x[:, :, 2:] - x[:, :, :-2]          # mặt nạ [-1, 0, 1]
@@ -56,7 +58,7 @@ def hog_cells(x, cell=8, bins=9, soft=True):
     return hist / (cell * cell)
 
 
-def hog_from_cells(hist, block=2, norm="L2", eps=1e-5):
+def hog_from_cells(hist, block=HOG["block"], norm=HOG["norm"], eps=1e-5):
     n, ny, nx, bins = hist.shape
     if norm == "none":
         return hist.reshape(n, -1)
@@ -66,7 +68,8 @@ def hog_from_cells(hist, block=2, norm="L2", eps=1e-5):
     return v.reshape(n, -1)
 
 
-def hog_batch(imgs, size=(64, 128), cell=8, bins=9, block=2, norm="L2", soft=True, color=False,
+def hog_batch(imgs, size=HOG["size"], cell=HOG["cell"], bins=HOG["bins"], block=HOG["block"], norm=HOG["norm"],
+              soft=True, color=False,
               batch=256):
     """size = (rộng, cao). Trả về (N, D) float32."""
     out = []
@@ -76,7 +79,7 @@ def hog_batch(imgs, size=(64, 128), cell=8, bins=9, block=2, norm="L2", soft=Tru
     return np.concatenate(out).astype(np.float32)
 
 
-def hog_dim(size=(64, 128), cell=8, bins=9, block=2, norm="L2"):
+def hog_dim(size=HOG["size"], cell=HOG["cell"], bins=HOG["bins"], block=HOG["block"], norm=HOG["norm"]):
     nx, ny = size[0] // cell, size[1] // cell
     if norm == "none":
         return nx * ny * bins
@@ -86,7 +89,7 @@ def hog_dim(size=(64, 128), cell=8, bins=9, block=2, norm="L2"):
 if __name__ == "__main__":
     # Đối chiếu với skimage trên 20 ảnh
     from skimage.feature import hog as sk_hog
-    from ..data import load_all_images
+    from ..core.data import load_all_images
     imgs = np.asarray(load_all_images(256)[:20])
     mine = hog_batch(imgs, size=(64, 128), soft=False)
     ref = []

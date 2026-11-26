@@ -1,13 +1,13 @@
 {
   "accuracy": 0.9973045822102425,
-  "macro_f1": 0.9965141612200435,
-  "macro_precision": 0.9963235294117647,
+  "macro_f1": 0.9967736563839973,
+  "macro_precision": 0.9968354430379747,
   "macro_recall": 0.9967532467532467,
   "per_class": {
     "Bangla Kola": {
-      "precision": 0.9852941176470589,
+      "precision": 1.0,
       "recall": 1.0,
-      "f1": 0.9925925925925926,
+      "f1": 1.0,
       "support": 67
     },
     "Champa Kola": {
@@ -23,9 +23,9 @@
       "support": 77
     },
     "Sagor Kola": {
-      "precision": 1.0,
+      "precision": 0.9873417721518988,
       "recall": 1.0,
-      "f1": 1.0,
+      "f1": 0.9936305732484076,
       "support": 78
     }
   },
@@ -43,10 +43,10 @@
       0
     ],
     [
-      1,
+      0,
       0,
       76,
-      0
+      1
     ],
     [
       0,
@@ -55,11 +55,11 @@
       78
     ]
   ],
-  "config": "b_resnet50 (biến thể: b_resnet50)",
+  "config": "b_resnet50 (biến thể: b_resnet50_lr1e-4_noaug)",
   "group": "CNN hướng B",
   "eval_set": "test (371 ảnh)",
   "macro_f1_ci95": [
-    0.9884026904323491,
+    0.9891995101548136,
     1.0
   ],
   "accuracy_ci95": [
@@ -67,8 +67,8 @@
     1.0
   ],
   "n_errors": 1,
-  "dev_score": "0.998",
+  "dev_score": "1.000",
   "dev_score_kind": "Macro-F1 lúc chọn (5-fold CV hoặc val)",
-  "run": "b_resnet50",
+  "run": "b_resnet50_lr1e-4_noaug",
   "n_train": 1729
 }

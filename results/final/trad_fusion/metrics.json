@@ -69,6 +69,6 @@
   "n_errors": 0,
   "dev_score": "0.996 ± 0.003",
   "dev_score_kind": "Macro-F1 lúc chọn (5-fold CV hoặc val)",
-  "fit_time_s_train_plus_val": 2.5874175209992245,
+  "fit_time_s_train_plus_val": 1.469707100004598,
   "n_train": 2100
 }

@@ -2,12 +2,12 @@
 
 | Thực tế | Đoán thành | Số lượt sai (cộng trên 9 mô hình) |
 |---|---|---|
-| Sagor Kola | Champa Kola | 16 |
-| Bangla Kola | Sagor Kola | 8 |
-| Sagor Kola | Bangla Kola | 7 |
-| Champa Kola | Sagor Kola | 5 |
-| Bangla Kola | Sabri Kola | 4 |
+| Bangla Kola | Sagor Kola | 7 |
+| Sagor Kola | Bangla Kola | 6 |
+| Sagor Kola | Champa Kola | 5 |
+| Sabri Kola | Sagor Kola | 4 |
 | Sabri Kola | Bangla Kola | 4 |
-| Sabri Kola | Sagor Kola | 3 |
+| Bangla Kola | Champa Kola | 3 |
+| Bangla Kola | Sabri Kola | 2 |
 | Champa Kola | Bangla Kola | 2 |
-| Bangla Kola | Champa Kola | 1 |
+| Champa Kola | Sagor Kola | 2 |

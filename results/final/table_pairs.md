@@ -2,6 +2,6 @@
 
 | Mô hình 1 | Mô hình 2 | Cả hai sai | Chỉ mô hình 1 sai | Chỉ mô hình 2 sai | Cả hai đúng |
 |---|---|---|---|---|---|
-| trad_fusion | a_vgg16 | 0 | 0 | 4 | 367 |
+| trad_fusion | a_vgg16 | 0 | 0 | 5 | 366 |
 | trad_fusion | b_mobilenetv3 | 0 | 0 | 0 | 371 |
-| a_vgg16 | b_mobilenetv3 | 0 | 4 | 0 | 367 |
+| a_vgg16 | b_mobilenetv3 | 0 | 5 | 0 | 366 |

@@ -41,6 +41,19 @@
   {
     "experiment": "CNN",
     "group": "CNN hướng A",
+    "config": "a_dropout_nodrop_aug",
+    "condition": "clean",
+    "eval_set": "val",
+    "macro_f1": 0.9739,
+    "macro_f1_std": null,
+    "accuracy": 0.9784,
+    "n_features": null,
+    "fit_time_s": 171.2,
+    "predict_ms_per_image": null
+  },
+  {
+    "experiment": "CNN",
+    "group": "CNN hướng A",
     "config": "a_dropout_nodrop_seed43",
     "condition": "clean",
     "eval_set": "val",
@@ -106,6 +119,19 @@
   {
     "experiment": "CNN",
     "group": "CNN hướng A",
+    "config": "a_lenet_aug",
+    "condition": "clean",
+    "eval_set": "val",
+    "macro_f1": 0.9653,
+    "macro_f1_std": null,
+    "accuracy": 0.973,
+    "n_features": null,
+    "fit_time_s": 12.0,
+    "predict_ms_per_image": null
+  },
+  {
+    "experiment": "CNN",
+    "group": "CNN hướng A",
     "config": "a_lenet_frac25",
     "condition": "clean",
     "eval_set": "val",
@@ -145,6 +171,19 @@
   {
     "experiment": "CNN",
     "group": "CNN hướng A",
+    "config": "a_lenet_s128_aug",
+    "condition": "clean",
+    "eval_set": "val",
+    "macro_f1": 0.9802,
+    "macro_f1_std": null,
+    "accuracy": 0.9838,
+    "n_features": null,
+    "fit_time_s": 55.0,
+    "predict_ms_per_image": null
+  },
+  {
+    "experiment": "CNN",
+    "group": "CNN hướng A",
     "config": "a_lenet_s32",
     "condition": "clean",
     "eval_set": "val",
@@ -153,6 +192,19 @@
     "accuracy": 0.9596,
     "n_features": null,
     "fit_time_s": 9.1,
+    "predict_ms_per_image": null
+  },
+  {
+    "experiment": "CNN",
+    "group": "CNN hướng A",
+    "config": "a_lenet_s32_aug",
+    "condition": "clean",
+    "eval_set": "val",
+    "macro_f1": 0.96,
+    "macro_f1_std": null,
+    "accuracy": 0.965,
+    "n_features": null,
+    "fit_time_s": 13.5,
     "predict_ms_per_image": null
   },
   {
@@ -192,6 +244,19 @@
     "accuracy": 0.9677,
     "n_features": null,
     "fit_time_s": 23.4,
+    "predict_ms_per_image": null
+  },
+  {
+    "experiment": "CNN",
+    "group": "CNN hướng A",
+    "config": "a_vgg16_lr1e-2",
+    "condition": "clean",
+    "eval_set": "val",
+    "macro_f1": 0.9907,
+    "macro_f1_std": null,
+    "accuracy": 0.9919,
+    "n_features": null,
+    "fit_time_s": 81.3,
     "predict_ms_per_image": null
   },
   {
@@ -244,6 +309,19 @@
     "accuracy": 0.9892,
     "n_features": null,
     "fit_time_s": 73.6,
+    "predict_ms_per_image": null
+  },
+  {
+    "experiment": "CNN",
+    "group": "CNN hướng A",
+    "config": "a_vgg16_lr1e-5",
+    "condition": "clean",
+    "eval_set": "val",
+    "macro_f1": 0.9413,
+    "macro_f1_std": null,
+    "accuracy": 0.9488,
+    "n_features": null,
+    "fit_time_s": 96.6,
     "predict_ms_per_image": null
   },
   {
@@ -301,6 +379,19 @@
   {
     "experiment": "CNN",
     "group": "CNN hướng B",
+    "config": "b_mobilenetv3_lr1e-3_noaug",
+    "condition": "clean",
+    "eval_set": "val",
+    "macro_f1": 0.993,
+    "macro_f1_std": null,
+    "accuracy": 0.9946,
+    "n_features": null,
+    "fit_time_s": 64.5,
+    "predict_ms_per_image": null
+  },
+  {
+    "experiment": "CNN",
+    "group": "CNN hướng B",
     "config": "b_mobilenetv3_lr1e-4",
     "condition": "clean",
     "eval_set": "val",
@@ -335,6 +426,19 @@
     "accuracy": 1.0,
     "n_features": null,
     "fit_time_s": 249.6,
+    "predict_ms_per_image": null
+  },
+  {
+    "experiment": "CNN",
+    "group": "CNN hướng B",
+    "config": "b_mobilenetv3_lr1e-4_noaug",
+    "condition": "clean",
+    "eval_set": "val",
+    "macro_f1": 1.0,
+    "macro_f1_std": null,
+    "accuracy": 1.0,
+    "n_features": null,
+    "fit_time_s": 71.1,
     "predict_ms_per_image": null
   },
   {
@@ -413,6 +517,45 @@
     "accuracy": 0.9973,
     "n_features": null,
     "fit_time_s": 729.6,
+    "predict_ms_per_image": null
+  },
+  {
+    "experiment": "CNN",
+    "group": "CNN hướng B",
+    "config": "b_resnet50_lr1e-4",
+    "condition": "clean",
+    "eval_set": "val",
+    "macro_f1": 1.0,
+    "macro_f1_std": null,
+    "accuracy": 1.0,
+    "n_features": null,
+    "fit_time_s": 608.9,
+    "predict_ms_per_image": null
+  },
+  {
+    "experiment": "CNN",
+    "group": "CNN hướng B",
+    "config": "b_resnet50_lr1e-4_noaug",
+    "condition": "clean",
+    "eval_set": "val",
+    "macro_f1": 1.0,
+    "macro_f1_std": null,
+    "accuracy": 1.0,
+    "n_features": null,
+    "fit_time_s": 480.1,
+    "predict_ms_per_image": null
+  },
+  {
+    "experiment": "CNN",
+    "group": "CNN hướng B",
+    "config": "b_resnet50_noaug",
+    "condition": "clean",
+    "eval_set": "val",
+    "macro_f1": 1.0,
+    "macro_f1_std": null,
+    "accuracy": 1.0,
+    "n_features": null,
+    "fit_time_s": 324.2,
     "predict_ms_per_image": null
   },
   {

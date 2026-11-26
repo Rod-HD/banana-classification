@@ -1,0 +1,5202 @@
+[
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9011584802855863,
+    "macro_f1_std": 0.017520189935362553,
+    "accuracy": 0.9066666666666666,
+    "accuracy_std": 0.015088551921671297,
+    "n_features": 512,
+    "fit_time_s": 0.018031100000371225,
+    "predict_ms_per_image": 0.12363038095437721,
+    "test_macro_f1": 0.9315104414138131,
+    "test_accuracy": 0.9353099730458221,
+    "test_errors": 24
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9011584802855863,
+    "macro_f1_std": 0.017520189935362553,
+    "accuracy": 0.9066666666666666,
+    "accuracy_std": 0.015088551921671297,
+    "n_features": 512,
+    "fit_time_s": 0.020290940000268164,
+    "predict_ms_per_image": 0.0828750476198149,
+    "test_macro_f1": 0.9315104414138131,
+    "test_accuracy": 0.9353099730458221,
+    "test_errors": 24
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9550344517046684,
+    "macro_f1_std": 0.014652408081351204,
+    "accuracy": 0.959047619047619,
+    "accuracy_std": 0.012901159222994339,
+    "n_features": 512,
+    "fit_time_s": 0.014614580000488786,
+    "predict_ms_per_image": 0.7389584761941002,
+    "test_macro_f1": 0.9640627736622731,
+    "test_accuracy": 0.967654986522911,
+    "test_errors": 12
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9550344517046684,
+    "macro_f1_std": 0.014652408081351204,
+    "accuracy": 0.959047619047619,
+    "accuracy_std": 0.012901159222994339,
+    "n_features": 512,
+    "fit_time_s": 0.012190819999523228,
+    "predict_ms_per_image": 0.742680380951372,
+    "test_macro_f1": 0.9640627736622731,
+    "test_accuracy": 0.967654986522911,
+    "test_errors": 12
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8311507647821642,
+    "macro_f1_std": 0.023869662978672494,
+    "accuracy": 0.8385714285714286,
+    "accuracy_std": 0.022253945610567472,
+    "n_features": 512,
+    "fit_time_s": 0.006120639999426203,
+    "predict_ms_per_image": 0.09557233333388078,
+    "test_macro_f1": 0.8460184045829592,
+    "test_accuracy": 0.8517520215633423,
+    "test_errors": 55
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8311507647821642,
+    "macro_f1_std": 0.023869662978672494,
+    "accuracy": 0.8385714285714286,
+    "accuracy_std": 0.022253945610567472,
+    "n_features": 512,
+    "fit_time_s": 0.005545839999831515,
+    "predict_ms_per_image": 0.07749661904762477,
+    "test_macro_f1": 0.8460184045829592,
+    "test_accuracy": 0.8517520215633423,
+    "test_errors": 55
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9090677384183138,
+    "macro_f1_std": 0.01428508257856791,
+    "accuracy": 0.9152380952380952,
+    "accuracy_std": 0.011024606574085922,
+    "n_features": 512,
+    "fit_time_s": 0.015410139999585227,
+    "predict_ms_per_image": 0.08407871428581919,
+    "test_macro_f1": 0.9395339668088826,
+    "test_accuracy": 0.9407008086253369,
+    "test_errors": 22
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9115814149310018,
+    "macro_f1_std": 0.014822249412516121,
+    "accuracy": 0.917142857142857,
+    "accuracy_std": 0.011703053073756685,
+    "n_features": 512,
+    "fit_time_s": 0.014857440000196221,
+    "predict_ms_per_image": 0.07700461904667984,
+    "test_macro_f1": 0.9395339668088826,
+    "test_accuracy": 0.9407008086253369,
+    "test_errors": 22
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9499465547151551,
+    "macro_f1_std": 0.011873807970020847,
+    "accuracy": 0.9552380952380952,
+    "accuracy_std": 0.009920317455237948,
+    "n_features": 512,
+    "fit_time_s": 0.01704457999949227,
+    "predict_ms_per_image": 0.8634246190472151,
+    "test_macro_f1": 0.9586589868857405,
+    "test_accuracy": 0.9622641509433962,
+    "test_errors": 14
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.949654835676671,
+    "macro_f1_std": 0.012088654501000978,
+    "accuracy": 0.9547619047619047,
+    "accuracy_std": 0.010323563518418491,
+    "n_features": 512,
+    "fit_time_s": 0.017626839999866206,
+    "predict_ms_per_image": 0.8818009047605474,
+    "test_macro_f1": 0.9622463147425993,
+    "test_accuracy": 0.9649595687331537,
+    "test_errors": 13
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8496621015801388,
+    "macro_f1_std": 0.020363083339937405,
+    "accuracy": 0.858095238095238,
+    "accuracy_std": 0.017855555485002526,
+    "n_features": 512,
+    "fit_time_s": 0.006693920000543585,
+    "predict_ms_per_image": 0.0912531428548391,
+    "test_macro_f1": 0.8799663793167706,
+    "test_accuracy": 0.8840970350404312,
+    "test_errors": 43
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8471259882845883,
+    "macro_f1_std": 0.024310053926414023,
+    "accuracy": 0.8561904761904762,
+    "accuracy_std": 0.02095238095238096,
+    "n_features": 512,
+    "fit_time_s": 0.007232379998458782,
+    "predict_ms_per_image": 0.08242633333533636,
+    "test_macro_f1": 0.8692367580292584,
+    "test_accuracy": 0.8733153638814016,
+    "test_errors": 47
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.90066401264625,
+    "macro_f1_std": 0.019363525492472694,
+    "accuracy": 0.9066666666666666,
+    "accuracy_std": 0.015386185163241466,
+    "n_features": 512,
+    "fit_time_s": 0.014955099999497179,
+    "predict_ms_per_image": 0.0849134761908014,
+    "test_macro_f1": 0.9267909896166179,
+    "test_accuracy": 0.9299191374663073,
+    "test_errors": 26
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9045876813387395,
+    "macro_f1_std": 0.01713870556537182,
+    "accuracy": 0.9099999999999999,
+    "accuracy_std": 0.01375193245542253,
+    "n_features": 512,
+    "fit_time_s": 0.016401740000583233,
+    "predict_ms_per_image": 0.08530604762026564,
+    "test_macro_f1": 0.9305282152187864,
+    "test_accuracy": 0.9326145552560647,
+    "test_errors": 25
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9455792886589925,
+    "macro_f1_std": 0.011547173065531328,
+    "accuracy": 0.9504761904761905,
+    "accuracy_std": 0.01036740050337012,
+    "n_features": 512,
+    "fit_time_s": 0.014570519999688258,
+    "predict_ms_per_image": 0.7528685714299043,
+    "test_macro_f1": 0.9616920912690847,
+    "test_accuracy": 0.9622641509433962,
+    "test_errors": 14
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9463742818962452,
+    "macro_f1_std": 0.012819899576074349,
+    "accuracy": 0.950952380952381,
+    "accuracy_std": 0.01152735089229544,
+    "n_features": 512,
+    "fit_time_s": 0.015273459999298212,
+    "predict_ms_per_image": 0.7743943809553111,
+    "test_macro_f1": 0.9669287501254714,
+    "test_accuracy": 0.967654986522911,
+    "test_errors": 12
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.847360136959668,
+    "macro_f1_std": 0.015294880933651703,
+    "accuracy": 0.8561904761904764,
+    "accuracy_std": 0.013519113872931797,
+    "n_features": 512,
+    "fit_time_s": 0.007191420000162907,
+    "predict_ms_per_image": 0.08740780952350524,
+    "test_macro_f1": 0.8871559825828654,
+    "test_accuracy": 0.889487870619946,
+    "test_errors": 41
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8498095203091973,
+    "macro_f1_std": 0.017127397924943933,
+    "accuracy": 0.8580952380952382,
+    "accuracy_std": 0.01472345222260981,
+    "n_features": 512,
+    "fit_time_s": 0.006125320000137435,
+    "predict_ms_per_image": 0.08741304762051663,
+    "test_macro_f1": 0.8880662812762015,
+    "test_accuracy": 0.889487870619946,
+    "test_errors": 41
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8965257324944835,
+    "macro_f1_std": 0.02024060683595785,
+    "accuracy": 0.9038095238095238,
+    "accuracy_std": 0.016673468000011057,
+    "n_features": 512,
+    "fit_time_s": 0.019439499999862164,
+    "predict_ms_per_image": 0.09719933333447746,
+    "test_macro_f1": 0.9047300930542712,
+    "test_accuracy": 0.9110512129380054,
+    "test_errors": 33
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8979903914325428,
+    "macro_f1_std": 0.021568938011693246,
+    "accuracy": 0.9047619047619048,
+    "accuracy_std": 0.01781741612749497,
+    "n_features": 512,
+    "fit_time_s": 0.01762927999952808,
+    "predict_ms_per_image": 0.09145100000231261,
+    "test_macro_f1": 0.9217840279444566,
+    "test_accuracy": 0.9245283018867925,
+    "test_errors": 28
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.938510930936941,
+    "macro_f1_std": 0.02197030225775579,
+    "accuracy": 0.9442857142857143,
+    "accuracy_std": 0.018601928556785323,
+    "n_features": 512,
+    "fit_time_s": 0.016371079998498315,
+    "predict_ms_per_image": 0.8213439999980481,
+    "test_macro_f1": 0.9598484691171558,
+    "test_accuracy": 0.9595687331536388,
+    "test_errors": 15
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9398398137716006,
+    "macro_f1_std": 0.020601502316589918,
+    "accuracy": 0.9452380952380952,
+    "accuracy_std": 0.0176254814507826,
+    "n_features": 512,
+    "fit_time_s": 0.012743359999876702,
+    "predict_ms_per_image": 0.7758601428577094,
+    "test_macro_f1": 0.9598484691171558,
+    "test_accuracy": 0.9595687331536388,
+    "test_errors": 15
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8453340402327086,
+    "macro_f1_std": 0.020603021929630778,
+    "accuracy": 0.8557142857142856,
+    "accuracy_std": 0.01653690986112888,
+    "n_features": 512,
+    "fit_time_s": 0.006054839999706019,
+    "predict_ms_per_image": 0.07597499999974389,
+    "test_macro_f1": 0.8979909209281505,
+    "test_accuracy": 0.9029649595687331,
+    "test_errors": 36
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8482804106109899,
+    "macro_f1_std": 0.022347084859088887,
+    "accuracy": 0.8590476190476192,
+    "accuracy_std": 0.017651193326524404,
+    "n_features": 512,
+    "fit_time_s": 0.007636760000605136,
+    "predict_ms_per_image": 0.09111290476236415,
+    "test_macro_f1": 0.8877227608163548,
+    "test_accuracy": 0.8921832884097035,
+    "test_errors": 40
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8891287578664798,
+    "macro_f1_std": 0.020809251409589315,
+    "accuracy": 0.8971428571428571,
+    "accuracy_std": 0.015678169174432686,
+    "n_features": 512,
+    "fit_time_s": 0.01640791999961948,
+    "predict_ms_per_image": 0.07763504761810293,
+    "test_macro_f1": 0.8957437724552881,
+    "test_accuracy": 0.9029649595687331,
+    "test_errors": 36
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8918374612001546,
+    "macro_f1_std": 0.019606622084930185,
+    "accuracy": 0.8995238095238095,
+    "accuracy_std": 0.015088551921671285,
+    "n_features": 512,
+    "fit_time_s": 0.013384560000122291,
+    "predict_ms_per_image": 0.06949761904945176,
+    "test_macro_f1": 0.9060366827524647,
+    "test_accuracy": 0.9110512129380054,
+    "test_errors": 33
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9310921138211666,
+    "macro_f1_std": 0.02493227856020965,
+    "accuracy": 0.938095238095238,
+    "accuracy_std": 0.02042629579954974,
+    "n_features": 512,
+    "fit_time_s": 0.014308260000689188,
+    "predict_ms_per_image": 0.7540655714287173,
+    "test_macro_f1": 0.942037777706549,
+    "test_accuracy": 0.9433962264150944,
+    "test_errors": 21
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9339678143983379,
+    "macro_f1_std": 0.0231924517197045,
+    "accuracy": 0.9404761904761904,
+    "accuracy_std": 0.01922536117922511,
+    "n_features": 512,
+    "fit_time_s": 0.016151139999419684,
+    "predict_ms_per_image": 0.7853150476183233,
+    "test_macro_f1": 0.9484175928435891,
+    "test_accuracy": 0.9487870619946092,
+    "test_errors": 19
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8443035580310234,
+    "macro_f1_std": 0.01812146348957844,
+    "accuracy": 0.8566666666666667,
+    "accuracy_std": 0.015459698172140868,
+    "n_features": 512,
+    "fit_time_s": 0.004387700001097982,
+    "predict_ms_per_image": 0.07214842857224756,
+    "test_macro_f1": 0.8814092933685103,
+    "test_accuracy": 0.8867924528301887,
+    "test_errors": 42
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8487815540640715,
+    "macro_f1_std": 0.02165466363389189,
+    "accuracy": 0.8614285714285714,
+    "accuracy_std": 0.017392364159761586,
+    "n_features": 512,
+    "fit_time_s": 0.004589940000005299,
+    "predict_ms_per_image": 0.05967552380925987,
+    "test_macro_f1": 0.8799205547847208,
+    "test_accuracy": 0.8840970350404312,
+    "test_errors": 43
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=0.01",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.01
+      }
+    },
+    "macro_f1": 0.9153528694660007,
+    "macro_f1_std": 0.014578963780878258,
+    "accuracy": 0.9228571428571428,
+    "accuracy_std": 0.01102460657408594,
+    "n_features": 512,
+    "fit_time_s": 0.1987304000009317,
+    "predict_ms_per_image": 0.004111761904607106,
+    "test_macro_f1": 0.9464803417498382,
+    "test_accuracy": 0.9514824797843666,
+    "test_errors": 18
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=0.1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.1
+      }
+    },
+    "macro_f1": 0.9310014465563953,
+    "macro_f1_std": 0.008385960943736791,
+    "accuracy": 0.9390476190476191,
+    "accuracy_std": 0.006317380553057882,
+    "n_features": 512,
+    "fit_time_s": 0.26743920000008076,
+    "predict_ms_per_image": 0.0036590476208532762,
+    "test_macro_f1": 0.950473580862292,
+    "test_accuracy": 0.9568733153638814,
+    "test_errors": 16
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1.0
+      }
+    },
+    "macro_f1": 0.9306290891006755,
+    "macro_f1_std": 0.008491181597355102,
+    "accuracy": 0.9395238095238095,
+    "accuracy_std": 0.007315376902731981,
+    "n_features": 512,
+    "fit_time_s": 0.34103288000042087,
+    "predict_ms_per_image": 0.003788047617403901,
+    "test_macro_f1": 0.9573019241652518,
+    "test_accuracy": 0.9622641509433962,
+    "test_errors": 14
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=10",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10.0
+      }
+    },
+    "macro_f1": 0.9179951862883824,
+    "macro_f1_std": 0.0050187373268280695,
+    "accuracy": 0.9290476190476191,
+    "accuracy_std": 0.00409634536525842,
+    "n_features": 512,
+    "fit_time_s": 0.21659394000016619,
+    "predict_ms_per_image": 0.0047584285701824615,
+    "test_macro_f1": 0.9486613001768576,
+    "test_accuracy": 0.954177897574124,
+    "test_errors": 17
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=100",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 100.0
+      }
+    },
+    "macro_f1": 0.9175374216333403,
+    "macro_f1_std": 0.007724333263557338,
+    "accuracy": 0.9295238095238096,
+    "accuracy_std": 0.006834619092574918,
+    "n_features": 512,
+    "fit_time_s": 0.1794047399998817,
+    "predict_ms_per_image": 0.004130619047265057,
+    "test_macro_f1": 0.946797385620915,
+    "test_accuracy": 0.954177897574124,
+    "test_errors": 17
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=0.001",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.001
+      }
+    },
+    "macro_f1": 0.8912318746163208,
+    "macro_f1_std": 0.013001496552227654,
+    "accuracy": 0.9076190476190475,
+    "accuracy_std": 0.009209085526577966,
+    "n_features": 512,
+    "fit_time_s": 0.9096808000002057,
+    "predict_ms_per_image": 0.00682052380961111,
+    "test_macro_f1": 0.9242239430758452,
+    "test_accuracy": 0.9380053908355795,
+    "test_errors": 23
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=0.01",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.01
+      }
+    },
+    "macro_f1": 0.92491794727974,
+    "macro_f1_std": 0.014058070346463674,
+    "accuracy": 0.9366666666666668,
+    "accuracy_std": 0.011722412976277309,
+    "n_features": 512,
+    "fit_time_s": 1.2378720599997906,
+    "predict_ms_per_image": 0.007119904761826287,
+    "test_macro_f1": 0.9458653558871264,
+    "test_accuracy": 0.954177897574124,
+    "test_errors": 17
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=0.1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.1
+      }
+    },
+    "macro_f1": 0.9216316768797095,
+    "macro_f1_std": 0.009567072241062563,
+    "accuracy": 0.9342857142857144,
+    "accuracy_std": 0.008192690730516757,
+    "n_features": 512,
+    "fit_time_s": 2.0627370199988944,
+    "predict_ms_per_image": 0.009300285715393588,
+    "test_macro_f1": 0.9337178113688346,
+    "test_accuracy": 0.9433962264150944,
+    "test_errors": 21
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 1.0
+      }
+    },
+    "macro_f1": 0.907975083327235,
+    "macro_f1_std": 0.01407323261950404,
+    "accuracy": 0.9228571428571428,
+    "accuracy_std": 0.011328930717495553,
+    "n_features": 512,
+    "fit_time_s": 35.791287939999165,
+    "predict_ms_per_image": 0.07375761904854915,
+    "test_macro_f1": 0.9176050148175158,
+    "test_accuracy": 0.9299191374663073,
+    "test_errors": 26
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=10",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 10.0
+      }
+    },
+    "macro_f1": 0.9030567473227145,
+    "macro_f1_std": 0.014973619840960661,
+    "accuracy": 0.9180952380952381,
+    "accuracy_std": 0.012380952380952383,
+    "n_features": 512,
+    "fit_time_s": 12.456313300001057,
+    "predict_ms_per_image": 0.00783609524140567,
+    "test_macro_f1": 0.9160025350933173,
+    "test_accuracy": 0.9272237196765498,
+    "test_errors": 27
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9025518919250215,
+    "macro_f1_std": 0.01833479002286913,
+    "accuracy": 0.9076190476190475,
+    "accuracy_std": 0.015532863266952452,
+    "n_features": 512,
+    "fit_time_s": 0.017997999999352032,
+    "predict_ms_per_image": 0.11239857142624844,
+    "test_macro_f1": 0.9282911624990005,
+    "test_accuracy": 0.9326145552560647,
+    "test_errors": 25
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9025518919250215,
+    "macro_f1_std": 0.01833479002286913,
+    "accuracy": 0.9076190476190475,
+    "accuracy_std": 0.015532863266952452,
+    "n_features": 512,
+    "fit_time_s": 0.014878539999335772,
+    "predict_ms_per_image": 0.07744571428615711,
+    "test_macro_f1": 0.9282911624990005,
+    "test_accuracy": 0.9326145552560647,
+    "test_errors": 25
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9527146483086645,
+    "macro_f1_std": 0.012483478220878318,
+    "accuracy": 0.9561904761904761,
+    "accuracy_std": 0.010921280896361638,
+    "n_features": 512,
+    "fit_time_s": 0.014872140000079526,
+    "predict_ms_per_image": 0.7674645714290645,
+    "test_macro_f1": 0.9588333191462042,
+    "test_accuracy": 0.9622641509433962,
+    "test_errors": 14
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9527146483086645,
+    "macro_f1_std": 0.012483478220878318,
+    "accuracy": 0.9561904761904761,
+    "accuracy_std": 0.010921280896361638,
+    "n_features": 512,
+    "fit_time_s": 0.013310800000908785,
+    "predict_ms_per_image": 0.7627295714268084,
+    "test_macro_f1": 0.9588333191462042,
+    "test_accuracy": 0.9622641509433962,
+    "test_errors": 14
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8241466919658992,
+    "macro_f1_std": 0.031355515302935226,
+    "accuracy": 0.8323809523809524,
+    "accuracy_std": 0.028910684260305797,
+    "n_features": 512,
+    "fit_time_s": 0.004547579999780282,
+    "predict_ms_per_image": 0.07786480952442314,
+    "test_macro_f1": 0.8333254692689065,
+    "test_accuracy": 0.8355795148247979,
+    "test_errors": 61
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8241466919658992,
+    "macro_f1_std": 0.031355515302935226,
+    "accuracy": 0.8323809523809524,
+    "accuracy_std": 0.028910684260305797,
+    "n_features": 512,
+    "fit_time_s": 0.007038440000178526,
+    "predict_ms_per_image": 0.09077495237891396,
+    "test_macro_f1": 0.8333254692689065,
+    "test_accuracy": 0.8355795148247979,
+    "test_errors": 61
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8953999747110881,
+    "macro_f1_std": 0.01625005928426364,
+    "accuracy": 0.900952380952381,
+    "accuracy_std": 0.012918723777381447,
+    "n_features": 512,
+    "fit_time_s": 0.01576714000038919,
+    "predict_ms_per_image": 0.0926503333331701,
+    "test_macro_f1": 0.9212188661651294,
+    "test_accuracy": 0.9245283018867925,
+    "test_errors": 28
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8977922182917331,
+    "macro_f1_std": 0.01607097715793376,
+    "accuracy": 0.9033333333333333,
+    "accuracy_std": 0.012830660557435711,
+    "n_features": 512,
+    "fit_time_s": 0.016084839999530233,
+    "predict_ms_per_image": 0.07516804762070976,
+    "test_macro_f1": 0.9212188661651294,
+    "test_accuracy": 0.9245283018867925,
+    "test_errors": 28
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9420485558409141,
+    "macro_f1_std": 0.015857787894169823,
+    "accuracy": 0.9461904761904762,
+    "accuracy_std": 0.013768411709334249,
+    "n_features": 512,
+    "fit_time_s": 0.018104879999737023,
+    "predict_ms_per_image": 0.8753221904771635,
+    "test_macro_f1": 0.9611804593764434,
+    "test_accuracy": 0.9649595687331537,
+    "test_errors": 13
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.944825799463642,
+    "macro_f1_std": 0.014069179543419625,
+    "accuracy": 0.9480952380952381,
+    "accuracy_std": 0.012544704640304286,
+    "n_features": 512,
+    "fit_time_s": 0.017268760000297333,
+    "predict_ms_per_image": 0.8814479523824135,
+    "test_macro_f1": 0.9693556210362934,
+    "test_accuracy": 0.9703504043126685,
+    "test_errors": 11
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8437803532274838,
+    "macro_f1_std": 0.026743946455328637,
+    "accuracy": 0.8533333333333335,
+    "accuracy_std": 0.02316264096574341,
+    "n_features": 512,
+    "fit_time_s": 0.006835940000746632,
+    "predict_ms_per_image": 0.09283019047524292,
+    "test_macro_f1": 0.8772323909459832,
+    "test_accuracy": 0.8814016172506739,
+    "test_errors": 44
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8407808902219814,
+    "macro_f1_std": 0.030197257100623275,
+    "accuracy": 0.8514285714285712,
+    "accuracy_std": 0.025314350209527648,
+    "n_features": 512,
+    "fit_time_s": 0.006587840001157019,
+    "predict_ms_per_image": 0.09175361905016914,
+    "test_macro_f1": 0.8749845392702535,
+    "test_accuracy": 0.8787061994609164,
+    "test_errors": 45
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8901802518547045,
+    "macro_f1_std": 0.01900409274161993,
+    "accuracy": 0.8961904761904762,
+    "accuracy_std": 0.0152529689314733,
+    "n_features": 512,
+    "fit_time_s": 0.015998579999723005,
+    "predict_ms_per_image": 0.08654790476222322,
+    "test_macro_f1": 0.9136793799293165,
+    "test_accuracy": 0.9164420485175202,
+    "test_errors": 31
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8957337368421868,
+    "macro_f1_std": 0.019343200981370268,
+    "accuracy": 0.9014285714285715,
+    "accuracy_std": 0.015979011176726225,
+    "n_features": 512,
+    "fit_time_s": 0.017399360000126762,
+    "predict_ms_per_image": 0.09280171428794606,
+    "test_macro_f1": 0.9174958041273155,
+    "test_accuracy": 0.9191374663072777,
+    "test_errors": 30
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9373666939627517,
+    "macro_f1_std": 0.018095591826948386,
+    "accuracy": 0.9419047619047619,
+    "accuracy_std": 0.016049809091764497,
+    "n_features": 512,
+    "fit_time_s": 0.015125080000143499,
+    "predict_ms_per_image": 0.7810378571455312,
+    "test_macro_f1": 0.9590436383539832,
+    "test_accuracy": 0.9595687331536388,
+    "test_errors": 15
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.938861471153853,
+    "macro_f1_std": 0.017924914522811253,
+    "accuracy": 0.9428571428571428,
+    "accuracy_std": 0.0161484047217268,
+    "n_features": 512,
+    "fit_time_s": 0.014351499999611406,
+    "predict_ms_per_image": 0.7918297142861688,
+    "test_macro_f1": 0.9616920912690847,
+    "test_accuracy": 0.9622641509433962,
+    "test_errors": 14
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8387114792154101,
+    "macro_f1_std": 0.024031970602338373,
+    "accuracy": 0.849047619047619,
+    "accuracy_std": 0.02034843868497285,
+    "n_features": 512,
+    "fit_time_s": 0.0070597199999610895,
+    "predict_ms_per_image": 0.09791552380885973,
+    "test_macro_f1": 0.8937831495786961,
+    "test_accuracy": 0.8975741239892183,
+    "test_errors": 38
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8401617473657348,
+    "macro_f1_std": 0.025829240956716903,
+    "accuracy": 0.8514285714285712,
+    "accuracy_std": 0.021274578955893967,
+    "n_features": 512,
+    "fit_time_s": 0.00637574000065797,
+    "predict_ms_per_image": 0.0884590952392457,
+    "test_macro_f1": 0.8913569581410067,
+    "test_accuracy": 0.894878706199461,
+    "test_errors": 39
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.88439958252146,
+    "macro_f1_std": 0.01907113402943583,
+    "accuracy": 0.8914285714285715,
+    "accuracy_std": 0.014876666049346008,
+    "n_features": 512,
+    "fit_time_s": 0.019764299999951617,
+    "predict_ms_per_image": 0.09229733333042878,
+    "test_macro_f1": 0.9107308514803771,
+    "test_accuracy": 0.9164420485175202,
+    "test_errors": 31
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8882085243610816,
+    "macro_f1_std": 0.020158822476995013,
+    "accuracy": 0.8947619047619048,
+    "accuracy_std": 0.01659166799065175,
+    "n_features": 512,
+    "fit_time_s": 0.021175579999544426,
+    "predict_ms_per_image": 0.11011480952306772,
+    "test_macro_f1": 0.9250137878083332,
+    "test_accuracy": 0.9272237196765498,
+    "test_errors": 27
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9307754830635467,
+    "macro_f1_std": 0.022495481123769277,
+    "accuracy": 0.9366666666666665,
+    "accuracy_std": 0.01908329991382275,
+    "n_features": 512,
+    "fit_time_s": 0.016680919998907483,
+    "predict_ms_per_image": 0.7889072380930884,
+    "test_macro_f1": 0.9466797821514885,
+    "test_accuracy": 0.9460916442048517,
+    "test_errors": 20
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9330915773385196,
+    "macro_f1_std": 0.02139169976969684,
+    "accuracy": 0.9385714285714284,
+    "accuracy_std": 0.018095238095238112,
+    "n_features": 512,
+    "fit_time_s": 0.014400100000057137,
+    "predict_ms_per_image": 0.7601484285693177,
+    "test_macro_f1": 0.9493851215761674,
+    "test_accuracy": 0.9487870619946092,
+    "test_errors": 19
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8348492177457916,
+    "macro_f1_std": 0.019264457201282968,
+    "accuracy": 0.8466666666666667,
+    "accuracy_std": 0.015252968931473283,
+    "n_features": 512,
+    "fit_time_s": 0.006253920000017388,
+    "predict_ms_per_image": 0.10159100000150613,
+    "test_macro_f1": 0.8959875739019101,
+    "test_accuracy": 0.9002695417789758,
+    "test_errors": 37
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8329258376450419,
+    "macro_f1_std": 0.020881935640095457,
+    "accuracy": 0.8457142857142858,
+    "accuracy_std": 0.015893637398360586,
+    "n_features": 512,
+    "fit_time_s": 0.006823959999746876,
+    "predict_ms_per_image": 0.09465833333316757,
+    "test_macro_f1": 0.8935434565434566,
+    "test_accuracy": 0.8975741239892183,
+    "test_errors": 38
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8775544053995613,
+    "macro_f1_std": 0.02208210323337469,
+    "accuracy": 0.8866666666666667,
+    "accuracy_std": 0.01660532930872637,
+    "n_features": 512,
+    "fit_time_s": 0.01770560000077239,
+    "predict_ms_per_image": 0.09459900000192215,
+    "test_macro_f1": 0.8916217881735122,
+    "test_accuracy": 0.9002695417789758,
+    "test_errors": 37
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8842966666508334,
+    "macro_f1_std": 0.018684991770386683,
+    "accuracy": 0.891904761904762,
+    "accuracy_std": 0.014490594337812322,
+    "n_features": 512,
+    "fit_time_s": 0.014184640001622029,
+    "predict_ms_per_image": 0.06868600000286408,
+    "test_macro_f1": 0.8916217881735122,
+    "test_accuracy": 0.9002695417789758,
+    "test_errors": 37
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.926159308759912,
+    "macro_f1_std": 0.022938388335272415,
+    "accuracy": 0.9323809523809523,
+    "accuracy_std": 0.01908329991382275,
+    "n_features": 512,
+    "fit_time_s": 0.013615640000352869,
+    "predict_ms_per_image": 0.7650978571421417,
+    "test_macro_f1": 0.9375306979638883,
+    "test_accuracy": 0.9380053908355795,
+    "test_errors": 23
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9292094266768649,
+    "macro_f1_std": 0.02136850549758349,
+    "accuracy": 0.9342857142857142,
+    "accuracy_std": 0.018232561637215868,
+    "n_features": 512,
+    "fit_time_s": 0.013465840000571916,
+    "predict_ms_per_image": 0.7981178571433356,
+    "test_macro_f1": 0.9430200048447657,
+    "test_accuracy": 0.9433962264150944,
+    "test_errors": 21
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.833227791637164,
+    "macro_f1_std": 0.020797717487760926,
+    "accuracy": 0.8457142857142859,
+    "accuracy_std": 0.016591667990651753,
+    "n_features": 512,
+    "fit_time_s": 0.0056334399989282245,
+    "predict_ms_per_image": 0.08500471428435828,
+    "test_macro_f1": 0.8800463442219086,
+    "test_accuracy": 0.8840970350404312,
+    "test_errors": 43
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8389949008188321,
+    "macro_f1_std": 0.022967968154829703,
+    "accuracy": 0.8514285714285716,
+    "accuracy_std": 0.017982102465237328,
+    "n_features": 512,
+    "fit_time_s": 0.005912979999266099,
+    "predict_ms_per_image": 0.0782660476155191,
+    "test_macro_f1": 0.8790592555370351,
+    "test_accuracy": 0.8840970350404312,
+    "test_errors": 43
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=0.01",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.01
+      }
+    },
+    "macro_f1": 0.8747975383144698,
+    "macro_f1_std": 0.017299495626515594,
+    "accuracy": 0.880952380952381,
+    "accuracy_std": 0.01396464599868112,
+    "n_features": 512,
+    "fit_time_s": 0.2211842800003069,
+    "predict_ms_per_image": 0.0037070476173539646,
+    "test_macro_f1": 0.8954255934035257,
+    "test_accuracy": 0.894878706199461,
+    "test_errors": 39
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=0.1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.1
+      }
+    },
+    "macro_f1": 0.8914625352239929,
+    "macro_f1_std": 0.014122529260641501,
+    "accuracy": 0.8985714285714286,
+    "accuracy_std": 0.01191428190780647,
+    "n_features": 512,
+    "fit_time_s": 0.37238243999963744,
+    "predict_ms_per_image": 0.003920428569558897,
+    "test_macro_f1": 0.9060946707593024,
+    "test_accuracy": 0.9083557951482479,
+    "test_errors": 34
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1.0
+      }
+    },
+    "macro_f1": 0.8921591803547864,
+    "macro_f1_std": 0.008341820841550865,
+    "accuracy": 0.8990476190476191,
+    "accuracy_std": 0.006494372236659938,
+    "n_features": 512,
+    "fit_time_s": 0.4973084999997809,
+    "predict_ms_per_image": 0.004387047620617696,
+    "test_macro_f1": 0.9134477124183007,
+    "test_accuracy": 0.9164420485175202,
+    "test_errors": 31
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=10",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10.0
+      }
+    },
+    "macro_f1": 0.8755175161346012,
+    "macro_f1_std": 0.011234426125418985,
+    "accuracy": 0.8847619047619049,
+    "accuracy_std": 0.010056529562829946,
+    "n_features": 512,
+    "fit_time_s": 0.3825304400001187,
+    "predict_ms_per_image": 0.004732523810248711,
+    "test_macro_f1": 0.9107405699897959,
+    "test_accuracy": 0.9137466307277629,
+    "test_errors": 32
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=100",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 100.0
+      }
+    },
+    "macro_f1": 0.8728427468579746,
+    "macro_f1_std": 0.012970119356157914,
+    "accuracy": 0.8814285714285715,
+    "accuracy_std": 0.012362623795949662,
+    "n_features": 512,
+    "fit_time_s": 0.2476100799998676,
+    "predict_ms_per_image": 0.004214809521813766,
+    "test_macro_f1": 0.8895514727021547,
+    "test_accuracy": 0.894878706199461,
+    "test_errors": 39
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=0.001",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.001
+      }
+    },
+    "macro_f1": 0.843834414238855,
+    "macro_f1_std": 0.007028777542825759,
+    "accuracy": 0.8595238095238095,
+    "accuracy_std": 0.0072217861371919705,
+    "n_features": 512,
+    "fit_time_s": 0.946340760000021,
+    "predict_ms_per_image": 0.007900857143838601,
+    "test_macro_f1": 0.8698002740074003,
+    "test_accuracy": 0.8787061994609164,
+    "test_errors": 45
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=0.01",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.01
+      }
+    },
+    "macro_f1": 0.8839841577160698,
+    "macro_f1_std": 0.014490325059436043,
+    "accuracy": 0.8952380952380953,
+    "accuracy_std": 0.012777531299998807,
+    "n_features": 512,
+    "fit_time_s": 1.3630157999999937,
+    "predict_ms_per_image": 0.006807761904686534,
+    "test_macro_f1": 0.90474006256901,
+    "test_accuracy": 0.9110512129380054,
+    "test_errors": 33
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=0.1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.1
+      }
+    },
+    "macro_f1": 0.8831139054931082,
+    "macro_f1_std": 0.01370334644704015,
+    "accuracy": 0.8952380952380953,
+    "accuracy_std": 0.012865958177244095,
+    "n_features": 512,
+    "fit_time_s": 2.0932269600009024,
+    "predict_ms_per_image": 0.0069939523815437925,
+    "test_macro_f1": 0.9072083788167842,
+    "test_accuracy": 0.9137466307277629,
+    "test_errors": 32
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 1.0
+      }
+    },
+    "macro_f1": 0.8644419833806612,
+    "macro_f1_std": 0.011938180623983193,
+    "accuracy": 0.8785714285714287,
+    "accuracy_std": 0.01195228609334393,
+    "n_features": 512,
+    "fit_time_s": 35.70273979999911,
+    "predict_ms_per_image": 0.011496571427241656,
+    "test_macro_f1": 0.8927520569318623,
+    "test_accuracy": 0.9002695417789758,
+    "test_errors": 37
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=10",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 10.0
+      }
+    },
+    "macro_f1": 0.8474751072416284,
+    "macro_f1_std": 0.010185617388846581,
+    "accuracy": 0.8633333333333333,
+    "accuracy_std": 0.009355658430661188,
+    "n_features": 512,
+    "fit_time_s": 18.024936280000112,
+    "predict_ms_per_image": 0.007002285712501145,
+    "test_macro_f1": 0.8612195775282756,
+    "test_accuracy": 0.8733153638814016,
+    "test_errors": 47
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9022803099744866,
+    "macro_f1_std": 0.019180145002017496,
+    "accuracy": 0.9071428571428571,
+    "accuracy_std": 0.0162184632056442,
+    "n_features": 512,
+    "fit_time_s": 0.01911078000193811,
+    "predict_ms_per_image": 0.12463423809614531,
+    "test_macro_f1": 0.931099596388076,
+    "test_accuracy": 0.9353099730458221,
+    "test_errors": 24
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9022803099744866,
+    "macro_f1_std": 0.019180145002017496,
+    "accuracy": 0.9071428571428571,
+    "accuracy_std": 0.0162184632056442,
+    "n_features": 512,
+    "fit_time_s": 0.01773375999982818,
+    "predict_ms_per_image": 0.09083119047621342,
+    "test_macro_f1": 0.931099596388076,
+    "test_accuracy": 0.9353099730458221,
+    "test_errors": 24
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9524117815285191,
+    "macro_f1_std": 0.013773831521551826,
+    "accuracy": 0.9561904761904761,
+    "accuracy_std": 0.012103109549656035,
+    "n_features": 512,
+    "fit_time_s": 0.014457000000402332,
+    "predict_ms_per_image": 0.7676461428577784,
+    "test_macro_f1": 0.9561896309159559,
+    "test_accuracy": 0.9595687331536388,
+    "test_errors": 15
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9524117815285191,
+    "macro_f1_std": 0.013773831521551826,
+    "accuracy": 0.9561904761904761,
+    "accuracy_std": 0.012103109549656035,
+    "n_features": 512,
+    "fit_time_s": 0.01323861999917426,
+    "predict_ms_per_image": 0.7621591904743192,
+    "test_macro_f1": 0.9561896309159559,
+    "test_accuracy": 0.9595687331536388,
+    "test_errors": 15
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.824108536200703,
+    "macro_f1_std": 0.03180340192016626,
+    "accuracy": 0.8323809523809524,
+    "accuracy_std": 0.02953148901659744,
+    "n_features": 512,
+    "fit_time_s": 0.005659659999946598,
+    "predict_ms_per_image": 0.07259452380995277,
+    "test_macro_f1": 0.8303386069090766,
+    "test_accuracy": 0.8328840970350404,
+    "test_errors": 62
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.824108536200703,
+    "macro_f1_std": 0.03180340192016626,
+    "accuracy": 0.8323809523809524,
+    "accuracy_std": 0.02953148901659744,
+    "n_features": 512,
+    "fit_time_s": 0.005425259999174159,
+    "predict_ms_per_image": 0.08173333333356173,
+    "test_macro_f1": 0.8303386069090766,
+    "test_accuracy": 0.8328840970350404,
+    "test_errors": 62
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8977619373516932,
+    "macro_f1_std": 0.016315400576401,
+    "accuracy": 0.9033333333333333,
+    "accuracy_std": 0.012918723777381453,
+    "n_features": 512,
+    "fit_time_s": 0.018078399999649265,
+    "predict_ms_per_image": 0.10448514285512613,
+    "test_macro_f1": 0.9212188661651294,
+    "test_accuracy": 0.9245283018867925,
+    "test_errors": 28
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.899278205356228,
+    "macro_f1_std": 0.01601874381393452,
+    "accuracy": 0.9047619047619048,
+    "accuracy_std": 0.012688488185213568,
+    "n_features": 512,
+    "fit_time_s": 0.0189786599992658,
+    "predict_ms_per_image": 0.09404985714354552,
+    "test_macro_f1": 0.9212188661651294,
+    "test_accuracy": 0.9245283018867925,
+    "test_errors": 28
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9418558659350488,
+    "macro_f1_std": 0.015602929079861709,
+    "accuracy": 0.9461904761904762,
+    "accuracy_std": 0.013434986647300846,
+    "n_features": 512,
+    "fit_time_s": 0.01760551999977906,
+    "predict_ms_per_image": 0.8482492857140078,
+    "test_macro_f1": 0.9604015258040602,
+    "test_accuracy": 0.9649595687331537,
+    "test_errors": 13
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9446189653801358,
+    "macro_f1_std": 0.014124958093782355,
+    "accuracy": 0.9480952380952381,
+    "accuracy_std": 0.01245399698154479,
+    "n_features": 512,
+    "fit_time_s": 0.01817035999993095,
+    "predict_ms_per_image": 0.8549623333359099,
+    "test_macro_f1": 0.9685680943877665,
+    "test_accuracy": 0.9703504043126685,
+    "test_errors": 11
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8438990915198794,
+    "macro_f1_std": 0.025604167933315675,
+    "accuracy": 0.8533333333333335,
+    "accuracy_std": 0.02216205005375253,
+    "n_features": 512,
+    "fit_time_s": 0.007459139999264152,
+    "predict_ms_per_image": 0.09848499999775197,
+    "test_macro_f1": 0.8772323909459832,
+    "test_accuracy": 0.8814016172506739,
+    "test_errors": 44
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8416412531226891,
+    "macro_f1_std": 0.030215344802497976,
+    "accuracy": 0.8519047619047619,
+    "accuracy_std": 0.0253501555318213,
+    "n_features": 512,
+    "fit_time_s": 0.008506640000268817,
+    "predict_ms_per_image": 0.10582223809684538,
+    "test_macro_f1": 0.8749845392702535,
+    "test_accuracy": 0.8787061994609164,
+    "test_errors": 45
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.889915127034272,
+    "macro_f1_std": 0.019397891032052497,
+    "accuracy": 0.8961904761904762,
+    "accuracy_std": 0.015547454968870956,
+    "n_features": 512,
+    "fit_time_s": 0.015569540000433335,
+    "predict_ms_per_image": 0.08481328571222202,
+    "test_macro_f1": 0.9136793799293165,
+    "test_accuracy": 0.9164420485175202,
+    "test_errors": 31
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8943974485262659,
+    "macro_f1_std": 0.02060039437203224,
+    "accuracy": 0.9004761904761904,
+    "accuracy_std": 0.01699673171197598,
+    "n_features": 512,
+    "fit_time_s": 0.017680879999534226,
+    "predict_ms_per_image": 0.08993495237865275,
+    "test_macro_f1": 0.9174958041273155,
+    "test_accuracy": 0.9191374663072777,
+    "test_errors": 30
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9376686592779679,
+    "macro_f1_std": 0.01613540118109462,
+    "accuracy": 0.9423809523809524,
+    "accuracy_std": 0.014238015607358125,
+    "n_features": 512,
+    "fit_time_s": 0.017080900000291877,
+    "predict_ms_per_image": 0.7367927142885968,
+    "test_macro_f1": 0.9590436383539832,
+    "test_accuracy": 0.9595687331536388,
+    "test_errors": 15
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9402855955504112,
+    "macro_f1_std": 0.01637596991051237,
+    "accuracy": 0.9442857142857143,
+    "accuracy_std": 0.014646244284980648,
+    "n_features": 512,
+    "fit_time_s": 0.01534384000042337,
+    "predict_ms_per_image": 0.796752666664404,
+    "test_macro_f1": 0.9616920912690847,
+    "test_accuracy": 0.9622641509433962,
+    "test_errors": 14
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.839853402774445,
+    "macro_f1_std": 0.022540314641019393,
+    "accuracy": 0.8495238095238093,
+    "accuracy_std": 0.018952141659173714,
+    "n_features": 512,
+    "fit_time_s": 0.006541160000051604,
+    "predict_ms_per_image": 0.08880728571447045,
+    "test_macro_f1": 0.8963089582290318,
+    "test_accuracy": 0.9002695417789758,
+    "test_errors": 37
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8401379405754223,
+    "macro_f1_std": 0.024489608935602033,
+    "accuracy": 0.8509523809523809,
+    "accuracy_std": 0.0200113346566197,
+    "n_features": 512,
+    "fit_time_s": 0.006835220000357367,
+    "predict_ms_per_image": 0.08394619047543356,
+    "test_macro_f1": 0.8913569581410067,
+    "test_accuracy": 0.894878706199461,
+    "test_errors": 39
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8847783969508127,
+    "macro_f1_std": 0.019010752840996285,
+    "accuracy": 0.891904761904762,
+    "accuracy_std": 0.014568627181693673,
+    "n_features": 512,
+    "fit_time_s": 0.01957648000025074,
+    "predict_ms_per_image": 0.11033928571296633,
+    "test_macro_f1": 0.9132682096022475,
+    "test_accuracy": 0.9191374663072777,
+    "test_errors": 30
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8874669087788936,
+    "macro_f1_std": 0.020515699872586054,
+    "accuracy": 0.8942857142857144,
+    "accuracy_std": 0.016399214626402436,
+    "n_features": 512,
+    "fit_time_s": 0.0172919800003001,
+    "predict_ms_per_image": 0.08732680952345531,
+    "test_macro_f1": 0.9276288227901132,
+    "test_accuracy": 0.9299191374663073,
+    "test_errors": 26
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9310556496428726,
+    "macro_f1_std": 0.023036271542981344,
+    "accuracy": 0.937142857142857,
+    "accuracy_std": 0.019494751895674983,
+    "n_features": 512,
+    "fit_time_s": 0.016702420001092833,
+    "predict_ms_per_image": 0.7935475238073628,
+    "test_macro_f1": 0.9429075255688159,
+    "test_accuracy": 0.9433962264150944,
+    "test_errors": 21
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9342919434432183,
+    "macro_f1_std": 0.022462950551019725,
+    "accuracy": 0.9399999999999998,
+    "accuracy_std": 0.0190714137090484,
+    "n_features": 512,
+    "fit_time_s": 0.01327534000010928,
+    "predict_ms_per_image": 0.7620010952398714,
+    "test_macro_f1": 0.9456406915271649,
+    "test_accuracy": 0.9460916442048517,
+    "test_errors": 20
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8373185489763554,
+    "macro_f1_std": 0.02011445584793493,
+    "accuracy": 0.8485714285714285,
+    "accuracy_std": 0.016120296076010225,
+    "n_features": 512,
+    "fit_time_s": 0.007338660000095842,
+    "predict_ms_per_image": 0.10675452380902632,
+    "test_macro_f1": 0.9016504240628445,
+    "test_accuracy": 0.9056603773584906,
+    "test_errors": 35
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8341731356978146,
+    "macro_f1_std": 0.021439226869914087,
+    "accuracy": 0.8466666666666667,
+    "accuracy_std": 0.016808916756878827,
+    "n_features": 512,
+    "fit_time_s": 0.0068632399998023175,
+    "predict_ms_per_image": 0.09321852380664841,
+    "test_macro_f1": 0.8992596109341392,
+    "test_accuracy": 0.9029649595687331,
+    "test_errors": 36
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8778714387967733,
+    "macro_f1_std": 0.02033199120549529,
+    "accuracy": 0.8866666666666667,
+    "accuracy_std": 0.015178454714770688,
+    "n_features": 512,
+    "fit_time_s": 0.016078999999444933,
+    "predict_ms_per_image": 0.09171390476175086,
+    "test_macro_f1": 0.8955585862972704,
+    "test_accuracy": 0.9029649595687331,
+    "test_errors": 36
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8840491218358683,
+    "macro_f1_std": 0.017460190219756495,
+    "accuracy": 0.8914285714285715,
+    "accuracy_std": 0.013434986647300846,
+    "n_features": 512,
+    "fit_time_s": 0.014415439998992951,
+    "predict_ms_per_image": 0.09282714285724242,
+    "test_macro_f1": 0.8955585862972704,
+    "test_accuracy": 0.9029649595687331,
+    "test_errors": 36
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9274800900429867,
+    "macro_f1_std": 0.020745179886006243,
+    "accuracy": 0.9338095238095236,
+    "accuracy_std": 0.017129624522480926,
+    "n_features": 512,
+    "fit_time_s": 0.01858156000089366,
+    "predict_ms_per_image": 0.741775904759942,
+    "test_macro_f1": 0.9375306979638883,
+    "test_accuracy": 0.9380053908355795,
+    "test_errors": 23
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9298561104697658,
+    "macro_f1_std": 0.020139560571890532,
+    "accuracy": 0.9352380952380951,
+    "accuracy_std": 0.01699673171197597,
+    "n_features": 512,
+    "fit_time_s": 0.014495960000931517,
+    "predict_ms_per_image": 0.7821280952391264,
+    "test_macro_f1": 0.9430200048447657,
+    "test_accuracy": 0.9433962264150944,
+    "test_errors": 21
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8335279451474407,
+    "macro_f1_std": 0.017868397284922812,
+    "accuracy": 0.8461904761904762,
+    "accuracy_std": 0.014412139000401464,
+    "n_features": 512,
+    "fit_time_s": 0.007593040000210749,
+    "predict_ms_per_image": 0.10035500000023083,
+    "test_macro_f1": 0.8742848616466785,
+    "test_accuracy": 0.8787061994609164,
+    "test_errors": 45
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8404408088494348,
+    "macro_f1_std": 0.020934157410187212,
+    "accuracy": 0.8528571428571429,
+    "accuracy_std": 0.01631603971334458,
+    "n_features": 512,
+    "fit_time_s": 0.006580819999362575,
+    "predict_ms_per_image": 0.09285500000086835,
+    "test_macro_f1": 0.8762657258662685,
+    "test_accuracy": 0.8814016172506739,
+    "test_errors": 44
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=0.01",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.01
+      }
+    },
+    "macro_f1": 0.8745784660075095,
+    "macro_f1_std": 0.01765427096328048,
+    "accuracy": 0.8804761904761905,
+    "accuracy_std": 0.01455305408565345,
+    "n_features": 512,
+    "fit_time_s": 0.18875198000023374,
+    "predict_ms_per_image": 0.0035796190474814337,
+    "test_macro_f1": 0.8954255934035257,
+    "test_accuracy": 0.894878706199461,
+    "test_errors": 39
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=0.1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.1
+      }
+    },
+    "macro_f1": 0.8934895820006282,
+    "macro_f1_std": 0.012816953625313522,
+    "accuracy": 0.9004761904761904,
+    "accuracy_std": 0.010257456775494288,
+    "n_features": 512,
+    "fit_time_s": 0.35377779999907943,
+    "predict_ms_per_image": 0.0037824285720402953,
+    "test_macro_f1": 0.9060946707593024,
+    "test_accuracy": 0.9083557951482479,
+    "test_errors": 34
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1.0
+      }
+    },
+    "macro_f1": 0.8937749437667385,
+    "macro_f1_std": 0.007955171853577657,
+    "accuracy": 0.9004761904761904,
+    "accuracy_std": 0.005909368402852768,
+    "n_features": 512,
+    "fit_time_s": 0.49453537999943364,
+    "predict_ms_per_image": 0.004163333334353021,
+    "test_macro_f1": 0.9143392757619844,
+    "test_accuracy": 0.9164420485175202,
+    "test_errors": 31
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=10",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10.0
+      }
+    },
+    "macro_f1": 0.8759079088775754,
+    "macro_f1_std": 0.010219688286077722,
+    "accuracy": 0.8852380952380953,
+    "accuracy_std": 0.008438116736509205,
+    "n_features": 512,
+    "fit_time_s": 0.3787384800001746,
+    "predict_ms_per_image": 0.004391904762347362,
+    "test_macro_f1": 0.9072923181453736,
+    "test_accuracy": 0.9110512129380054,
+    "test_errors": 33
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=100",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 100.0
+      }
+    },
+    "macro_f1": 0.8740687516366773,
+    "macro_f1_std": 0.012722140858913957,
+    "accuracy": 0.8823809523809525,
+    "accuracy_std": 0.012562767579307521,
+    "n_features": 512,
+    "fit_time_s": 0.2559168599997065,
+    "predict_ms_per_image": 0.004333619046000032,
+    "test_macro_f1": 0.8894675332663564,
+    "test_accuracy": 0.894878706199461,
+    "test_errors": 39
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=0.001",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.001
+      }
+    },
+    "macro_f1": 0.8427446887272989,
+    "macro_f1_std": 0.00620264117787952,
+    "accuracy": 0.8580952380952382,
+    "accuracy_std": 0.007158712561129977,
+    "n_features": 512,
+    "fit_time_s": 0.9375220599991735,
+    "predict_ms_per_image": 0.00825366666547433,
+    "test_macro_f1": 0.8662471030004126,
+    "test_accuracy": 0.876010781671159,
+    "test_errors": 46
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=0.01",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.01
+      }
+    },
+    "macro_f1": 0.8805533429233756,
+    "macro_f1_std": 0.012208386011041164,
+    "accuracy": 0.8914285714285715,
+    "accuracy_std": 0.010921280896361643,
+    "n_features": 512,
+    "fit_time_s": 1.4388405800011241,
+    "predict_ms_per_image": 0.007816095238099695,
+    "test_macro_f1": 0.9020557714555955,
+    "test_accuracy": 0.9083557951482479,
+    "test_errors": 34
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=0.1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.1
+      }
+    },
+    "macro_f1": 0.8832603947419022,
+    "macro_f1_std": 0.014077764533208754,
+    "accuracy": 0.8952380952380953,
+    "accuracy_std": 0.012865958177244095,
+    "n_features": 512,
+    "fit_time_s": 1.8620247799997742,
+    "predict_ms_per_image": 0.007333761906400988,
+    "test_macro_f1": 0.9071691893131522,
+    "test_accuracy": 0.9137466307277629,
+    "test_errors": 32
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 1.0
+      }
+    },
+    "macro_f1": 0.8652611002397503,
+    "macro_f1_std": 0.013080150039173719,
+    "accuracy": 0.8790476190476191,
+    "accuracy_std": 0.012901159222994339,
+    "n_features": 512,
+    "fit_time_s": 35.97084909999976,
+    "predict_ms_per_image": 0.009191714288179009,
+    "test_macro_f1": 0.8894000907592023,
+    "test_accuracy": 0.8975741239892183,
+    "test_errors": 38
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=10",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 10.0
+      }
+    },
+    "macro_f1": 0.8451163676651108,
+    "macro_f1_std": 0.01916606181847436,
+    "accuracy": 0.8614285714285714,
+    "accuracy_std": 0.01790628159710776,
+    "n_features": 512,
+    "fit_time_s": 18.273190120000073,
+    "predict_ms_per_image": 0.00776514285722182,
+    "test_macro_f1": 0.8624195383429802,
+    "test_accuracy": 0.8733153638814016,
+    "test_errors": 47
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8857625758237141,
+    "macro_f1_std": 0.008298813101284752,
+    "accuracy": 0.891904761904762,
+    "accuracy_std": 0.007468755781599123,
+    "n_features": 512,
+    "fit_time_s": 0.01767348000066704,
+    "predict_ms_per_image": 0.11668142857074383,
+    "test_macro_f1": 0.925081771156945,
+    "test_accuracy": 0.9272237196765498,
+    "test_errors": 27
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8857625758237141,
+    "macro_f1_std": 0.008298813101284752,
+    "accuracy": 0.891904761904762,
+    "accuracy_std": 0.007468755781599123,
+    "n_features": 512,
+    "fit_time_s": 0.019489059999614256,
+    "predict_ms_per_image": 0.10567495238189752,
+    "test_macro_f1": 0.925081771156945,
+    "test_accuracy": 0.9272237196765498,
+    "test_errors": 27
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9406226983220447,
+    "macro_f1_std": 0.013504485709416628,
+    "accuracy": 0.9461904761904762,
+    "accuracy_std": 0.011818736805705556,
+    "n_features": 512,
+    "fit_time_s": 0.013849699999263975,
+    "predict_ms_per_image": 0.7790094285692681,
+    "test_macro_f1": 0.9730669991136421,
+    "test_accuracy": 0.9730458221024259,
+    "test_errors": 10
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9406226983220447,
+    "macro_f1_std": 0.013504485709416628,
+    "accuracy": 0.9461904761904762,
+    "accuracy_std": 0.011818736805705556,
+    "n_features": 512,
+    "fit_time_s": 0.01294179999968037,
+    "predict_ms_per_image": 0.7803624761904108,
+    "test_macro_f1": 0.9730669991136421,
+    "test_accuracy": 0.9730458221024259,
+    "test_errors": 10
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8422769847912406,
+    "macro_f1_std": 0.008022210471275175,
+    "accuracy": 0.8466666666666667,
+    "accuracy_std": 0.009355658430661157,
+    "n_features": 512,
+    "fit_time_s": 0.005453280000074301,
+    "predict_ms_per_image": 0.08492299999661987,
+    "test_macro_f1": 0.8561615072356632,
+    "test_accuracy": 0.862533692722372,
+    "test_errors": 51
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=1, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8422769847912406,
+    "macro_f1_std": 0.008022210471275175,
+    "accuracy": 0.8466666666666667,
+    "accuracy_std": 0.009355658430661157,
+    "n_features": 512,
+    "fit_time_s": 0.00595779999930528,
+    "predict_ms_per_image": 0.08641371428807144,
+    "test_macro_f1": 0.8561615072356632,
+    "test_accuracy": 0.862533692722372,
+    "test_errors": 51
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8865622900642712,
+    "macro_f1_std": 0.009570400200401164,
+    "accuracy": 0.8942857142857144,
+    "accuracy_std": 0.00885765487511347,
+    "n_features": 512,
+    "fit_time_s": 0.01602566000074148,
+    "predict_ms_per_image": 0.08585119047936696,
+    "test_macro_f1": 0.9075449348777126,
+    "test_accuracy": 0.9110512129380054,
+    "test_errors": 33
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8903596334459282,
+    "macro_f1_std": 0.005548332979184574,
+    "accuracy": 0.8966666666666667,
+    "accuracy_std": 0.0053452248382485044,
+    "n_features": 512,
+    "fit_time_s": 0.017936879999615483,
+    "predict_ms_per_image": 0.08430595238072176,
+    "test_macro_f1": 0.9104096519245515,
+    "test_accuracy": 0.9110512129380054,
+    "test_errors": 33
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9324044577661261,
+    "macro_f1_std": 0.009543123923780898,
+    "accuracy": 0.9395238095238095,
+    "accuracy_std": 0.009594972228385667,
+    "n_features": 512,
+    "fit_time_s": 0.01669400000027963,
+    "predict_ms_per_image": 0.8844786190491591,
+    "test_macro_f1": 0.9693964485630702,
+    "test_accuracy": 0.9703504043126685,
+    "test_errors": 11
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9372855363879266,
+    "macro_f1_std": 0.011731921740080937,
+    "accuracy": 0.9428571428571428,
+    "accuracy_std": 0.011065666703449765,
+    "n_features": 512,
+    "fit_time_s": 0.016907339999306714,
+    "predict_ms_per_image": 0.8687647142869537,
+    "test_macro_f1": 0.9693964485630702,
+    "test_accuracy": 0.9703504043126685,
+    "test_errors": 11
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8648160237330371,
+    "macro_f1_std": 0.015032177922450362,
+    "accuracy": 0.8723809523809525,
+    "accuracy_std": 0.012103109549656028,
+    "n_features": 512,
+    "fit_time_s": 0.009169220000330824,
+    "predict_ms_per_image": 0.11806742857082836,
+    "test_macro_f1": 0.9006646956043967,
+    "test_accuracy": 0.9056603773584906,
+    "test_errors": 35
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=3, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8668836331434688,
+    "macro_f1_std": 0.018176654246489482,
+    "accuracy": 0.8742857142857143,
+    "accuracy_std": 0.015013221686128056,
+    "n_features": 512,
+    "fit_time_s": 0.007726659999752883,
+    "predict_ms_per_image": 0.10400361904993631,
+    "test_macro_f1": 0.8963171376443224,
+    "test_accuracy": 0.9029649595687331,
+    "test_errors": 36
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8858804118030967,
+    "macro_f1_std": 0.01447286278977845,
+    "accuracy": 0.8928571428571429,
+    "accuracy_std": 0.012417528390862185,
+    "n_features": 512,
+    "fit_time_s": 0.015870640000503044,
+    "predict_ms_per_image": 0.0965068095250726,
+    "test_macro_f1": 0.9014514131082121,
+    "test_accuracy": 0.9056603773584906,
+    "test_errors": 35
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8895817278692599,
+    "macro_f1_std": 0.011256858813783376,
+    "accuracy": 0.8957142857142857,
+    "accuracy_std": 0.010257456775494299,
+    "n_features": 512,
+    "fit_time_s": 0.01872007999991183,
+    "predict_ms_per_image": 0.09267480952638878,
+    "test_macro_f1": 0.9080100125156446,
+    "test_accuracy": 0.9110512129380054,
+    "test_errors": 33
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9310830340409456,
+    "macro_f1_std": 0.013109425556700713,
+    "accuracy": 0.9380952380952381,
+    "accuracy_std": 0.010858813572372748,
+    "n_features": 512,
+    "fit_time_s": 0.014465259999997215,
+    "predict_ms_per_image": 0.786022190475792,
+    "test_macro_f1": 0.9591032341577527,
+    "test_accuracy": 0.9595687331536388,
+    "test_errors": 15
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9354585499086557,
+    "macro_f1_std": 0.012850874196928644,
+    "accuracy": 0.9414285714285715,
+    "accuracy_std": 0.010279539592820436,
+    "n_features": 512,
+    "fit_time_s": 0.015733120000368216,
+    "predict_ms_per_image": 0.7922834285706076,
+    "test_macro_f1": 0.9591032341577527,
+    "test_accuracy": 0.9595687331536388,
+    "test_errors": 15
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8744788843867429,
+    "macro_f1_std": 0.01752438653790766,
+    "accuracy": 0.8823809523809525,
+    "accuracy_std": 0.014568627181693666,
+    "n_features": 512,
+    "fit_time_s": 0.007350980000046548,
+    "predict_ms_per_image": 0.09794633333339811,
+    "test_macro_f1": 0.8901591654968617,
+    "test_accuracy": 0.894878706199461,
+    "test_errors": 39
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=5, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8763797610514839,
+    "macro_f1_std": 0.017938349746031236,
+    "accuracy": 0.8842857142857141,
+    "accuracy_std": 0.013519113872931782,
+    "n_features": 512,
+    "fit_time_s": 0.009033260000433075,
+    "predict_ms_per_image": 0.11065471428515766,
+    "test_macro_f1": 0.8929120110752129,
+    "test_accuracy": 0.8975741239892183,
+    "test_errors": 38
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8858671390917763,
+    "macro_f1_std": 0.015596528611534806,
+    "accuracy": 0.8928571428571429,
+    "accuracy_std": 0.012508500511013041,
+    "n_features": 512,
+    "fit_time_s": 0.0240972799998417,
+    "predict_ms_per_image": 0.10351990476227088,
+    "test_macro_f1": 0.901926088203971,
+    "test_accuracy": 0.9056603773584906,
+    "test_errors": 35
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8879364005379745,
+    "macro_f1_std": 0.014770477349477151,
+    "accuracy": 0.8942857142857144,
+    "accuracy_std": 0.011722412976277309,
+    "n_features": 512,
+    "fit_time_s": 0.016569379998691146,
+    "predict_ms_per_image": 0.09107428571345129,
+    "test_macro_f1": 0.9076308814768574,
+    "test_accuracy": 0.9110512129380054,
+    "test_errors": 33
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9289742250161085,
+    "macro_f1_std": 0.021414986513577233,
+    "accuracy": 0.9361904761904762,
+    "accuracy_std": 0.01752225665997533,
+    "n_features": 512,
+    "fit_time_s": 0.013437760000670096,
+    "predict_ms_per_image": 0.7585111428540715,
+    "test_macro_f1": 0.9564773442383215,
+    "test_accuracy": 0.9568733153638814,
+    "test_errors": 16
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9327594526726782,
+    "macro_f1_std": 0.02343997240409426,
+    "accuracy": 0.9395238095238095,
+    "accuracy_std": 0.019260712777292088,
+    "n_features": 512,
+    "fit_time_s": 0.015132019999873592,
+    "predict_ms_per_image": 0.778617714285723,
+    "test_macro_f1": 0.9564773442383215,
+    "test_accuracy": 0.9568733153638814,
+    "test_errors": 16
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.8648160980399446,
+    "macro_f1_std": 0.014389656515830442,
+    "accuracy": 0.8738095238095237,
+    "accuracy_std": 0.01096272803163937,
+    "n_features": 512,
+    "fit_time_s": 0.0071010199993907005,
+    "predict_ms_per_image": 0.0921183809536853,
+    "test_macro_f1": 0.899201672203795,
+    "test_accuracy": 0.9029649595687331,
+    "test_errors": 36
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=7, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8689108035836417,
+    "macro_f1_std": 0.013305807311182452,
+    "accuracy": 0.8776190476190475,
+    "accuracy_std": 0.009943149056105249,
+    "n_features": 512,
+    "fit_time_s": 0.004915500000061001,
+    "predict_ms_per_image": 0.07788309523762325,
+    "test_macro_f1": 0.894025076035746,
+    "test_accuracy": 0.8975741239892183,
+    "test_errors": 38
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.878263611127713,
+    "macro_f1_std": 0.014131179422632714,
+    "accuracy": 0.8871428571428572,
+    "accuracy_std": 0.011024606574085933,
+    "n_features": 512,
+    "fit_time_s": 0.013692420000006677,
+    "predict_ms_per_image": 0.08397733333411106,
+    "test_macro_f1": 0.8949099042602116,
+    "test_accuracy": 0.9029649595687331,
+    "test_errors": 36
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8839645334270415,
+    "macro_f1_std": 0.015180446085444568,
+    "accuracy": 0.8914285714285715,
+    "accuracy_std": 0.012289036095775184,
+    "n_features": 512,
+    "fit_time_s": 0.01422562000079779,
+    "predict_ms_per_image": 0.07835799999849682,
+    "test_macro_f1": 0.9053886633444124,
+    "test_accuracy": 0.9110512129380054,
+    "test_errors": 33
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.921469696484612,
+    "macro_f1_std": 0.02499182868807385,
+    "accuracy": 0.9299999999999999,
+    "accuracy_std": 0.019668453741012726,
+    "n_features": 512,
+    "fit_time_s": 0.014604940000572242,
+    "predict_ms_per_image": 0.7535015714286905,
+    "test_macro_f1": 0.9570287271693921,
+    "test_accuracy": 0.9568733153638814,
+    "test_errors": 16
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9248453979701164,
+    "macro_f1_std": 0.026566307477816888,
+    "accuracy": 0.9328571428571429,
+    "accuracy_std": 0.0212105309060191,
+    "n_features": 512,
+    "fit_time_s": 0.015376700001070276,
+    "predict_ms_per_image": 0.7454364761880632,
+    "test_macro_f1": 0.957222368597959,
+    "test_accuracy": 0.9568733153638814,
+    "test_errors": 16
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.857709174294417,
+    "macro_f1_std": 0.00966229843185723,
+    "accuracy": 0.8657142857142859,
+    "accuracy_std": 0.006317380553057912,
+    "n_features": 512,
+    "fit_time_s": 0.006824380000762176,
+    "predict_ms_per_image": 0.0934059999989196,
+    "test_macro_f1": 0.8774018536809235,
+    "test_accuracy": 0.8840970350404312,
+    "test_errors": 43
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "knn",
+    "config": "k=9, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.8604667657235717,
+    "macro_f1_std": 0.011154270224660258,
+    "accuracy": 0.8685714285714287,
+    "accuracy_std": 0.00788235493202228,
+    "n_features": 512,
+    "fit_time_s": 0.010073519999423297,
+    "predict_ms_per_image": 0.10007271428635466,
+    "test_macro_f1": 0.8794727196176041,
+    "test_accuracy": 0.8867924528301887,
+    "test_errors": 42
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=0.01",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.01
+      }
+    },
+    "macro_f1": 0.8941280542147446,
+    "macro_f1_std": 0.01686686687090069,
+    "accuracy": 0.900952380952381,
+    "accuracy_std": 0.01510357288300354,
+    "n_features": 512,
+    "fit_time_s": 0.22162266000086675,
+    "predict_ms_per_image": 0.00319947619226739,
+    "test_macro_f1": 0.9276101510251463,
+    "test_accuracy": 0.9326145552560647,
+    "test_errors": 25
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=0.1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.1
+      }
+    },
+    "macro_f1": 0.9161646920737964,
+    "macro_f1_std": 0.016421966077027082,
+    "accuracy": 0.9233333333333332,
+    "accuracy_std": 0.014317425122259909,
+    "n_features": 512,
+    "fit_time_s": 0.3594167999988713,
+    "predict_ms_per_image": 0.004998999997735068,
+    "test_macro_f1": 0.9481376538598081,
+    "test_accuracy": 0.9514824797843666,
+    "test_errors": 18
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1.0
+      }
+    },
+    "macro_f1": 0.9141591421868999,
+    "macro_f1_std": 0.015550877693888888,
+    "accuracy": 0.9223809523809523,
+    "accuracy_std": 0.013768411709334242,
+    "n_features": 512,
+    "fit_time_s": 0.4544408800007659,
+    "predict_ms_per_image": 0.0045581428570412325,
+    "test_macro_f1": 0.9434447666936736,
+    "test_accuracy": 0.9487870619946092,
+    "test_errors": 19
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=10",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10.0
+      }
+    },
+    "macro_f1": 0.9104926656215706,
+    "macro_f1_std": 0.017136757008359964,
+    "accuracy": 0.919047619047619,
+    "accuracy_std": 0.015208304212067904,
+    "n_features": 512,
+    "fit_time_s": 0.3258617199993751,
+    "predict_ms_per_image": 0.0052230952392814545,
+    "test_macro_f1": 0.9364916129622012,
+    "test_accuracy": 0.9433962264150944,
+    "test_errors": 21
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=100",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 100.0
+      }
+    },
+    "macro_f1": 0.9058257990933589,
+    "macro_f1_std": 0.01642724767924365,
+    "accuracy": 0.9161904761904761,
+    "accuracy_std": 0.013502330360721739,
+    "n_features": 512,
+    "fit_time_s": 0.23611627999853227,
+    "predict_ms_per_image": 0.004575666666607417,
+    "test_macro_f1": 0.9188500329232594,
+    "test_accuracy": 0.9272237196765498,
+    "test_errors": 27
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=0.001",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.001
+      }
+    },
+    "macro_f1": 0.8582976601979038,
+    "macro_f1_std": 0.008243702009687286,
+    "accuracy": 0.8747619047619046,
+    "accuracy_std": 0.00805311167870843,
+    "n_features": 512,
+    "fit_time_s": 1.03754409999965,
+    "predict_ms_per_image": 0.009013761903458675,
+    "test_macro_f1": 0.8845747206802035,
+    "test_accuracy": 0.9002695417789758,
+    "test_errors": 37
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=0.01",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.01
+      }
+    },
+    "macro_f1": 0.9052363369285267,
+    "macro_f1_std": 0.012997535768130612,
+    "accuracy": 0.9180952380952381,
+    "accuracy_std": 0.01191428190780648,
+    "n_features": 512,
+    "fit_time_s": 1.3574381199992787,
+    "predict_ms_per_image": 0.009442999999875957,
+    "test_macro_f1": 0.9330309653447373,
+    "test_accuracy": 0.9407008086253369,
+    "test_errors": 22
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=0.1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.1
+      }
+    },
+    "macro_f1": 0.908784402780151,
+    "macro_f1_std": 0.012798838854749955,
+    "accuracy": 0.9199999999999999,
+    "accuracy_std": 0.01071163988495429,
+    "n_features": 512,
+    "fit_time_s": 1.8523066799993102,
+    "predict_ms_per_image": 0.008677523808381963,
+    "test_macro_f1": 0.9308198865924817,
+    "test_accuracy": 0.9380053908355795,
+    "test_errors": 23
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=1",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 1.0
+      }
+    },
+    "macro_f1": 0.8949716244453144,
+    "macro_f1_std": 0.01574521661623431,
+    "accuracy": 0.9076190476190475,
+    "accuracy_std": 0.013418097908195582,
+    "n_features": 512,
+    "fit_time_s": 34.14607926000026,
+    "predict_ms_per_image": 0.01483333333280392,
+    "test_macro_f1": 0.91473443972373,
+    "test_accuracy": 0.9245283018867925,
+    "test_errors": 28
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "svm",
+    "config": "C=10",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "svm",
+      "scale": "standard",
+      "cparams": {
+        "C": 10.0
+      }
+    },
+    "macro_f1": 0.8850585263786233,
+    "macro_f1_std": 0.0161709288538646,
+    "accuracy": 0.9,
+    "accuracy_std": 0.013384256497671608,
+    "n_features": 512,
+    "fit_time_s": 17.20942054000043,
+    "predict_ms_per_image": 0.007370095235750168,
+    "test_macro_f1": 0.910687059768053,
+    "test_accuracy": 0.921832884097035,
+    "test_errors": 29
+  }
+]

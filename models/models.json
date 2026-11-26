@@ -17,11 +17,11 @@
     "label": "CNN hướng A: LeNet huấn luyện từ đầu",
     "type": "keras",
     "file": "a_lenet.keras",
-    "input_size": 64,
-    "run": "a_lenet",
-    "size_mb": 1.39,
+    "input_size": 128,
+    "run": "a_lenet_s128_aug",
+    "size_mb": 6.56,
     "test": {
-      "macro_f1_test": 0.9777,
+      "macro_f1_test": 0.9774,
       "accuracy_test": 0.9811
     }
   },

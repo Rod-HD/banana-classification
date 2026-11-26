@@ -5,7 +5,7 @@
     "hướng B": "b_mobilenetv3"
   },
   "n_test": 371,
-  "n_images_wrong_by_at_least_one_model": 41,
+  "n_images_wrong_by_at_least_one_model": 25,
   "n_images_wrong_by_all_models": 0,
   "models": [
     "trad_color",

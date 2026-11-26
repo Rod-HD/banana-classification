@@ -1,0 +1,1662 @@
+﻿.venv\Scripts\python.exe : WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+At line:1 char:451
++ ... _LEVEL='2'; .venv\Scripts\python.exe -m src.exp_grid --only L2 --trai ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: All lo...itten to STDERR:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+I0000 00:00:1795197441.935657    9564 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795197446.961136    9564 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+>>> train a_lenet_s32_aug: --size 32 --augment --tag s32_aug
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795197447.901422   21404 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795197450.138623   21404 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+run=a_lenet_s32_aug n_train=1729 n_val=371 size=32 lr=0.001 epochs=60 patience=10 params={'total': 61496, 'trainable': 61496, 'non_trainable': 0}
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+E:\Projects\Docs\School\CV\Do_an\banana-classification\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74:
+ UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The 
+Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+E0000 00:00:1795197454.315107   21404 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   1 loss 1.1989 acc 0.4812 | val loss 1.0479 acc 0.5876 macro-F1 0.4884 | best 0.4884 @ 1
+epoch   2 loss 0.9093 acc 0.5928 | val loss 0.8664 acc 0.6631 macro-F1 0.6233 | best 0.6233 @ 2
+epoch   3 loss 0.7211 acc 0.6958 | val loss 0.7832 acc 0.6658 macro-F1 0.6461 | best 0.6461 @ 3
+epoch   4 loss 0.6832 acc 0.7131 | val loss 0.5722 acc 0.7682 macro-F1 0.7285 | best 0.7285 @ 4
+epoch   5 loss 0.5852 acc 0.7750 | val loss 0.6616 acc 0.7332 macro-F1 0.6769 | best 0.7285 @ 4
+epoch   6 loss 0.5033 acc 0.8051 | val loss 0.4908 acc 0.8329 macro-F1 0.8155 | best 0.8155 @ 6
+epoch   7 loss 0.4038 acc 0.8525 | val loss 0.3907 acc 0.8733 macro-F1 0.8637 | best 0.8637 @ 7
+epoch   8 loss 0.3783 acc 0.8652 | val loss 0.6506 acc 0.7412 macro-F1 0.7589 | best 0.8637 @ 7
+epoch   9 loss 0.2985 acc 0.8965 | val loss 0.2474 acc 0.9272 macro-F1 0.9223 | best 0.9223 @ 9
+epoch  10 loss 0.2370 acc 0.9231 | val loss 0.1724 acc 0.9515 macro-F1 0.9440 | best 0.9440 @ 10
+E0000 00:00:1795197459.446075   21404 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  11 loss 0.2219 acc 0.9254 | val loss 0.1844 acc 0.9434 macro-F1 0.9327 | best 0.9440 @ 10
+epoch  12 loss 0.2020 acc 0.9306 | val loss 0.3038 acc 0.8895 macro-F1 0.8769 | best 0.9440 @ 10
+epoch  13 loss 0.2398 acc 0.9208 | val loss 0.2978 acc 0.8868 macro-F1 0.8878 | best 0.9440 @ 10
+epoch  14 loss 0.2323 acc 0.9144 | val loss 0.1711 acc 0.9569 macro-F1 0.9496 | best 0.9496 @ 14
+epoch  15 loss 0.1833 acc 0.9398 | val loss 0.4134 acc 0.8464 macro-F1 0.8520 | best 0.9496 @ 14
+epoch  16 loss 0.2358 acc 0.9196 | val loss 0.2532 acc 0.9003 macro-F1 0.8955 | best 0.9496 @ 14
+epoch  17 loss 0.3257 acc 0.8866 | val loss 0.4339 acc 0.8140 macro-F1 0.8266 | best 0.9496 @ 14
+epoch  18 loss 0.3708 acc 0.8583 | val loss 0.2021 acc 0.9515 macro-F1 0.9435 | best 0.9496 @ 14
+epoch  19 loss 0.1679 acc 0.9462 | val loss 0.1408 acc 0.9515 macro-F1 0.9407 | best 0.9496 @ 14
+epoch  20 loss 0.1504 acc 0.9474 | val loss 0.1299 acc 0.9596 macro-F1 0.9511 | best 0.9511 @ 20
+epoch  21 loss 0.1598 acc 0.9514 | val loss 0.1251 acc 0.9650 macro-F1 0.9574 | best 0.9574 @ 21
+E0000 00:00:1795197464.745117   21404 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  22 loss 0.1860 acc 0.9352 | val loss 0.1286 acc 0.9542 macro-F1 0.9437 | best 0.9574 @ 21
+epoch  23 loss 0.1251 acc 0.9566 | val loss 0.1409 acc 0.9650 macro-F1 0.9600 | best 0.9600 @ 23
+epoch  24 loss 0.1433 acc 0.9479 | val loss 0.1980 acc 0.9326 macro-F1 0.9175 | best 0.9600 @ 23
+epoch  25 loss 0.1214 acc 0.9578 | val loss 2.5247 acc 0.5660 macro-F1 0.5840 | best 0.9600 @ 23
+epoch  26 loss 1.0199 acc 0.6669 | val loss 0.5178 acc 0.8302 macro-F1 0.8217 | best 0.9600 @ 23
+epoch  27 loss 0.4927 acc 0.7993 | val loss 0.4609 acc 0.8167 macro-F1 0.7984 | best 0.9600 @ 23
+epoch  28 loss 0.4063 acc 0.8490 | val loss 0.4126 acc 0.8625 macro-F1 0.8559 | best 0.9600 @ 23
+epoch  29 loss 0.4821 acc 0.8207 | val loss 0.3450 acc 0.8598 macro-F1 0.8507 | best 0.9600 @ 23
+epoch  30 loss 0.3319 acc 0.8762 | val loss 0.3497 acc 0.8787 macro-F1 0.8753 | best 0.9600 @ 23
+epoch  31 loss 0.3853 acc 0.8543 | val loss 0.2477 acc 0.9164 macro-F1 0.9072 | best 0.9600 @ 23
+epoch  32 loss 0.3046 acc 0.8837 | val loss 0.2703 acc 0.8868 macro-F1 0.8735 | best 0.9600 @ 23
+E0000 00:00:1795197469.822364   21404 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  33 loss 0.2285 acc 0.9231 | val loss 0.2633 acc 0.9030 macro-F1 0.8959 | best 0.9600 @ 23
+KẾT QUẢ a_lenet_s32_aug: val macro-F1 0.9600 acc 0.9650 | train acc 0.9618 | 33 epoch, 14s (0.4s/epoch)
+>>> train a_lenet_aug: --augment --tag aug
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795197471.802933   12656 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795197474.050653   12656 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+run=a_lenet_aug n_train=1729 n_val=371 size=64 lr=0.001 epochs=60 patience=10 params={'total': 337976, 'trainable': 337976, 'non_trainable': 0}
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+E:\Projects\Docs\School\CV\Do_an\banana-classification\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74:
+ UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The 
+Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+E0000 00:00:1795197480.110956   12656 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   1 loss 0.9124 acc 0.6160 | val loss 0.5178 acc 0.8302 macro-F1 0.8189 | best 0.8189 @ 1
+epoch   2 loss 0.5393 acc 0.8016 | val loss 0.7173 acc 0.7197 macro-F1 0.6570 | best 0.8189 @ 1
+epoch   3 loss 0.4450 acc 0.8265 | val loss 0.5106 acc 0.7978 macro-F1 0.8073 | best 0.8189 @ 1
+epoch   4 loss 0.3343 acc 0.8791 | val loss 0.2093 acc 0.9353 macro-F1 0.9219 | best 0.9219 @ 4
+epoch   5 loss 0.2792 acc 0.8988 | val loss 0.3503 acc 0.8625 macro-F1 0.8368 | best 0.9219 @ 4
+epoch   6 loss 0.1909 acc 0.9416 | val loss 0.1602 acc 0.9434 macro-F1 0.9295 | best 0.9295 @ 6
+epoch   7 loss 0.1905 acc 0.9318 | val loss 0.1930 acc 0.9272 macro-F1 0.9172 | best 0.9295 @ 6
+epoch   8 loss 0.2378 acc 0.9196 | val loss 0.1167 acc 0.9515 macro-F1 0.9406 | best 0.9406 @ 8
+E0000 00:00:1795197485.788785   12656 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   9 loss 0.1650 acc 0.9404 | val loss 0.1011 acc 0.9730 macro-F1 0.9653 | best 0.9653 @ 9
+epoch  10 loss 0.1511 acc 0.9503 | val loss 0.1346 acc 0.9569 macro-F1 0.9514 | best 0.9653 @ 9
+epoch  11 loss 0.1505 acc 0.9427 | val loss 0.1035 acc 0.9650 macro-F1 0.9558 | best 0.9653 @ 9
+epoch  12 loss 0.1200 acc 0.9607 | val loss 1.8142 acc 0.6442 macro-F1 0.4904 | best 0.9653 @ 9
+epoch  13 loss 0.5101 acc 0.8589 | val loss 0.2369 acc 0.9111 macro-F1 0.8972 | best 0.9653 @ 9
+epoch  14 loss 0.1948 acc 0.9318 | val loss 0.1898 acc 0.9245 macro-F1 0.9148 | best 0.9653 @ 9
+epoch  15 loss 0.1815 acc 0.9352 | val loss 0.1454 acc 0.9569 macro-F1 0.9492 | best 0.9653 @ 9
+epoch  16 loss 0.1926 acc 0.9323 | val loss 0.1271 acc 0.9542 macro-F1 0.9498 | best 0.9653 @ 9
+E0000 00:00:1795197491.060489   12656 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  17 loss 0.1880 acc 0.9370 | val loss 0.2154 acc 0.9326 macro-F1 0.9268 | best 0.9653 @ 9
+epoch  18 loss 0.1961 acc 0.9306 | val loss 0.1286 acc 0.9596 macro-F1 0.9517 | best 0.9653 @ 9
+epoch  19 loss 0.1216 acc 0.9589 | val loss 0.1220 acc 0.9569 macro-F1 0.9490 | best 0.9653 @ 9
+KẾT QUẢ a_lenet_aug: val macro-F1 0.9653 acc 0.9730 | train acc 0.9803 | 19 epoch, 12s (0.6s/epoch)
+>>> train a_lenet_s128_aug: --size 128 --augment --tag s128_aug
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795197494.296333   22564 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795197497.772637   22564 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+run=a_lenet_s128_aug n_train=1729 n_val=371 size=128 lr=0.001 epochs=60 patience=10 params={'total': 1628216, 'trainable': 1628216, 'non_trainable': 0}
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+E:\Projects\Docs\School\CV\Do_an\banana-classification\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74:
+ UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The 
+Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+E0000 00:00:1795197505.198625   22564 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   1 loss 0.9213 acc 0.6102 | val loss 0.5306 acc 0.8005 macro-F1 0.7739 | best 0.7739 @ 1
+epoch   2 loss 0.4676 acc 0.8253 | val loss 0.6358 acc 0.7520 macro-F1 0.7068 | best 0.7739 @ 1
+E0000 00:00:1795197510.759920   22564 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   3 loss 0.3209 acc 0.8861 | val loss 0.5158 acc 0.8086 macro-F1 0.8111 | best 0.8111 @ 3
+epoch   4 loss 0.2903 acc 0.8930 | val loss 0.2219 acc 0.9299 macro-F1 0.9166 | best 0.9166 @ 4
+E0000 00:00:1795197516.143425   22564 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   5 loss 0.1956 acc 0.9329 | val loss 0.2473 acc 0.9030 macro-F1 0.8786 | best 0.9166 @ 4
+epoch   6 loss 0.1739 acc 0.9410 | val loss 0.1288 acc 0.9542 macro-F1 0.9416 | best 0.9416 @ 6
+epoch   7 loss 0.1847 acc 0.9260 | val loss 0.7387 acc 0.7170 macro-F1 0.7387 | best 0.9416 @ 6
+E0000 00:00:1795197523.117745   22564 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   8 loss 0.4438 acc 0.8479 | val loss 0.1756 acc 0.9488 macro-F1 0.9346 | best 0.9416 @ 6
+epoch   9 loss 0.1843 acc 0.9387 | val loss 0.2088 acc 0.9326 macro-F1 0.9203 | best 0.9416 @ 6
+epoch  10 loss 0.1535 acc 0.9526 | val loss 0.1947 acc 0.9272 macro-F1 0.9207 | best 0.9416 @ 6
+E0000 00:00:1795197528.251571   22564 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  11 loss 0.1749 acc 0.9352 | val loss 0.1237 acc 0.9596 macro-F1 0.9509 | best 0.9509 @ 11
+epoch  12 loss 0.1782 acc 0.9352 | val loss 0.1343 acc 0.9542 macro-F1 0.9458 | best 0.9509 @ 11
+epoch  13 loss 0.1367 acc 0.9537 | val loss 0.1051 acc 0.9623 macro-F1 0.9522 | best 0.9522 @ 13
+epoch  14 loss 0.1313 acc 0.9485 | val loss 0.1622 acc 0.9488 macro-F1 0.9377 | best 0.9522 @ 13
+E0000 00:00:1795197534.533996   22564 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  15 loss 0.1195 acc 0.9589 | val loss 0.1715 acc 0.9461 macro-F1 0.9309 | best 0.9522 @ 13
+epoch  16 loss 0.1287 acc 0.9543 | val loss 1.1467 acc 0.6819 macro-F1 0.7201 | best 0.9522 @ 13
+epoch  17 loss 0.4013 acc 0.8571 | val loss 0.1816 acc 0.9380 macro-F1 0.9290 | best 0.9522 @ 13
+E0000 00:00:1795197540.545782   22564 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  18 loss 0.3447 acc 0.8693 | val loss 0.1528 acc 0.9515 macro-F1 0.9438 | best 0.9522 @ 13
+epoch  19 loss 0.1942 acc 0.9370 | val loss 0.0962 acc 0.9596 macro-F1 0.9515 | best 0.9522 @ 13
+epoch  20 loss 0.1228 acc 0.9641 | val loss 0.1330 acc 0.9434 macro-F1 0.9362 | best 0.9522 @ 13
+epoch  21 loss 0.2620 acc 0.9057 | val loss 0.1959 acc 0.9515 macro-F1 0.9437 | best 0.9522 @ 13
+E0000 00:00:1795197546.737649   22564 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  22 loss 0.1600 acc 0.9468 | val loss 0.0930 acc 0.9650 macro-F1 0.9560 | best 0.9560 @ 22
+epoch  23 loss 0.0897 acc 0.9693 | val loss 0.0939 acc 0.9704 macro-F1 0.9629 | best 0.9629 @ 23
+epoch  24 loss 0.1388 acc 0.9532 | val loss 0.2114 acc 0.9137 macro-F1 0.9141 | best 0.9629 @ 23
+epoch  25 loss 0.0937 acc 0.9705 | val loss 0.0484 acc 0.9838 macro-F1 0.9802 | best 0.9802 @ 25
+E0000 00:00:1795197552.984925   22564 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  26 loss 0.0749 acc 0.9763 | val loss 0.1528 acc 0.9515 macro-F1 0.9438 | best 0.9802 @ 25
+epoch  27 loss 0.0758 acc 0.9717 | val loss 0.0584 acc 0.9838 macro-F1 0.9792 | best 0.9802 @ 25
+epoch  28 loss 0.0975 acc 0.9624 | val loss 0.4329 acc 0.8598 macro-F1 0.8608 | best 0.9802 @ 25
+epoch  29 loss 0.2022 acc 0.9300 | val loss 0.1550 acc 0.9434 macro-F1 0.9292 | best 0.9802 @ 25
+E0000 00:00:1795197559.209523   22564 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  30 loss 0.1135 acc 0.9589 | val loss 0.1024 acc 0.9650 macro-F1 0.9575 | best 0.9802 @ 25
+epoch  31 loss 0.1435 acc 0.9497 | val loss 0.0852 acc 0.9784 macro-F1 0.9730 | best 0.9802 @ 25
+epoch  32 loss 0.0801 acc 0.9728 | val loss 0.1095 acc 0.9677 macro-F1 0.9595 | best 0.9802 @ 25
+epoch  33 loss 0.0829 acc 0.9722 | val loss 0.1825 acc 0.9272 macro-F1 0.9284 | best 0.9802 @ 25
+E0000 00:00:1795197565.512198   22564 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  34 loss 0.0592 acc 0.9803 | val loss 0.0660 acc 0.9730 macro-F1 0.9664 | best 0.9802 @ 25
+epoch  35 loss 0.0603 acc 0.9751 | val loss 0.0683 acc 0.9730 macro-F1 0.9649 | best 0.9802 @ 25
+KẾT QUẢ a_lenet_s128_aug: val macro-F1 0.9802 acc 0.9838 | train acc 0.9867 | 35 epoch, 55s (1.6s/epoch)
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+>>> train a_dropout_nodrop_aug: --no-dropout --augment --tag nodrop_aug --epochs 40 --patience 40 --train-eval
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795197570.537254   26152 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795197572.852476   26152 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+run=a_dropout_nodrop_aug n_train=1729 n_val=371 size=128 lr=0.001 epochs=40 patience=40 params={'total': 1746260, 'trainable': 1746260, 'non_trainable': 0}
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+E:\Projects\Docs\School\CV\Do_an\banana-classification\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74:
+ UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The 
+Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+E0000 00:00:1795197580.087968   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   1 loss 0.9745 acc 0.5888 | val loss 0.6570 acc 0.7412 macro-F1 0.6947 | best 0.6947 @ 1
+epoch   2 loss 0.6257 acc 0.7444 | val loss 0.4901 acc 0.8275 macro-F1 0.8162 | best 0.8162 @ 2
+E0000 00:00:1795197589.199775   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   3 loss 0.5784 acc 0.7663 | val loss 0.5898 acc 0.7574 macro-F1 0.7437 | best 0.8162 @ 2
+epoch   4 loss 0.5039 acc 0.7947 | val loss 0.3626 acc 0.8733 macro-F1 0.8476 | best 0.8476 @ 4
+E0000 00:00:1795197598.455773   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   5 loss 0.3404 acc 0.8676 | val loss 0.4081 acc 0.8437 macro-F1 0.8263 | best 0.8476 @ 4
+E0000 00:00:1795197605.567857   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   6 loss 0.4132 acc 0.8438 | val loss 0.2930 acc 0.9003 macro-F1 0.8897 | best 0.8897 @ 6
+E0000 00:00:1795197613.397519   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   7 loss 0.3070 acc 0.8901 | val loss 0.3303 acc 0.8841 macro-F1 0.8816 | best 0.8897 @ 6
+E0000 00:00:1795197620.574570   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   8 loss 0.3193 acc 0.8814 | val loss 0.2690 acc 0.9218 macro-F1 0.9126 | best 0.9126 @ 8
+E0000 00:00:1795197627.153693   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   9 loss 0.2317 acc 0.9109 | val loss 0.2796 acc 0.9164 macro-F1 0.9029 | best 0.9126 @ 8
+E0000 00:00:1795197634.048105   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  10 loss 0.2278 acc 0.9190 | val loss 0.1374 acc 0.9704 macro-F1 0.9618 | best 0.9618 @ 10
+E0000 00:00:1795197640.897422   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  11 loss 0.1691 acc 0.9364 | val loss 0.2197 acc 0.9164 macro-F1 0.9064 | best 0.9618 @ 10
+E0000 00:00:1795197647.844240   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  12 loss 0.2006 acc 0.9277 | val loss 0.2283 acc 0.9191 macro-F1 0.9112 | best 0.9618 @ 10
+E0000 00:00:1795197654.696893   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  13 loss 0.1900 acc 0.9237 | val loss 0.1142 acc 0.9650 macro-F1 0.9568 | best 0.9618 @ 10
+E0000 00:00:1795197661.958681   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  14 loss 0.1164 acc 0.9595 | val loss 0.1445 acc 0.9569 macro-F1 0.9519 | best 0.9618 @ 10
+E0000 00:00:1795197672.021954   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  15 loss 0.1097 acc 0.9630 | val loss 0.1345 acc 0.9596 macro-F1 0.9541 | best 0.9618 @ 10
+E0000 00:00:1795197678.701427   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  16 loss 0.1185 acc 0.9532 | val loss 0.3739 acc 0.8787 macro-F1 0.8874 | best 0.9618 @ 10
+E0000 00:00:1795197686.149842   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  17 loss 0.2284 acc 0.9190 | val loss 0.1304 acc 0.9650 macro-F1 0.9578 | best 0.9618 @ 10
+E0000 00:00:1795197692.986532   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  18 loss 0.1510 acc 0.9508 | val loss 0.0941 acc 0.9784 macro-F1 0.9739 | best 0.9739 @ 18
+E0000 00:00:1795197699.648277   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  19 loss 0.0830 acc 0.9699 | val loss 0.1068 acc 0.9677 macro-F1 0.9611 | best 0.9739 @ 18
+E0000 00:00:1795197706.217222   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  20 loss 0.1806 acc 0.9393 | val loss 0.1192 acc 0.9704 macro-F1 0.9636 | best 0.9739 @ 18
+E0000 00:00:1795197712.479853   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  21 loss 0.0923 acc 0.9717 | val loss 0.1101 acc 0.9757 macro-F1 0.9688 | best 0.9739 @ 18
+E0000 00:00:1795197718.888134   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  22 loss 0.0751 acc 0.9786 | val loss 0.0872 acc 0.9784 macro-F1 0.9729 | best 0.9739 @ 18
+E0000 00:00:1795197725.258559   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  23 loss 0.0692 acc 0.9774 | val loss 1.2909 acc 0.6846 macro-F1 0.7202 | best 0.9739 @ 18
+E0000 00:00:1795197732.742482   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  24 loss 0.3740 acc 0.8751 | val loss 0.2029 acc 0.9299 macro-F1 0.9221 | best 0.9739 @ 18
+E0000 00:00:1795197740.369479   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  25 loss 0.1748 acc 0.9358 | val loss 0.2743 acc 0.8922 macro-F1 0.8986 | best 0.9739 @ 18
+E0000 00:00:1795197747.368013   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  26 loss 0.1606 acc 0.9387 | val loss 0.2614 acc 0.9030 macro-F1 0.8989 | best 0.9739 @ 18
+E0000 00:00:1795197754.782144   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  27 loss 0.1310 acc 0.9514 | val loss 0.1297 acc 0.9515 macro-F1 0.9446 | best 0.9739 @ 18
+E0000 00:00:1795197761.796068   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  28 loss 0.1071 acc 0.9624 | val loss 0.1251 acc 0.9704 macro-F1 0.9671 | best 0.9739 @ 18
+E0000 00:00:1795197768.363746   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  29 loss 0.2371 acc 0.9208 | val loss 1.0563 acc 0.7170 macro-F1 0.7535 | best 0.9739 @ 18
+epoch  30 loss 0.1776 acc 0.9422 | val loss 0.1884 acc 0.9380 macro-F1 0.9321 | best 0.9739 @ 18
+E0000 00:00:1795197776.723375   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  31 loss 0.1160 acc 0.9572 | val loss 0.1313 acc 0.9569 macro-F1 0.9524 | best 0.9739 @ 18
+epoch  32 loss 0.1419 acc 0.9491 | val loss 0.1658 acc 0.9488 macro-F1 0.9454 | best 0.9739 @ 18
+E0000 00:00:1795197786.805918   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  33 loss 0.1013 acc 0.9630 | val loss 0.1261 acc 0.9569 macro-F1 0.9540 | best 0.9739 @ 18
+E0000 00:00:1795197793.421730   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  34 loss 0.0878 acc 0.9722 | val loss 0.1467 acc 0.9596 macro-F1 0.9571 | best 0.9739 @ 18
+E0000 00:00:1795197799.401028   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  35 loss 0.1280 acc 0.9526 | val loss 0.1102 acc 0.9623 macro-F1 0.9584 | best 0.9739 @ 18
+E0000 00:00:1795197805.943226   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  36 loss 0.1146 acc 0.9647 | val loss 0.0842 acc 0.9677 macro-F1 0.9632 | best 0.9739 @ 18
+E0000 00:00:1795197812.140023   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  37 loss 0.0751 acc 0.9717 | val loss 0.1273 acc 0.9542 macro-F1 0.9527 | best 0.9739 @ 18
+E0000 00:00:1795197817.413619   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  38 loss 0.0790 acc 0.9734 | val loss 0.1661 acc 0.9407 macro-F1 0.9392 | best 0.9739 @ 18
+epoch  39 loss 0.0929 acc 0.9653 | val loss 0.7827 acc 0.8032 macro-F1 0.8158 | best 0.9739 @ 18
+E0000 00:00:1795197824.917900   26152 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  40 loss 0.3424 acc 0.8826 | val loss 0.2602 acc 0.9164 macro-F1 0.9120 | best 0.9739 @ 18
+KẾT QUẢ a_dropout_nodrop_aug: val macro-F1 0.9739 acc 0.9784 | train acc 0.9867 | 40 epoch, 171s (4.3s/epoch)
+>>> train a_vgg16_lr1e-2: --lr 1e-2 --tag lr1e-2
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795197829.837070    6304 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795197832.178273    6304 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Downloading data from https://storage.googleapis.com/tensorflow/keras-applications/vgg16/vgg16_weights_tf_dim_ordering_tf_kernels_notop.h5
+
+[1m       0/58889256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step
+[1m   16384/58889256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m3:52[0m 4us/step
+[1m   49152/58889256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m3:34[0m 4us/step
+[1m   81920/58889256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m4:22[0m 4us/step
+[1m  155648/58889256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m2:41[0m 3us/step
+[1m  237568/58889256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:59[0m 2us/step
+[1m  360448/58889256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:27[0m 1us/step
+[1m  581632/58889256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m59s[0m 1us/step 
+[1m  843776/58889256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m43s[0m 1us/step
+[1m 1376256/58889256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m28s[0m 1us/step
+[1m 2236416/58889256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m18s[0m 0us/step
+[1m 3301376/58889256[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 0us/step
+[1m 4456448/58889256[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m10s[0m 0us/step
+[1m 5046272/58889256[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m9s[0m 0us/step 
+[1m 6234112/58889256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m8s[0m 0us/step
+[1m 6438912/58889256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m8s[0m 0us/step
+[1m 6651904/58889256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m8s[0m 0us/step
+[1m 6881280/58889256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m8s[0m 0us/step
+[1m 7086080/58889256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m8s[0m 0us/step
+[1m 7225344/58889256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m8s[0m 0us/step
+[1m 7929856/58889256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m8s[0m 0us/step
+[1m 9011200/58889256[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m7s[0m 0us/step
+[1m10108928/58889256[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m6s[0m 0us/step
+[1m11223040/58889256[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m6s[0m 0us/step
+[1m12255232/58889256[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m13271040/58889256[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m13746176/58889256[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m14073856/58889256[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m14417920/58889256[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m14712832/58889256[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m15040512/58889256[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m15269888/58889256[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m16318464/58889256[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m17555456/58889256[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m18735104/58889256[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m19841024/58889256[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m21069824/58889256[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m22167552/58889256[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m22953984/58889256[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m23314432/58889256[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m24428544/58889256[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m25518080/58889256[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m26583040/58889256[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m27746304/58889256[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m28672000/58889256[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m29720576/58889256[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m30703616/58889256[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m31211520/58889256[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m31440896/58889256[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m32489472/58889256[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m33480704/58889256[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m34357248/58889256[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m35438592/58889256[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m2s[0m 0us/step
+[1m36405248/58889256[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m1s[0m 0us/step
+[1m37617664/58889256[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m1s[0m 0us/step
+[1m38322176/58889256[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m1s[0m 0us/step
+[1m39337984/58889256[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m1s[0m 0us/step
+[1m40042496/58889256[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m1s[0m 0us/step
+[1m40927232/58889256[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m1s[0m 0us/step
+[1m41713664/58889256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m1s[0m 0us/step
+[1m42188800/58889256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m1s[0m 0us/step
+[1m42401792/58889256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m1s[0m 0us/step
+[1m42663936/58889256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m1s[0m 0us/step
+[1m42876928/58889256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m1s[0m 0us/step
+[1m43106304/58889256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m1s[0m 0us/step
+[1m43417600/58889256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m1s[0m 0us/step
+[1m43892736/58889256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m1s[0m 0us/step
+[1m44154880/58889256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m1s[0m 0us/step
+[1m44384256/58889256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m44564480/58889256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m44761088/58889256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m44974080/58889256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m45121536/58889256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m45301760/58889256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m45465600/58889256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m45645824/58889256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m45793280/58889256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m48381952/58889256[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m1s[0m 0us/step
+[1m50282496/58889256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m50561024/58889256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m50757632/58889256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m51167232/58889256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m51617792/58889256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m51920896/58889256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m52346880/58889256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m52789248/58889256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m53100544/58889256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m53411840/58889256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m53739520/58889256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m53985280/58889256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m54411264/58889256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m54870016/58889256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m55279616/58889256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m55623680/58889256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m55803904/58889256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m56147968/58889256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m56442880/58889256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m56819712/58889256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m57294848/58889256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m57982976/58889256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m58572800/58889256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m58818560/58889256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m58884096/58889256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m58889256/58889256[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m7s[0m 0us/step
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+E0000 00:00:1795197975.354751    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+run=a_vgg16_lr1e-2 n_train=1729 n_val=371 size=224 lr=0.01 epochs=40 patience=8 params={'total': 25954564, 'trainable': 25954564, 'non_trainable': 0}
+E:\Projects\Docs\School\CV\Do_an\banana-classification\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74:
+ UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The 
+Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+E0000 00:00:1795197996.019804    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   1 loss 109.7313 acc 0.8467 | val loss 0.4779 acc 0.9704 macro-F1 0.9635 | best 0.9635 @ 1
+E0000 00:00:1795198004.422857    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   2 loss 0.8885 acc 0.9798 | val loss 0.3226 acc 0.9784 macro-F1 0.9753 | best 0.9753 @ 2
+E0000 00:00:1795198013.243102    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   3 loss 0.2247 acc 0.9936 | val loss 0.2785 acc 0.9811 macro-F1 0.9761 | best 0.9761 @ 3
+E0000 00:00:1795198021.455692    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   4 loss 0.2925 acc 0.9919 | val loss 0.2728 acc 0.9811 macro-F1 0.9771 | best 0.9771 @ 4
+E0000 00:00:1795198029.467626    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   5 loss 0.2996 acc 0.9907 | val loss 0.3933 acc 0.9730 macro-F1 0.9679 | best 0.9771 @ 4
+E0000 00:00:1795198036.894749    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   6 loss 0.7680 acc 0.9867 | val loss 0.1030 acc 0.9919 macro-F1 0.9907 | best 0.9907 @ 6
+E0000 00:00:1795198044.846982    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   7 loss 0.1080 acc 0.9965 | val loss 0.1314 acc 0.9919 macro-F1 0.9905 | best 0.9907 @ 6
+E0000 00:00:1795198053.054698    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   8 loss 0.0586 acc 0.9971 | val loss 0.1931 acc 0.9838 macro-F1 0.9818 | best 0.9907 @ 6
+E0000 00:00:1795198058.486107    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   9 loss 0.0000 acc 1.0000 | val loss 0.2632 acc 0.9811 macro-F1 0.9781 | best 0.9907 @ 6
+E0000 00:00:1795198064.140721    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  10 loss 0.0000 acc 1.0000 | val loss 0.2631 acc 0.9811 macro-F1 0.9781 | best 0.9907 @ 6
+E0000 00:00:1795198069.596059    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  11 loss 0.0000 acc 1.0000 | val loss 0.2631 acc 0.9811 macro-F1 0.9781 | best 0.9907 @ 6
+E0000 00:00:1795198075.118462    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  12 loss 0.0000 acc 1.0000 | val loss 0.2631 acc 0.9811 macro-F1 0.9781 | best 0.9907 @ 6
+E0000 00:00:1795198081.878713    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  13 loss 0.0000 acc 1.0000 | val loss 0.2631 acc 0.9811 macro-F1 0.9781 | best 0.9907 @ 6
+E0000 00:00:1795198093.381292    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  14 loss 0.0000 acc 1.0000 | val loss 0.2631 acc 0.9811 macro-F1 0.9781 | best 0.9907 @ 6
+E0000 00:00:1795198098.499636    6304 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+KẾT QUẢ a_vgg16_lr1e-2: val macro-F1 0.9907 acc 0.9919 | train acc 0.9977 | 14 epoch, 81s (5.8s/epoch)
+>>> train a_vgg16_lr1e-5: --lr 1e-5 --tag lr1e-5
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795198102.885215   11428 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795198108.245429   11428 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+run=a_vgg16_lr1e-5 n_train=1729 n_val=371 size=224 lr=1e-05 epochs=40 patience=8 params={'total': 25954564, 'trainable': 25954564, 'non_trainable': 0}
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+E:\Projects\Docs\School\CV\Do_an\banana-classification\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74:
+ UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The 
+Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+E0000 00:00:1795198137.756248   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   1 loss 1.6953 acc 0.7744 | val loss 0.4072 acc 0.9353 macro-F1 0.9262 | best 0.9262 @ 1
+E0000 00:00:1795198146.474113   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   2 loss 0.0502 acc 0.9873 | val loss 0.3739 acc 0.9245 macro-F1 0.9155 | best 0.9262 @ 1
+E0000 00:00:1795198154.741729   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   3 loss 0.0048 acc 0.9994 | val loss 0.3610 acc 0.9434 macro-F1 0.9358 | best 0.9358 @ 3
+E0000 00:00:1795198163.346394   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   4 loss 0.0011 acc 1.0000 | val loss 0.3523 acc 0.9434 macro-F1 0.9358 | best 0.9358 @ 3
+E0000 00:00:1795198170.824821   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   5 loss 0.0007 acc 1.0000 | val loss 0.3505 acc 0.9434 macro-F1 0.9358 | best 0.9358 @ 3
+E0000 00:00:1795198178.274696   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   6 loss 0.0006 acc 1.0000 | val loss 0.3473 acc 0.9434 macro-F1 0.9358 | best 0.9358 @ 3
+E0000 00:00:1795198185.537012   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   7 loss 0.0005 acc 1.0000 | val loss 0.3452 acc 0.9434 macro-F1 0.9358 | best 0.9358 @ 3
+E0000 00:00:1795198192.854373   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   8 loss 0.0004 acc 1.0000 | val loss 0.3436 acc 0.9461 macro-F1 0.9383 | best 0.9383 @ 8
+E0000 00:00:1795198200.584479   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   9 loss 0.0004 acc 1.0000 | val loss 0.3417 acc 0.9461 macro-F1 0.9383 | best 0.9383 @ 8
+E0000 00:00:1795198205.738413   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  10 loss 0.0003 acc 1.0000 | val loss 0.3409 acc 0.9461 macro-F1 0.9383 | best 0.9383 @ 8
+E0000 00:00:1795198210.948356   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  11 loss 0.0003 acc 1.0000 | val loss 0.3386 acc 0.9488 macro-F1 0.9413 | best 0.9413 @ 11
+E0000 00:00:1795198216.445721   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  12 loss 0.0003 acc 1.0000 | val loss 0.3375 acc 0.9488 macro-F1 0.9413 | best 0.9413 @ 11
+E0000 00:00:1795198221.588938   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  13 loss 0.0002 acc 1.0000 | val loss 0.3365 acc 0.9488 macro-F1 0.9413 | best 0.9413 @ 11
+E0000 00:00:1795198226.787467   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  14 loss 0.0002 acc 1.0000 | val loss 0.3352 acc 0.9488 macro-F1 0.9413 | best 0.9413 @ 11
+E0000 00:00:1795198232.863957   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  15 loss 0.0002 acc 1.0000 | val loss 0.3338 acc 0.9488 macro-F1 0.9413 | best 0.9413 @ 11
+E0000 00:00:1795198238.187711   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  16 loss 0.0002 acc 1.0000 | val loss 0.3328 acc 0.9488 macro-F1 0.9413 | best 0.9413 @ 11
+E0000 00:00:1795198243.514690   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  17 loss 0.0002 acc 1.0000 | val loss 0.3317 acc 0.9488 macro-F1 0.9413 | best 0.9413 @ 11
+E0000 00:00:1795198249.245167   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  18 loss 0.0002 acc 1.0000 | val loss 0.3307 acc 0.9488 macro-F1 0.9413 | best 0.9413 @ 11
+E0000 00:00:1795198254.558145   11428 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  19 loss 0.0002 acc 1.0000 | val loss 0.3295 acc 0.9488 macro-F1 0.9413 | best 0.9413 @ 11
+KẾT QUẢ a_vgg16_lr1e-5: val macro-F1 0.9413 acc 0.9488 | train acc 1.0000 | 19 epoch, 97s (5.1s/epoch)
+>>> train b_mobilenetv3_lr1e-3_noaug: --stage 2 --lr 1e-3 --tag lr1e-3_noaug
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795198299.758516    4456 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795198301.745094    4456 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Downloading data from https://storage.googleapis.com/tensorflow/keras-applications/mobilenet_v3/weights_mobilenet_v3_small_224_1.0_float_no_top_v2.h5
+
+[1m      0/4334752[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step
+[1m  16384/4334752[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3us/step
+[1m  49152/4334752[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m9s[0m 2us/step 
+[1m 106496/4334752[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m6s[0m 1us/step
+[1m 204800/4334752[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m4s[0m 1us/step
+[1m 352256/4334752[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m2s[0m 1us/step
+[1m 622592/4334752[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 1us/step
+[1m 950272/4334752[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1s[0m 0us/step
+[1m1368064/4334752[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m0s[0m 0us/step
+[1m1843200/4334752[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 0us/step
+[1m2301952/4334752[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m0s[0m 0us/step
+[1m2727936/4334752[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m0s[0m 0us/step
+[1m3104768/4334752[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 0us/step
+[1m3596288/4334752[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 0us/step
+[1m3956736/4334752[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m4333568/4334752[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m4334752/4334752[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 0us/step
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+run=b_mobilenetv3_lr1e-3_noaug n_train=1729 n_val=371 size=224 lr=0.001 epochs=20 patience=5 params={'total': 941428, 'trainable': 917204, 'non_trainable': 24224}
+E:\Projects\Docs\School\CV\Do_an\banana-classification\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74:
+ UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The 
+Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+E0000 00:00:1795198320.528586    4456 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   1 loss 0.2670 acc 0.9179 | val loss 0.0754 acc 0.9757 macro-F1 0.9699 | best 0.9699 @ 1
+E0000 00:00:1795198330.299715    4456 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   2 loss 0.0455 acc 0.9832 | val loss 0.0191 acc 0.9946 macro-F1 0.9930 | best 0.9930 @ 2
+E0000 00:00:1795198340.679674    4456 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   3 loss 0.0095 acc 0.9977 | val loss 0.0193 acc 0.9919 macro-F1 0.9904 | best 0.9930 @ 2
+E0000 00:00:1795198350.799434    4456 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   4 loss 0.0255 acc 0.9907 | val loss 0.0405 acc 0.9811 macro-F1 0.9754 | best 0.9930 @ 2
+E0000 00:00:1795198360.918858    4456 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   5 loss 0.0558 acc 0.9798 | val loss 0.5029 acc 0.8248 macro-F1 0.8042 | best 0.9930 @ 2
+E0000 00:00:1795198371.510563    4456 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   6 loss 0.2354 acc 0.9271 | val loss 0.0645 acc 0.9811 macro-F1 0.9774 | best 0.9930 @ 2
+E0000 00:00:1795198381.911577    4456 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   7 loss 0.0395 acc 0.9884 | val loss 0.0633 acc 0.9811 macro-F1 0.9756 | best 0.9930 @ 2
+E0000 00:00:1795198393.150656    4456 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+KẾT QUẢ b_mobilenetv3_lr1e-3_noaug: val macro-F1 0.9930 acc 0.9946 | train acc 0.9983 | 7 epoch, 64s (9.2s/epoch)
+>>> train b_mobilenetv3_lr1e-4_noaug: --stage 2 --lr 1e-4 --tag lr1e-4_noaug
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795198402.911030   12100 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795198407.465383   12100 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+run=b_mobilenetv3_lr1e-4_noaug n_train=1729 n_val=371 size=224 lr=0.0001 epochs=20 patience=5 params={'total': 941428, 'trainable': 917204, 'non_trainable': 24224}
+E:\Projects\Docs\School\CV\Do_an\banana-classification\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74:
+ UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The 
+Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+E0000 00:00:1795198426.826802   12100 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   1 loss 0.0425 acc 0.9861 | val loss 0.0140 acc 1.0000 macro-F1 1.0000 | best 1.0000 @ 1
+E0000 00:00:1795198439.706490   12100 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   2 loss 0.0162 acc 0.9960 | val loss 0.0176 acc 0.9973 macro-F1 0.9965 | best 1.0000 @ 1
+E0000 00:00:1795198450.523813   12100 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   3 loss 0.0053 acc 1.0000 | val loss 0.0060 acc 1.0000 macro-F1 1.0000 | best 1.0000 @ 1
+E0000 00:00:1795198461.839023   12100 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   4 loss 0.0059 acc 0.9977 | val loss 0.0066 acc 0.9973 macro-F1 0.9965 | best 1.0000 @ 1
+E0000 00:00:1795198483.097887   12100 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   5 loss 0.0038 acc 0.9988 | val loss 0.0030 acc 1.0000 macro-F1 1.0000 | best 1.0000 @ 1
+E0000 00:00:1795198494.196385   12100 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   6 loss 0.0009 acc 1.0000 | val loss 0.0018 acc 1.0000 macro-F1 1.0000 | best 1.0000 @ 1
+E0000 00:00:1795198502.313497   12100 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+KẾT QUẢ b_mobilenetv3_lr1e-4_noaug: val macro-F1 1.0000 acc 1.0000 | train acc 0.9977 | 6 epoch, 71s (11.9s/epoch)
+>>> train b_resnet50_lr1e-4: --stage 2 --lr 1e-4 --augment --tag lr1e-4
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795198513.473384   19488 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795198517.056203   19488 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Downloading data from https://storage.googleapis.com/tensorflow/keras-applications/resnet/resnet50_weights_tf_dim_ordering_tf_kernels_notop.h5
+
+[1m       0/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step
+[1m   16384/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m15:02[0m 10us/step
+[1m   32768/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m10:36[0m 7us/step 
+[1m   49152/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m11:52[0m 8us/step
+[1m   81920/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m11:04[0m 7us/step
+[1m  114688/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m8:55[0m 6us/step 
+[1m  147456/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m7:43[0m 5us/step
+[1m  180224/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m6:58[0m 4us/step
+[1m  212992/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m6:16[0m 4us/step
+[1m  253952/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m5:36[0m 4us/step
+[1m  311296/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m4:49[0m 3us/step
+[1m  376832/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m4:13[0m 3us/step
+[1m  442368/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m3:48[0m 2us/step
+[1m  540672/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m3:16[0m 2us/step
+[1m  663552/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m2:46[0m 2us/step
+[1m  811008/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m2:22[0m 2us/step
+[1m  950272/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m2:06[0m 1us/step
+[1m 1130496/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:50[0m 1us/step
+[1m 1376256/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:33[0m 1us/step
+[1m 1671168/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:19[0m 1us/step
+[1m 2031616/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:07[0m 1us/step
+[1m 2449408/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m57s[0m 1us/step 
+[1m 2973696/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m48s[0m 1us/step
+[1m 3596288/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m41s[0m 0us/step
+[1m 4308992/94765736[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m35s[0m 0us/step
+[1m 5144576/94765736[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m30s[0m 0us/step
+[1m 5603328/94765736[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m28s[0m 0us/step
+[1m 6586368/94765736[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m24s[0m 0us/step
+[1m 7651328/94765736[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m21s[0m 0us/step
+[1m 8683520/94765736[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m19s[0m 0us/step
+[1m 9764864/94765736[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m17s[0m 0us/step
+[1m10551296/94765736[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m16s[0m 0us/step
+[1m11452416/94765736[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m15s[0m 0us/step
+[1m12484608/94765736[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m14s[0m 0us/step
+[1m13549568/94765736[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 0us/step
+[1m14565376/94765736[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m12s[0m 0us/step
+[1m15597568/94765736[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m11s[0m 0us/step
+[1m16621568/94765736[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m11s[0m 0us/step
+[1m17874944/94765736[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m10s[0m 0us/step
+[1m18923520/94765736[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m9s[0m 0us/step 
+[1m19890176/94765736[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m9s[0m 0us/step
+[1m20299776/94765736[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m9s[0m 0us/step
+[1m21200896/94765736[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m9s[0m 0us/step
+[1m22003712/94765736[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m8s[0m 0us/step
+[1m22429696/94765736[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m8s[0m 0us/step
+[1m23281664/94765736[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m8s[0m 0us/step
+[1m24117248/94765736[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m8s[0m 0us/step
+[1m24985600/94765736[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m8s[0m 0us/step
+[1m25853952/94765736[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m7s[0m 0us/step
+[1m26763264/94765736[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m7s[0m 0us/step
+[1m27590656/94765736[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m7s[0m 0us/step
+[1m28491776/94765736[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m7s[0m 0us/step
+[1m29376512/94765736[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m6s[0m 0us/step
+[1m30187520/94765736[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m6s[0m 0us/step
+[1m31047680/94765736[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m6s[0m 0us/step
+[1m31932416/94765736[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m6s[0m 0us/step
+[1m32817152/94765736[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m6s[0m 0us/step
+[1m33669120/94765736[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m6s[0m 0us/step
+[1m34406400/94765736[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m6s[0m 0us/step
+[1m34979840/94765736[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m35831808/94765736[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m36716544/94765736[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m37568512/94765736[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m38453248/94765736[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m39256064/94765736[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m40058880/94765736[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m40902656/94765736[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m41811968/94765736[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m42696704/94765736[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m43581440/94765736[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m44367872/94765736[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m45219840/94765736[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m45858816/94765736[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m46563328/94765736[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m47464448/94765736[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m48283648/94765736[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m49152000/94765736[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m49954816/94765736[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m50905088/94765736[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m51888128/94765736[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m52822016/94765736[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m53690368/94765736[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m54558720/94765736[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m55410688/94765736[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m56295424/94765736[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m57163776/94765736[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m3s[0m 0us/step
+[1m57753600/94765736[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m3s[0m 0us/step
+[1m58621952/94765736[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m3s[0m 0us/step
+[1m59490304/94765736[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m2s[0m 0us/step
+[1m60342272/94765736[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m2s[0m 0us/step
+[1m61227008/94765736[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m2s[0m 0us/step
+[1m62095360/94765736[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m2s[0m 0us/step
+[1m63143936/94765736[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m2s[0m 0us/step
+[1m64192512/94765736[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m2s[0m 0us/step
+[1m65388544/94765736[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m2s[0m 0us/step
+[1m66191360/94765736[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m2s[0m 0us/step
+[1m67239936/94765736[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m2s[0m 0us/step
+[1m68272128/94765736[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m2s[0m 0us/step
+[1m69345280/94765736[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m2s[0m 0us/step
+[1m70238208/94765736[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m1s[0m 0us/step
+[1m71131136/94765736[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m72146944/94765736[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m73039872/94765736[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m73900032/94765736[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m74784768/94765736[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m75636736/94765736[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m1s[0m 0us/step
+[1m76529664/94765736[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m1s[0m 0us/step
+[1m77381632/94765736[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m1s[0m 0us/step
+[1m78282752/94765736[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m1s[0m 0us/step
+[1m79134720/94765736[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m1s[0m 0us/step
+[1m80052224/94765736[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m1s[0m 0us/step
+[1m80887808/94765736[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m1s[0m 0us/step
+[1m81772544/94765736[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m82640896/94765736[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m83550208/94765736[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m84148224/94765736[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m84901888/94765736[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m85475328/94765736[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m86114304/94765736[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m86736896/94765736[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m87359488/94765736[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m88014848/94765736[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m89006080/94765736[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m90095616/94765736[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m90963968/94765736[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m92028928/94765736[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m93151232/94765736[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m93986816/94765736[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m94765056/94765736[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m94765736/94765736[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m7s[0m 0us/step
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+run=b_resnet50_lr1e-4 n_train=1729 n_val=371 size=224 lr=0.0001 epochs=20 patience=5 params={'total': 23595908, 'trainable': 14961668, 'non_trainable': 8634240}
+E:\Projects\Docs\School\CV\Do_an\banana-classification\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74:
+ UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The 
+Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+E0000 00:00:1795198587.138700   19488 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   1 loss 0.1381 acc 0.9595 | val loss 0.1040 acc 0.9542 macro-F1 0.9392 | best 0.9392 @ 1
+E0000 00:00:1795198658.199384   19488 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   2 loss 0.0428 acc 0.9850 | val loss 0.0294 acc 0.9892 macro-F1 0.9858 | best 0.9858 @ 2
+E0000 00:00:1795198742.839645   19488 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   3 loss 0.0429 acc 0.9867 | val loss 0.0220 acc 0.9865 macro-F1 0.9826 | best 0.9858 @ 2
+E0000 00:00:1795198837.965150   19488 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   4 loss 0.0146 acc 0.9948 | val loss 0.0047 acc 1.0000 macro-F1 1.0000 | best 1.0000 @ 4
+E0000 00:00:1795198949.381932   19488 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   5 loss 0.0185 acc 0.9942 | val loss 0.0090 acc 0.9973 macro-F1 0.9968 | best 1.0000 @ 4
+E0000 00:00:1795199047.940746   19488 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   6 loss 0.0073 acc 0.9988 | val loss 0.0050 acc 0.9973 macro-F1 0.9968 | best 1.0000 @ 4
+E0000 00:00:1795199139.547211   19488 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   7 loss 0.0041 acc 0.9988 | val loss 0.0017 acc 1.0000 macro-F1 1.0000 | best 1.0000 @ 4
+E0000 00:00:1795199201.201792   19488 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   8 loss 0.0675 acc 0.9815 | val loss 0.0215 acc 0.9946 macro-F1 0.9941 | best 1.0000 @ 4
+E0000 00:00:1795199255.885956   19488 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   9 loss 0.0092 acc 0.9971 | val loss 0.0299 acc 0.9865 macro-F1 0.9825 | best 1.0000 @ 4
+E0000 00:00:1795199268.402691   19488 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+E0000 00:00:1795199278.422427   19488 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+KẾT QUẢ b_resnet50_lr1e-4: val macro-F1 1.0000 acc 1.0000 | train acc 0.9988 | 9 epoch, 609s (67.7s/epoch)
+>>> train b_resnet50_lr1e-4_noaug: --stage 2 --lr 1e-4 --tag lr1e-4_noaug
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795199317.974293   14192 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795199320.418192   14192 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+run=b_resnet50_lr1e-4_noaug n_train=1729 n_val=371 size=224 lr=0.0001 epochs=20 patience=5 params={'total': 23595908, 'trainable': 14961668, 'non_trainable': 8634240}
+E:\Projects\Docs\School\CV\Do_an\banana-classification\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74:
+ UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The 
+Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+E0000 00:00:1795199377.865819   14192 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   1 loss 0.0676 acc 0.9774 | val loss 0.0230 acc 0.9946 macro-F1 0.9933 | best 0.9933 @ 1
+E0000 00:00:1795199438.288123   14192 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   2 loss 0.0175 acc 0.9942 | val loss 0.0139 acc 0.9919 macro-F1 0.9896 | best 0.9933 @ 1
+E0000 00:00:1795199494.185873   14192 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   3 loss 0.0085 acc 0.9960 | val loss 0.0372 acc 0.9892 macro-F1 0.9884 | best 0.9933 @ 1
+E0000 00:00:1795199549.606469   14192 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   4 loss 0.0067 acc 0.9983 | val loss 0.0064 acc 0.9973 macro-F1 0.9965 | best 0.9965 @ 4
+E0000 00:00:1795199603.009238   14192 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   5 loss 0.0004 acc 1.0000 | val loss 0.0002 acc 1.0000 macro-F1 1.0000 | best 1.0000 @ 5
+E0000 00:00:1795199660.674701   14192 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   6 loss 0.0001 acc 1.0000 | val loss 0.0004 acc 1.0000 macro-F1 1.0000 | best 1.0000 @ 5
+E0000 00:00:1795199718.283845   14192 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   7 loss 0.0000 acc 1.0000 | val loss 0.0003 acc 1.0000 macro-F1 1.0000 | best 1.0000 @ 5
+E0000 00:00:1795199773.227816   14192 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   8 loss 0.0000 acc 1.0000 | val loss 0.0003 acc 1.0000 macro-F1 1.0000 | best 1.0000 @ 5
+E0000 00:00:1795199829.258456   14192 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   9 loss 0.0000 acc 1.0000 | val loss 0.0002 acc 1.0000 macro-F1 1.0000 | best 1.0000 @ 5
+E0000 00:00:1795199887.973020   14192 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch  10 loss 0.0000 acc 1.0000 | val loss 0.0002 acc 1.0000 macro-F1 1.0000 | best 1.0000 @ 5
+E0000 00:00:1795199900.687692   14192 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+E0000 00:00:1795199911.348000   14192 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+KẾT QUẢ b_resnet50_lr1e-4_noaug: val macro-F1 1.0000 acc 1.0000 | train acc 1.0000 | 10 epoch, 480s (48.0s/epoch)
+>>> train b_resnet50_noaug: --stage 2 --lr 1e-5 --tag noaug
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795199952.351279    7668 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795199954.953259    7668 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+run=b_resnet50_noaug n_train=1729 n_val=371 size=224 lr=1e-05 epochs=20 patience=5 params={'total': 23595908, 'trainable': 14961668, 'non_trainable': 8634240}
+E:\Projects\Docs\School\CV\Do_an\banana-classification\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74:
+ UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The 
+Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+E0000 00:00:1795200014.117229    7668 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   1 loss 0.0134 acc 0.9971 | val loss 0.0073 acc 1.0000 macro-F1 1.0000 | best 1.0000 @ 1
+E0000 00:00:1795200075.503468    7668 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   2 loss 0.0028 acc 0.9994 | val loss 0.0163 acc 0.9919 macro-F1 0.9893 | best 1.0000 @ 1
+E0000 00:00:1795200132.157284    7668 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   3 loss 0.0006 acc 1.0000 | val loss 0.0095 acc 0.9946 macro-F1 0.9929 | best 1.0000 @ 1
+E0000 00:00:1795200188.355260    7668 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   4 loss 0.0007 acc 1.0000 | val loss 0.0031 acc 1.0000 macro-F1 1.0000 | best 1.0000 @ 1
+E0000 00:00:1795200273.264907    7668 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   5 loss 0.0002 acc 1.0000 | val loss 0.0062 acc 0.9973 macro-F1 0.9965 | best 1.0000 @ 1
+E0000 00:00:1795200332.279087    7668 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+epoch   6 loss 0.0001 acc 1.0000 | val loss 0.0081 acc 0.9973 macro-F1 0.9965 | best 1.0000 @ 1
+E0000 00:00:1795200344.772900    7668 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+E0000 00:00:1795200357.406252    7668 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which 
+is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; 
+attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; 
+attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; 
+attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; 
+attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. 
+Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+KẾT QUẢ b_resnet50_noaug: val macro-F1 1.0000 acc 1.0000 | train acc 1.0000 | 6 epoch, 324s (54.0s/epoch)
+### L2: lưới đầy đủ các cấu hình huấn luyện của từng CNN (chọn theo macro-F1 trên val; test chỉ chấm cho cấu hình được chọn)
+
+| Mô hình | Cấu hình | Run | Macro-F1 val | Accuracy val | Accuracy train | Loss val | Epoch chọn / tổng | Macro-F1 test | Ghi chú |
+|---|---|---|---|---|---|---|---|---|---|
+| a_lenet | Ảnh vào: 32×32, Tăng cường: không | a_lenet_s32 | 0.9543 | 0.9596 | 0.9838 | 0.1371 | 20 / 30 |  |  |
+| a_lenet | Ảnh vào: 32×32, Tăng cường: có | a_lenet_s32_aug | 0.9600 | 0.9650 | 0.9618 | 0.1409 | 23 / 33 |  |  |
+| a_lenet | Ảnh vào: 64×64, Tăng cường: không | a_lenet | 0.9735 | 0.9784 | 1.0000 | 0.1572 | 40 / 50 | 0.9777 (7 ảnh sai) | đã chốt ở bước 4-5 |
+| a_lenet | Ảnh vào: 64×64, Tăng cường: có | a_lenet_aug | 0.9653 | 0.9730 | 0.9803 | 0.1011 | 9 / 19 |  |  |
+| a_lenet | Ảnh vào: 128×128, Tăng cường: không | a_lenet_s128 | 0.9562 | 0.9623 | 1.0000 | 0.1840 | 13 / 23 |  |  |
+| a_lenet | Ảnh vào: 128×128, Tăng cường: có | a_lenet_s128_aug | 0.9802 | 0.9838 | 0.9867 | 0.0484 | 25 / 35 | 0.9774 (7 ảnh sai) | cao nhất trên val |
+| a_dropout | Dropout(0.5): có, Tăng cường: không | a_dropout | 0.9399 | 0.9461 | 0.9994 | 0.3532 | 25 / 40 |  |  |
+| a_dropout | Dropout(0.5): có, Tăng cường: có | a_dropout_aug | 0.9480 | 0.9542 | 0.9670 | 0.1286 | 25 / 40 | 0.9419 (21 ảnh sai) | đã chốt ở bước 4-5 |
+| a_dropout | Dropout(0.5): không, Tăng cường: không | a_dropout_nodrop | 0.9512 | 0.9569 | 1.0000 | 0.3368 | 33 / 40 |  |  |
+| a_dropout | Dropout(0.5): không, Tăng cường: có | a_dropout_nodrop_aug | 0.9739 | 0.9784 | 0.9867 | 0.0941 | 18 / 40 | 0.9843 (5 ảnh sai) | cao nhất trên val |
+| a_vgg16 | Learning rate: 1e-2 | a_vgg16_lr1e-2 | 0.9907 | 0.9919 | 0.9977 | 0.1030 | 6 / 14 | 0.9836 (5 ảnh sai) | cao nhất trên val |
+| a_vgg16 | Learning rate: 1e-3 | a_vgg16_lr1e-3 | 0.9895 | 0.9919 | 0.9994 | 0.1303 | 16 / 24 | 0.9861 (4 ảnh sai) | đã chốt ở bước 4-5 |
+| a_vgg16 | Learning rate: 1e-4 | a_vgg16 | 0.9835 | 0.9865 | 1.0000 | 0.1181 | 7 / 15 |  |  |
+| a_vgg16 | Learning rate: 1e-5 | a_vgg16_lr1e-5 | 0.9413 | 0.9488 | 1.0000 | 0.3386 | 11 / 19 |  |  |
+| b_mobilenetv3 | Learning rate (giai đoạn 2): 1e-3, Tăng cường: có | b_mobilenetv3_lr1e-3 | 0.9933 | 0.9946 | 0.9983 | 0.0184 | 4 / 9 |  |  |
+| b_mobilenetv3 | Learning rate (giai đoạn 2): 1e-3, Tăng cường: không | b_mobilenetv3_lr1e-3_noaug | 0.9930 | 0.9946 | 0.9983 | 0.0191 | 2 / 7 |  |  |
+| b_mobilenetv3 | Learning rate (giai đoạn 2): 1e-4, Tăng cường: có | b_mobilenetv3_lr1e-4 | 1.0000 | 1.0000 | 1.0000 | 0.0045 | 7 / 12 | 1.0000 (0 ảnh sai) | cao nhất trên val; đã chốt ở bước 4-5 |
+| b_mobilenetv3 | Learning rate (giai đoạn 2): 1e-4, Tăng cường: không | b_mobilenetv3_lr1e-4_noaug | 1.0000 | 1.0000 | 0.9977 | 0.0140 | 1 / 6 |  |  |
+| b_mobilenetv3 | Learning rate (giai đoạn 2): 1e-5, Tăng cường: có | b_mobilenetv3 | 0.9930 | 0.9946 | 0.9965 | 0.0203 | 12 / 17 |  |  |
+| b_mobilenetv3 | Learning rate (giai đoạn 2): 1e-5, Tăng cường: không | b_mobilenetv3_noaug | 0.9965 | 0.9973 | 0.9988 | 0.0218 | 4 / 9 |  |  |
+| b_resnet50 | Learning rate (giai đoạn 2): 1e-4, Tăng cường: có | b_resnet50_lr1e-4 | 1.0000 | 1.0000 | 0.9988 | 0.0047 | 4 / 9 |  |  |
+| b_resnet50 | Learning rate (giai đoạn 2): 1e-4, Tăng cường: không | b_resnet50_lr1e-4_noaug | 1.0000 | 1.0000 | 1.0000 | 0.0002 | 5 / 10 | 0.9968 (1 ảnh sai) | cao nhất trên val |
+| b_resnet50 | Learning rate (giai đoạn 2): 1e-5, Tăng cường: có | b_resnet50 | 0.9976 | 0.9973 | 1.0000 | 0.0140 | 3 / 8 | 0.9965 (1 ảnh sai) | đã chốt ở bước 4-5 |
+| b_resnet50 | Learning rate (giai đoạn 2): 1e-5, Tăng cường: không | b_resnet50_noaug | 1.0000 | 1.0000 | 1.0000 | 0.0073 | 1 / 6 |  |  |
+
+{
+ "a_lenet": {
+  "n_cells": 6,
+  "n_expected": 6,
+  "best_on_val": "a_lenet_s128_aug",
+  "chosen_before": "a_lenet",
+  "same": false
+ },
+ "a_dropout": {
+  "n_cells": 4,
+  "n_expected": 4,
+  "best_on_val": "a_dropout_nodrop_aug",
+  "chosen_before": "a_dropout_aug",
+  "same": false
+ },
+ "a_vgg16": {
+  "n_cells": 4,
+  "n_expected": 4,
+  "best_on_val": "a_vgg16_lr1e-2",
+  "chosen_before": "a_vgg16_lr1e-3",
+  "same": false
+ },
+ "b_mobilenetv3": {
+  "n_cells": 6,
+  "n_expected": 6,
+  "best_on_val": "b_mobilenetv3_lr1e-4",
+  "chosen_before": "b_mobilenetv3_lr1e-4",
+  "same": true
+ },
+ "b_resnet50": {
+  "n_cells": 4,
+  "n_expected": 4,
+  "best_on_val": "b_resnet50_lr1e-4_noaug",
+  "chosen_before": "b_resnet50",
+  "same": false
+ }
+}
