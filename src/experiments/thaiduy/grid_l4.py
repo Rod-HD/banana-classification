@@ -3,13 +3,11 @@
 L4a: C mở rộng (LogReg C ∈ {1000, 10000}, Linear SVM C ∈ {100, 1000}) trên 41 bộ đặc trưng của L1, bộ ghép chạy cả 2 cách ghép: 284 cấu hình.
 L4b: ghép 3 phần màu + cạnh + HOG (24 bộ) và cạnh + HOG (4 bộ); mỗi bộ lưới ghép của L1 (60) + C mở rộng (8): 1904 cấu hình.
 L4c: HOG kích thước × cell × số bin (12 biến thể, 64×128/8/9 lấy từ L1) × lưới đặc trưng đơn (50): 550 cấu hình.
-L5: vùng ảnh đưa vào rút đặc trưng (nền phẳng, cắt theo khung bao của mask S1, cả hai; toàn ảnh = L1, không chạy lại) × 11 đặc trưng đơn
-    + 6 cặp màu + HOG × lưới L1: 2520 cấu hình. Cấu hình tốt nhất theo CV của mỗi mức chấm thêm test gốc và test nền hoán đổi.
 Mọi tham số ở src/params.py; quy tắc chọn (ghi trước khi chạy) ở src/experiments/chung/grid.py: keep_or_replace → table_rule.md.
 Chạy lại là chạy tiếp: bộ đặc trưng đã có trong results/<mã>/records.jsonl được bỏ qua.
 
-    python -m src.experiments.thaiduy.grid_l4_l5 --only L4a --dry-run
-    python -m src.experiments.thaiduy.grid_l4_l5 --only L4a L4b L4c L5
+    python -m src.experiments.thaiduy.grid_l4 --only L4a --dry-run
+    python -m src.experiments.thaiduy.grid_l4 --only L4a L4b L4c
 """
 from __future__ import annotations
 
@@ -18,12 +16,9 @@ from collections import defaultdict
 
 import numpy as np
 
-from ...core.data import dev_and_test, load_split
 from ...core.experiment import experiment, exps
-from ...core.metrics import compute_metrics
-from ...core.report_utils import exp_dir, pm, save_json, save_table
-from ...models.traditional import build_clf, features_all, features_of_images
-from ...params import HOG_GRID, L5_LEVELS, LOGREG_C_EXT, SVM_C_EXT
+from ...core.report_utils import pm, save_table
+from ...params import HOG_GRID, LOGREG_C_EXT, SVM_C_EXT
 from ..chung.grid import (CLF_NAME, COLOR, CS_LR, CS_SVM, FAMILY_MODEL, HOG, SHAPE, best, best_by_clf, clf_grid, feature_sets, load_l1,
                           rule_table, run_sets, set_task)
 
@@ -129,52 +124,6 @@ def l4c(n_jobs: int = -2, dry: bool = False):
                      **best_by_clf(rs), "Nguồn": "L1" if rs is old else "L4c"})
     print(save_table("L4c", rows, title="L4c: tham số HOG × bộ phân lớp, macro-F1 5-fold CV của cấu hình tốt nhất mỗi bộ phân lớp"))
     rule_table("L4c", [("trad_hog", best(recs))])
-
-
-# ---------------------------------------------------------------- L5
-def l5_sets():
-    """11 đặc trưng đơn + 6 cặp màu + HOG của L1."""
-    return [s for s in feature_sets() if len(s[2]) == 1 or s[2][1] == HOG]
-
-
-def l5_tasks():
-    return [set_task(n, f, p, clf_grid(p), key=f"{lv}: {n}", variant=f"l5_{lv}", extra={"level": lv}) for lv in L5_LEVELS for n, f, p in l5_sets()]
-
-
-def swap_test(rec) -> float:
-    """Macro-F1 trên test nền hoán đổi (core.stress: quả ghép lên nền của ảnh lớp khác), ảnh qua cùng vùng ảnh với mức của rec; học trên train+val."""
-    from ...core.stress import stress_sets
-    from ...core.transforms import region
-    cfg, lv = rec["cfg"], rec.get("level")
-    dev, _ = dev_and_test()
-    Xall, dims = features_all(cfg, f"l5_{lv}" if lv else "clean")
-    imgs = stress_sets("test")["swapbg"]                       # theo thứ tự load_split("test")
-    if lv:
-        imgs = np.stack([region(np.asarray(im), None, lv) for im in imgs])
-    clf = build_clf(cfg, dims).fit(Xall[dev["idx"].values], dev["label_id"].values)
-    return compute_metrics(load_split("test")["label_id"].values, clf.predict(features_of_images(cfg, imgs)))["macro_f1"]
-
-
-@experiment("L5", "L5: vùng ảnh đưa vào rút đặc trưng (tách nền, cắt theo quả)", new=True)
-def l5(n_jobs: int = -2, dry: bool = False):
-    recs = run_sets("L5", l5_tasks(), n_jobs, dry)
-    if recs is None:
-        return
-    names = [n for n, _, _ in l5_sets()]
-    by_level = {"Toàn ảnh": [r for r in load_l1() if r["feature"] in names]}      # = L1, không chạy lại
-    by_level.update({L5_LEVELS[lv]: [r for r in recs if r["level"] == lv] for lv in L5_LEVELS})
-    rows, raw = [], {}
-    for lv, rs in by_level.items():
-        b = best(rs)
-        sw = swap_test(b)
-        raw[lv] = {"best": {k: v for k, v in b.items() if k != "cfg"}, "cfg": b["cfg"], "test_swapbg_macro_f1": sw}
-        rows.append({"Vùng ảnh": lv, "Cấu hình tốt nhất (theo CV)": f"{b['feature']} + {CLF_NAME[b['clf']]} {b['config']}", "Macro-F1 5-fold CV": f4(b),
-                     "Macro-F1 test gốc": f"{b['test_macro_f1']:.4f}", "Macro-F1 test nền hoán đổi": f"{sw:.4f}"})
-    print(save_table("L5", rows, title="L5: vùng ảnh đưa vào rút đặc trưng; chọn theo 5-fold CV, test gốc và test nền hoán đổi chỉ chấm cho cấu hình được chọn"))
-    feat_rows = [dict({"Bộ đặc trưng": n}, **{lv: f"{best([r for r in rs if r['feature'] == n])['macro_f1']:.4f}" for lv, rs in by_level.items()}) for n in names]
-    save_table("L5", feat_rows, "table_features", title="L5: macro-F1 5-fold CV tốt nhất của từng bộ đặc trưng theo vùng ảnh")
-    save_json(exp_dir("L5") / "summary.json", raw)
-    rule_table("L5", [("trad_fusion", best([r for r in recs if r["level"] == lv])) for lv in L5_LEVELS])
 
 
 EXPS = exps(__name__)

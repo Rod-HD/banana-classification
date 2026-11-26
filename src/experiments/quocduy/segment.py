@@ -4,7 +4,7 @@ S1: so các phương pháp phân đoạn trên ảnh mẫu (hình định tính)
 S2: rút đặc trưng trên toàn ảnh / chỉ vùng chuối / chỉ vùng nền để xem mô hình có dựa vào nền không.
 Phần S2 với CNN ở src.experiments.khoa.segment_cnn; mask của toàn bộ ảnh ở src.core.segmentation.all_masks.
 
-    python -m src.experiments.thaiduy.segment
+    python -m src.experiments.quocduy.segment
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from ...models.traditional import make_clf
 from ...config import CLASS_NAMES, FIG_DIR, SEED
 from ...core.data import list_images, load_all_images
 from ...core.experiment import dev_set, experiment, exps, register, strip, summary_row
-from .shape import fusion_clf
+from ...models.traditional import fusion_clf
 from ...features import color as C
 from ...features.hog import hog_batch
 from ...core.report_utils import exp_dir, pm, save_json, save_table

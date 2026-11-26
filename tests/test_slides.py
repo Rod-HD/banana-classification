@@ -5,7 +5,7 @@
 3. Mọi khóa slide ghi trong chú thích của src/params.py tồn tại trong danh sách slide.
 4. Số trên slide khớp nguồn: mỗi số 4 chữ số thập phân trong chữ hiện trên slide chính phải có trong các file nguồn của slide đó (trường src,
    JSON/npy/markdown trong results/); không số nào có đúng 3 chữ số thập phân.
-5. Người nói và thời lượng theo kế hoạch B.1; mỗi lần đổi người nói có câu chuyển (handoff) ở slide trước.
+5. Người nói và thời lượng theo plan_rebalance mục 3.2; mỗi lần đổi người nói có câu chuyển (handoff) ở slide trước.
 6. Nếu đã có slides/bao-cao-do-an.pdf: 65 trang đánh "k / 65", phụ lục đánh "PL k", không số 3 chữ số thập phân ở phần chính.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MODELS = ["trad_color", "trad_edge", "trad_hog", "trad_fusion", "a_lenet", "a_dropout", "a_vgg16", "b_mobilenetv3", "b_resnet50"]
 IDEA_APPLY = {"color": "qd-color-apply", "knn": "qd-knn-apply", "lenet": "qd-lenet-apply", "edge": "td-edge-apply", "hog": "td-hog-apply",
               "linear": "td-linear-apply", "transfer": "k-vgg16-apply", "mobilenet": "k-b-apply", "resnet": "k-b-apply"}
-PLAN_SEC = {"chung": 450, "quocduy": 345, "thaiduy": 366, "khoa": 350}          # kế hoạch v2 mục B.1
+PLAN_SEC = {"chung": 450, "quocduy": 355, "thaiduy": 356, "khoa": 350}          # plan_rebalance mục 3.2 (thay kế hoạch v2 mục B.1)
 NUM4 = re.compile(r"(?<![\d.])\d+\.\d{4}(?![\d])")
 NUM3 = re.compile(r"(?<![\d.])\d+\.\d{3}(?![\d])")
 

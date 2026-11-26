@@ -97,7 +97,7 @@ Bền hơn với nhiễu, xoay và ảnh xám, nhưng kém hơn khi bị che 25%
 Ở mô hình mạnh thì không đo được tác động (truyền thống tốt nhất 0.995 đến 0.996 với cả 4 cách; `b_mobilenetv3` 1.000 với cả 4 cách). Ở mô hình yếu (cạnh Sobel), các cách xử lý đổi precision lấy recall của lớp ít: recall Bangla 0.822 → 0.857, precision Bangla 0.849 → 0.776. → `results/I2/table.md`, `results/figures/I2_imbalance.png`.
 
 **29. Phương pháp phân đoạn nào tốt nhất?**
-Các cách dựa trên màu (k-means, Otsu trên khoảng cách màu tới nền), vì nền trơn sáng khác quả chuối về màu rõ hơn về mức xám. Ngưỡng toàn cục và ngưỡng thích nghi tách cả vết thâm thành nền. Chưa có nhãn mask nên chưa tính được IoU/Dice. → `results/S1/table.md`, `results/figures/S1_segmentation.png`.
+Các cách dựa trên màu (k-means, Otsu trên khoảng cách màu tới nền), vì nền trơn sáng khác quả chuối về màu rõ hơn về mức xám. Ngưỡng toàn cục và ngưỡng thích nghi cắt nhầm phần vỏ sáng màu thành nền, vì trên ảnh xám vỏ vàng sáng gần bằng nền. Chưa có nhãn mask nên chưa tính được IoU/Dice. → `results/S1/table.md`, `results/figures/S1_segmentation.png`.
 
 **30. Kết quả 100% trên test có đáng tin không?**
 Đáng tin **trên bộ dữ liệu này**: hai mô hình độc lập (truyền thống và CNN) đều đúng 371/371 ảnh, và test không được dùng để chọn mô hình. Nhưng S2 cho thấy dữ liệu thiên lệch theo bối cảnh chụp: chỉ dùng 4 góc ảnh 64×64 (2.5% điểm ảnh thuộc vùng chuối), HOG vẫn đạt 0.968; CNN đoán trên ảnh đã xóa quả vẫn đạt 0.683 đến 0.792. Vì vậy 100% không có nghĩa mô hình nhận diện được giống chuối trong điều kiện bất kỳ. → `results/S2/table_corners.md`, `results/S2/table_cnn.md`, `results/figures/S2_background_bias.png`.

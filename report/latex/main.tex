@@ -7,17 +7,15 @@ Quy ước trong báo cáo: số thập phân viết bằng dấu chấm (ví d�
 
 Lớp CS231.R12, môn Nhập môn Thị giác máy tính.
 
-\textbf{{[}NHÓM ĐIỀN /\allowbreak{} XÁC NHẬN TRƯỚC KHI NỘP{]}} Cột ``Công việc phụ trách'' chép theo bảng phân công và chủ của từng mã thí nghiệm (\texttt{results/\allowbreak{}OWNERS.md}); nhóm kiểm lại cho đúng thực tế. Cột ``Mức độ hoàn thành'' và dòng mức độ chung do nhóm tự điền.
-
 \begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0767}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1567}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1833}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1133}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3400}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3133}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4133}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2133}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright\bfseries
 STT
@@ -34,15 +32,15 @@ Mức độ hoàn thành
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-1 & Hoàng Quốc Duy & 24520373 & Đặc trưng màu, KNN, LeNet và LeNet-Dropout. Thí nghiệm D1, D2, M1-M6, P1-P4, N1, N3, lưới L1 họ màu, lưới L2 của \texttt{a\_\allowbreak{}lenet} và \texttt{a\_\allowbreak{}dropout}, nhánh T; thí nghiệm bổ sung L6, L7. Trình bày phần chung & \textbf{{[}NHÓM ĐIỀN /\allowbreak{} XÁC NHẬN TRƯỚC KHI NỘP{]}} \\
-2 & Nguyễn Thái Duy & 24520390 & Vector cạnh, HOG, Logistic Regression và Linear SVM, ghép đặc trưng, tách nền. Thí nghiệm C1-C5, P5, P6, chốt cấu hình truyền thống, lưới L1 họ cạnh, HOG và ghép, L3, S1, S2, nhánh X; thí nghiệm bổ sung L4, L5 & \textbf{{[}NHÓM ĐIỀN /\allowbreak{} XÁC NHẬN TRƯỚC KHI NỘP{]}} \\
-3 & Nguyễn Anh Khoa & 24520819 & VGG16 transfer learning, MobileNetV3, ResNet50, fine-tune, Grad-CAM. Thí nghiệm N2, N4-N8, I1, I2, S2 với CNN, lưới L2 của \texttt{a\_\allowbreak{}vgg16} và hướng B, nhánh B; thí nghiệm bổ sung L8, L9 & \textbf{{[}NHÓM ĐIỀN /\allowbreak{} XÁC NHẬN TRƯỚC KHI NỘP{]}} \\
+1 & Hoàng Quốc Duy & 24520373 & Đặc trưng màu, KNN, tách nền (phân đoạn), LeNet và LeNet-Dropout. Thí nghiệm D1, D2, M1-M6, P1-P4, S1, S2, N1, N3, lưới L1 họ màu, lưới L2 của \texttt{a\_\allowbreak{}lenet} và \texttt{a\_\allowbreak{}dropout}, nhánh T; thí nghiệm bổ sung L5, L6, L7. Trình bày phần chung & 100\% \\
+2 & Nguyễn Thái Duy & 24520390 & Vector cạnh, HOG, Logistic Regression và Linear SVM, ghép đặc trưng. Thí nghiệm C1-C5, P5, P6, chốt cấu hình truyền thống, lưới L1 họ cạnh, HOG và ghép, L3, nhánh X; thí nghiệm bổ sung L4 & 100\% \\
+3 & Nguyễn Anh Khoa & 24520819 & VGG16 transfer learning, MobileNetV3, ResNet50, fine-tune, Grad-CAM. Thí nghiệm N2, N4-N8, I1, I2, S2 với CNN, lưới L2 của \texttt{a\_\allowbreak{}vgg16} và hướng B, nhánh B; thí nghiệm bổ sung L8, L9 & 100\% \\
 \end{longtable}
 }
 
 \endgroup
 
-Mức độ hoàn thành chung của đồ án: \textbf{{[}NHÓM ĐIỀN /\allowbreak{} XÁC NHẬN TRƯỚC KHI NỘP{]}}
+Mức độ hoàn thành chung của đồ án: \textbf{100\%}
 
 Các thành phần của đồ án:
 
@@ -240,12 +238,12 @@ Bài giảng {[}2{]} hay nguồn ngoài bài giảng
 \endlastfoot
 Đặc trưng màu: histogram, moment màu, màu chủ đạo, CCV & Hoàng Quốc Duy & bài giảng đặc trưng màu \\
 KNN & Hoàng Quốc Duy & bài giảng phân loại ảnh và KNN \\
+Phân đoạn tách nền & Hoàng Quốc Duy & bài giảng phân đoạn ảnh; ngưỡng Otsu ngoài bài giảng {[}7{]} \\
 LeNet (\texttt{a\_\allowbreak{}lenet}), CNN có Dropout (\texttt{a\_\allowbreak{}dropout}) & Hoàng Quốc Duy & bài giảng CNN; Dropout ngoài bài giảng {[}13{]} \\
 Vector cạnh: Roberts, Prewitt, Sobel, Laplacian & Nguyễn Thái Duy & bài giảng đặc trưng cạnh \\
 HOG & Nguyễn Thái Duy & bài giảng HOG \\
 Logistic Regression, Linear SVM & Nguyễn Thái Duy & bài giảng bộ phân lớp tuyến tính; Linear SVM ngoài bài giảng {[}24{]} \\
 Ghép đặc trưng (chuẩn hóa từng phần) & Nguyễn Thái Duy & nhóm đề xuất \\
-Phân đoạn tách nền & Nguyễn Thái Duy & bài giảng phân đoạn ảnh; ngưỡng Otsu ngoài bài giảng {[}7{]} \\
 VGG16 transfer learning (\texttt{a\_\allowbreak{}vgg16}) & Nguyễn Anh Khoa & bài giảng CNN, phần transfer learning \\
 MobileNetV3-Small, ResNet50, fine-tune hai giai đoạn & Nguyễn Anh Khoa & ngoài bài giảng {[}11{]}, {[}12{]} \\
 Grad-CAM & Nguyễn Anh Khoa & ngoài bài giảng {[}37{]} \\
@@ -951,27 +949,27 @@ M6 & quocduy & \texttt{src.experiments.quocduy.color} & Ảnh xám & \texttt{res
 L1-QD & quocduy & \texttt{src.experiments.quocduy.color\_\allowbreak{}grid} & L1: lưới đầy đủ trên họ màu & \texttt{results/\allowbreak{}L1/\allowbreak{}records/\allowbreak{}mau.json} \\
 D1 & quocduy & \texttt{src.experiments.quocduy.data\_\allowbreak{}d1} & Rò rỉ do tăng cường trước khi chia & \texttt{results/\allowbreak{}D1/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}D1\_\allowbreak{}*} \\
 D2 & quocduy & \texttt{src.experiments.quocduy.data\_\allowbreak{}d2} & Version 1 hay Version 2 của bộ dữ liệu & \texttt{results/\allowbreak{}D2/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}D2\_\allowbreak{}*} \\
-L6 & quocduy & \texttt{src.experiments.quocduy.grid\_\allowbreak{}l6\_\allowbreak{}l7} & L6: số bin histogram × bộ phân lớp & \texttt{results/\allowbreak{}L6/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}L6\_\allowbreak{}*} \\
-L7 & quocduy & \texttt{src.experiments.quocduy.grid\_\allowbreak{}l6\_\allowbreak{}l7} & L7: lưới lr của a\_\allowbreak{}lenet, a\_\allowbreak{}dropout và vòng 2 nhiều seed & \texttt{results/\allowbreak{}L7/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}L7\_\allowbreak{}*} \\
+L5 & quocduy & \texttt{src.experiments.quocduy.grid\_\allowbreak{}l5\_\allowbreak{}l7} & L5: vùng ảnh đưa vào rút đặc trưng (tách nền, cắt theo quả) & \texttt{results/\allowbreak{}L5/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}L5\_\allowbreak{}*} \\
+L6 & quocduy & \texttt{src.experiments.quocduy.grid\_\allowbreak{}l5\_\allowbreak{}l7} & L6: số bin histogram × bộ phân lớp & \texttt{results/\allowbreak{}L6/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}L6\_\allowbreak{}*} \\
+L7 & quocduy & \texttt{src.experiments.quocduy.grid\_\allowbreak{}l5\_\allowbreak{}l7} & L7: lưới lr của a\_\allowbreak{}lenet, a\_\allowbreak{}dropout và vòng 2 nhiều seed & \texttt{results/\allowbreak{}L7/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}L7\_\allowbreak{}*} \\
 P1 & quocduy & \texttt{src.experiments.quocduy.knn} & KNN theo k & \texttt{results/\allowbreak{}P1/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}P1\_\allowbreak{}*} \\
 P2 & quocduy & \texttt{src.experiments.quocduy.knn} & Độ đo và chuẩn hóa & \texttt{results/\allowbreak{}P2/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}P2\_\allowbreak{}*} \\
 P3 & quocduy & \texttt{src.experiments.quocduy.knn} & Bình chọn uniform/\allowbreak{}distance & \texttt{results/\allowbreak{}P3/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}P3\_\allowbreak{}*} \\
 P4 & quocduy & \texttt{src.experiments.quocduy.knn} & Brute, K-D Tree, Ball Tree & \texttt{results/\allowbreak{}P4/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}P4\_\allowbreak{}*} \\
+S1 & quocduy & \texttt{src.experiments.quocduy.segment} & Phương pháp phân đoạn & \texttt{results/\allowbreak{}S1/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}S1\_\allowbreak{}*} \\
+S2 & quocduy & \texttt{src.experiments.quocduy.segment} & Thiên lệch nền (đặc trưng thủ công) & \texttt{results/\allowbreak{}S2/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}S2\_\allowbreak{}*} \\
+S2V2 & quocduy & \texttt{src.experiments.quocduy.segment} & Kiểm tra lại S2 (đặc trưng thủ công) bằng mask mô hình nền bậc hai & \texttt{results/\allowbreak{}S2/\allowbreak{}*\_\allowbreak{}mask\_\allowbreak{}v2.*}, \texttt{results/\allowbreak{}figures/\allowbreak{}S2\_\allowbreak{}*\_\allowbreak{}mask\_\allowbreak{}v2.png} \\
 X1 & thaiduy & \texttt{src.experiments.thaiduy.arm\_\allowbreak{}x} & Nhánh X: làm sạch, một quả chụp nhiều mặt & \texttt{results/\allowbreak{}E1\_\allowbreak{}xu\_\allowbreak{}ly/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}E1\_\allowbreak{}*} \\
 X2 & thaiduy & \texttt{src.experiments.thaiduy.arm\_\allowbreak{}x} & Nhánh X: chọn tiền xử lý × tăng cường trên val & \texttt{results/\allowbreak{}E1\_\allowbreak{}xu\_\allowbreak{}ly/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}E1\_\allowbreak{}*} \\
 X3 & thaiduy & \texttt{src.experiments.thaiduy.arm\_\allowbreak{}x} & Nhánh X: cân bằng trắng theo nền & \texttt{results/\allowbreak{}E1\_\allowbreak{}xu\_\allowbreak{}ly/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}E1\_\allowbreak{}*} \\
 XRUN & thaiduy & \texttt{src.experiments.thaiduy.arm\_\allowbreak{}x} & Nhánh X: chạy 9 cấu hình & \texttt{results/\allowbreak{}E1\_\allowbreak{}xu\_\allowbreak{}ly/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}E1\_\allowbreak{}*} \\
 L1-TD & thaiduy & \texttt{src.experiments.thaiduy.grid} & L1: lưới đầy đủ trên họ cạnh, HOG, ghép & \texttt{results/\allowbreak{}L1/\allowbreak{}records/\allowbreak{}canh.json}, \texttt{results/\allowbreak{}L1/\allowbreak{}records/\allowbreak{}hog.json}, \texttt{results/\allowbreak{}L1/\allowbreak{}records/\allowbreak{}ghep.json} \\
 L3 & thaiduy & \texttt{src.experiments.thaiduy.grid} & L3: chọn cấu hình theo CV hay theo test & \texttt{results/\allowbreak{}L3/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}L3\_\allowbreak{}*} \\
-L4a & thaiduy & \texttt{src.experiments.thaiduy.grid\_\allowbreak{}l4\_\allowbreak{}l5} & L4a: C mở rộng của LogReg, Linear SVM trên 41 bộ đặc trưng & \texttt{results/\allowbreak{}L4a/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}L4a\_\allowbreak{}*} \\
-L4b & thaiduy & \texttt{src.experiments.thaiduy.grid\_\allowbreak{}l4\_\allowbreak{}l5} & L4b: ghép 3 phần màu + cạnh + HOG, cạnh + HOG & \texttt{results/\allowbreak{}L4b/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}L4b\_\allowbreak{}*} \\
-L4c & thaiduy & \texttt{src.experiments.thaiduy.grid\_\allowbreak{}l4\_\allowbreak{}l5} & L4c: tham số HOG × bộ phân lớp & \texttt{results/\allowbreak{}L4c/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}L4c\_\allowbreak{}*} \\
-L5 & thaiduy & \texttt{src.experiments.thaiduy.grid\_\allowbreak{}l4\_\allowbreak{}l5} & L5: vùng ảnh đưa vào rút đặc trưng (tách nền, cắt theo quả) & \texttt{results/\allowbreak{}L5/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}L5\_\allowbreak{}*} \\
+L4a & thaiduy & \texttt{src.experiments.thaiduy.grid\_\allowbreak{}l4} & L4a: C mở rộng của LogReg, Linear SVM trên 41 bộ đặc trưng & \texttt{results/\allowbreak{}L4a/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}L4a\_\allowbreak{}*} \\
+L4b & thaiduy & \texttt{src.experiments.thaiduy.grid\_\allowbreak{}l4} & L4b: ghép 3 phần màu + cạnh + HOG, cạnh + HOG & \texttt{results/\allowbreak{}L4b/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}L4b\_\allowbreak{}*} \\
+L4c & thaiduy & \texttt{src.experiments.thaiduy.grid\_\allowbreak{}l4} & L4c: tham số HOG × bộ phân lớp & \texttt{results/\allowbreak{}L4c/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}L4c\_\allowbreak{}*} \\
 P5 & thaiduy & \texttt{src.experiments.thaiduy.linear} & Thời gian huấn luyện/\allowbreak{}dự đoán & \texttt{results/\allowbreak{}P5/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}P5\_\allowbreak{}*} \\
 P6 & thaiduy & \texttt{src.experiments.thaiduy.linear} & Tuyến tính so với KNN & \texttt{results/\allowbreak{}P6/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}P6\_\allowbreak{}*} \\
-S1 & thaiduy & \texttt{src.experiments.thaiduy.segment} & Phương pháp phân đoạn & \texttt{results/\allowbreak{}S1/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}S1\_\allowbreak{}*} \\
-S2 & thaiduy & \texttt{src.experiments.thaiduy.segment} & Thiên lệch nền (đặc trưng thủ công) & \texttt{results/\allowbreak{}S2/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}S2\_\allowbreak{}*} \\
-S2V2 & thaiduy & \texttt{src.experiments.thaiduy.segment} & Kiểm tra lại S2 (đặc trưng thủ công) bằng mask mô hình nền bậc hai & \texttt{results/\allowbreak{}S2/\allowbreak{}*\_\allowbreak{}mask\_\allowbreak{}v2.*}, \texttt{results/\allowbreak{}figures/\allowbreak{}S2\_\allowbreak{}*\_\allowbreak{}mask\_\allowbreak{}v2.png} \\
 select\_\allowbreak{}traditional & thaiduy & \texttt{src.experiments.thaiduy.select} & Chốt cấu hình truyền thống & \texttt{results/\allowbreak{}select\_\allowbreak{}traditional/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}select\_\allowbreak{}traditional\_\allowbreak{}*} \\
 C1 & thaiduy & \texttt{src.experiments.thaiduy.shape} & Toán tử cạnh và nhiễu & \texttt{results/\allowbreak{}C1/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}C1\_\allowbreak{}*} \\
 C2 & thaiduy & \texttt{src.experiments.thaiduy.shape} & HOG và độ sáng & \texttt{results/\allowbreak{}C2/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}C2\_\allowbreak{}*} \\
@@ -2960,7 +2958,7 @@ Otsu khoảng cách màu + hậu xử lý (dùng cho S2) & 1.0 & 1 & 0.000 & 0.1
 \caption{S1: Các phương pháp phân đoạn}
 \end{figure}
 
-\emph{Kết luận:} khớp. Ngưỡng toàn cục và ngưỡng thích nghi tách cả vết thâm trên vỏ thành nền (lỗ thủng 0.085 và 0.282). Ngưỡng thích nghi chỉ bắt được viền và vân. Các cách dựa trên màu (k-means, Otsu trên khoảng cách màu tới nền) cho mask liền nhất, vì nền trơn sáng khác quả chuối về màu rõ hơn về mức xám.
+\emph{Kết luận:} khớp. Ngưỡng toàn cục và ngưỡng thích nghi cắt nhầm phần vỏ sáng màu thành nền (lỗ thủng 0.085 và 0.282), vì trên ảnh xám vỏ vàng sáng gần bằng nền. Ngưỡng thích nghi chỉ bắt được viền và vân. Các cách dựa trên màu (k-means, Otsu trên khoảng cách màu tới nền) cho mask liền nhất, vì nền trơn sáng khác quả chuối về màu rõ hơn về mức xám.
 
 \textbf{S2: Mô hình dựa vào quả chuối hay vào nền?} \emph{Dự đoán:} nếu chỉ dùng vùng nền mà vẫn phân loại tốt thì dữ liệu có thiên lệch theo bối cảnh chụp.
 
@@ -4581,8 +4579,6 @@ Bài báo đã công bố trên bộ dữ liệu này {[}18{]} báo cáo một c
 
 Cột ``Ai thực hiện'' theo chủ của mã thí nghiệm (\texttt{results/\allowbreak{}OWNERS.md}, mục 5.3); ``bước chung'' là phần do cả nhóm dùng chung.
 
-\textbf{{[}NHÓM ĐIỀN /\allowbreak{} XÁC NHẬN TRƯỚC KHI NỘP{]}} Cột ``Ai thực hiện'' lấy theo chủ của mã thí nghiệm; nhóm sửa nếu thực tế khác.
-
 \begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -4607,14 +4603,14 @@ Ai thực hiện
 \endlastfoot
 Cách chia dữ liệu & Chia fold ngẫu nhiên trên bản Augmented, ảnh gốc và bản tăng cường của nó có thể nằm ở hai phía {[}18{]} & Chia trên ảnh gốc trước, chỉ tăng cường phần huấn luyện. Đo được mức thổi phồng của cách chia trong bài báo (mục 5.4, 5.13.4) & Hoàng Quốc Duy (D1, nhánh T); Nguyễn Anh Khoa (5-fold giữ nhóm theo ảnh gốc, nhánh B) \\
 Phương pháp so sánh & ViT, ResNet, SqueezeNet kết hợp SVM, GBM, MLP {[}18{]} & Thêm toàn bộ đặc trưng thủ công (màu, cạnh, HOG), KNN, bộ phân lớp tuyến tính và CNN huấn luyện từ đầu, fine-tune (mục 5.5 đến 5.8) & cả ba người, theo bảng phân công ở mục 4.1 \\
-Kiểm chứng tính chất của phương pháp & Không có & 30 thí nghiệm theo kiểu dự đoán rồi kiểm chứng (mục 5.4 đến 5.10) & cả ba người: D1, D2, M1-M6, P1-P4, N1, N3 (Hoàng Quốc Duy); C1-C5, P5, P6, S1, S2 (Nguyễn Thái Duy); N2, N4-N8, I1, I2, S2 với CNN (Nguyễn Anh Khoa) \\
-Mô hình dựa vào quả hay vào nền & Không có & Thí nghiệm S2 và phép nền hoán đổi của bộ kiểm tra khó (mục 5.10, 5.13) & Nguyễn Thái Duy (S2 với đặc trưng thủ công, tách nền); Nguyễn Anh Khoa (S2 với CNN, Grad-CAM) \\
+Kiểm chứng tính chất của phương pháp & Không có & 30 thí nghiệm theo kiểu dự đoán rồi kiểm chứng (mục 5.4 đến 5.10) & cả ba người: D1, D2, M1-M6, P1-P4, N1, N3, S1, S2 (Hoàng Quốc Duy); C1-C5, P5, P6 (Nguyễn Thái Duy); N2, N4-N8, I1, I2, S2 với CNN (Nguyễn Anh Khoa) \\
+Mô hình dựa vào quả hay vào nền & Không có & Thí nghiệm S2 và phép nền hoán đổi của bộ kiểm tra khó (mục 5.10, 5.13) & Hoàng Quốc Duy (S2 với đặc trưng thủ công, tách nền); Nguyễn Anh Khoa (S2 với CNN, Grad-CAM) \\
 Độ bền khi ảnh thay đổi & Không có & Bộ kiểm tra khó gồm 6 phép biến đổi trên tập test (mục 5.13) & bước chung \\
 Ảnh của cùng một quả ở cả train và test & Không đề cập & Đo bằng cross-validation chia theo khối ảnh liên tiếp (mục 5.13.2) & Nguyễn Thái Duy (nhánh X) \\
 Chương trình demo & Không có & Giao diện 7 tab, có Grad-CAM và tính lại các độ đo (mục 5.12) & bước chung \\
 Cách chọn cấu hình & Không nêu kernel và siêu tham số của SVM, không nêu cách chọn {[}18{]} & Lưới đầy đủ 2280 cấu hình truyền thống và lưới giai thừa của từng CNN, mỗi lựa chọn so với mọi phương án thay thế; đo mức lạc quan nếu chọn theo tập test (mục 5.15) & Nguyễn Thái Duy (L1 họ cạnh, HOG, ghép; L3); Hoàng Quốc Duy (L1 họ màu; L2 của \texttt{a\_\allowbreak{}lenet}, \texttt{a\_\allowbreak{}dropout}); Nguyễn Anh Khoa (L2 của \texttt{a\_\allowbreak{}vgg16}, hướng B) \\
 Phiên bản dữ liệu & Không so sánh hai phiên bản của bộ dữ liệu & Đo việc thêm 41 ảnh chỉ có ở Version 1 (thí nghiệm D2, mục 5.4) & Hoàng Quốc Duy \\
-Các yếu tố còn thiếu trong lưới & Không có & Lưới bổ sung L4 đến L9: C mở rộng, ghép 3 phần, tham số HOG, vùng ảnh, số bin, learning rate và nhiều seed cho CNN, embedding với bộ phân lớp truyền thống (mục 5.16, \textbf{chưa chạy}) & Nguyễn Thái Duy (L4, L5); Hoàng Quốc Duy (L6, L7); Nguyễn Anh Khoa (L8, L9) \\
+Các yếu tố còn thiếu trong lưới & Không có & Lưới bổ sung L4 đến L9: C mở rộng, ghép 3 phần, tham số HOG, vùng ảnh, số bin, learning rate và nhiều seed cho CNN, embedding với bộ phân lớp truyền thống (mục 5.16, \textbf{chưa chạy}) & Nguyễn Thái Duy (L4); Hoàng Quốc Duy (L5, L6, L7); Nguyễn Anh Khoa (L8, L9) \\
 \end{longtable}
 }
 
@@ -5824,7 +5820,7 @@ CPU ước tính
 L4a & C tốt nhất có vượt biên trên của lưới L1 không? & LogReg C ∈ \{1000, 10000\}, Linear SVM C ∈ \{100, 1000\} (\texttt{LOGREG\_\allowbreak{}C\_\allowbreak{}EXT}, \texttt{SVM\_\allowbreak{}C\_\allowbreak{}EXT}), trên cả 41 bộ đặc trưng của L1; bộ ghép chạy cả hai cách ghép & 284 & Nguyễn Thái Duy & 15 phút \\
 L4b & Ghép thêm vector cạnh thành ba phần có lợi không? & 6 đặc trưng màu × 4 toán tử cạnh × HOG = 24 bộ, thêm cạnh + HOG = 4 bộ; mỗi bộ chạy lưới ghép của L1 (60 cấu hình) và C mở rộng (8) & 1904 & Nguyễn Thái Duy & 30 phút \\
 L4c & Tham số HOG có còn đúng khi đổi cả bộ phân lớp không? & Kích thước \{64×128, 128×128\} × cell \{8, 16\} × bin \{6, 9, 12\} (\texttt{HOG\_\allowbreak{}GRID}, 11 biến thể mới), mỗi biến thể chạy lưới đặc trưng đơn (50) & 550 & Nguyễn Thái Duy & 20 phút \\
-L5 & Tách nền hoặc cắt theo quả có giúp đặc trưng thủ công không? & Vùng ảnh (\texttt{L5\_\allowbreak{}LEVELS}): nền phẳng, cắt theo khung bao của mask, nền phẳng rồi cắt (mức toàn ảnh là L1) × 11 đặc trưng đơn và 6 cặp màu + HOG × lưới bộ phân lớp của L1. Cấu hình chọn theo CV của mỗi mức được chấm thêm trên test gốc và test nền hoán đổi, không dùng để chọn & 2520 & Nguyễn Thái Duy & 50 phút \\
+L5 & Tách nền hoặc cắt theo quả có giúp đặc trưng thủ công không? & Vùng ảnh (\texttt{L5\_\allowbreak{}LEVELS}): nền phẳng, cắt theo khung bao của mask, nền phẳng rồi cắt (mức toàn ảnh là L1) × 11 đặc trưng đơn và 6 cặp màu + HOG × lưới bộ phân lớp của L1. Cấu hình chọn theo CV của mỗi mức được chấm thêm trên test gốc và test nền hoán đổi, không dùng để chọn & 2520 & Hoàng Quốc Duy & 50 phút \\
 L6 & Số bin histogram có còn đúng khi đổi cả bộ phân lớp không? & Hist RGB \{16, 32, 64\}; Hist HSV \{(4,4,4), (8,8,8), (16,16,16)\}; Hist H-S \{(4,4), (8,8), (16,16)\} (\texttt{COLOR\_\allowbreak{}BINS\_\allowbreak{}GRID}, 6 biến thể mới) × lưới đặc trưng đơn (50) & 300 & Hoàng Quốc Duy & 8 phút \\
 L7 & Learning rate của CNN học từ đầu; chênh lệch giữa các ô có vượt nhiễu giữa các seed không? & \texttt{a\_\allowbreak{}lenet}: ảnh vào \{32, 64, 128\} × tăng cường \{không, có\} × lr \{1e-2, 1e-3, 1e-4\} (\texttt{SCRATCH\_\allowbreak{}LRS}, 18 ô, 6 ô đã có). \texttt{a\_\allowbreak{}dropout}: Dropout \{có, không\} × tăng cường × lr (12 ô, 4 ô đã có). Sau đó vòng 2 nhiều seed & 20 run ở vòng 1; vòng 2 theo kết quả & Hoàng Quốc Duy & 45 phút và 25 phút \\
 L8a & VGG16 đóng băng có lợi từ tăng cường ảnh không? & lr \{1e-2, 1e-3, 1e-4, 1e-5\} × tăng cường \{không, ngoại tuyến 2 bản mỗi ảnh\} (\texttt{OFFLINE\_\allowbreak{}AUG}) & 4 run & Nguyễn Anh Khoa & 16 phút \\
@@ -5849,7 +5845,7 @@ L9 & Embedding ImageNet đóng băng với bộ phân lớp truyền thống, c�
   Không mã nào tự sửa cấu hình đã chốt. Nếu quy tắc dẫn tới đổi cấu hình, bước chung chạy lại đánh giá cuối, hình lỗi và bảng tổng hợp, rồi cập nhật mục 5.11, 5.15.6 và 6.3.
 \end{itemize}
 
-Code: \texttt{src/\allowbreak{}experiments/\allowbreak{}thaiduy/\allowbreak{}grid\_\allowbreak{}l4\_\allowbreak{}l5.py} (L4a, L4b, L4c, L5), \texttt{src/\allowbreak{}experiments/\allowbreak{}quocduy/\allowbreak{}grid\_\allowbreak{}l6\_\allowbreak{}l7.py} (L6, L7), \texttt{src/\allowbreak{}experiments/\allowbreak{}khoa/\allowbreak{}grid\_\allowbreak{}l8\_\allowbreak{}l9.py} (L8a đến L8d, L9); quy tắc chọn ở \texttt{keep\_\allowbreak{}or\_\allowbreak{}replace}, \texttt{round2\_\allowbreak{}cells}, \texttt{pick\_\allowbreak{}cell} trong \texttt{src/\allowbreak{}experiments/\allowbreak{}chung/\allowbreak{}grid.py}. Lệnh chạy: \texttt{python\ -m\ src.run\ -\/\allowbreak{}-who\ \textless{}người\textgreater{}\ -\/\allowbreak{}-new} (thêm \texttt{-\/\allowbreak{}-dry-run} để in số cấu hình, số ô sẽ chạy). L8b cần L8a xong; L8d cần L8a đến L8c.
+Code: \texttt{src/\allowbreak{}experiments/\allowbreak{}thaiduy/\allowbreak{}grid\_\allowbreak{}l4.py} (L4a, L4b, L4c), \texttt{src/\allowbreak{}experiments/\allowbreak{}quocduy/\allowbreak{}grid\_\allowbreak{}l5\_\allowbreak{}l7.py} (L5, L6, L7), \texttt{src/\allowbreak{}experiments/\allowbreak{}khoa/\allowbreak{}grid\_\allowbreak{}l8\_\allowbreak{}l9.py} (L8a đến L8d, L9); quy tắc chọn ở \texttt{keep\_\allowbreak{}or\_\allowbreak{}replace}, \texttt{round2\_\allowbreak{}cells}, \texttt{pick\_\allowbreak{}cell} trong \texttt{src/\allowbreak{}experiments/\allowbreak{}chung/\allowbreak{}grid.py}. Lệnh chạy: \texttt{python\ -m\ src.run\ -\/\allowbreak{}-who\ \textless{}người\textgreater{}\ -\/\allowbreak{}-new} (thêm \texttt{-\/\allowbreak{}-dry-run} để in số cấu hình, số ô sẽ chạy). L8b cần L8a xong; L8d cần L8a đến L8c.
 
 \setcounter{section}{5}\setcounter{subsection}{16}\setcounter{subsubsection}{1}
 
@@ -5881,7 +5877,7 @@ L4c, quy tắc chọn (\texttt{results/\allowbreak{}L4c/\allowbreak{}table\_\all
 
 \setcounter{section}{5}\setcounter{subsection}{16}\setcounter{subsubsection}{2}
 
-\subsubsection{L5: vùng ảnh đưa vào rút đặc trưng (Nguyễn Thái Duy)}
+\subsubsection{L5: vùng ảnh đưa vào rút đặc trưng (Hoàng Quốc Duy)}
 
 L5, cấu hình chọn theo CV của mỗi mức vùng ảnh, kèm test gốc và test nền hoán đổi (\texttt{results/\allowbreak{}L5/\allowbreak{}table.md}):
 
@@ -6279,8 +6275,6 @@ Cách nhóm kiểm soát phần do AI làm:
   Kế hoạch, thiết kế thí nghiệm và dàn ý do AI đề xuất là bản đề xuất: nhóm xem xét, sửa rồi mới dùng; quy tắc chọn cấu hình của thí nghiệm bổ sung được ghi lại trước khi chạy (\texttt{docs/\allowbreak{}ke-hoach-thuc-nghiem.md} mục 14).
 \end{itemize}
 
-\textbf{{[}NHÓM ĐIỀN /\allowbreak{} XÁC NHẬN TRƯỚC KHI NỘP{]}} Hai câu cam kết dưới đây chưa được nhóm xác nhận:
-
 Nhóm đã đọc, chạy lại và kiểm tra code và kết quả, và chịu trách nhiệm về toàn bộ nội dung của báo cáo. Ý tưởng đề tài và phân công do nhóm quyết định; các đề xuất của AI về phương pháp và thí nghiệm được nhóm xem xét rồi mới dùng.
 
-Người, tài liệu khác đã hỗ trợ nhóm (ngoài các mục trên): \textbf{{[}NHÓM ĐIỀN /\allowbreak{} XÁC NHẬN TRƯỚC KHI NỘP{]}}
+Người, tài liệu khác đã hỗ trợ nhóm (ngoài các mục trên): Không có.

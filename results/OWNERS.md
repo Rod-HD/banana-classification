@@ -17,27 +17,27 @@ File này do `python -m src.run --owners` sinh từ registry (`@experiment` tron
 | L1-QD | quocduy | `src.experiments.quocduy.color_grid` | L1: lưới đầy đủ trên họ màu | `results/L1/records/mau.json` |
 | D1 | quocduy | `src.experiments.quocduy.data_d1` | Rò rỉ do tăng cường trước khi chia | `results/D1/`, `results/figures/D1_*` |
 | D2 | quocduy | `src.experiments.quocduy.data_d2` | Version 1 hay Version 2 của bộ dữ liệu | `results/D2/`, `results/figures/D2_*` |
-| L6 | quocduy | `src.experiments.quocduy.grid_l6_l7` | L6: số bin histogram × bộ phân lớp | `results/L6/`, `results/figures/L6_*` |
-| L7 | quocduy | `src.experiments.quocduy.grid_l6_l7` | L7: lưới lr của a_lenet, a_dropout và vòng 2 nhiều seed | `results/L7/`, `results/figures/L7_*` |
+| L5 | quocduy | `src.experiments.quocduy.grid_l5_l7` | L5: vùng ảnh đưa vào rút đặc trưng (tách nền, cắt theo quả) | `results/L5/`, `results/figures/L5_*` |
+| L6 | quocduy | `src.experiments.quocduy.grid_l5_l7` | L6: số bin histogram × bộ phân lớp | `results/L6/`, `results/figures/L6_*` |
+| L7 | quocduy | `src.experiments.quocduy.grid_l5_l7` | L7: lưới lr của a_lenet, a_dropout và vòng 2 nhiều seed | `results/L7/`, `results/figures/L7_*` |
 | P1 | quocduy | `src.experiments.quocduy.knn` | KNN theo k | `results/P1/`, `results/figures/P1_*` |
 | P2 | quocduy | `src.experiments.quocduy.knn` | Độ đo và chuẩn hóa | `results/P2/`, `results/figures/P2_*` |
 | P3 | quocduy | `src.experiments.quocduy.knn` | Bình chọn uniform/distance | `results/P3/`, `results/figures/P3_*` |
 | P4 | quocduy | `src.experiments.quocduy.knn` | Brute, K-D Tree, Ball Tree | `results/P4/`, `results/figures/P4_*` |
+| S1 | quocduy | `src.experiments.quocduy.segment` | Phương pháp phân đoạn | `results/S1/`, `results/figures/S1_*` |
+| S2 | quocduy | `src.experiments.quocduy.segment` | Thiên lệch nền (đặc trưng thủ công) | `results/S2/`, `results/figures/S2_*` |
+| S2V2 | quocduy | `src.experiments.quocduy.segment` | Kiểm tra lại S2 (đặc trưng thủ công) bằng mask mô hình nền bậc hai | `results/S2/*_mask_v2.*`, `results/figures/S2_*_mask_v2.png` |
 | X1 | thaiduy | `src.experiments.thaiduy.arm_x` | Nhánh X: làm sạch, một quả chụp nhiều mặt | `results/E1_xu_ly/`, `results/figures/E1_*` |
 | X2 | thaiduy | `src.experiments.thaiduy.arm_x` | Nhánh X: chọn tiền xử lý × tăng cường trên val | `results/E1_xu_ly/`, `results/figures/E1_*` |
 | X3 | thaiduy | `src.experiments.thaiduy.arm_x` | Nhánh X: cân bằng trắng theo nền | `results/E1_xu_ly/`, `results/figures/E1_*` |
 | XRUN | thaiduy | `src.experiments.thaiduy.arm_x` | Nhánh X: chạy 9 cấu hình | `results/E1_xu_ly/`, `results/figures/E1_*` |
 | L1-TD | thaiduy | `src.experiments.thaiduy.grid` | L1: lưới đầy đủ trên họ cạnh, HOG, ghép | `results/L1/records/canh.json`, `results/L1/records/hog.json`, `results/L1/records/ghep.json` |
 | L3 | thaiduy | `src.experiments.thaiduy.grid` | L3: chọn cấu hình theo CV hay theo test | `results/L3/`, `results/figures/L3_*` |
-| L4a | thaiduy | `src.experiments.thaiduy.grid_l4_l5` | L4a: C mở rộng của LogReg, Linear SVM trên 41 bộ đặc trưng | `results/L4a/`, `results/figures/L4a_*` |
-| L4b | thaiduy | `src.experiments.thaiduy.grid_l4_l5` | L4b: ghép 3 phần màu + cạnh + HOG, cạnh + HOG | `results/L4b/`, `results/figures/L4b_*` |
-| L4c | thaiduy | `src.experiments.thaiduy.grid_l4_l5` | L4c: tham số HOG × bộ phân lớp | `results/L4c/`, `results/figures/L4c_*` |
-| L5 | thaiduy | `src.experiments.thaiduy.grid_l4_l5` | L5: vùng ảnh đưa vào rút đặc trưng (tách nền, cắt theo quả) | `results/L5/`, `results/figures/L5_*` |
+| L4a | thaiduy | `src.experiments.thaiduy.grid_l4` | L4a: C mở rộng của LogReg, Linear SVM trên 41 bộ đặc trưng | `results/L4a/`, `results/figures/L4a_*` |
+| L4b | thaiduy | `src.experiments.thaiduy.grid_l4` | L4b: ghép 3 phần màu + cạnh + HOG, cạnh + HOG | `results/L4b/`, `results/figures/L4b_*` |
+| L4c | thaiduy | `src.experiments.thaiduy.grid_l4` | L4c: tham số HOG × bộ phân lớp | `results/L4c/`, `results/figures/L4c_*` |
 | P5 | thaiduy | `src.experiments.thaiduy.linear` | Thời gian huấn luyện/dự đoán | `results/P5/`, `results/figures/P5_*` |
 | P6 | thaiduy | `src.experiments.thaiduy.linear` | Tuyến tính so với KNN | `results/P6/`, `results/figures/P6_*` |
-| S1 | thaiduy | `src.experiments.thaiduy.segment` | Phương pháp phân đoạn | `results/S1/`, `results/figures/S1_*` |
-| S2 | thaiduy | `src.experiments.thaiduy.segment` | Thiên lệch nền (đặc trưng thủ công) | `results/S2/`, `results/figures/S2_*` |
-| S2V2 | thaiduy | `src.experiments.thaiduy.segment` | Kiểm tra lại S2 (đặc trưng thủ công) bằng mask mô hình nền bậc hai | `results/S2/*_mask_v2.*`, `results/figures/S2_*_mask_v2.png` |
 | select_traditional | thaiduy | `src.experiments.thaiduy.select` | Chốt cấu hình truyền thống | `results/select_traditional/`, `results/figures/select_traditional_*` |
 | C1 | thaiduy | `src.experiments.thaiduy.shape` | Toán tử cạnh và nhiễu | `results/C1/`, `results/figures/C1_*` |
 | C2 | thaiduy | `src.experiments.thaiduy.shape` | HOG và độ sáng | `results/C2/`, `results/figures/C2_*` |
@@ -94,6 +94,6 @@ Các mã dưới đây đọc file do người khác ghi (bảng `READS` trong `
 | I1 | khoa | `results/select_traditional/selected.json` (thaiduy), `results/cnn/a_lenet*/` (quocduy), `results/cnn/a_dropout*/` (quocduy) |
 | I2 | khoa | `results/select_traditional/selected.json` (thaiduy) |
 | L4a | thaiduy | `results/L1/records/mau.json` (quocduy) |
-| L5 | thaiduy | `results/L1/records/mau.json` (quocduy) |
+| L5 | quocduy | `results/L1/records/canh.json` (thaiduy), `results/L1/records/hog.json` (thaiduy), `results/L1/records/ghep.json` (thaiduy), `results/select_traditional/selected.json` (thaiduy) |
 | L6 | quocduy | `results/select_traditional/selected.json` (thaiduy) |
 | L9 | khoa | `results/select_traditional/selected.json` (thaiduy) |

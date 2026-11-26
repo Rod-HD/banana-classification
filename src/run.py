@@ -37,7 +37,8 @@ READS = {
     "L3": ["results/L1/records/mau.json"],                   # thaiduy đọc họ màu của L1-QD
     "N2": [LENET], "N5": [DROP], "N6": [LENET, DROP, "checkpoints/a_lenet*/", "checkpoints/a_dropout*/"],
     "N7": [SEL], "N8": [SEL, LENET, DROP], "I1": [SEL, LENET, DROP], "I2": [SEL],   # khoa đọc run CNN của quocduy, cấu hình của thaiduy
-    "L4a": ["results/L1/records/mau.json"], "L5": ["results/L1/records/mau.json"],  # thaiduy: L1 họ màu để so (L4a) và làm mức "toàn ảnh" (L5)
+    "L4a": ["results/L1/records/mau.json"],                  # thaiduy: L1 họ màu để so (L4a)
+    "L5": ["results/L1/records/canh.json", "results/L1/records/hog.json", "results/L1/records/ghep.json", SEL],   # quocduy: L1 các họ khác làm mức "toàn ảnh" và cấu hình đã chốt cho quy tắc chọn (L5)
     "L6": [SEL], "L9": [SEL],                                # cấu hình đã chốt của thaiduy cho quy tắc chọn
 }
 

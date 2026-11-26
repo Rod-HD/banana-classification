@@ -20,29 +20,30 @@ from ..config import ROOT
 from .slides.helpers import CHUNG_SPEAKER, PENDING, PRESENTERS, WORDS_PER_SEC, dicts, errors, f4, fin, have, j, n_test, num
 
 TOL = 1.15               # lời nói một trang không quá số giây × WORDS_PER_SEC × TOL tiếng
-PLAN_SEC = {"chung": 450, "quocduy": 345, "thaiduy": 366, "khoa": 350}    # kế hoạch v2 mục B.1
+PLAN_SEC = {"chung": 450, "quocduy": 355, "thaiduy": 356, "khoa": 350}    # plan_rebalance mục 3.2 (tách nền chuyển sang quocduy)
 ORDER = ["chung", "quocduy", "thaiduy", "khoa"]
-CUT_RANGE = (1290, 1350)  # bản rút: tổng giây (khoảng 22 phút), theo review_G8-G12 mục 4.1
+CUT_RANGE = (1290, 1350)  # bản rút: tổng giây (khoảng 22 phút), theo review_G8-G12 mục 4.1 (giữ ở plan_rebalance mục 4)
 
 
 def cut_plan() -> dict:
-    """Bản rút 22 phút do Fable chốt (review_G8-G12 mục 4.1): khóa slide → (số giây, cách nói). Cách nói: chuỗi = nói nguyên văn;
+    """Bản rút 22 phút do Fable chốt (plan_rebalance mục 4, thay review_G8-G12 mục 4.1): khóa slide → (số giây, cách nói). Cách nói: chuỗi = nói nguyên văn;
     1 = câu đầu của lời nói; -k = bỏ k câu cuối; ("tab", a, b) = demo chỉ làm các tab đó. Số trong câu đọc từ results/."""
     ok = lambda m: n_test(m) - fin(m)["n_errors"]
-    hard = {d["Ảnh"].rsplit("/", 1)[-1].rsplit(".", 1)[0]: d["Số mô hình sai / 9"] for d in dicts("final/table_hard_images.md")}
     res = [r["path"].rsplit("/", 1)[-1].rsplit(".", 1)[0] for r in errors("b_resnet50")]
-    assert res == ["Sabri_Kola_5"] and len(errors("trad_hog")) == fin("trad_hog")["n_errors"], "câu rút gọn viết cho kết quả hiện tại"
+    assert res == ["Sabri_Kola_5"], "câu rút gọn viết cho kết quả hiện tại"
     return {"chung-toc": (5, "Bài trình bày gồm năm phần như trên slide."),
             "chung-illustration": (3, "Hình này minh họa phát biểu vừa nêu."),
             "chung-methods": (23, -1),
             "chung-demo": (45, ("tab", 1, 3)),
-            "qd-knn-idea": (8, 1), "qd-lenet-idea": (10, 1),
+            "qd-color-idea": (6, "Đặc trưng màu đếm tỉ lệ điểm ảnh theo từng khoảng màu, bỏ vị trí và gồm cả màu nền."),
+            "qd-knn-idea": (8, 1),
+            "qd-segment": (8, "Tách nền là phân đoạn ảnh đã học ở bài 12; nhóm em dùng Otsu trên khoảng cách màu tới màu nền."),
+            "qd-lenet-idea": (10, 1),
             "qd-color-test": (4, f"Trên test đúng {ok('trad_color')} trên {n_test('trad_color')} ảnh."),
             "qd-lenet-test": (8, 1),
             "td-edge-idea": (7, "Đặc trưng cạnh dựa trên đạo hàm của ảnh xám; hình là độ lớn gradient của bốn toán tử."),
             "td-hog-idea": (5, 1), "td-linear-idea": (18, -2),
             "td-shape-test": (7, f"Trên test: vector cạnh đúng {ok('trad_edge')}, HOG đúng {ok('trad_hog')} trên {n_test('trad_hog')} ảnh."),
-            "td-hog-errors": (7, f"HOG chỉ sai {fin('trad_hog')['n_errors']} ảnh; Sabri_Kola_5 là ảnh bị {hard['Sabri_Kola_5']} trên 9 mô hình đoán sai."),
             "td-fusion-test": (6, 1),
             "k-resnet-idea": (7, "ResNet50 đã gặp ở bài 10; nhóm em dùng làm đại diện mạng lớn để so với MobileNetV3."),
             "k-resnet-errors": (5, f"ResNet50 chỉ sai {fin('b_resnet50')['n_errors']} ảnh, chính là Sabri_Kola_5."),

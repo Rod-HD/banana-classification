@@ -237,7 +237,7 @@ def _old_slides():
                           "I2: ở mô hình yếu, các cách xử lý đổi precision lấy recall; ở mô hình mạnh không tác động"],
               "notes": "Accuracy có thể che khuất lớp bị nhận kém; vì vậy chỉ số chính là macro-F1. Với tỉ lệ 2.2 lần, mất cân bằng không phải vấn đề chính."})
     s.append({"title": "S1: Phân đoạn tách nền", "image": F / "S1_segmentation.png",
-              "notes": "Ngưỡng toàn cục và thích nghi tách cả vết thâm thành nền. Các cách dựa trên màu (k-means, Otsu trên khoảng cách màu tới nền) "
+              "notes": "Ngưỡng toàn cục và thích nghi cắt nhầm phần vỏ sáng màu thành nền, vì trên ảnh xám vỏ vàng sáng gần bằng nền. Các cách dựa trên màu (k-means, Otsu trên khoảng cách màu tới nền) "
                        "cho mask liền nhất. Không có nhãn mask nên đánh giá định tính, kèm số mảnh rời và tỉ lệ lỗ thủng."})
     s.append({"title": "S2: Mô hình dựa vào quả chuối hay vào nền?", "image": F / "S2_background_bias.png",
               "bullets": ["Chỉ 4 góc ảnh 64×64: HOG 0.968; histogram 0.939",
@@ -301,7 +301,7 @@ def detail_slides():
 # khóa của slide phụ lục cũ (theo đầu tiêu đề), để slide chính và lý giải trỏ tới "PL k"
 DETAIL_KEYS = [("D1", "D1"), ("M1, M2", "M1-M2"), ("M3-M6", "M3"), ("C1, C2", "C1-C2"), ("C3-C5", "C3-C5"), ("P1-P3", "P1-P3"), ("P4-P6", "P4-P6"),
                ("Cấu hình truyền thống đã chốt", "selected"), ("Hướng A: N1, N2", "N1-N2"), ("Hướng A: N3, N5", "N3-N5"), ("Hướng B: N4", "N4"), ("N6", "N6"),
-               ("N7, N8", "N7-N8"), ("I1, I2", "I1-I2"), ("S1", "S1"), ("S2", "S2"), ("Nhánh X: làm sạch", "X1"), ("Nhánh X-b", "X-b"), ("Nhánh T", "T"),
+               ("N7, N8", "N7-N8"), ("I1, I2", "I1-I2"), ("S1", "S1"), ("S2", "S2"), ("Nhánh X: làm sạch", "X1"), ("Nhánh X: chọn", "X2-X3"), ("Nhánh X-a", "X-a"), ("Nhánh X-b", "X-b"), ("Nhánh T", "T"),
                ("Nhánh B", "B"), ("Mở rộng: ba nhánh", "ext")]
 
 

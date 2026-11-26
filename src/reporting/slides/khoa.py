@@ -209,7 +209,7 @@ def experiments():
                         ["Học thêm ảnh thay nền ngẫu nhiên: nền hoán đổi", f4(xb["stress"]["swapbg"]["macro_f1"])]],
               "bullets": ["Đã xóa quả mà vẫn đoán đúng phần lớn: CNN cũng dựa một phần vào nền",
                           "Thêm ảnh train có nền thay ngẫu nhiên: bền với nền hoán đổi hơn hẳn, ảnh gốc vẫn đúng hết ({PL:X-b})"],
-              "notes": f"Cùng câu hỏi bạn {PRESENTERS['thaiduy']} đặt ra, em kiểm tra trên CNN. Grad-CAM trên slide cho thấy vùng ảnh mô hình dựa vào; để đo bằng số, em xóa quả chuối khỏi ảnh test: "
+              "notes": f"Cùng câu hỏi bạn {PRESENTERS['quocduy']} đặt ra, em kiểm tra trên CNN. Grad-CAM trên slide cho thấy vùng ảnh mô hình dựa vào; để đo bằng số, em xóa quả chuối khỏi ảnh test: "
                        f"MobileNetV3 vẫn đạt {f4(cnn['b_mobilenetv3_lr1e-4|Chỉ vùng nền']['macro_f1'])}, trong khi đoán ngẫu nhiên chỉ khoảng {1 / len(CLASS_NAMES):.2f}. "
                        f"Khi ghép quả lên nền của ảnh lớp khác, điểm còn {f4(swap)}. Cách khắc phục nhóm em thử là thêm ảnh train có nền thay ngẫu nhiên: "
                        f"ảnh gốc vẫn đúng hết, và nền hoán đổi lên lại {f4(xb['stress']['swapbg']['macro_f1'])}.",

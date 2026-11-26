@@ -18,12 +18,12 @@ import src.core.report_utils as RU
 from src.config import RESULTS_DIR
 from src.experiments.chung import grid as G
 from src.experiments.khoa import grid_l8_l9 as K
-from src.experiments.quocduy import grid_l6_l7 as Q
-from src.experiments.thaiduy import grid_l4_l5 as T
+from src.experiments.quocduy import grid_l5_l7 as Q
+from src.experiments.thaiduy import grid_l4 as T
 
 # 1. số cấu hình / ô
 n = lambda tasks: sum(len(t["cfgs"]) for t in tasks)
-assert (n(T.l4a_tasks()), n(T.l4b_tasks()), n(T.l4c_tasks()), n(T.l5_tasks()), n(Q.l6_tasks()), n(K.l9_tasks())) == (284, 1904, 550, 2520, 300, 120)
+assert (n(T.l4a_tasks()), n(T.l4b_tasks()), n(T.l4c_tasks()), n(Q.l5_tasks()), n(Q.l6_tasks()), n(K.l9_tasks())) == (284, 1904, 550, 2520, 300, 120)
 assert sum(len(G.clf_grid(p)) for _, _, p in G.feature_sets()) == 2280          # L1 không đổi
 l7 = Q.l7_grids()
 assert (len(l7["a_lenet"]), len(l7["a_dropout"])) == (18, 12)
@@ -76,7 +76,7 @@ l1_parts = {json.dumps(p, sort_keys=True) for _, _, ps in G.feature_sets() for p
 new_parts = [p for t in T.l4c_tasks() + Q.l6_tasks() for p in t["parts"]]
 assert len(new_parts) == 17 and not any(json.dumps(p, sort_keys=True) in l1_parts for p in new_parts)     # biến thể mới: khóa cache mới
 assert all(set(p[1]) == {"size", "cell", "bins"} for p in new_parts if p[0] == "hog")
-assert {t["variant"] for t in T.l5_tasks()} == {"l5_bg", "l5_crop", "l5_bg+crop"}
+assert {t["variant"] for t in Q.l5_tasks()} == {"l5_bg", "l5_crop", "l5_bg+crop"}
 from src.features.hog import hog_dim
 from src.models.traditional import _params, features_of_images
 fake2 = np.random.default_rng(2).integers(0, 256, (2, 256, 256, 3), dtype=np.uint8)

@@ -410,7 +410,7 @@ def test_metrics(run):
 
 
 # ================================================================ thí nghiệm bổ sung L4-L9 (kế hoạch v2 mục A.3)
-# Hàm dùng chung của grid_l4_l5 (thaiduy), grid_l6_l7 (quocduy), grid_l8_l9 (khoa). Tham số ở src/params.py.
+# Hàm dùng chung của grid_l4 (thaiduy), grid_l5_l7 (quocduy), grid_l8_l9 (khoa). Tham số ở src/params.py.
 
 # ---------------------------------------------------------------- quy tắc chọn, viết trước khi chạy (tests/test_new_grids.py kiểm bằng số giả)
 def keep_or_replace(sel_f1: float, sel_std: float, new_f1: float) -> bool:

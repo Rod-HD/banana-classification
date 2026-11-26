@@ -139,6 +139,6 @@ class TraditionalModel:
 
 
 def fusion_clf(kind, dims, balanced=True, **kw):
-    """Bộ phân lớp cho đặc trưng ghép: chuẩn hóa từng phần (BlockScaler) hoặc z-score chung; dùng ở C5, S2 (thaiduy), N7 (khoa)."""
+    """Bộ phân lớp cho đặc trưng ghép: chuẩn hóa từng phần (BlockScaler) hoặc z-score chung; dùng ở C5 (thaiduy), S2 (quocduy), N7 (khoa)."""
     base = make_clf(kind, scale="none", **kw)
     return make_pipeline(BlockScaler(dims) if balanced else StandardScaler(), *[s for _, s in base.steps])

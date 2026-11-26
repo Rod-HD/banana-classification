@@ -287,7 +287,7 @@ Mục này ghi ngày 26/11/2026, **trước khi chạy bất kỳ mã nào của
 | L4a | Mở rộng C: LogReg C ∈ {1000, 10000}; Linear SVM C ∈ {100, 1000}; trên cả 41 bộ đặc trưng của L1, bộ ghép chạy cả 2 cách ghép | 11×4 + 30×8 = 284 | thaiduy |
 | L4b | Ghép 3 phần: 6 màu × 4 toán tử cạnh × HOG = 24 bộ; thêm cạnh + HOG = 4 bộ. Mỗi bộ: lưới ghép của L1 (60) + C mở rộng (8) | 28 × 68 = 1904 | thaiduy |
 | L4c | Tham số HOG: kích thước {64×128, 128×128} × cell {8, 16} × bin {6, 9, 12} = 12 biến thể (1 đã có), mỗi biến thể lưới đặc trưng đơn (50) | 11 × 50 = 550 | thaiduy |
-| L5 | Vùng ảnh đưa vào rút đặc trưng: {toàn ảnh (= L1, không chạy lại); nền phẳng (mask Otsu trên khoảng cách màu, phương pháp S1 đã chọn); cắt theo khung bao của mask, lề 12%, giữ nền; nền phẳng + cắt} × 11 đặc trưng đơn + 6 cặp màu + HOG × lưới bộ phân lớp L1. Với cấu hình tốt nhất theo CV của mỗi mức: chấm thêm test gốc và test "nền hoán đổi" (không dùng để chọn) | 3 mức × (480 + 360) = 2520 | thaiduy |
+| L5 | Vùng ảnh đưa vào rút đặc trưng: {toàn ảnh (= L1, không chạy lại); nền phẳng (mask Otsu trên khoảng cách màu, phương pháp S1 đã chọn); cắt theo khung bao của mask, lề 12%, giữ nền; nền phẳng + cắt} × 11 đặc trưng đơn + 6 cặp màu + HOG × lưới bộ phân lớp L1. Với cấu hình tốt nhất theo CV của mỗi mức: chấm thêm test gốc và test "nền hoán đổi" (không dùng để chọn) | 3 mức × (480 + 360) = 2520 | quocduy |
 | L6 | Số bin histogram: Hist RGB {16, 32, 64} mỗi kênh; Hist HSV {(4,4,4), (8,8,8), (16,16,16)}; Hist H-S {(4,4), (8,8), (16,16)} = 9 biến thể (3 đã có) × lưới đặc trưng đơn (50) | 6 × 50 = 300 | quocduy |
 | L7 | a_lenet: ảnh vào {32, 64, 128} × tăng cường {không, có} × lr {1e-2, 1e-3, 1e-4} (18 ô, 6 đã có). a_dropout: Dropout {có, không} × tăng cường × lr {1e-2, 1e-3, 1e-4} (12 ô, 4 đã có). Sau đó vòng 2 nhiều seed | 12 + 8 = 20 run; vòng 2 ước tính không quá 16 run, không có trần | quocduy |
 | L8a | a_vgg16 đóng băng: lr {1e-2, 1e-3, 1e-4, 1e-5} × tăng cường {không, ngoại tuyến ×2} (mỗi ảnh train sinh 2 bản bằng lớp tăng cường của `models/cnn/models.augmentation`, seed cố định; đặc trưng VGG16 tính một lần) | 4 run | khoa |
@@ -315,14 +315,14 @@ Chỗ code (`src/experiments/chung/grid.py`, kiểm bằng số giả ở `tests
 - `round2_cells(f1, tol=SEED_TOL)`: ô vào vòng 2 (`SEED_TOL = 0.006`, `CNN_SEEDS = (42, 43, 44)` ở `src/params.py`).
 - `pick_cell(stats, chosen)`: chọn ô sau vòng 2, nhóm hòa, ô đang chốt.
 - `seeded(model, run, args, seed, args_of)`: lệnh huấn luyện seed 43, 44 (kể cả run khởi tạo cùng seed); `cnn_grid`: vòng 1, vòng 2, bảng, chấm test ô được chọn; `run_sets`: lưới truyền thống chạy tiếp được.
-- Lưới của từng người: `src/experiments/thaiduy/grid_l4_l5.py` (L4a, L4b, L4c, L5), `src/experiments/quocduy/grid_l6_l7.py` (L6, L7), `src/experiments/khoa/grid_l8_l9.py` (L8a–L8d, L9).
+- Lưới của từng người: `src/experiments/thaiduy/grid_l4.py` (L4a, L4b, L4c), `src/experiments/quocduy/grid_l5_l7.py` (L5, L6, L7), `src/experiments/khoa/grid_l8_l9.py` (L8a–L8d, L9).
 - Chạy: `python -m src.run --who <người> --new [--dry-run]`. L8b cần L8a xong; L8d cần L8a–L8c. Bỏ vòng 2 của ResNet50 (mục "nên"): `python -m src.experiments.khoa.grid_l8_l9 --only L8d --skip b_resnet50`.
 
 Hai lưới tùy chọn của kế hoạch v2 (mục A.3, mức "nên") **chưa có code lưới**, ghi ở đây để không bị thêm vào sau khi thấy số liệu (review G6/G7, lỗi 13):
 
 | Mã | Yếu tố và các mức (nguyên văn A.3) | Số cấu hình / run | Chủ |
 |---|---|---|---|
-| L5 (tùy chọn) | Thêm mức "nền phẳng bằng mask k-means" (phương pháp thứ hai của T12) | ≈ 840 | thaiduy |
+| L5 (tùy chọn) | Thêm mức "nền phẳng bằng mask k-means" (phương pháp thứ hai của T12) | ≈ 840 | quocduy |
 | L7 (tùy chọn) | a_lenet kênh màu {RGB, xám} × 3 kích thước, lr tốt nhất | 3 run | quocduy |
 
 Nếu làm, hai lưới này dùng đúng quy tắc chọn ở trên (L5: quy tắc truyền thống; L7: hai vòng của CNN) và phải có code, số cấu hình kiểm bằng `tests/test_new_grids.py`, trước khi chạy. Cờ `--gray` của `src/models/cnn/train.py` đã có (G11).

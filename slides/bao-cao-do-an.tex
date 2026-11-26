@@ -95,8 +95,8 @@ Nhãn $\hat{y}\in\mathcal{L}$ (tên giống) và xác suất $p$ của 4 lớp
 \begin{frame}{Tổng quan phương pháp}\relax
 \begin{center}\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{figures/method_overview_cat.png}\end{center}
 \begin{itemize}\footnotesize
-\item \textbf{Hoàng Quốc Duy:} đặc trưng màu, KNN, LeNet và LeNet-Dropout
-\item \textbf{Nguyễn Thái Duy:} vector cạnh, HOG, Logistic Regression và Linear SVM, ghép đặc trưng, tách nền
+\item \textbf{Hoàng Quốc Duy:} đặc trưng màu, KNN, tách nền, LeNet và LeNet-Dropout
+\item \textbf{Nguyễn Thái Duy:} vector cạnh, HOG, Logistic Regression và Linear SVM, ghép đặc trưng
 \item \textbf{Nguyễn Anh Khoa:} transfer learning VGG16, MobileNetV3, ResNet50, đóng băng rồi fine-tune, Grad-CAM
 \end{itemize}
 \note{Nhóm em giải bài toán theo hai hướng. Hướng truyền thống: rút một feature vector do mình thiết kế, như màu, cạnh hay HOG, rồi đưa vào bộ phân lớp KNN hoặc tuyến tính. Hướng học sâu: dùng CNN, hoặc tự huấn luyện từ đầu, hoặc dùng lại mạng đã học trên ImageNet. Mỗi bạn trình bày các phương pháp mình phụ trách, theo đúng thứ tự trên slide; mỗi phương pháp có một trang ý tưởng ngắn và một trang cấu hình nhóm em dùng. Mọi lựa chọn đều có thực nghiệm so sánh: lưới 2280 cấu hình cho hướng truyền thống và 24 lần huấn luyện CNN.}
@@ -109,7 +109,7 @@ Nhãn $\hat{y}\in\mathcal{L}$ (tên giống) và xác suất $p$ của 4 lớp
 \item \textbf{Bỏ vị trí:} xáo trộn các ô của ảnh thì histogram không đổi (hình giữa)
 \item Là \textbf{feature vector toàn cục} của cả ảnh, gồm cả quả lẫn nền
 \end{itemize}
-\note{Ý tưởng chung của đặc trưng màu là đếm: chia không gian màu thành các khoảng gọi là bin, rồi đếm tỉ lệ điểm ảnh rơi vào mỗi bin. Hình giữa cho thấy tính chất quan trọng nhất: xáo trộn các ô của ảnh thì histogram không đổi, tức đặc trưng màu bỏ hẳn vị trí. Và vì tính trên toàn ảnh, nó chứa cả màu của nền chứ không riêng quả chuối.}
+\note{Đặc trưng màu là đếm: chia không gian màu thành các khoảng gọi là bin, rồi đếm tỉ lệ điểm ảnh rơi vào mỗi bin. Xáo trộn các ô của ảnh thì histogram không đổi, tức đặc trưng màu bỏ hẳn vị trí. Và vì tính trên toàn ảnh, nó chứa cả màu của nền.}
 \end{frame}
 
 \begin{frame}{Đặc trưng màu: cách nhóm áp dụng}\relax
@@ -131,7 +131,7 @@ CCV & 64 màu (4 mức mỗi kênh); vùng liên thông từ 1\% diện tích �
 \item Code: src/features/color.py; tham số: src/params.py
 \end{itemize}
 \vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://doi.org/10.1145/800248.807361}{\color{uitlightblue}Smith (1978), HSV} \textbullet{} \href{https://dl.acm.org/doi/10.5555/1283383.1283494}{\color{uitlightblue}Arthur và Vassilvitskii (2007), k-means++}\par}
-\note{Bảng là sáu đặc trưng màu nhóm em cài đặt. Ảnh đọc vào là ảnh RGB tám bit, thang 0 đến 255, resize về 256. Một chi tiết cần nhớ khi đổi sang HSV bằng OpenCV: kênh H chỉ chạy từ 0 đến 179, nên moment màu chia H cho 179, còn S và V chia cho 255. Mỗi histogram chia cho tổng để thành tỉ lệ, rồi z-score từng chiều trước khi vào bộ phân lớp. Điểm khác bài giảng là nhóm em thêm histogram H-S, bỏ kênh độ sáng V. Số bin, số màu chủ đạo, ngưỡng của CCV đều đặt trong file params, và cả sáu đặc trưng đều đi vào lưới chọn cấu hình. $|$ Hỏi: Vì sao Hist HSV dùng (8, 8, 8) bin? Đáp: M3 (bộ phân lớp cố định): 4 bin mỗi kênh kém rõ; 16 bin mỗi kênh làm KNN giảm vì 87\% phần tử bằng 0. Lưới số bin $\times$ bộ phân lớp là L6 (đang bổ sung). (PL 24) $|$ Hỏi: Vì sao thêm Hist H-S, bỏ kênh V? Đáp: M2: nhân kênh V với 0.6 thì Hist HSV + LogReg sụt 0.673, Hist H-S + LogReg chỉ sụt 0.027 (bảng M2, 3 chữ số): bỏ V để bền khi ảnh đổi độ sáng. (PL 23)}
+\note{Bảng là sáu đặc trưng màu nhóm em cài đặt. Ảnh đọc vào là ảnh RGB tám bit, thang 0 đến 255, resize về 256. Một chi tiết cần nhớ khi đổi sang HSV bằng OpenCV: kênh H chỉ chạy từ 0 đến 179, nên moment màu chia H cho 179, còn S và V chia cho 255. Mỗi histogram chia cho tổng để thành tỉ lệ, rồi z-score từng chiều trước khi vào bộ phân lớp. Điểm khác bài giảng là nhóm em thêm histogram H-S, bỏ kênh độ sáng V. Cả sáu đặc trưng đều đi vào lưới chọn cấu hình. $|$ Hỏi: Vì sao Hist HSV dùng (8, 8, 8) bin? Đáp: M3 (bộ phân lớp cố định): 4 bin mỗi kênh kém rõ; 16 bin mỗi kênh làm KNN giảm vì 87\% phần tử bằng 0. Lưới số bin $\times$ bộ phân lớp là L6 (đang bổ sung). (PL 24) $|$ Hỏi: Vì sao thêm Hist H-S, bỏ kênh V? Đáp: M2: nhân kênh V với 0.6 thì Hist HSV + LogReg sụt 0.673, Hist H-S + LogReg chỉ sụt 0.027 (bảng M2, 3 chữ số): bỏ V để bền khi ảnh đổi độ sáng. (PL 23)}
 \end{frame}
 
 \begin{frame}{KNN: ý tưởng}\relax
@@ -141,7 +141,7 @@ CCV & 64 màu (4 mức mỗi kênh); vùng liên thông từ 1\% diện tích �
 \item Không học tham số: chỉ lưu ảnh train, tính khoảng cách lúc dự đoán
 \item Kết quả phụ thuộc k, độ đo khoảng cách và cách chuẩn hóa đặc trưng
 \end{itemize}
-\note{KNN không học tham số nào: nó lưu toàn bộ ảnh train, gặp ảnh mới thì tìm các ảnh train gần nhất và lấy nhãn theo bỏ phiếu. Hình dùng hai đặc trưng thật, mỗi điểm là một ảnh, ngôi sao là ảnh cần đoán; k bằng 1 và khoảng cách Manhattan như nhóm chốt. Kết quả phụ thuộc hoàn toàn vào số láng giềng k, độ đo khoảng cách và cách chuẩn hóa.}
+\note{KNN không học tham số nào: nó lưu toàn bộ ảnh train, gặp ảnh mới thì tìm các ảnh train gần nhất và lấy nhãn theo bỏ phiếu. Hình vẽ với k bằng 1 và khoảng cách Manhattan như nhóm chốt.}
 \end{frame}
 
 \begin{frame}{KNN: cách nhóm áp dụng}\relax
@@ -161,7 +161,25 @@ Số cấu hình mỗi đặc trưng & 30 đến 40, chấm bằng 5-fold CV tr�
 \item Code: src/models/traditional.py (make\_clf), lưới: src/experiments/chung/grid.py (clf\_grid); tham số: src/params.py
 \end{itemize}
 \vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://doi.org/10.1109/CVPR.2012.6248018}{\color{uitlightblue}Arandjelović và Zisserman (2012), Hellinger} \textbullet{} \href{https://doi.org/10.1109/TIT.1967.1053964}{\color{uitlightblue}Cover và Hart (1967), KNN}\par}
-\note{Nhóm em không chọn sẵn k hay độ đo theo kinh nghiệm, mà đưa cả ba yếu tố vào lưới: 5 giá trị k, 4 cách chuẩn hóa kèm độ đo, và 2 cách bình chọn. Thứ nằm ngoài bài giảng là khoảng cách Hellinger: lấy căn bậc hai từng bin của histogram rồi tính Euclidean; nó chỉ dùng cho đặc trưng histogram vì cần giá trị không âm. Mỗi đặc trưng có từ 30 đến 40 cấu hình KNN, tất cả chấm bằng 5-fold cross-validation. Cấu hình nào thắng thì em trình bày ở phần thực nghiệm. $|$ Hỏi: Vì sao không dùng quy tắc k bằng số lớp cộng một, hay chọn k theo kinh nghiệm? Đáp: Nhóm em chọn k bằng CV trong lưới L1 chứ không đặt trước; P1 (bộ phân lớp cố định) cho thấy k = 1 tốt nhất với cả ba đặc trưng thử, hơn k = 5 (bảng P1). Kết quả chọn k ở trang chọn cấu hình 4.3. (PL 27)}
+\note{Nhóm em không chọn sẵn k hay độ đo theo kinh nghiệm, mà đưa cả ba yếu tố vào lưới: 5 giá trị k, 4 cách chuẩn hóa kèm độ đo, và 2 cách bình chọn. Thứ nằm ngoài bài giảng là khoảng cách Hellinger: lấy căn bậc hai từng bin của histogram rồi tính Euclidean; nó chỉ dùng cho đặc trưng histogram vì cần giá trị không âm. Mỗi đặc trưng có từ 30 đến 40 cấu hình KNN, tất cả chấm bằng 5-fold cross-validation. $|$ Hỏi: Vì sao không dùng quy tắc k bằng số lớp cộng một, hay chọn k theo kinh nghiệm? Đáp: Nhóm em chọn k bằng CV trong lưới L1 chứ không đặt trước; P1 (bộ phân lớp cố định) cho thấy k = 1 tốt nhất với cả ba đặc trưng thử, hơn k = 5 (bảng P1). Kết quả chọn k ở trang chọn cấu hình 4.3. (PL 27)}
+\end{frame}
+
+\begin{frame}{Tách nền (phân đoạn): ý tưởng và cách nhóm áp dụng}\relax
+{\small Cột của hình (trái $\rightarrow$ phải): ảnh gốc; ngưỡng cố định 127; Otsu ảnh xám; ngưỡng thích nghi; k-means màu (k = 2); Otsu trên khoảng cách màu; cách nhóm dùng (thêm hậu xử lý).\par}
+\begin{columns}[T]
+\begin{column}{0.31\textwidth}
+\begin{itemize}\footnotesize
+\item Tách điểm ảnh thành quả và nền; so 6 mask (6 cột) thuộc 4 nhóm cách: ngưỡng cố định, ngưỡng thích nghi, k-means màu (đã học, bài 12) và Otsu (3 cột; ngoài bài giảng: tự chọn ngưỡng làm phương sai giữa hai nhóm lớn nhất)
+\item Nhóm dùng \textbf{Otsu trên khoảng cách màu Lab tới màu nền} (màu nền = trung vị viền 8 px của ảnh)
+\item Dùng vào 2 việc: kiểm tra mô hình nhìn quả hay nền (S2); làm một yếu tố của lưới (L5)
+\end{itemize}
+\end{column}
+\begin{column}{0.67\textwidth}
+\begin{center}\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figures/S1_segmentation_cat.png}\end{center}
+\end{column}
+\end{columns}
+\vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://doi.org/10.1109/TSMC.1979.4310076}{\color{uitlightblue}Otsu (1979)}\par}
+\note{Đặc trưng màu chứa cả màu nền, nên nhóm em cần tách quả khỏi nền; đây là phân đoạn ảnh đã học ở bài 12. Nhóm em so ba cách đã học với Otsu, cách nằm ngoài bài giảng. Ngưỡng cố định và ngưỡng thích nghi trên ảnh xám hay cắt nhầm phần vỏ sáng màu thành nền, nên nhóm em dựa vào màu: lấy màu nền từ viền ảnh, tính khoảng cách màu Lab tới màu nền, rồi dùng Otsu để chọn ngưỡng. $|$ Hỏi: Vì sao Otsu trên khoảng cách màu? Đáp: S1 (400 ảnh, không có nhãn mask): số mảnh rời ngang k-means (trung bình 2.5) và ít lỗ thủng nhất; ngưỡng cố định 127 và ngưỡng thích nghi cắt nhầm phần vỏ sáng màu thành nền, vì trên ảnh xám vỏ vàng sáng gần bằng nền. (PL 36) $|$ Hỏi: Vì sao không tách nền trong pipeline chính? Đáp: Tách nền làm mô hình bớt dựa vào nền nhưng giảm điểm trên ảnh gốc (nhánh X-a); lưới đầy đủ là L5 (đang bổ sung).}
 \end{frame}
 
 \begin{frame}{LeNet: ý tưởng}\relax
@@ -170,7 +188,7 @@ Số cấu hình mỗi đặc trưng & 30 đến 40, chấm bằng 5-fold CV tr�
 \item Tích chập và gộp (pooling) xen kẽ rồi kết nối đầy đủ: \textbf{mạng tự học bộ lọc} từ ảnh train, không thiết kế đặc trưng bằng tay
 \item Đặc trưng do mạng sinh ra là \textbf{embedding}; huấn luyện từ đầu (trọng số khởi tạo ngẫu nhiên)
 \end{itemize}
-\note{LeNet là mạng tích chập nhỏ đã học trên lớp: các lớp tích chập và gộp xen kẽ để rút đặc trưng, cuối cùng là các lớp kết nối đầy đủ để phân lớp. Khác hẳn hướng truyền thống, ở đây không ai thiết kế bộ lọc: mạng tự học bộ lọc từ ảnh train. Nhóm em huấn luyện từ đầu, trọng số khởi tạo ngẫu nhiên, không dùng trọng số có sẵn.}
+\note{LeNet là mạng tích chập nhỏ đã học trên lớp: các lớp tích chập và gộp xen kẽ để rút đặc trưng, cuối cùng là các lớp kết nối đầy đủ để phân lớp. Nhóm em huấn luyện từ đầu, trọng số khởi tạo ngẫu nhiên.}
 \end{frame}
 
 \begin{frame}{LeNet và LeNet-Dropout: cách nhóm áp dụng}\relax
@@ -191,7 +209,7 @@ Huấn luyện & Adam, lr 1e-3, lô 32, tối đa 60 epoch, dừng sớm sau 10 
 \item Ảnh vào, có Dropout, có tăng cường: chọn trên val trong lưới đầy đủ (mục 4.4). Code: src/models/cnn/models.py; tham số: src/params.py
 \end{itemize}
 \vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://jmlr.org/papers/v15/srivastava14a.html}{\color{uitlightblue}Srivastava và cộng sự (2014), Dropout} \textbullet{} \href{https://doi.org/10.1109/5.726791}{\color{uitlightblue}LeCun và cộng sự (1998), LeNet}\par}
-\note{Nhóm em có hai mô hình học từ đầu. a\_lenet giữ đúng kiến trúc LeNet, chỉ đổi đầu vào thành ảnh màu và lớp ra thành bốn lớp; a\_dropout có thêm Dropout sau lớp Dense 128. Ảnh vào là 0 đến 255, lớp Rescaling trong mô hình chia cho 255. Cả hai huấn luyện bằng Adam, learning rate 1e-3, lô 32, dừng sớm khi macro-F1 val không tăng sau 10 epoch. Ngoài bài giảng là Dropout và tăng cường ảnh, chỉ áp lên ảnh train. Kích thước ảnh, Dropout và tăng cường được chọn bằng lưới đầy đủ: biến thể chốt là a\_lenet ảnh 128 có tăng cường, và a\_dropout bỏ Dropout, có tăng cường. $|$ Hỏi: Vì sao ảnh 64 rồi chốt 128? Đáp: Lưới L2: không tăng cường thì 64 $\times$ 64 tốt nhất; có tăng cường thì 128 $\times$ 128 tốt nhất trên val (bảng ở trang chọn cấu hình). $|$ Hỏi: Vì sao lr 1e-3, batch 32? Đáp: Nói thật: đó là mặc định của Adam và ví dụ bài giảng, chưa có lưới. Lưới lr là L7 (đang bổ sung). $|$ Hỏi: LeNet bài giảng nhận ảnh xám 32 $\times$ 32, sao nhóm dùng ảnh màu? Đáp: Màu là đặc trưng mạnh của bài toán (Hist HSV đứng đầu đặc trưng đơn). Chưa có thực nghiệm huấn luyện trên ảnh xám (L7 tùy chọn, cờ --gray). $|$ Chuyển: Tiếp theo, bạn Nguyễn Thái Duy trình bày đặc trưng hình dạng và bộ phân lớp tuyến tính.}
+\note{Nhóm em có hai mô hình học từ đầu. a\_lenet giữ đúng kiến trúc LeNet, chỉ đổi đầu vào thành ảnh màu và lớp ra thành bốn lớp; a\_dropout có thêm Dropout sau lớp Dense 128. Cả hai huấn luyện bằng Adam, learning rate 1e-3, lô 32, dừng sớm khi macro-F1 val không tăng sau 10 epoch. Ngoài bài giảng là Dropout và tăng cường ảnh, chỉ áp lên ảnh train. Kích thước ảnh, Dropout và tăng cường được chọn bằng lưới đầy đủ: biến thể chốt là a\_lenet ảnh 128 có tăng cường, và a\_dropout bỏ Dropout, có tăng cường. $|$ Hỏi: Vì sao ảnh 64 rồi chốt 128? Đáp: Lưới L2: không tăng cường thì 64 $\times$ 64 tốt nhất; có tăng cường thì 128 $\times$ 128 tốt nhất trên val (bảng ở trang chọn cấu hình). $|$ Hỏi: Vì sao lr 1e-3, batch 32? Đáp: Nói thật: đó là mặc định của Adam và ví dụ bài giảng, chưa có lưới. Lưới lr là L7 (đang bổ sung). $|$ Hỏi: LeNet bài giảng nhận ảnh xám 32 $\times$ 32, sao nhóm dùng ảnh màu? Đáp: Màu là đặc trưng mạnh của bài toán (Hist HSV đứng đầu đặc trưng đơn). Chưa có thực nghiệm huấn luyện trên ảnh xám (L7 tùy chọn, cờ --gray). $|$ Chuyển: Tiếp theo, bạn Nguyễn Thái Duy trình bày đặc trưng hình dạng và bộ phân lớp tuyến tính.}
 \end{frame}
 
 \begin{frame}{Đặc trưng cạnh: ý tưởng}\relax
@@ -220,7 +238,7 @@ Trước bộ phân lớp & z-score từng chiều (trung bình, độ lệch ch
 \item Code: src/features/edge.py; tham số: src/params.py (EDGE\_OPS)
 \end{itemize}
 \vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://dspace.mit.edu/handle/1721.1/11589}{\color{uitlightblue}Roberts (1963)} \textbullet{} \href{https://openlibrary.org/books/OL5757323M}{\color{uitlightblue}Prewitt (1970)} \textbullet{} \href{https://doi.org/10.1098/rspb.1980.0020}{\color{uitlightblue}Marr và Hildreth (1980)}\par}
-\note{Cách nhóm em biến bản đồ cạnh thành vector: ảnh xám 256 nhân 256, giữ thang 0 đến 255, không chia; lọc bằng toán tử, rồi cộng độ lớn gradient theo từng hàng và từng cột, được 512 số. Mỗi số cho biết hàng hoặc cột đó có bao nhiêu cạnh, tức là dáng quả. Vì thang giá trị lớn và khác nhau giữa các chiều, nhóm em z-score từng chiều trước bộ phân lớp. Toán tử không chọn trước: cả bốn toán tử đều vào lưới. $|$ Hỏi: Vì sao chọn Roberts dù Roberts nhạy nhiễu (C1)? Đáp: Lưới L1 (KNN): Roberts 0.9550 $\pm$ 0.0147, Prewitt 0.9527 $\pm$ 0.0125, Sobel 0.9524 $\pm$ 0.0138: chênh nhỏ hơn độ lệch chuẩn, chưa đủ cơ sở phân biệt; chọn theo điểm CV cao nhất. C1 đo độ nhạy nhiễu khi thêm nhiễu Gauss vào ảnh chấm, ảnh gốc không có nhiễu đó. (PL 25)}
+\note{Cách nhóm em biến bản đồ cạnh thành vector: ảnh xám 256 nhân 256, giữ thang 0 đến 255, không chia; lọc bằng toán tử, rồi cộng độ lớn gradient theo từng hàng và từng cột, được 512 số. Mỗi số cho biết hàng hoặc cột đó có bao nhiêu cạnh, tức là dáng quả. Vì thang giá trị lớn và khác nhau giữa các chiều, nhóm em z-score từng chiều trước bộ phân lớp. Toán tử không chọn trước: cả bốn toán tử đều vào lưới. Thí nghiệm C1 cho thấy mặt nạ nhỏ như Roberts nhạy nhiễu hơn Prewitt và Sobel. $|$ Hỏi: Vì sao chọn Roberts dù Roberts nhạy nhiễu (C1)? Đáp: Lưới L1 (KNN): Roberts 0.9550 $\pm$ 0.0147, Prewitt 0.9527 $\pm$ 0.0125, Sobel 0.9524 $\pm$ 0.0138: chênh nhỏ hơn độ lệch chuẩn, chưa đủ cơ sở phân biệt; chọn theo điểm CV cao nhất. C1 đo độ nhạy nhiễu khi thêm nhiễu Gauss vào ảnh chấm, ảnh gốc không có nhiễu đó. (PL 25)}
 \end{frame}
 
 \begin{frame}{HOG: ý tưởng}\relax
@@ -248,7 +266,7 @@ Số chiều & (8 - 1) $\times$ (16 - 1) $\times$ 4 $\times$ 9 = \textbf{3780} \
 \item Code: src/features/hog.py; tham số: src/params.py (HOG)
 \end{itemize}
 \vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://doi.org/10.1109/CVPR.2005.177}{\color{uitlightblue}Dalal và Triggs (2005), HOG}\par}
-\note{Nhóm em giữ đúng tham số HOG của bài giảng: ảnh resize về 64 nhân 128, ô 8 nhân 8, 9 bin hướng không dấu, khối 2 nhân 2 ô, chuẩn hóa L2. Số chiều: 7 nhân 15 khối, mỗi khối 4 ô nhân 9 bin, ra 3780. Điểm khác là nhóm em tự cài HOG thay vì gọi thư viện, để bật tắt được bước chuẩn hóa khối khi làm thí nghiệm; bản tự cài đã được đối chiếu với scikit-image và lệch không đáng kể. Vì có chuẩn hóa theo khối, thang 0 đến 255 của ảnh xám không ảnh hưởng. $|$ Hỏi: Vì sao 64 $\times$ 128, cell 8, 9 bin? Đáp: Tham số của bài giảng và bài báo gốc. C3 (bộ phân lớp cố định): chỉ cell và kích thước ảnh tạo khác biệt, số bin thì không. Lưới tham số HOG $\times$ bộ phân lớp là L4c (đang bổ sung). (PL 26) $|$ Hỏi: Vì sao tự cài HOG? Đáp: Để thí nghiệm C2 bỏ được bước chuẩn hóa block; kết quả khớp skimage tới 2.2$\cdot$10$^{-7}$. (PL 25)}
+\note{Nhóm em giữ đúng tham số HOG của bài giảng: ảnh resize về 64 nhân 128, ô 8 nhân 8, 9 bin hướng không dấu, khối 2 nhân 2 ô, chuẩn hóa L2. Số chiều: 7 nhân 15 khối, mỗi khối 4 ô nhân 9 bin, ra 3780. Điểm khác là nhóm em tự cài HOG thay vì gọi thư viện, để bật tắt được bước chuẩn hóa khối khi làm thí nghiệm; bản tự cài đã được đối chiếu với scikit-image và lệch không đáng kể. Vì có chuẩn hóa theo khối, thang 0 đến 255 của ảnh xám không ảnh hưởng. Thí nghiệm C3 quét 12 bộ tham số: kích thước ô và kích thước ảnh tạo khác biệt, số bin thì không. $|$ Hỏi: Vì sao 64 $\times$ 128, cell 8, 9 bin? Đáp: Tham số của bài giảng và bài báo gốc. C3 (bộ phân lớp cố định): chỉ cell và kích thước ảnh tạo khác biệt, số bin thì không. Lưới tham số HOG $\times$ bộ phân lớp là L4c (đang bổ sung). (PL 26) $|$ Hỏi: Vì sao tự cài HOG? Đáp: Để thí nghiệm C2 bỏ được bước chuẩn hóa block; kết quả khớp skimage tới 2.2$\cdot$10$^{-7}$. (PL 25)}
 \end{frame}
 
 \begin{frame}{Logistic Regression và Linear SVM: ý tưởng}\relax
@@ -276,25 +294,7 @@ Lưới chọn cấu hình & 41 bộ đặc trưng (11 đơn + 30 cặp màu $\t
 \item Chia $\surd$d vì HOG 3780 chiều, Hist H-S 64 chiều: sau z-score mỗi chiều góp như nhau, nên phần nhiều chiều lấn át khoảng cách
 \item Code: src/models/traditional.py (BlockScaler, make\_clf); lưới: src/experiments/chung/grid.py; tham số: src/params.py
 \end{itemize}
-\note{Hai bộ phân lớp này đều quét 5 giá trị C và z-score đặc trưng trước. Phần nhóm em tự đề xuất là cách ghép đặc trưng. HOG có 3780 chiều, histogram H-S chỉ 64 chiều. Sau z-score, mỗi chiều đóng góp như nhau vào khoảng cách, nên nếu nối thẳng thì HOG chiếm gần hết, phần màu gần như không có tiếng nói. Vì vậy nhóm em z-score từng phần, rồi chia mỗi phần cho căn bậc hai số chiều của nó; khi đó mỗi phần đóng góp ngang nhau. Cả cách này lẫn cách z-score chung đều nằm trong lưới 2280 cấu hình, để số liệu quyết định cách nào tốt hơn. $|$ Hỏi: Vì sao chuẩn hóa từng phần mà không z-score chung? Đáp: Mỗi cách dùng C tốt nhất của chính nó: từng phần tốt hơn ở 26/30 (KNN), 26/30 (LogReg), 28/30 (Linear SVM) cặp. So ở cùng C thì đảo ngược (-0.0554, -0.0640) vì chia cho $\surd$d tương đương chia C cho d. (PL 4) $|$ Hỏi: Vì sao LogReg mà không Linear SVM dù ngang điểm? Đáp: Cần xác suất cho demo và cho phân tích lỗi; hai bộ phân lớp chênh nhau nhỏ hơn độ lệch chuẩn.}
-\end{frame}
-
-\begin{frame}{Tách nền (phân đoạn): ý tưởng và cách nhóm áp dụng}\relax
-{\small Cột của hình (trái $\rightarrow$ phải): ảnh gốc; ngưỡng cố định 127; Otsu ảnh xám; ngưỡng thích nghi; k-means màu (k = 2); Otsu trên khoảng cách màu; cách nhóm dùng (thêm hậu xử lý).\par}
-\begin{columns}[T]
-\begin{column}{0.31\textwidth}
-\begin{itemize}\footnotesize
-\item Tách điểm ảnh thành quả và nền; so 6 mask (6 cột) thuộc 4 nhóm cách: ngưỡng cố định, ngưỡng thích nghi, k-means màu (đã học, bài 12) và Otsu (3 cột; ngoài bài giảng: tự chọn ngưỡng làm phương sai giữa hai nhóm lớn nhất)
-\item Nhóm dùng \textbf{Otsu trên khoảng cách màu Lab tới màu nền} (màu nền = trung vị viền 8 px của ảnh)
-\item Dùng vào 2 việc: kiểm tra mô hình nhìn quả hay nền (S2); làm một yếu tố của lưới (L5)
-\end{itemize}
-\end{column}
-\begin{column}{0.67\textwidth}
-\begin{center}\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figures/S1_segmentation_cat.png}\end{center}
-\end{column}
-\end{columns}
-\vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://doi.org/10.1109/TSMC.1979.4310076}{\color{uitlightblue}Otsu (1979)}\par}
-\note{Tách nền là phân đoạn ảnh đã học ở bài 12. Nhóm em so ba cách đã học với Otsu, cách nằm ngoài bài giảng. Ngưỡng cố định và ngưỡng thích nghi trên ảnh xám hay cắt nhầm vết thâm thành nền, nên nhóm em dựa vào màu: lấy màu nền từ viền ảnh, tính khoảng cách màu Lab tới màu nền, rồi dùng Otsu để chọn ngưỡng. Tách nền dùng để kiểm tra mô hình nhìn quả hay nền. $|$ Hỏi: Vì sao Otsu trên khoảng cách màu? Đáp: S1 (400 ảnh, không có nhãn mask): ít mảnh rời nhất (trung bình 2.5) và ít lỗ thủng nhất; ngưỡng cố định 127 và ngưỡng thích nghi tách cả vết thâm thành nền. (PL 36) $|$ Hỏi: Vì sao không tách nền trong pipeline chính? Đáp: Tách nền làm mô hình bớt dựa vào nền nhưng giảm điểm trên ảnh gốc (nhánh X-a); lưới đầy đủ là L5 (đang bổ sung). $|$ Chuyển: Phần phương pháp cuối là các CNN huấn luyện sẵn, do bạn Nguyễn Anh Khoa trình bày.}
+\note{Hai bộ phân lớp này đều quét 5 giá trị C và z-score đặc trưng trước. Phần nhóm em tự đề xuất là cách ghép đặc trưng. HOG có 3780 chiều, histogram H-S chỉ 64 chiều. Sau z-score, mỗi chiều đóng góp như nhau vào khoảng cách, nên nếu nối thẳng thì HOG chiếm gần hết, phần màu gần như không có tiếng nói. Vì vậy nhóm em z-score từng phần, rồi chia mỗi phần cho căn bậc hai số chiều của nó; khi đó bình phương độ dài của mỗi phần đều xấp xỉ 1, nên mỗi phần đóng góp ngang nhau dù số chiều khác nhau. Cả cách này lẫn cách z-score chung đều nằm trong lưới 2280 cấu hình, để số liệu quyết định cách nào tốt hơn. $|$ Hỏi: Vì sao chuẩn hóa từng phần mà không z-score chung? Đáp: Mỗi cách dùng C tốt nhất của chính nó: từng phần tốt hơn ở 26/30 (KNN), 26/30 (LogReg), 28/30 (Linear SVM) cặp. So ở cùng C thì đảo ngược (-0.0554, -0.0640) vì chia cho $\surd$d tương đương chia C cho d. (PL 4) $|$ Hỏi: Vì sao LogReg mà không Linear SVM dù ngang điểm? Đáp: Cần xác suất cho demo và cho phân tích lỗi; hai bộ phân lớp chênh nhau nhỏ hơn độ lệch chuẩn. $|$ Chuyển: Phần phương pháp cuối là các CNN huấn luyện sẵn, do bạn Nguyễn Anh Khoa trình bày.}
 \end{frame}
 
 \begin{frame}{Transfer learning với VGG16: ý tưởng}\relax
@@ -517,6 +517,26 @@ KTC 95\% của macro-F1 & [0.9844; 1.0000] \\
 \note{Đặc trưng màu chỉ sai 2 ảnh, và cả hai lỗi giải thích được bằng chính tính chất của histogram. Ảnh Sagor bị đoán thành Champa có quả chiếm gần hết khung và nhiều mảng thâm đen, nên phân bố màu lệch hẳn khỏi ảnh Sagor thường gặp. Ảnh Bangla bị đoán thành Sabri có quả rất nhỏ, phần lớn histogram là màu nền; mô hình cũng không chắc, xác suất chỉ 0.5519.}
 \end{frame}
 
+\begin{frame}{4.3 Tách nền: mô hình nhìn quả hay nhìn nền?}\relax
+{\small Macro-F1 5-fold CV khi rút đặc trưng trên từng vùng ảnh (mask Otsu trên khoảng cách màu); giữ cấu hình, chỉ đổi vùng ảnh. Độ lệch chuẩn qua các fold từ 0.0031 đến 0.0102.\par}
+\begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.20\textheight}
+\rowcolors{2}{uitbg}{white}
+\begin{tabular}{llll}\toprule
+\textbf{Cấu hình} & \textbf{Toàn ảnh} & \textbf{Chỉ vùng chuối} & \textbf{Chỉ vùng nền} \\ \midrule
+Hist HSV + LogReg (màu, vừa chốt) & 0.9913 & 0.9639 & 0.9335 \\
+HOG + LogReg & 0.9861 & 0.8845 & 0.9803 \\
+Hist H-S + HOG + LogReg (ghép) & 0.9964 & 0.9584 & 0.9862 \\
+\bottomrule\end{tabular}
+\end{adjustbox}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=0.34\textheight,keepaspectratio]{figures/S2_background_bias_cat.png}\end{center}
+\begin{itemize}\footnotesize
+\item Chỉ 4 góc ảnh 64 $\times$ 64, không cần mask: Hist HSV 0.9389, HOG 0.9679
+\item Chỉ nhìn nền vẫn đạt 0.9335 đến 0.9862: \textbf{dữ liệu thiên lệch theo bối cảnh chụp} (mỗi giống có nền và cỡ quả riêng)
+\end{itemize}
+{\scriptsize\color{uitgray}(đang bổ sung: L5, tách nền, cắt vùng quả $\times$ lưới bộ phân lớp)\par}
+\note{Histogram màu tính trên cả ảnh, nên em tự thiết kế thực nghiệm này để xem mô hình nhìn quả hay nhìn nền: giữ nguyên cấu hình, chỉ đổi vùng ảnh. Với đặc trưng màu vừa chốt, chỉ vùng chuối đạt 0.9639, còn chỉ vùng nền vẫn đạt 0.9335. Với HOG và cấu hình ghép của bạn Nguyễn Thái Duy, chỉ vùng nền còn cao hơn chỉ vùng chuối. Nghĩa là mỗi giống được chụp với nền và cỡ quả riêng, và mô hình học cả điều đó. $|$ Hỏi: Tách nền rồi kết quả tăng hay giảm? Đáp: S2: chỉ vùng chuối thấp hơn toàn ảnh, vì mô hình đang dùng cả thông tin nền. L5 đưa tách nền và cắt vùng quả vào lưới (đang bổ sung). (PL 37)}
+\end{frame}
+
 \begin{frame}{4.4 LeNet và LeNet-Dropout: chọn cấu hình trên val}\relax
 {\small 371 ảnh val, mỗi ô một lần huấn luyện (seed 42). In đậm: cao nhất trên val. "Chốt ban đầu": khi mới đổi từng yếu tố một.\par}
 \begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.64\textheight}
@@ -571,7 +591,7 @@ a\_dropout (không Dropout, tăng cường) & 366 / 371 & 0.9865 & 0.9843 & [0.9
 \begin{center}\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{../results/figures/errors_a_lenet.png}\end{center}
 \end{column}
 \end{columns}
-\note{a\_lenet sai 7 ảnh, nhiều nhất là cặp Bangla bị đoán thành Sagor với 3 ảnh, và lỗi dồn vào lớp Bangla Kola. 4 trong 7 ảnh này cũng bị a\_dropout đoán sai, tức lỗi đến từ ảnh khó. Ảnh khó nhất là Sabri\_Kola\_5, bị 6 trên chín mô hình đoán sai: quả to, nhiều vết đen lớn trên nền sáng, trong khi ảnh Sabri thường có quả nhỏ. Đáng lo hơn là 4 ảnh sai với xác suất trên 0.8, tức mô hình sai mà vẫn tự tin.}
+\note{a\_lenet sai 7 ảnh, nhiều nhất là cặp Bangla bị đoán thành Sagor với 3 ảnh, và lỗi dồn vào lớp Bangla Kola. 4 trong 7 ảnh này cũng bị a\_dropout đoán sai, tức lỗi đến từ ảnh khó. Ảnh khó nhất là Sabri\_Kola\_5, bị 6 trên chín mô hình đoán sai: quả to, nhiều vết đen lớn trên nền sáng. Đáng lo hơn là 4 ảnh sai với xác suất trên 0.8, tức mô hình sai mà vẫn tự tin.}
 \end{frame}
 
 \begin{frame}{4.4 LeNet-Dropout: phân tích lỗi}\relax
@@ -588,7 +608,7 @@ a\_dropout (không Dropout, tăng cường) & 366 / 371 & 0.9865 & 0.9843 & [0.9
 \begin{center}\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{../results/figures/errors_a_dropout.png}\end{center}
 \end{column}
 \end{columns}
-\note{a\_dropout sai 5 ảnh, ít hơn a\_lenet 2 ảnh; mỗi cặp nhầm chỉ có một ảnh. Nhưng 4 trong 5 ảnh sai trùng với a\_lenet, như Bangla\_Kola\_189 và Sabri\_Kola\_5: hai mạng học từ đầu cùng vấp ở những ảnh khác ảnh điển hình. Có 3 ảnh sai với xác suất trên 0.8. Bỏ Dropout, thêm tăng cường giúp bớt lỗi, nhưng không sửa được các ảnh khó này. $|$ Chuyển: Phần thực nghiệm tiếp theo là cạnh, HOG và ghép đặc trưng, do bạn Nguyễn Thái Duy trình bày.}
+\note{a\_dropout sai 5 ảnh, ít hơn a\_lenet 2 ảnh; mỗi cặp nhầm chỉ có một ảnh. Nhưng 4 trong 5 ảnh sai trùng với a\_lenet: hai mạng học từ đầu cùng vấp ở những ảnh khác ảnh điển hình. Có 3 ảnh sai với xác suất trên 0.8. Bỏ Dropout, thêm tăng cường giúp bớt lỗi, nhưng không sửa được các ảnh khó này. $|$ Chuyển: Phần thực nghiệm tiếp theo là cạnh, HOG và ghép đặc trưng, do bạn Nguyễn Thái Duy trình bày.}
 \end{frame}
 
 \begin{frame}{4.5 Cạnh và HOG: chọn cấu hình trên dev}\relax
@@ -609,7 +629,7 @@ Cạnh Laplacian & 512 & 40 & 0.9406 $\pm$ 0.0135 & 0.9162 $\pm$ 0.0164 & 0.9088
 \item \textbf{HOG:} HOG 64$\times$128 + LogReg C=0.1: \textbf{0.9861 $\pm$ 0.0069}
 \end{itemize}
 {\scriptsize\color{uitgray}(đang bổ sung: L4c, tham số HOG $\times$ bộ phân lớp)\par}
-\note{Với vector cạnh, KNN thắng rõ bộ phân lớp tuyến tính, và Roberts đứng đầu với 0.9550. Nhưng Roberts, Prewitt, Sobel chỉ nằm trong khoảng 0.9524 đến 0.9550, chênh nhỏ hơn độ lệch chuẩn, nên nhóm em không nói Roberts tốt hơn; nó chỉ có điểm CV cao nhất. Với HOG thì ngược lại, bộ phân lớp tuyến tính nhỉnh hơn; phương án chọn là HOG với Logistic Regression, đạt 0.9861. HOG cao hơn hẳn vector cạnh vì nó giữ hướng của cạnh theo từng ô, còn vector cạnh chỉ cộng theo hàng và cột.}
+\note{Với vector cạnh, KNN thắng rõ bộ phân lớp tuyến tính, và Roberts đứng đầu với 0.9550. Nhưng Roberts, Prewitt, Sobel chỉ nằm trong khoảng 0.9524 đến 0.9550, chênh nhỏ hơn độ lệch chuẩn, nên nhóm em không nói Roberts tốt hơn; nó chỉ có điểm CV cao nhất. Với HOG thì ngược lại, bộ phân lớp tuyến tính nhỉnh hơn; phương án chọn là HOG với Logistic Regression, đạt 0.9861. HOG cao hơn hẳn vector cạnh vì nó giữ hướng của cạnh theo từng ô, còn vector cạnh chỉ cộng theo hàng và cột. Với KNN, Laplacian, đạo hàm bậc hai, thấp nhất trong bốn toán tử, đạt 0.9406.}
 \end{frame}
 
 \begin{frame}{4.5 Cạnh và HOG: đánh giá trên test}\relax
@@ -641,7 +661,7 @@ HOG + LogReg C=0.1 & 368 / 371 & 0.9919 & 0.9899 & [0.9765; 1.0000] \\
 \begin{center}\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{../results/figures/errors_trad_edge.png}\end{center}
 \end{column}
 \end{columns}
-\note{Vector cạnh sai 12 ảnh, nhiều nhất trong chín mô hình, và 9 ảnh trong đó là Sagor Kola bị đoán thành Bangla hoặc Champa. Vector cạnh không có màu, chỉ có dáng quả; khi quả Sagor có dáng gần quả Bangla hay Champa thì nó không còn gì để phân biệt. Vì dùng KNN với k bằng 1 nên mô hình không có xác suất để xếp lỗi theo độ tự tin; đủ mọi ảnh sai có ở phụ lục.}
+\note{Vector cạnh sai 12 ảnh, nhiều nhất trong chín mô hình, và 9 ảnh trong đó là Sagor Kola bị đoán thành Bangla hoặc Champa. Vector cạnh không có màu, chỉ có dáng quả; khi quả Sagor có dáng gần quả Bangla hay Champa thì nó không còn gì để phân biệt. Vì dùng KNN với k bằng 1 nên mô hình không có xác suất để xếp lỗi theo độ tự tin; đủ mọi ảnh sai có ở phụ lục. Đây là lý do nhóm em ghép thêm màu.}
 \end{frame}
 
 \begin{frame}{4.5 HOG: phân tích lỗi}\relax
@@ -674,7 +694,7 @@ HOG + LogReg C=0.1 & 368 / 371 & 0.9919 & 0.9899 & [0.9765; 1.0000] \\
 \end{column}
 \end{columns}
 {\scriptsize\color{uitgray}(đang bổ sung: L4a, C mở rộng của LogReg, Linear SVM)\par (đang bổ sung: L4b, ghép 3 phần màu + cạnh + HOG)\par}
-\note{Nhóm em ghép mỗi đặc trưng màu với mỗi đặc trưng hình dạng; hình là điểm tốt nhất của từng cặp. Cột HOG đậm nhất: ghép với HOG tăng điểm ở mọi đặc trưng màu, còn ghép với vector cạnh hầu như không giúp. Phương án chọn là histogram H-S ghép HOG, Logistic Regression C=100, chuẩn hóa từng phần, đạt 0.9964, đứng hạng 1 trong 2280 cấu hình. Có 17 cấu hình nằm trong một độ lệch chuẩn, nên nhóm em không nói nó hơn hẳn các cấu hình đó. $|$ Hỏi: Vì sao C = 100? Đáp: C tốt nhất của chuẩn hóa từng phần nằm ở biên trên của lưới (C = 100) ở phần lớn số cặp: đây là hạn chế đã ghi; L4a mở rộng C. (PL 5) $|$ Hỏi: Vì sao ghép với HOG mà không với vector cạnh? Đáp: Ghép với HOG tăng điểm ở 6/6 đặc trưng màu; ghép với vector cạnh hầu như không giúp (hình ma trận). (PL 6) $|$ Hỏi: Ghép cả ba (màu + cạnh + HOG) thì sao? Đáp: Đang bổ sung: L4b. $|$ Hỏi: Vì sao chọn theo CV mà không theo test? Đáp: L3: chọn theo test lạc quan hơn; cấu hình chọn theo CV đã đạt 1.0000 trên test. (PL 12)}
+\note{Nhóm em ghép mỗi đặc trưng màu với mỗi đặc trưng hình dạng; hình là điểm tốt nhất của từng cặp. Cột HOG đậm nhất: ghép với HOG tăng điểm ở mọi đặc trưng màu, còn ghép với vector cạnh hầu như không giúp. Về cách ghép nhóm em đề xuất: khi mỗi cách dùng C tốt nhất của nó, chuẩn hóa từng phần hơn z-score chung ở 26 trên 30 cặp với Logistic Regression và 28 trên 30 cặp với Linear SVM. Phương án chọn là histogram H-S ghép HOG, Logistic Regression C=100, chuẩn hóa từng phần, đạt 0.9964, đứng hạng 1 trong 2280 cấu hình. Có 17 cấu hình nằm trong một độ lệch chuẩn, nên nhóm em không nói nó hơn hẳn các cấu hình đó. $|$ Hỏi: Vì sao C = 100? Đáp: C tốt nhất của chuẩn hóa từng phần nằm ở biên trên của lưới (C = 100) ở phần lớn số cặp: đây là hạn chế đã ghi; L4a mở rộng C. (PL 5) $|$ Hỏi: Vì sao ghép với HOG mà không với vector cạnh? Đáp: Ghép với HOG tăng điểm ở 6/6 đặc trưng màu; ghép với vector cạnh hầu như không giúp (hình ma trận). (PL 6) $|$ Hỏi: Ghép cả ba (màu + cạnh + HOG) thì sao? Đáp: Đang bổ sung: L4b. $|$ Hỏi: Vì sao chọn theo CV mà không theo test? Đáp: L3: chọn theo test lạc quan hơn; cấu hình chọn theo CV đã đạt 1.0000 trên test. (PL 12)}
 \end{frame}
 
 \begin{frame}{4.5 Ghép đặc trưng: đánh giá trên test}\relax
@@ -715,33 +735,7 @@ KTC 95\% của macro-F1 & [1.0000; 1.0000] \\
 \begin{center}\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{../results/figures/errors_trad_fusion.png}\end{center}
 \end{column}
 \end{columns}
-\note{Vì không sai ảnh test nào, em xem ảnh sai out-of-fold của cross-validation: mỗi ảnh train cộng val được đoán bởi mô hình chưa từng thấy nó, và có 7 trên 2100 ảnh bị sai. Các ảnh sai đều khác ảnh điển hình của lớp: một ảnh Champa có nền trắng gần như không bóng, hai ảnh có quả gần như đen toàn bộ. Tức lỗi còn lại nằm ở ảnh bất thường, không dồn vào một cặp lớp nào.}
-\end{frame}
-
-\begin{frame}{4.5 Tách nền: mô hình nhìn quả hay nhìn nền?}\relax
-{\small Cấu hình ghép đã chốt, macro-F1 5-fold CV khi rút đặc trưng trên từng vùng ảnh (mask Otsu trên khoảng cách màu).\par}
-\begin{columns}[c]
-\begin{column}{0.46\textwidth}
-\begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.5\textheight}
-\rowcolors{2}{uitbg}{white}
-\begin{tabular}{ll}\toprule
-\textbf{Vùng ảnh} & \textbf{Macro-F1} \\ \midrule
-Toàn ảnh & 0.9964 $\pm$ 0.0031 \\
-Chỉ vùng chuối & 0.9584 $\pm$ 0.0054 \\
-Chỉ vùng nền & 0.9862 $\pm$ 0.0050 \\
-Chỉ 4 góc 64 $\times$ 64 (HOG + LogReg) & 0.9679 $\pm$ 0.0084 \\
-\bottomrule\end{tabular}
-\end{adjustbox}\end{center}
-\end{column}
-\begin{column}{0.52\textwidth}
-\begin{center}\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{../results/figures/S2_background_bias.png}\end{center}
-\end{column}
-\end{columns}
-\begin{itemize}\small
-\item Chỉ nhìn nền vẫn đạt gần bằng toàn ảnh: \textbf{dữ liệu thiên lệch theo bối cảnh chụp} (mỗi giống có nền và cỡ quả riêng)
-\end{itemize}
-{\scriptsize\color{uitgray}(đang bổ sung: L5, tách nền, cắt vùng quả $\times$ lưới bộ phân lớp)\par}
-\note{Thực nghiệm nhóm em tự thiết kế: giữ cấu hình ghép, chỉ đổi vùng ảnh. Nếu mô hình nhìn quả thì chỉ dùng nền phải tụt mạnh. Thực tế chỉ vùng nền vẫn đạt 0.9862, cao hơn chỉ vùng chuối; chỉ bốn góc ảnh mà HOG vẫn đạt 0.9679. Nghĩa là mỗi giống được chụp với nền và cỡ quả riêng, và mô hình học cả điều đó. $|$ Hỏi: Tách nền rồi kết quả tăng hay giảm? Đáp: S2: chỉ vùng chuối thấp hơn toàn ảnh, vì mô hình đang dùng cả thông tin nền. L5 đưa tách nền và cắt vùng quả vào lưới (đang bổ sung). (PL 37) $|$ Chuyển: Bạn Nguyễn Anh Khoa sẽ trình bày các CNN huấn luyện sẵn và kiểm tra câu hỏi này trên CNN.}
+\note{Vì không sai ảnh test nào, em xem ảnh sai out-of-fold của cross-validation: mỗi ảnh train cộng val được đoán bởi mô hình chưa từng thấy nó, và có 7 trên 2100 ảnh bị sai. Các ảnh sai đều khác ảnh điển hình của lớp: một ảnh Champa có nền trắng gần như không bóng, hai ảnh có quả gần như đen toàn bộ. Tức lỗi còn lại nằm ở ảnh bất thường, không dồn vào một cặp lớp nào. $|$ Chuyển: Bạn Nguyễn Anh Khoa sẽ trình bày các CNN huấn luyện sẵn và kiểm tra lại câu hỏi quả hay nền trên CNN.}
 \end{frame}
 
 \begin{frame}{4.6 VGG16: chọn cấu hình trên val}\relax
@@ -899,7 +893,7 @@ Học thêm ảnh thay nền ngẫu nhiên: nền hoán đổi & 0.9751 \\
 \item Đã xóa quả mà vẫn đoán đúng phần lớn: CNN cũng dựa một phần vào nền
 \item Thêm ảnh train có nền thay ngẫu nhiên: bền với nền hoán đổi hơn hẳn, ảnh gốc vẫn đúng hết (PL 45)
 \end{itemize}
-\note{Cùng câu hỏi bạn Nguyễn Thái Duy đặt ra, em kiểm tra trên CNN. Grad-CAM trên slide cho thấy vùng ảnh mô hình dựa vào; để đo bằng số, em xóa quả chuối khỏi ảnh test: MobileNetV3 vẫn đạt 0.6826, trong khi đoán ngẫu nhiên chỉ khoảng 0.25. Khi ghép quả lên nền của ảnh lớp khác, điểm còn 0.7939. Cách khắc phục nhóm em thử là thêm ảnh train có nền thay ngẫu nhiên: ảnh gốc vẫn đúng hết, và nền hoán đổi lên lại 0.9751. $|$ Chuyển: Bạn Hoàng Quốc Duy tổng hợp kết quả của cả chín mô hình.}
+\note{Cùng câu hỏi bạn Hoàng Quốc Duy đặt ra, em kiểm tra trên CNN. Grad-CAM trên slide cho thấy vùng ảnh mô hình dựa vào; để đo bằng số, em xóa quả chuối khỏi ảnh test: MobileNetV3 vẫn đạt 0.6826, trong khi đoán ngẫu nhiên chỉ khoảng 0.25. Khi ghép quả lên nền của ảnh lớp khác, điểm còn 0.7939. Cách khắc phục nhóm em thử là thêm ảnh train có nền thay ngẫu nhiên: ảnh gốc vẫn đúng hết, và nền hoán đổi lên lại 0.9751. $|$ Chuyển: Bạn Hoàng Quốc Duy tổng hợp kết quả của cả chín mô hình.}
 \end{frame}
 
 \begin{frame}{4.7 So sánh 9 mô hình trên test (371 ảnh)}\relax
@@ -937,10 +931,10 @@ Cách chọn cấu hình & không nêu siêu tham số và cách chọn & lướ
 \bottomrule\end{tabular}
 \end{adjustbox}\end{center}
 \begin{itemize}\footnotesize
-\item Mỗi thành viên: một thực nghiệm tự thiết kế trong phần của mình (rò rỉ khi tăng cường; lưới và tách nền; tái hiện bài báo và Grad-CAM)
+\item Mỗi thành viên: một thực nghiệm tự thiết kế trong phần của mình (rò rỉ khi tăng cường và tách nền; lưới đầy đủ và cách ghép đặc trưng; tái hiện bài báo và Grad-CAM)
 \end{itemize}
 \vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://doi.org/10.1038/s41598-025-95466-0}{\color{uitlightblue}Ergün (2025), Scientific Reports 15, 10366}\par}
-\note{Bài báo trên cùng bộ dữ liệu chia fold trên bản đã tăng cường, nên ảnh gốc và bản tăng cường của nó có thể nằm ở hai phía. Nhóm em chạy lại cả hai cách chia và đo được cách của bài báo thổi phồng accuracy ở 19 trên 19 tổ hợp. Phương pháp chính của bài báo là ViT cộng SVM; nhóm em tái hiện được 99.49 phần trăm, gần con số công bố 99.70 phần trăm. Ngoài ra nhóm em có các thí nghiệm bài báo không làm: đo rò rỉ dữ liệu, kiểm tra mô hình nhìn quả hay nhìn nền, và lưới chọn cấu hình đầy đủ. $|$ Hỏi: Phần của Hoàng Quốc Duy khác tài liệu ở đâu? Đáp: D1 và nhánh T: đo rò rỉ khi tăng cường trước khi chia tập; bài báo dùng bản Augmented chia ngẫu nhiên. (PL 22) $|$ Hỏi: Phần của Nguyễn Thái Duy khác tài liệu ở đâu? Đáp: Lưới 2280 cấu hình (L1) và kiểm tra thiên lệch nền bằng tách nền (S2, L5). $|$ Hỏi: Phần của Nguyễn Anh Khoa khác tài liệu ở đâu? Đáp: Tái hiện bài báo với 5-fold giữ nhóm theo ảnh gốc (nhánh B), Grad-CAM và phép thay nền trên CNN.}
+\note{Bài báo trên cùng bộ dữ liệu chia fold trên bản đã tăng cường, nên ảnh gốc và bản tăng cường của nó có thể nằm ở hai phía. Nhóm em chạy lại cả hai cách chia và đo được cách của bài báo thổi phồng accuracy ở 19 trên 19 tổ hợp. Phương pháp chính của bài báo là ViT cộng SVM; nhóm em tái hiện được 99.49 phần trăm, gần con số công bố 99.70 phần trăm. Ngoài ra nhóm em có các thí nghiệm bài báo không làm: đo rò rỉ dữ liệu, kiểm tra mô hình nhìn quả hay nhìn nền, và lưới chọn cấu hình đầy đủ. $|$ Hỏi: Phần của Hoàng Quốc Duy khác tài liệu ở đâu? Đáp: D1 và nhánh T: đo rò rỉ khi tăng cường trước khi chia tập; bài báo dùng bản Augmented chia ngẫu nhiên; kiểm tra thiên lệch nền bằng tách nền (S2, L5). (PL 22) $|$ Hỏi: Phần của Nguyễn Thái Duy khác tài liệu ở đâu? Đáp: Lưới 2280 cấu hình (L1), cách ghép chuẩn hóa từng phần do nhóm đề xuất, và đo mức lạc quan khi chọn theo test (L3). $|$ Hỏi: Phần của Nguyễn Anh Khoa khác tài liệu ở đâu? Đáp: Tái hiện bài báo với 5-fold giữ nhóm theo ảnh gốc (nhánh B), Grad-CAM và phép thay nền trên CNN.}
 \end{frame}
 
 \begin{frame}{4.9 Chương trình demo}\relax
@@ -1598,7 +1592,7 @@ B & b\_resnet50 & 0.998 & 23595908 & 95.1 & 591 & 61.1 \\
 
 \begin{frame}{Phụ lục. S1: Phân đoạn tách nền}\relax
 \begin{center}\includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{../results/figures/S1_segmentation.png}\end{center}
-\note{Ngưỡng toàn cục và thích nghi tách cả vết thâm thành nền. Các cách dựa trên màu (k-means, Otsu trên khoảng cách màu tới nền) cho mask liền nhất. Không có nhãn mask nên đánh giá định tính, kèm số mảnh rời và tỉ lệ lỗ thủng.}
+\note{Ngưỡng toàn cục và thích nghi cắt nhầm phần vỏ sáng màu thành nền, vì trên ảnh xám vỏ vàng sáng gần bằng nền. Các cách dựa trên màu (k-means, Otsu trên khoảng cách màu tới nền) cho mask liền nhất. Không có nhãn mask nên đánh giá định tính, kèm số mảnh rời và tỉ lệ lỗ thủng.}
 \end{frame}
 
 \begin{frame}{Phụ lục. S2: Mô hình dựa vào quả chuối hay vào nền?}\relax

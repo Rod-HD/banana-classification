@@ -8,6 +8,7 @@
 Bố cục theo kế hoạch v2 mục C.2 (65 trang chính, đánh số "k / 65"; phụ lục đánh "PL k"): 5 phần như slide mẫu của môn học.
 Trang 30 "điểm khác biệt giữa các phương pháp" chuyển từ phụ lục lên (review G8-G12 lỗi 1.3); 20 giây của nó lấy từ trang lý do, so sánh 9 mô hình,
 khác tài liệu tham khảo, nhận xét (mỗi trang 5 giây) nên tổng giây theo người vẫn đúng B.1.
+Tách nền (trang 15 ý tưởng, trang 38 thực nghiệm) do Quốc Duy trình bày (plan_rebalance mục 3): giây riêng 355 / 356 / 350, phần chung 450.
 Phần phương pháp: mỗi phương pháp một slide "ý tưởng" (hình results/figures/idea_*.png) và một slide "cách nhóm áp dụng" (cấu hình đọc từ src/params.py).
 Phần thực nghiệm: dataset, độ đo, rồi mỗi người: "chọn cấu hình trên dev" → "đánh giá trên test" → "phân tích lỗi" (một slide mỗi mô hình), cuối cùng so sánh,
 khác tài liệu tham khảo, demo. Lý giải "vì sao A mà không B" nằm ở trường why (trang ghi chú và kịch bản), không lên slide.

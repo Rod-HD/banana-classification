@@ -56,8 +56,8 @@ def intro():
     n_cfg = j("L1/summary.json")["n_configs"]; n_cnn = sum(len(sp["cells"]) for sp in CNN_RUNS.values())
     s.append({"key": "chung-methods", "section": "Phương pháp giải quyết", "title": "Tổng quan phương pháp", "sec": 30, "src": ["L1/summary.json"],
               "image": crop("method_overview", (20, 8, 1214, 518)), "stack": True, "img_h": "0.62\\textheight",
-              "bullets": [f"**{QD}:** đặc trưng màu, KNN, LeNet và LeNet-Dropout",
-                          f"**{TD}:** vector cạnh, HOG, Logistic Regression và Linear SVM, ghép đặc trưng, tách nền",
+              "bullets": [f"**{QD}:** đặc trưng màu, KNN, tách nền, LeNet và LeNet-Dropout",
+                          f"**{TD}:** vector cạnh, HOG, Logistic Regression và Linear SVM, ghép đặc trưng",
                           f"**{K}:** transfer learning VGG16, MobileNetV3, ResNet50, đóng băng rồi fine-tune, Grad-CAM"],
               "notes": "Nhóm em giải bài toán theo hai hướng. Hướng truyền thống: rút một feature vector do mình thiết kế, như màu, cạnh hay HOG, rồi đưa vào bộ phân lớp KNN hoặc tuyến tính. "
                        "Hướng học sâu: dùng CNN, hoặc tự huấn luyện từ đầu, hoặc dùng lại mạng đã học trên ImageNet. "
@@ -195,10 +195,10 @@ def closing():
                          f"MobileNetV3: nền hoán đổi còn {f4(swap)}"],
                         ["Cách chọn cấu hình", "không nêu siêu tham số và cách chọn", f"lưới đầy đủ {n_cfg} cấu hình truyền thống, lưới riêng từng CNN; chọn trên CV hoặc val",
                          f"cấu hình đã chốt hạng 1 / {n_cfg}"]],
-              "bullets": ["Mỗi thành viên: một thực nghiệm tự thiết kế trong phần của mình (rò rỉ khi tăng cường; lưới và tách nền; tái hiện bài báo và Grad-CAM)"],
+              "bullets": ["Mỗi thành viên: một thực nghiệm tự thiết kế trong phần của mình (rò rỉ khi tăng cường và tách nền; lưới đầy đủ và cách ghép đặc trưng; tái hiện bài báo và Grad-CAM)"],
               "links": [("Ergün (2025), Scientific Reports 15, 10366", "https://doi.org/10.1038/s41598-025-95466-0")],
-              "why": [(f"Phần của {QD} khác tài liệu ở đâu?", "D1 và nhánh T: đo rò rỉ khi tăng cường trước khi chia tập; bài báo dùng bản Augmented chia ngẫu nhiên.", "D1"),
-                      (f"Phần của {TD} khác tài liệu ở đâu?", f"Lưới {n_cfg} cấu hình (L1) và kiểm tra thiên lệch nền bằng tách nền (S2, L5).", None),
+              "why": [(f"Phần của {QD} khác tài liệu ở đâu?", "D1 và nhánh T: đo rò rỉ khi tăng cường trước khi chia tập; bài báo dùng bản Augmented chia ngẫu nhiên; kiểm tra thiên lệch nền bằng tách nền (S2, L5).", "D1"),
+                      (f"Phần của {TD} khác tài liệu ở đâu?", f"Lưới {n_cfg} cấu hình (L1), cách ghép chuẩn hóa từng phần do nhóm đề xuất, và đo mức lạc quan khi chọn theo test (L3).", None),
                       (f"Phần của {K} khác tài liệu ở đâu?", "Tái hiện bài báo với 5-fold giữ nhóm theo ảnh gốc (nhánh B), Grad-CAM và phép thay nền trên CNN.", None)],
               "notes": "Bài báo trên cùng bộ dữ liệu chia fold trên bản đã tăng cường, "
                        "nên ảnh gốc và bản tăng cường của nó có thể nằm ở hai phía. "

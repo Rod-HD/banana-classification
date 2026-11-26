@@ -29,10 +29,11 @@ L2_TRAIN = [("train", run, " ".join(["--model", m, *args])) for m in ("a_lenet",
 
 STEPS = ["D1",                                                   # bước 1: rò rỉ do tăng cường trước khi chia
          "M1", "M2", "M3", "M4", "M5", "M6", "P1", "P2", "P3", "P4",   # bước 2: đặc trưng màu, KNN
+         "S1", "S2", "S2V2",                                     # bước 7 và 13 cũ: phân đoạn tách nền; S2V2 dùng mask mô hình nền bậc hai (core.segmentation tự tính và cache)
          *TRAIN, "N1", "N3",                                     # bước 4-5: CNN học từ đầu
          "E2_aug_tac_gia",                                       # bước 11: nhánh T (cần data/aug_author/, xem scripts/download_data.sh)
          "D2", "L1-QD", *L2_TRAIN, "L2-QD"]                      # bước 15: D2, lưới đầy đủ
-STEPS_NEW = ["L6", "L7"]                                         # thí nghiệm bổ sung (A.3), chỉ chạy với --new
+STEPS_NEW = ["L5", "L6", "L7"]                                   # thí nghiệm bổ sung (A.3), chỉ chạy với --new
 OUTPUTS = ["results/cnn/a_lenet*/", "results/cnn/a_dropout*/", "checkpoints/a_lenet*/", "checkpoints/a_dropout*/"]
 
 if __name__ == "__main__":

@@ -2,14 +2,14 @@
 
 1. File trong docs/ trùng với bản sinh lại từ danh sách slide (đã dựng lại bằng python -m src.reporting.slides.build).
 2. Đủ 65 trang chính (N_MAIN_PAGES), đúng thứ tự và tiêu đề của slide; người nói và số giây mỗi trang khớp slide.
-3. Tổng giây theo người khớp kế hoạch B.1 (bảng đầu file và danh sách slide).
+3. Tổng giây theo người khớp plan_rebalance mục 3.2 (bảng đầu file và danh sách slide).
 4. Lời nói mỗi trang không quá số giây × 3.5 × 1.15 tiếng, và không ngắn hơn 0.75 lần (trừ trang demo có thao tác).
 5. Trang nào có why thì có mục "Nếu thầy hỏi" chứa đủ các câu hỏi; mọi dòng của bảng F.2 nằm dưới đúng trang.
 6. Câu chuyển người đúng ở các trang đổi người nói (6 chỗ); trang chờ L4-L9 có câu tạm và câu "khi đã có kết quả".
 7. Số 4 chữ số thập phân trong lời nói có trong file nguồn của slide (trường src); lời nói không có số 3 chữ số thập phân.
 8. Hỏi đáp: mỗi người ít nhất 8 câu; mọi chỗ `file:dòng` (`đoạn code`) trỏ tới dòng có thật và dòng đó chứa đoạn code được nhắc.
 9. Câu "khi đã có kết quả" sinh đúng từ results/<mã>/table_rule.md và metrics.json (thử trên thư mục tạm).
-10. Bản rút (review_G8-G12 mục 4.1): đúng 17 trang Fable chốt; câu nói mỗi trang rút không quá số giây × 3.5 × 1.15 tiếng; tổng trong
+10. Bản rút (plan_rebalance mục 4): đúng 18 trang Fable chốt; câu nói mỗi trang rút không quá số giây × 3.5 × 1.15 tiếng; tổng trong
     khoảng 1290-1350 s (khoảng 22 phút); ba phần riêng lệch dưới 10%; bảng trong kịch bản in đúng số giây và câu nói đó.
 """
 from __future__ import annotations
@@ -25,13 +25,13 @@ DOC = ROOT / "docs" / "kich-ban-thuyet-trinh.md"
 F2 = {"qd-color-apply": ["(8, 8, 8)", "H-S"], "qd-knn-apply": ["k bằng số lớp"], "qd-color-dev": ["k = 1", "Manhattan", "điểm gần"],
       "qd-lenet-apply": ["ảnh 64", "lr 1e-3"], "qd-lenet-dev": ["bỏ Dropout", "Quy tắc đổi"], "chung-data": ["Version 2", "Augmented"],
       "chung-split": ["theo CV mà không theo"], "td-edge-apply": ["Roberts"], "td-hog-apply": ["64 × 128", "tự cài"],
-      "td-linear-apply": ["từng phần", "Linear SVM"], "td-fusion-dev": ["C = 100", "HOG mà không"], "td-segment": ["Otsu", "pipeline chính"],
+      "td-linear-apply": ["từng phần", "Linear SVM"], "td-fusion-dev": ["C = 100", "HOG mà không"], "qd-segment": ["Otsu", "pipeline chính"],
       "k-vgg16-dev": ["lr 1e-2"], "k-mobilenet-idea": ["MobileNetV3-Small"], "k-resnet-idea": ["ResNet50"],
       "k-b-apply": ["fine-tune sau", "BatchNorm", "conv5"], "k-b-dev": ["lr nhỏ"], "k-imbalance": ["lệch lớp"],
       "chung-compare": ["macro-F1", "1.0000"]}
-# Bản rút do Fable chốt (review_G8-G12 mục 4.1): 17 trang
-CUT_KEYS = ["chung-toc", "chung-illustration", "chung-methods", "chung-demo", "qd-knn-idea", "qd-lenet-idea", "qd-color-test", "qd-lenet-test",
-            "td-edge-idea", "td-hog-idea", "td-linear-idea", "td-shape-test", "td-hog-errors", "td-fusion-test", "k-resnet-idea", "k-resnet-errors",
+# Bản rút do Fable chốt (plan_rebalance mục 4, thay review_G8-G12 mục 4.1): 18 trang
+CUT_KEYS = ["chung-toc", "chung-illustration", "chung-methods", "chung-demo", "qd-color-idea", "qd-knn-idea", "qd-segment", "qd-lenet-idea", "qd-color-test",
+            "qd-lenet-test", "td-edge-idea", "td-hog-idea", "td-linear-idea", "td-shape-test", "td-fusion-test", "k-resnet-idea", "k-resnet-errors",
             "k-imbalance"]
 REF = re.compile(r"`([\w./-]+\.py):(\d+)` \(`(.+?)`\)")
 NUM4 = re.compile(r"(?<![\d.])\d+\.\d{4}(?![\d])")
