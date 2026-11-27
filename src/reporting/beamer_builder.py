@@ -78,7 +78,8 @@ def _notes(s) -> str:
     if s.get("handoff"):
         parts.append("Chuyển: " + s["handoff"])
     txt = " | ".join(p for p in parts if p)
-    return ("\\note{" + esc(txt) + "}") if txt else ""
+    size = "\\scriptsize " if len(txt) > 1500 else ""   # ghi chú dài (trang chọn cấu hình LeNet) tràn đáy trang ghi chú ở cỡ chữ mặc định
+    return ("\\note{" + size + esc(txt) + "}") if txt else ""
 
 
 def frame(s, slides_dir: Path) -> str:
@@ -146,7 +147,7 @@ def frame(s, slides_dir: Path) -> str:
         out.append("{\\scriptsize\\color{uitgray}" + "\\par ".join(esc(x) for x in s["pending_text"]) + "\\par}")
     if s.get("links"):                                   # tài liệu gốc của phương pháp: tên tài liệu, bấm được trong PDF
         out.append("\\vfill{\\scriptsize\\color{uitgray}Tài liệu: " + " \\textbullet{} ".join(
-            f"\\href{{{u}}}{{\\color{{uitlightblue}}{esc(t)}}}" for t, u in s["links"]) + "\\par}")
+            f"\\href{{{u}}}{{\\color{{uitlightblue}}{esc(t)}}}" if u else esc(t) for t, u in s["links"]) + "\\par}")   # u = None: tài liệu không có bản trực tuyến
     if _notes(s):
         out.append(_notes(s))
     out.append("\\end{frame}")

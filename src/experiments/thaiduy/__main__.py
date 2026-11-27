@@ -11,7 +11,7 @@ STEPS = ["C1", "C2", "C3", "C4", "C5", "P5", "select_traditional",   # bước 3
          "X1", "X2", "X3", "XRUN",                                   # bước 13: nhánh X (mask lấy từ src.core.segmentation)
          "L1-TD", "L3"]                                              # bước 15: lưới đầy đủ
 STEPS_NEW = ["L4a", "L4b", "L4c"]                                    # thí nghiệm bổ sung (A.3), chỉ chạy với --new
-OUTPUTS = []
+OUTPUTS = ["results/environment_thaiduy.txt"]
 
 if __name__ == "__main__":
     from ...run import main

@@ -42,10 +42,12 @@ SVM_DEFAULT = dict(C=0.01, max_iter=5000)                    # mặc định c�
 KNN_SCALINGS = (("euclidean", "standard"), ("manhattan", "standard"), ("euclidean", "unit"), ("euclidean", "hellinger"))   # qd-knn-apply
 
 # ---- CNN (src/models/cnn/models.py, src/models/cnn/train.py)
+# a_lenet 64 là ảnh vào của run gốc; biến thể chốt của a_lenet dùng ảnh 128 (run a_lenet_s128_aug, CNN_FINAL bên dưới)
 CNN_INPUT_SIZE = {"a_lenet": 64, "a_dropout": 128, "a_vgg16": 224, "b_mobilenetv3": 224, "b_resnet50": 224}   # qd-lenet-apply, k-vgg16-apply, k-b-apply
 # CNN_TRAIN chỉ là MẶC ĐỊNH của models/cnn/train.py khi lệnh không truyền --lr/--epochs/--patience (run gốc của lưới L2,
 # ví dụ run a_vgg16 = lr 1e-4), KHÔNG phải biến thể chốt. Biến thể chốt và lr của nó: CNN_FINAL bên dưới.
 CNN_TRAIN = {  # lr, số epoch tối đa, patience (dừng sớm theo macro-F1 trên val); qd-lenet-apply, k-vgg16-apply, k-b-apply
+    # a_dropout (60, 10) chỉ là mặc định: mọi run a_dropout thật chạy 40 epoch, patience 40 (E40 ở experiments/quocduy/__main__.py)
     "a_lenet": (1e-3, 60, 10), "a_dropout": (1e-3, 60, 10), "a_vgg16": (1e-4, 40, 8),
     "b_s1": (1e-3, 60, 10), "b_s2": (1e-5, 20, 5),
 }

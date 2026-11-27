@@ -23,7 +23,7 @@ import pandas as pd
 from sklearn.metrics import f1_score
 
 from ...core.augment import MODE_NAME, make_augmented
-from ...core.cv import cv_eval, folds
+from ...core.cv import cv_eval
 from ...models.traditional import make_clf
 from ...config import CACHE_DIR, CLASS_NAMES, FIG_DIR, RESULTS_DIR, ROOT, SEED
 from ...core.data import list_images, load_all_images, load_split
@@ -160,7 +160,6 @@ def combos():
 
 def build_sets(level: str, aug: str):
     """Tập train (đã làm sạch, đã tiền xử lý, kèm bản tăng cường) của một tổ hợp."""
-    from ...core.segmentation import banana_mask_v2
     Xtr, ytr, itr, b = cleaned_train()
     masks = None
     if aug == "geo+bg":

@@ -34,7 +34,7 @@ STEPS = ["D1",                                                   # bước 1: r�
          "E2_aug_tac_gia",                                       # bước 11: nhánh T (cần data/aug_author/, xem scripts/download_data.sh)
          "D2", "L1-QD", *L2_TRAIN, "L2-QD"]                      # bước 15: D2, lưới đầy đủ
 STEPS_NEW = ["L5", "L6", "L7"]                                   # thí nghiệm bổ sung (A.3), chỉ chạy với --new
-OUTPUTS = ["results/cnn/a_lenet*/", "results/cnn/a_dropout*/", "checkpoints/a_lenet*/", "checkpoints/a_dropout*/"]
+OUTPUTS = ["results/environment_quocduy.txt", "results/cnn/a_lenet*/", "results/cnn/a_dropout*/", "checkpoints/a_lenet*/", "checkpoints/a_dropout*/"]
 
 if __name__ == "__main__":
     from ...run import main

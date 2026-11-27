@@ -5,8 +5,10 @@
 3. Mọi khóa slide ghi trong chú thích của src/params.py tồn tại trong danh sách slide.
 4. Số trên slide khớp nguồn: mỗi số 4 chữ số thập phân trong chữ hiện trên slide chính phải có trong các file nguồn của slide đó (trường src,
    JSON/npy/markdown trong results/); không số nào có đúng 3 chữ số thập phân.
-5. Người nói và thời lượng theo plan_rebalance mục 3.2; mỗi lần đổi người nói có câu chuyển (handoff) ở slide trước.
+5. Người nói và tổng giây theo phần khớp src/reporting/script.py (PLAN_SEC); mỗi lần đổi người nói có câu chuyển (handoff) ở slide trước.
 6. Nếu đã có slides/bao-cao-do-an.pdf: 65 trang đánh "k / 65", phụ lục đánh "PL k", không số 3 chữ số thập phân ở phần chính.
+7. Nếu đã có .tex và .pptx: số hình mỗi trang của pptx bằng số hình của frame tương ứng trong .tex (slide có cả bảng lẫn hình không mất hình;
+   trang bìa pptx có logo như bản Beamer).
 """
 from __future__ import annotations
 
@@ -20,7 +22,6 @@ ROOT = Path(__file__).resolve().parent.parent
 MODELS = ["trad_color", "trad_edge", "trad_hog", "trad_fusion", "a_lenet", "a_dropout", "a_vgg16", "b_mobilenetv3", "b_resnet50"]
 IDEA_APPLY = {"color": "qd-color-apply", "knn": "qd-knn-apply", "lenet": "qd-lenet-apply", "edge": "td-edge-apply", "hog": "td-hog-apply",
               "linear": "td-linear-apply", "transfer": "k-vgg16-apply", "mobilenet": "k-b-apply", "resnet": "k-b-apply"}
-PLAN_SEC = {"chung": 450, "quocduy": 355, "thaiduy": 356, "khoa": 350}          # plan_rebalance mục 3.2 (thay kế hoạch v2 mục B.1)
 NUM4 = re.compile(r"(?<![\d.])\d+\.\d{4}(?![\d])")
 NUM3 = re.compile(r"(?<![\d.])\d+\.\d{3}(?![\d])")
 
@@ -106,6 +107,7 @@ def main():
     for x in main_s:
         assert x["speaker"] in PRESENTERS, x["key"]
         sec[x["who"]] = sec.get(x["who"], 0) + x["sec"]
+    from src.reporting.script import PLAN_SEC
     assert sec == PLAN_SEC, sec
     for a, b in zip(main_s, main_s[1:]):
         if a["speaker"] != b["speaker"]:
@@ -122,6 +124,24 @@ def main():
         bad = [(i + 1, n) for i in range(N_MAIN_PAGES) for n in NUM3.findall(d[i].get_text())]
         assert not bad, bad
         msg = f"PDF {len(d)} trang ({N_MAIN_PAGES} chính + {len(d) - N_MAIN_PAGES} phụ lục)"
+    # 7
+    pp, tex = ROOT / "slides" / "bao-cao-do-an.pptx", ROOT / "slides" / "bao-cao-do-an.tex"
+    if pp.exists() and tex.exists():
+        from pptx import Presentation
+        pics = [sum(sh.shape_type == 13 for sh in s.shapes) for s in Presentation(pp).slides]
+        frames = re.findall(r"\\begin\{frame\}(.*?)\\end\{frame\}", tex.read_text(encoding="utf-8"), re.S)
+        tex_n = [f.count(r"\includegraphics") for f in frames]
+        want_pp, want_tex = [], [0, 0]                   # hai frame đầu của .tex: mẫu trang tiêu đề phần (\AtBeginSection), trang bìa (logo do theme vẽ)
+        for x in main_s + extra:
+            if x.get("section") and not x.get("toc"):
+                want_pp.append(0)                        # trang tiêu đề phần
+            want_pp.append(1 if x.get("image") or x.get("layout") == "title" else 0)
+            if x.get("layout") != "title":
+                want_tex.append(1 if x.get("image") else 0)
+        assert tex_n == want_tex, [i for i, (a, b) in enumerate(zip(tex_n, want_tex)) if a != b][:5]
+        bad = [k + 1 for k, (a, b) in enumerate(zip(pics, want_pp)) if a != b]
+        assert len(pics) == len(want_pp) and not bad, ("pptx thiếu hoặc thừa hình ở trang", bad)
+        msg += f"; pptx {len(pics)} trang, {sum(pics)} hình khớp .tex"
     print(f"ok ({n_pages} trang chính, {len(extra)} slide phụ lục; {n_num} số 4 chữ số thập phân khớp nguồn; {len(pkeys)} khóa params; {msg})")
 
 

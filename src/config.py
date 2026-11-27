@@ -18,9 +18,3 @@ from .params import IMG_SIZE, N_FOLDS, SEED   # noqa: F401  (giữ để `from .
 for d in (CACHE_DIR, RESULTS_DIR, FIG_DIR, MODELS_DIR, CKPT_DIR, LOG_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
-
-def set_seed(seed: int = SEED):
-    import random
-    import numpy as np
-    random.seed(seed)
-    np.random.seed(seed)

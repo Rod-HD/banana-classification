@@ -13,7 +13,6 @@ import numpy as np
 from ..config import SEED
 from .stress import background_of, paste
 
-MODES = ["none", "geo", "geo+bg"]
 MODE_NAME = {"none": "Không tăng cường", "geo": "Hình học + quang học", "geo+bg": "Hình học + quang học + thay nền ngẫu nhiên"}
 
 

@@ -20,7 +20,7 @@ import argparse
 import numpy as np
 
 from ...core.experiment import experiment, exps
-from ...core.report_utils import pm, save_table
+from ...core.report_utils import save_table
 from ...models.cnn.runs import best_run, meta
 from ...params import B_S1_LRS, CNN_TRAIN, EMBEDDINGS, FT5_LRS, OFFLINE_AUG
 from ..chung.grid import CLF_NAME, best, best_by_clf, cells_of, clf_grid, cnn_grid, lr_s, rule_table, run_sets, set_task, variant

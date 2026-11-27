@@ -1,6 +1,9 @@
 """Dựng báo cáo từ file mẫu: thay mỗi chỗ {{T:đường_dẫn_bảng.md}} bằng bảng tương ứng trong results/
-(giữ dấu chấm thập phân), {{T?:...}} như vậy nhưng thiếu file thì in "(chưa chạy)", {{V:file.json:khóa}} bằng một số
-trong JSON (4 chữ số thập phân), {{N:file.csv}} bằng số dòng dữ liệu của CSV (không tính dòng tiêu đề); ghi report/report.md, chuyển sang report/report.docx.
+(giữ dấu chấm thập phân) kèm dòng tên bảng "Bảng: <tiêu đề ### trong file> (nguồn: `đường_dẫn`)" (`{{T:bảng.md|tên}}`: tự đặt tên),
+{{T?:...}} như vậy nhưng thiếu file thì in "(chưa chạy)", {{V:file.json:khóa}} bằng một số trong JSON (4 chữ số thập phân;
+`{{V:...!.1f}}`: định dạng khác), {{N:file.csv}} bằng số dòng dữ liệu của CSV (không tính dòng tiêu đề), {{C:bảng.md|regex}} bằng số dòng
+của bảng có ô đầu khớp regex, {{IF?:file1,file2|chữ}} bằng "chữ" khi còn thiếu ít nhất một file (ghi chú tự mất khi đã có kết quả);
+ghi report/report.md, chuyển sang report/report.docx. Dòng "Bảng: ..." ngay sau bảng là tên bảng (đánh số trong PDF và docx).
 Không xuất PDF ở đây: report/report.pdf dựng bằng `python -m src.reporting.build_latex` (template LaTeX của UIT).
 Đồng thời cập nhật các bảng trong README.md (giữa <!-- T:... --> và <!-- /T -->).
 
@@ -32,17 +35,35 @@ def table(path: str) -> str:
 
 def value(spec: str) -> str:
     """{{V:file.json:khóa.khóa}}: một số trong JSON, 4 chữ số thập phân (chỉ số danh sách viết bằng số, ví dụ macro_f1_ci95.0)."""
+    spec, _, fmt = spec.partition("!")       # {{V:...!.1f}}: định dạng khác (khóa có thể chứa "|")
     path, key = spec.rsplit(":", 1)
     v = json.loads((ROOT / path).read_text(encoding="utf-8"))
     for k in key.split("."):
         v = v[int(k)] if isinstance(v, list) else v[k]
-    return f"{v:.4f}" if isinstance(v, float) else str(v)
+    return format(v, fmt or ".4f") if isinstance(v, float) else str(v)
+
+
+def captioned(spec: str) -> str:
+    """{{T:bảng.md}}: bảng và dòng tên bảng. Tên mặc định là dòng tiêu đề (#...) gần nhất phía trên bảng trong file nguồn."""
+    path, _, name = spec.partition("|")
+    if not name:
+        f, _, k = path.partition("#")
+        txt = (ROOT / f).read_text(encoding="utf-8")
+        start = [m.start() for m in re.finditer(r"(?:^\|.*\n?)+", txt, flags=re.M)][int(k) - 1 if k else 0]
+        heads = re.findall(r"^#+\s+(.*)$", txt[:start], flags=re.M)
+        name = heads[-1].strip() if heads else ""
+    return f"{table(path)}\n\nBảng: {name + ' ' if name else ''}(nguồn: `{path.partition('#')[0]}`)"
 
 
 def render(template: str) -> str:
-    """{{T:bảng.md}} (thiếu file là lỗi), {{T?:bảng.md}} (thiếu file thì in PENDING), {{V:file.json:khóa}}, {{N:file.csv}}."""
-    md = re.sub(r"\{\{T:([^}]+)\}\}", lambda m: table(m.group(1)), template)
-    md = re.sub(r"\{\{T\?:([^}]+)\}\}", lambda m: table(m.group(1)) if (ROOT / m.group(1).partition("#")[0]).exists() else PENDING, md)
+    """{{T:bảng.md}} (thiếu file là lỗi), {{T?:bảng.md}} (thiếu file thì in PENDING), {{V:file.json:khóa}}, {{N:file.csv}},
+    {{C:bảng.md|regex}}, {{IF?:file1,file2|chữ}}."""
+    have = lambda p: (ROOT / p.partition("#")[0].partition("|")[0]).exists()
+    md = re.sub(r"\{\{IF\?:([^|}]+)\|([^}]*)\}\}", lambda m: "" if all(have(p.strip()) for p in m.group(1).split(",")) else m.group(2), template)
+    md = re.sub(r"\{\{C:([^|}]+)\|([^}]+)\}\}", lambda m: str(sum(bool(re.fullmatch(m.group(2), r.split("|")[1].strip()))
+                                                               for r in table(m.group(1)).splitlines()[2:])), md)
+    md = re.sub(r"\{\{T:([^}]+)\}\}", lambda m: captioned(m.group(1)), md)
+    md = re.sub(r"\{\{T\?:([^}]+)\}\}", lambda m: captioned(m.group(1)) if have(m.group(1)) else PENDING, md)
     md = re.sub(r"\{\{N:([^}]+)\}\}", lambda m: str(len((ROOT / m.group(1)).read_text(encoding="utf-8").strip().splitlines()) - 1), md)
     return re.sub(r"\{\{V:([^}]+)\}\}", lambda m: value(m.group(1)), md)
 

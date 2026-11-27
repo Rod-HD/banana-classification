@@ -7,7 +7,8 @@ Không huấn luyện: chỉ tính đặc trưng, học lại LogReg/KNN vài gi
 
 T1 đặc trưng trên 8 ảnh | T2 tên file cache | T3 4 cấu hình truyền thống | T4 5 CNN | T5 L1 trên 2 bộ đặc trưng
 T6 bảng dựng lại không tính toán | T7 bảng L2 | T8 bỏ qua từ G10 (xem dưới) | T10 demo
-T6, T7 so với bản đối chứng _v1_snapshot_2026-11-26/results (chép trước khi sửa code).
+T6, T7 so với bản đối chứng _v1_snapshot_2026-11-26/results (chép trước khi sửa code). Bản đối chứng nằm ngoài repo: máy không có thì
+T6, T7 in "bỏ qua" (thoát 0), còn T3, T4 so dự đoán với results/final/test_predictions.npz của repo thay cho bản đối chứng.
 
 Từ G8 (dựng lại slide theo dàn ý mục C.2 của kế hoạch v2), golden/slides.tex không còn dùng được: nội dung slide đổi có chủ ý.
 T8 chỉ còn kiểm report.md. Phần slide thay bằng tests/test_slides.py (số trên slide khớp JSON nguồn, 64 trang chính, mỗi phương pháp
@@ -44,7 +45,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / "tests" / "golden"
-SNAPSHOT = ROOT.parent / "_v1_snapshot_2026-11-26" / "results"
+# bản đối chứng nằm ngoài repo; máy không có thì các bài cần nó in "bỏ qua". V1_SNAPSHOT: đặt chỗ khác (hoặc giả lập máy không có)
+SNAPSHOT = Path(os.environ.get("V1_SNAPSHOT", ROOT.parent / "_v1_snapshot_2026-11-26" / "results"))
 # T6: các lệnh dựng lại bảng từ kết quả đã lưu (module, tham số)
 # Thứ tự theo STEPS_SAU của src/experiments/chung/__main__.py; summarize chép nguyên văn các bảng khác nên phải đứng cuối (review G6/G7, lỗi 2).
 # Từ G6: final_eval --tables, select --tables; từ G12: grid --only RUNS, pipeline --tables, compare_arms --tables (bảng chung sang 4 chữ số).
@@ -108,6 +110,22 @@ def check(cond, msg):
         raise AssertionError(msg)
 
 
+class Skip(Exception):
+    """Bài không chạy được trên máy này (thiếu bản đối chứng) hoặc đã bỏ có lý do: in "bỏ qua", không tính là lỗi."""
+
+
+def need_snapshot():
+    if not SNAPSHOT.exists():
+        raise Skip(f"thiếu bản đối chứng {SNAPSHOT} (nằm ngoài repo, chỉ có trên máy đã làm đợt v2)")
+
+
+def test_predictions() -> tuple:
+    """Dự đoán test đã ghi: của bản đối chứng nếu có, không thì của repo (results/final/test_predictions.npz)."""
+    from src.config import RESULTS_DIR
+    f = SNAPSHOT / "final" / "test_predictions.npz"
+    return (np.load(f), "bản đối chứng") if f.exists() else (np.load(RESULTS_DIR / "final" / "test_predictions.npz"), "results/final của repo")
+
+
 def T1():
     g = np.load(GOLDEN / "features.npz")
     now = t1_features()
@@ -134,7 +152,7 @@ def T3():
     dev, te = dev_and_test()
     idev, ydev, ite = dev["idx"].values, dev["label_id"].values, te["idx"].values
     sel = json.loads((RESULTS_DIR / "select_traditional" / "selected.json").read_text())
-    npz = np.load(SNAPSHOT / "final" / "test_predictions.npz")
+    npz, src = test_predictions()
     out = []
     for key in ("trad_color", "trad_edge", "trad_hog", "trad_fusion"):
         cfg = sel[key]
@@ -146,7 +164,7 @@ def T3():
         check(abs(r["macro_f1"] - cfg["cv_macro_f1"]) <= 1e-12 and abs(r["macro_f1_std"] - cfg["cv_macro_f1_std"]) <= 1e-12,
               f"{key}: CV {r['macro_f1']!r} khác selected.json {cfg['cv_macro_f1']!r}")
         out.append(f"{key} {r['macro_f1']:.4f}")
-    return "; ".join(out)
+    return "; ".join(out) + f" (dự đoán so với {src})"
 
 
 def T4():
@@ -155,14 +173,14 @@ def T4():
     from src.models.cnn.runs import final_run
     te = dev_and_test()[1]
     imgs = np.stack([load_all_images(256)[i] for i in te["idx"].values])
-    npz = np.load(SNAPSHOT / "final" / "test_predictions.npz")
+    npz, src = test_predictions()
     out = []
     for m in ("a_lenet", "a_dropout", "a_vgg16", "b_mobilenetv3", "b_resnet50"):
         run = final_run(m)
         p = CNNModel(run)(imgs).argmax(1)
         check(np.array_equal(p, npz[m]), f"{m} ({run}): argmax khác test_predictions.npz ({int((p != npz[m]).sum())} ảnh)")
         out.append(f"{m}={run} sai {int((p != te['label_id'].values).sum())}")
-    return "; ".join(out)
+    return "; ".join(out) + f" (dự đoán so với {src})"
 
 
 def T5():
@@ -223,6 +241,7 @@ def _diff_text(a: Path, b: Path, sub: str = "") -> list[str]:
 def _with_results_copy(cmds, sub="", fresh=False, g6=False):
     """fresh: xóa results/<sub> của bản chép trước khi chạy, rồi đòi đủ mọi file .md/.json/.csv của bản đối chứng.
     g6: các file trong check_g6.G6_FILES kiểm bằng check_g6.check thay vì so từng byte; trả về thêm (số giá trị đổi, số giá trị giữ)."""
+    need_snapshot()
     tmp = Path(tempfile.mkdtemp(prefix="banana_eq_"))
     try:
         shutil.copytree(SNAPSHOT, tmp / "results")
@@ -279,8 +298,8 @@ def t8_outputs() -> dict:
 
 def T8():
     """Từ G8 (slide) và G10 (báo cáo), cả hai bản golden đều không còn so được: nội dung đổi có chủ ý. Không sinh lại golden."""
-    return ("bỏ qua: slide kiểm bằng tests/test_slides.py (từ G8), report.md kiểm bằng tests/test_report.py (từ G10); "
-            "golden/slides.tex, golden/report.md giữ làm bản đối chứng của code cũ")
+    raise Skip("slide kiểm bằng tests/test_slides.py (từ G8), report.md kiểm bằng tests/test_report.py (từ G10); "
+               "golden/slides.tex, golden/report.md giữ làm bản đối chứng của code cũ")
 
 
 def T10():
@@ -329,6 +348,8 @@ def main(argv=None):
         try:
             msg = TESTS[t]()
             print(f"{t} qua ({time.perf_counter() - t0:.0f} s): {msg}", flush=True)
+        except Skip as e:
+            print(f"{t} bỏ qua: {e}", flush=True)
         except AssertionError as e:
             failed.append(t)
             print(f"{t} KHÔNG QUA ({time.perf_counter() - t0:.0f} s): {e}", flush=True)

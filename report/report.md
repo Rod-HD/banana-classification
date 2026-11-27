@@ -36,7 +36,7 @@ TP. Hồ Chí Minh, năm 2026
 6. Đánh giá, nhận xét và kết luận
 7. Tài liệu tham khảo
 
-Quy ước trong báo cáo: số thập phân viết bằng dấu chấm (ví dụ 0.994). Kích thước ảnh ghi theo thứ tự chiều rộng × chiều cao. Mọi con số lấy từ các file trong thư mục `results/` do code của đồ án sinh ra, mỗi bảng và hình đều ghi đường dẫn tới file gốc. Cách chạy lại toàn bộ thí nghiệm: `bash scripts/run_all.sh` (xem file README trong mã nguồn).
+Quy ước trong báo cáo: số thập phân viết bằng dấu chấm (ví dụ 0.9941 trong `results/final/table.md`). Kích thước ảnh ghi theo thứ tự chiều rộng × chiều cao. Mọi con số lấy từ các file trong thư mục `results/` do code của đồ án sinh ra: bảng chép từ kết quả ghi đường dẫn file gốc ở tên bảng, hình nằm trong `results/figures/`. Cách chạy lại toàn bộ thí nghiệm: `bash scripts/run_all.sh` (xem file README trong mã nguồn).
 
 <!-- pagebreak -->
 
@@ -46,9 +46,11 @@ Lớp CS231.R12, môn Nhập môn Thị giác máy tính.
 
 | STT | Họ và tên | MSSV | Công việc phụ trách | Mức độ hoàn thành |
 |---|---|---|---|---|
-| 1 | Hoàng Quốc Duy | 24520373 | Đặc trưng màu, KNN, tách nền (phân đoạn), LeNet và LeNet-Dropout. Thí nghiệm D1, D2, M1-M6, P1-P4, S1, S2, N1, N3, lưới L1 họ màu, lưới L2 của `a_lenet` và `a_dropout`, nhánh T; thí nghiệm bổ sung L5, L6, L7. Trình bày phần chung | 100% |
-| 2 | Nguyễn Thái Duy | 24520390 | Vector cạnh, HOG, Logistic Regression và Linear SVM, ghép đặc trưng. Thí nghiệm C1-C5, P5, P6, chốt cấu hình truyền thống, lưới L1 họ cạnh, HOG và ghép, L3, nhánh X; thí nghiệm bổ sung L4 | 100% |
-| 3 | Nguyễn Anh Khoa | 24520819 | VGG16 transfer learning, MobileNetV3, ResNet50, fine-tune, Grad-CAM. Thí nghiệm N2, N4-N8, I1, I2, S2 với CNN, lưới L2 của `a_vgg16` và hướng B, nhánh B; thí nghiệm bổ sung L8, L9 | 100% |
+| 1 | Hoàng Quốc Duy | 24520373 | Đặc trưng màu, KNN, tách nền (phân đoạn), LeNet và LeNet-Dropout. Thí nghiệm D1, D2, M1-M6, P1-P4, S1, S2, N1, N3, lưới L1 họ màu, lưới L2 của `a_lenet` và `a_dropout`, nhánh T; thí nghiệm bổ sung L5, L6, L7 (đã viết code, chưa chạy). Trình bày phần chung | 100% |
+| 2 | Nguyễn Thái Duy | 24520390 | Vector cạnh, HOG, Logistic Regression và Linear SVM, ghép đặc trưng. Thí nghiệm C1-C5, P5, P6, chốt cấu hình truyền thống, lưới L1 họ cạnh, HOG và ghép, L3, nhánh X; thí nghiệm bổ sung L4 (đã viết code, chưa chạy) | 100% |
+| 3 | Nguyễn Anh Khoa | 24520819 | VGG16 transfer learning, MobileNetV3, ResNet50, fine-tune, Grad-CAM. Thí nghiệm N2, N4-N8, I1, I2, S2 với CNN, lưới L2 của `a_vgg16` và hướng B, nhánh B; thí nghiệm bổ sung L8, L9 (đã viết code, chưa chạy) | 100% |
+
+Bảng: Phân công và mức độ hoàn thành của từng thành viên
 
 Mức độ hoàn thành chung của đồ án: **100%**
 
@@ -62,6 +64,8 @@ Các thành phần của đồ án:
 | Chương trình demo | `app/app.py` (chạy bằng lệnh `python app/app.py`) |
 | Kết quả thực nghiệm | thư mục `results/` (bảng, hình, số liệu thô) |
 | Nhật ký thực nghiệm | `docs/nhat-ky-thuc-nghiem.md` |
+
+Bảng: Các thành phần của đồ án
 
 ## 2. Lý do chọn đề tài và tầm quan trọng của bài toán
 
@@ -83,7 +87,7 @@ Trong các bài toán thuộc phạm vi môn học (phân loại ảnh, xác đ�
 
 - **Dữ liệu:** bộ BananaImageBD được công bố công khai trên Mendeley Data với giấy phép CC BY 4.0, có bài báo mô tả cách thu thập [1], [17].
 - **Kết quả đối chiếu:** đã có một bài báo công bố kết quả phân loại trên chính bộ dữ liệu này (Vision Transformer kết hợp SVM, accuracy 99.70%) [18], nên nhóm có mốc để so sánh.
-- **Kiến thức:** các phương pháp dùng trong đồ án đều nằm trong nội dung bài giảng của môn học [2]. Riêng Vision Transformer nằm ngoài nội dung môn học, nhóm chỉ dùng ở một nhánh đối chiếu (mục 5.13.4).
+- **Kiến thức:** phần lớn phương pháp dùng trong đồ án nằm trong nội dung bài giảng của môn học [2]; phần ngoài bài giảng được liệt kê kèm nguồn ở mục 4.1. Vision Transformer cũng nằm ngoài nội dung môn học, nhóm chỉ dùng ở một nhánh đối chiếu (mục 5.13.4).
 - **Tài nguyên:** nhóm chỉ có máy CPU. Với 2471 ảnh kích thước 256 × 256, mọi thí nghiệm, kể cả fine-tune CNN, chạy được trên CPU trong thời gian chấp nhận được.
 
 ### 2.4 Mục tiêu của đồ án
@@ -151,6 +155,8 @@ Mỗi phương pháp có một người phụ trách (người viết code, ch�
 | MobileNetV3-Small, ResNet50, fine-tune hai giai đoạn | Nguyễn Anh Khoa | ngoài bài giảng [11], [12] |
 | Grad-CAM | Nguyễn Anh Khoa | ngoài bài giảng [37] |
 
+Bảng: Phương pháp, người phụ trách và nguồn
+
 **Cách trình bày.** Mỗi phương pháp ở mục 4.2 đến 4.4 có hai đoạn:
 
 - **Ý tưởng:** phương pháp là gì, trong hai hoặc ba câu, kèm nguồn. Với phương pháp đã học trong bài giảng [2], báo cáo chỉ nhắc lại ý chính, không trình bày lại chi tiết. Phương pháp ngoài bài giảng (Linear SVM, Dropout, Batch Normalization, tăng cường ảnh, MobileNetV3, ResNet, fine-tune, ngưỡng Otsu, khoảng cách Hellinger, cross-validation, bootstrap, Grad-CAM) được giới thiệu ngắn, kèm lý do dùng.
@@ -158,9 +164,9 @@ Mỗi phương pháp có một người phụ trách (người viết code, ch�
 
 **Tham số đặt ở đâu.** Mọi tham số của đồ án nằm trong một file, `src/params.py`. Các hàm thuật toán lấy giá trị mặc định từ file này. Báo cáo ghi tên khóa trong file đó cạnh mỗi giá trị, ví dụ `HSV_BINS = (8, 8, 8)`.
 
-Mỗi lựa chọn trong đồ án (đặc trưng nào, tham số nào, bộ phân lớp nào, chuẩn hóa và ghép ra sao, kích thước ảnh, learning rate, có tăng cường hay không) đều có thực nghiệm so sánh với các phương án thay thế, theo hai lớp:
+Mỗi lựa chọn chính trong đồ án (đặc trưng nào, tham số nào, bộ phân lớp nào, chuẩn hóa và ghép ra sao, kích thước ảnh, learning rate, có tăng cường hay không) đều có thực nghiệm so sánh với các phương án thay thế, theo hai lớp:
 
-- **Từng yếu tố một:** nêu tính chất của phương pháp, nêu dự đoán, rồi làm thí nghiệm để xem dự đoán có đúng không. Có 30 thí nghiệm kiểu này (mục 5.4 đến 5.10), kết quả nào trái dự đoán cũng được ghi lại.
+- **Từng yếu tố một:** nêu tính chất của phương pháp, nêu dự đoán, rồi làm thí nghiệm để xem dự đoán có đúng không. Có 31 thí nghiệm kiểu này (mục 5.4 đến 5.10), kết quả nào trái dự đoán cũng được ghi lại.
 - **Mọi tổ hợp cùng lúc (lưới đầy đủ):** 2280 cấu hình truyền thống và lưới giai thừa của từng CNN (mục 5.15), để kiểm tra cấu hình đã chốt có đứng đầu khi so với mọi phương án thay thế hay không. Các lưới bổ sung L4 đến L9 (mục 5.16) lấp những yếu tố còn thiếu trong hai lưới này.
 
 **Thuật ngữ.** Báo cáo dùng các thuật ngữ của bài giảng [2] mà không định nghĩa lại: *feature vector* cho đặc trưng thủ công (màu, cạnh, HOG), *embedding* cho vector lấy từ mạng học sâu, *đặc trưng toàn cục* và *đặc trưng cục bộ*. Mục 4.5 xếp từng phương pháp của đồ án vào các loại này.
@@ -179,6 +185,8 @@ Mỗi lựa chọn trong đồ án (đặc trưng nào, tham số nào, bộ ph�
 | `a_lenet`, `a_dropout` | 0 đến 255 vào mô hình, lớp `Rescaling(1/255)` trong mô hình đưa về 0 đến 1 | `src/models/cnn/models.py` |
 | `a_vgg16`, `b_resnet50` (và embedding VGG16, ResNet50 của L9) | 0 đến 255, trừ trung bình ImageNet từng kênh (`IMAGENET_MEAN_RGB`), không chia 255; kernel tích chập đầu tiên được đảo trục kênh vì trọng số gốc học trên ảnh BGR | `_rgb_backbone`, `b_model` |
 | `b_mobilenetv3` | 0 đến 255 vào mô hình, mô hình tự đưa về -1 đến 1 (`include_preprocessing=True` của Keras) | `b_backbone`, `b_model` |
+
+Bảng: Thang giá trị của ảnh đầu vào ở từng thành phần (`INPUT_SCALE` trong `src/params.py`)
 
 ### 4.2 Hướng truyền thống: feature vector và bộ phân lớp
 
@@ -281,6 +289,8 @@ Mọi CNN nhận ảnh RGB 0 đến 255 và tự chuẩn hóa bên trong mô hì
 | `a_dropout` | Conv(32, 5×5) → MaxPool → Conv(16, 5×5) → MaxPool → Flatten → Dense(128) → Dropout(0.5) → Dense(64) → Softmax(4) | 128 × 128 × 3 | 1746260 | từ đầu |
 | `a_vgg16` | VGG16 ImageNet (đóng băng phần tích chập) → Flatten → Dense(1024) → Dense(256) → Softmax(4) | 224 × 224 × 3 | 40669252 (huấn luyện 25954564) | chỉ phần đầu mới |
 
+Bảng: Cấu hình gốc của ba CNN hướng A
+
 Bảng trên là cấu hình gốc của ba mô hình, dùng trong các thí nghiệm N1 đến N8. Mỗi mô hình còn các yếu tố huấn luyện (kích thước ảnh vào, có Dropout hay không, có tăng cường ảnh hay không, learning rate). Biến thể dùng cho bảng kết quả cuối được chọn theo val trong lưới đầy đủ của các yếu tố đó (mục 5.15.6).
 
 #### 4.3.2 Hướng B: mạng huấn luyện sẵn trên ImageNet, fine-tune
@@ -348,6 +358,8 @@ Trong đồ án, phân đoạn không phải là một bước của mô hình p
 | CNN ImageNet đóng băng (`a_vgg16`) | embedding | cục bộ theo cửa sổ tích chập | 7 × 7 × 512 | có | học từ ImageNet | không (chỉ huấn luyện phần đầu) |
 | CNN ImageNet fine-tune (`b_mobilenetv3`, `b_resnet50`) | embedding | cục bộ theo cửa sổ tích chập | 576, 2048 | mất sau GlobalAveragePooling | học từ ImageNet rồi chỉnh trên ảnh chuối | có |
 
+Bảng: Điểm khác biệt giữa các phương pháp
+
 Từ bảng này, nhóm rút ra các dự đoán để kiểm chứng ở mục 5: đặc trưng không giữ vị trí sẽ không đổi khi xáo trộn các mảnh ảnh (M1), đặc trưng màu sẽ mất tác dụng trên ảnh xám còn HOG thì không (M6), đặc trưng cục bộ chịu được che khuất tốt hơn đặc trưng toàn cục (C4), CNN học từ đầu cần nhiều dữ liệu hơn CNN dùng trọng số ImageNet (N2).
 
 Về bộ phân lớp, các tính chất đã học cũng được kiểm chứng bằng số đo chứ không nhắc lại: KNN phụ thuộc vào độ đo và cách chuẩn hóa (P2, lưới L1), thời gian huấn luyện và dự đoán của KNN so với bộ phân lớp tuyến tính (P5), và biên quyết định tuyến tính cần đặc trưng nhiều chiều (P6).
@@ -363,7 +375,7 @@ Pipeline ở các mục trên được gọi là nhánh G (gốc). Sau khi hoàn
 ### 4.7 Quy trình đánh giá
 
 - Chia dữ liệu một lần, cố định: 70% train, 15% val, 15% test, giữ nguyên tỉ lệ các lớp ở mỗi tập (stratified), `seed = 42` (file trong `data/splits/`).
-- **Tập test chỉ dùng một lần ở cuối**, cho các cấu hình đã chốt (mục 5.11).
+- **Tập test không dùng để chọn cấu hình:** chỉ các cấu hình đã chốt được chấm trên test (mục 5.11). Các lần chấm thêm trên test để kiểm chứng quy trình (L3 chấm 2280 cấu hình; hai bộ biến thể CNN trước và sau L2) không dùng để chọn, nêu ở mục 5.15 và 6.3.
 - Nhóm truyền thống: gộp train và val (2100 ảnh), chọn siêu tham số bằng 5-fold stratified cross-validation, báo cáo trung bình ± độ lệch chuẩn qua 5 fold. Chênh lệch nhỏ hơn độ lệch chuẩn được kết luận là "chưa đủ cơ sở phân biệt".
 - **Cross-validation** (bài giảng chỉ nhắc tên; [16], [23], [49]): chia 2100 ảnh thành 5 phần giữ nguyên tỉ lệ các lớp, lần lượt giữ lại một phần để chấm và học trên bốn phần còn lại, rồi lấy trung bình 5 lần chấm. Lý do dùng thay cho một tập val duy nhất: mỗi ảnh đều được dùng để chấm đúng một lần, và 5 lần chấm cho độ lệch chuẩn, tức thước đo để biết chênh lệch giữa hai cấu hình có đáng tin không. Thí nghiệm L3 (mục 5.15.4) kiểm chứng rằng chọn theo cross-validation cho đúng cấu hình tốt trên test.
 - Nhóm CNN: huấn luyện trên train, chọn epoch và siêu tham số theo val. CNN không dùng cross-validation vì huấn luyện lặp 5 lần mỗi cấu hình trên CPU tốn quá nhiều thời gian.
@@ -392,9 +404,11 @@ Số ảnh mỗi lớp trong từng tập sau khi chia (`data/splits/`):
 | test | 67 | 149 | 77 | 78 | 371 |
 | Tổng | 444 | 994 | 509 | 524 | 2471 |
 
+Bảng: Số ảnh mỗi lớp trong từng tập (`data/splits/`)
+
 ![Số ảnh mỗi lớp trong ba tập train, val, test](../results/figures/data_split_counts.png)
 
-**Ảnh gần trùng.** Nhóm dùng perceptual hash (pHash 64 bit) [30], [31] để tìm ảnh gần giống nhau. Có 42 cặp ảnh cách nhau khoảng cách Hamming không quá 2, tức cùng một quả chụp lại gần như y hệt, và 7 ảnh test có bản gần trùng trong train. Chia lại dữ liệu sao cho các ảnh gần trùng nằm cùng một fold không làm macro-F1 đổi quá ±0.007, nhỏ hơn độ lệch chuẩn giữa các fold (`results/D1/table_near_duplicates.md`). Trên tập test, hai mô hình tốt nhất cũng đúng 100% ở các ảnh không có bản gần trùng (`results/final/table_near_duplicates.md`).
+**Ảnh gần trùng.** Nhóm dùng perceptual hash (pHash 64 bit) [30], [31] để tìm ảnh gần giống nhau. Có 42 cặp ảnh cách nhau khoảng cách Hamming không quá 2 (41 cặp cùng lớp, gần như chắc chắn là cùng một quả chụp lại; 1 cặp khác lớp), và 7 ảnh test có bản gần trùng trong train. Chia lại dữ liệu sao cho các ảnh gần trùng nằm cùng một fold không làm macro-F1 đổi quá ±0.007, nhỏ hơn độ lệch chuẩn giữa các fold (`results/D1/table_near_duplicates.md`). Trên tập test, hai mô hình tốt nhất cũng đúng 100% ở các ảnh không có bản gần trùng (`results/final/table_near_duplicates.md`).
 
 Ngoài bản ảnh gốc, tác giả còn cung cấp bản Augmented (7413 ảnh). Đồ án không dùng bản này cho pipeline chính, lý do được đo ở thí nghiệm D1 (mục 5.4), và chỉ dùng ở nhánh mở rộng T và B. Bộ dữ liệu còn có Version 1 với 2512 ảnh gốc [56]. Lý do dùng Version 2 mà không dùng Version 1 được đo ở thí nghiệm D2 (mục 5.4).
 
@@ -402,9 +416,9 @@ Ngoài bản ảnh gốc, tác giả còn cung cấp bản Augmented (7413 ảnh
 
 Đồ án dùng các độ đo đã học trong môn học [2]: accuracy, precision, recall và F1 của từng lớp, macro-F1, và ma trận nhầm lẫn (hàng là lớp thật, cột là lớp dự đoán, như bài giảng). Báo cáo không nhắc lại định nghĩa, chỉ nêu cách nhóm dùng:
 
-- **Chỉ số chính là macro-F1** (trung bình không trọng số của F1 các lớp [50]), không phải accuracy. Lý do: dữ liệu mất cân bằng (lớp nhiều ảnh nhất gấp 2.2 lần lớp ít ảnh nhất), và macro-F1 cho mỗi lớp trọng số như nhau nên một lớp bị nhận kém sẽ kéo nó xuống rõ. Thí nghiệm I1 (mục 5.9) so hai chỉ số bằng số liệu: bộ phân lớp luôn đoán lớp đông nhất có accuracy 0.402 nhưng macro-F1 chỉ 0.143.
+- **Chỉ số chính là macro-F1** (trung bình không trọng số của F1 các lớp [50]), không phải accuracy. Lý do: dữ liệu mất cân bằng (mục 5.1), và macro-F1 cho mỗi lớp trọng số như nhau nên một lớp bị nhận kém sẽ kéo nó xuống rõ. Thí nghiệm I1 (mục 5.9) so hai chỉ số bằng số liệu: bộ phân lớp luôn đoán lớp đông nhất có accuracy 0.402 nhưng macro-F1 chỉ 0.143.
 - **Precision, recall từng lớp và ma trận nhầm lẫn** dùng để tìm lớp bị nhận kém và cặp lớp hay bị nhầm (mục 5.11).
-- **Khi so hai cấu hình:** điểm của nhóm truyền thống ghi kèm độ lệch chuẩn qua 5 fold, và chênh lệch nhỏ hơn độ lệch chuẩn được kết luận là "chưa đủ cơ sở phân biệt". Các bảng của lưới đầy đủ (mục 5.15) ghi 4 chữ số thập phân vì các cấu hình dẫn đầu chỉ khác nhau từ chữ số thứ ba.
+- **Khi so hai cấu hình:** điểm của nhóm truyền thống ghi kèm độ lệch chuẩn qua 5 fold (quy tắc đọc ở mục 4.7). Các bảng của lưới đầy đủ (mục 5.15) ghi 4 chữ số thập phân vì các cấu hình dẫn đầu chỉ khác nhau từ chữ số thứ ba.
 - **Khoảng tin cậy 95% bằng bootstrap** cho kết quả cuối trên test (ngoài bài giảng [32]): lấy mẫu lại có hoàn lại 371 ảnh test 2000 lần, tính macro-F1 của mỗi lần, rồi lấy phân vị 2.5% và 97.5%. Lý do dùng: tập test chỉ có 371 ảnh, nên cần biết chênh lệch giữa hai mô hình có vượt sai số do lấy mẫu hay không.
 
 **Ví dụ tính tay 1: precision và recall từ ma trận nhầm lẫn.** Ma trận nhầm lẫn của `a_vgg16` trên tập test (`results/hand_calc/table_cm_a_vgg16.md`):
@@ -416,7 +430,9 @@ Ngoài bản ảnh gốc, tác giả còn cung cấp bản Augmented (7413 ảnh
 | Sabri Kola | 1 | 0 | 75 | 1 |
 | Sagor Kola | 0 | 0 | 0 | 78 |
 
-Với lớp Bangla Kola: TP = 64 (ô trên đường chéo). FP = tổng cột Bangla trừ TP = (64 + 0 + 1 + 0) - 64 = 1, là một ảnh Sabri bị đoán thành Bangla. FN = tổng hàng Bangla trừ TP = (64 + 1 + 0 + 2) - 64 = 3, là ba ảnh Bangla bị đoán thành Champa (1 ảnh) và Sagor (2 ảnh). Precision = 64 / (64 + 1) = 0.985, Recall = 64 / (64 + 3) = 0.955, F1 = 2 × 0.985 × 0.955 / (0.985 + 0.955) = 0.970. Kết quả khớp với `classification_report` trong `results/final/a_vgg16/`.
+Bảng: Ma trận nhầm lẫn của a_vgg16 trên test (nguồn: `results/hand_calc/table_cm_a_vgg16.md`)
+
+Với lớp Bangla Kola: TP = 64 (ô trên đường chéo). FP = tổng cột Bangla trừ TP = (64 + 0 + 1 + 0) - 64 = 1, là một ảnh Sabri bị đoán thành Bangla. FN = tổng hàng Bangla trừ TP = (64 + 1 + 0 + 2) - 64 = 3, là ba ảnh Bangla bị đoán thành Champa (1 ảnh) và Sagor (2 ảnh). Precision = 64 / (64 + 1) = 0.9846, Recall = 64 / (64 + 3) = 0.9552, F1 = 2 × 0.9846 × 0.9552 / (0.9846 + 0.9552) = 0.9697. Kết quả khớp với `classification_report` trong `results/final/a_vgg16/`.
 
 **Cách đọc ma trận nhầm lẫn theo tỉ lệ.** Chia mỗi ô cho tổng của hàng thì được tỉ lệ, và tổng mỗi hàng bằng 1. Hàng Bangla Kola có 67 ảnh: 64 / 67 = 0.955, 1 / 67 = 0.015 và 2 / 67 = 0.030. Nghĩa là 95.5% số ảnh Bangla Kola được đoán đúng (đây chính là recall của lớp Bangla Kola), 1.5% bị đoán nhầm thành Champa Kola và 3.0% bị đoán nhầm thành Sagor Kola. Tương tự, hàng Sabri Kola có 77 ảnh: 1 / 77 = 0.013, tức 1.3% số ảnh Sabri Kola bị đoán nhầm thành Bangla Kola và 1.3% bị đoán nhầm thành Sagor Kola.
 
@@ -434,17 +450,19 @@ Với lớp Bangla Kola: TP = 64 (ô trên đường chéo). FP = tổng cột B
 | skew S | 0.2600 | 0.2628 | -0.0028 | 0.000008 | 0.0028 |
 | skew V | -0.2072 | -0.1558 | -0.0514 | 0.002643 | 0.0514 |
 
+Bảng: Vector moment màu (HSV, đã chia về [0, 1]) của hai ảnh (nguồn: `results/hand_calc/table_moments.md`)
+
 - Euclidean: d = √(Σ(x - y)²) = √0.157561 = 0.3969.
 - Manhattan: d = Σ|x - y| = 0.8006.
 - Cosine: x·y = 0.99805, ‖x‖ = 1.09546, ‖y‖ = 0.97654, nên cos = 0.99805 / (1.09546 × 0.97654) = 0.9330.
-- Sau khi chuẩn hóa hai vector về vector đơn vị, khoảng cách Euclidean bằng √(2 - 2·cos) = √(2 - 2 × 0.9330) = 0.3662, khớp với kết quả tính trực tiếp (0.3662). Vì khoảng cách Euclidean trên vector đơn vị chỉ phụ thuộc vào cosine, hai độ đo cho cùng thứ hạng láng giềng. Thí nghiệm P2 kiểm chứng điều này trên toàn bộ dữ liệu.
+- Sau khi chuẩn hóa hai vector về vector đơn vị, khoảng cách Euclidean bằng √(2 - 2·cos) = √(2 - 2 × 0.93297) = 0.3662 (dùng cos chưa làm tròn), khớp với kết quả tính trực tiếp (0.3662). Vì khoảng cách Euclidean trên vector đơn vị chỉ phụ thuộc vào cosine, hai độ đo cho cùng thứ hạng láng giềng. Thí nghiệm P2 kiểm chứng điều này trên toàn bộ dữ liệu.
 
 Ví dụ tính tay 3 (số tham số của một lớp CNN) nằm ở mục 5.8, thí nghiệm N1.
 
 ### 5.3 Lập trình
 
-- **Ngôn ngữ và thư viện:** Python 3.13, OpenCV 5.0 [33], scikit-image 0.26 [29], scikit-learn 1.9 [16], imbalanced-learn 0.14 [34], TensorFlow 2.21 và Keras 3.15 bản CPU [27], [28], NumPy [40], pandas [55] và SciPy [54] để xử lý bảng và tính thống kê, Matplotlib [35] để vẽ hình, Gradio [36] cho chương trình demo. Phiên bản đầy đủ ghi trong `results/environment.txt`.
-- **Máy chạy:** CPU 4 nhân, 16 GB RAM, không có GPU. Đặc trưng thủ công và đầu ra của các thân mạng đóng băng chỉ tính một lần rồi lưu lại để dùng cho các thí nghiệm sau.
+- **Ngôn ngữ và thư viện:** Python 3.13, OpenCV 5.0 [33], scikit-image 0.26 [29], scikit-learn 1.9 [16], imbalanced-learn 0.14 [34], TensorFlow 2.21 và Keras 3.15 bản CPU [27], [28], NumPy [40], pandas [55] và SciPy [54] để xử lý bảng và tính thống kê, Matplotlib [35] để vẽ hình, Gradio [36] cho chương trình demo. Phiên bản đầy đủ ghi trong `results/environment*.txt`.
+- **Máy chạy:** chỉ CPU, không có GPU. Thí nghiệm chạy trên máy của các thành viên; cấu hình máy và phiên bản thư viện của mỗi lần chạy ghi trong `results/environment*.txt`. Các run trước lưới L2 chạy trên máy CPU 4 nhân, 16 GB RAM; các run L2 mới chạy trên máy CPU 10 nhân (mục 5.15.6); thời gian ước tính của L4–L9 (mục 5.16) tính cho máy CPU 16 luồng. Đặc trưng thủ công và đầu ra của các thân mạng đóng băng chỉ tính một lần rồi lưu lại để dùng cho các thí nghiệm sau.
 - **Mã nguồn:** https://github.com/Rod-HD/banana-classification. File README mô tả cách cài đặt, cách chạy lại và cấu trúc thư mục.
 
 Cấu trúc thư mục của mã nguồn:
@@ -466,6 +484,8 @@ Cấu trúc thư mục của mã nguồn:
 | `tests/` | kiểm tra tự động: code sau khi tổ chức lại cho đúng kết quả cũ, mỗi mã thí nghiệm có đúng một chủ, số trong báo cáo khớp file nguồn |
 | `results/` | bảng, hình và số liệu thô do code sinh ra |
 | `checkpoints/`, `models/` | trọng số của các lần huấn luyện CNN và mô hình dùng cho demo |
+
+Bảng: Cấu trúc thư mục của mã nguồn
 
 **Mỗi người một lệnh chạy.** Mỗi người chạy lại phần thí nghiệm của mình bằng một lệnh Python, chạy được trên cả PowerShell lẫn Git Bash:
 
@@ -548,6 +568,8 @@ Phần chung chạy bằng `python -m src.run --who chung-truoc` (môi trường
 | cnn | chung | `src.experiments.chung.grid` | Bảng mọi lần huấn luyện CNN | `results/cnn/table_runs.md`, `results/cnn/summary_rows.json` |
 | G | chung | `src.experiments.chung.pipeline` | Nhánh G: pipeline gốc trên test và bộ kiểm tra khó | `results/so_sanh_nhanh/G/` |
 
+Bảng: Chủ của từng mã thí nghiệm (nguồn: `results/OWNERS.md`)
+
 Kết quả từng thí nghiệm nằm ở `results/<mã thí nghiệm>/` (bảng `table*.md`, số liệu thô `metrics.json`), hình ở `results/figures/`, bảng tổng hợp ở `results/summary.csv` (979 dòng, gồm cả phần mở rộng).
 
 ### 5.4 Thí nghiệm dữ liệu: D1 và D2
@@ -568,6 +590,8 @@ Hai thí nghiệm trả lời hai câu hỏi "dùng dữ liệu nào": vì sao k
 | hog + logreg | 0.973 ± 0.006 | 0.981 ± 0.003 | 0.973 ± 0.003 | -0.008 ± 0.004 | +0.000 ± 0.004 | 0.969 ± 0.006 | 0.978 ± 0.004 |
 | edge + knn (k=1) | 0.896 ± 0.012 | 0.889 ± 0.014 | 0.862 ± 0.012 | +0.007 ± 0.020 | +0.034 ± 0.020 | 0.895 ± 0.013 | 0.885 ± 0.016 |
 
+Bảng: D1: Accuracy (trung bình ± độ lệch chuẩn qua 5 lần chia 80/20) (nguồn: `results/D1/table.md`)
+
 ![D1: Accuracy theo ba cách chia](../results/figures/D1_leakage.png)
 
 **Kết luận.** Khớp dự đoán với đặc trưng màu: histogram HSV gần như không đổi khi lật hay xoay, nên bản sao trong train là "đáp án có sẵn". Accuracy bị đẩy lên 0.999, thổi phồng +0.021 (KNN k = 1) và +0.009 (LogReg). **Trái dự đoán với HOG:** mức thổi phồng ≈ 0 (+0.005 ± 0.004 và +0.000 ± 0.004), vì HOG mã hóa hướng cạnh theo vị trí nên bản lật hay xoay có vector khác hẳn ảnh gốc. Rò rỉ chỉ gây hại khi đặc trưng bất biến với phép tăng cường.
@@ -586,12 +610,16 @@ Hai thí nghiệm trả lời hai câu hỏi "dùng dữ liệu nào": vì sao k
 | Sagor Kola | 524 | 524 | 0 | 0 |
 | Tổng | 2512 | 2471 | 41 | 0 |
 
+Bảng: D2: số ảnh gốc của Version 1 và Version 2, và các ảnh chỉ có ở Version 1 (nguồn: `results/D2/table_versions.md`)
+
 | Cấu hình | CV, Version 2 | CV, thêm 41 ảnh của Version 1 vào phần huấn luyện | Chênh CV | Test, Version 2 | Test, thêm ảnh Version 1 |
 |---|---|---|---|---|---|
 | Hist HSV (8,8,8) + LogReg C=0.1 | 0.9913 ± 0.0051 | 0.9918 ± 0.0067 | +0.0005 | 0.9941 (2 ảnh sai) | 0.9941 (2 ảnh sai) |
 | Cạnh Roberts + KNN k=1, Manhattan, ưu tiên điểm gần | 0.9550 ± 0.0147 | 0.9547 ± 0.0157 | -0.0003 | 0.9641 (12 ảnh sai) | 0.9641 (12 ảnh sai) |
 | HOG 64×128 + LogReg C=0.1 | 0.9861 ± 0.0069 | 0.9842 ± 0.0063 | -0.0019 | 0.9899 (3 ảnh sai) | 0.9899 (3 ảnh sai) |
 | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần | 0.9964 ± 0.0031 | 0.9964 ± 0.0036 | -0.0000 | 1.0000 (0 ảnh sai) | 0.9976 (1 ảnh sai) |
+
+Bảng: D2: thêm các ảnh chỉ có ở Version 1 vào phần huấn luyện (macro-F1; đánh giá trên cùng fold giữ lại và cùng tập test của Version 2) (nguồn: `results/D2/table.md`)
 
 **Kết luận.** Thêm ảnh của Version 1 không cải thiện kết quả, nên dùng Version 2 không mất gì.
 
@@ -623,6 +651,8 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | HOG 64×128 | KNN (k=5) | 0.946 ± 0.007 | 0.260 ± 0.017 | +0.687 ± 0.011 |
 | HOG 64×128 | LogReg | 0.985 ± 0.004 | 0.287 ± 0.020 | +0.699 ± 0.024 |
 
+Bảng: M1: Xáo trộn lưới 4×4 trên ảnh chấm (nguồn: `results/M1/table.md`)
+
 ![M1: Xáo trộn lưới 4×4](../results/figures/M1_shuffle.png)
 
 *Kết luận:* khớp. Histogram và moment màu không đổi đúng đến chữ số cuối (độ sụt 0.000); HOG và vector cạnh rơi về mức đoán mò (0.20 đến 0.29); CCV sụt 0.05 đến 0.08 vì có thông tin liên kết không gian.
@@ -637,6 +667,8 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | Hist HSV (8,8,8) | LogReg | 0.991 ± 0.005 | 0.318 ± 0.035 | +0.673 ± 0.035 | 0.662 ± 0.004 | +0.329 ± 0.009 |
 | Hist H-S (8,8) | KNN (k=5) | 0.976 ± 0.006 | 0.975 ± 0.009 | +0.000 ± 0.008 | 0.975 ± 0.006 | +0.001 ± 0.002 |
 | Hist H-S (8,8) | LogReg | 0.985 ± 0.008 | 0.959 ± 0.014 | +0.027 ± 0.011 | 0.974 ± 0.007 | +0.011 ± 0.004 |
+
+Bảng: M2: Đổi độ sáng (nhân kênh V) trên ảnh chấm; macro-F1 5-fold (nguồn: `results/M2/table.md`)
 
 *Kết luận:* khớp một phần. Chỉ histogram H-S (bỏ hẳn kênh V) là bền (sụt ≤ 0.027). Histogram HSV đủ 3 kênh vẫn sụt 0.33 đến 0.67 vì kênh V vẫn nằm trong đặc trưng: tách V ra thành một trục riêng thôi chưa đủ, phải bỏ nó khỏi vector.
 
@@ -655,6 +687,8 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | Hist HSV 3 chiều | 8 | 512 | 0.965 ± 0.014 | 0.991 ± 0.005 | 0.72 |
 | Hist HSV 3 chiều | 16 | 4096 | 0.917 ± 0.015 | 0.992 ± 0.004 | 0.87 |
 
+Bảng: M3: Quét số bin; macro-F1 5-fold (nguồn: `results/M3/table.md`)
+
 ![M3: Quét số bin](../results/figures/M3_bins.png)
 
 *Kết luận:* vế "ít bin" khớp (4 bin mỗi kênh: 0.914 đến 0.936). Vế "nhiều bin" chỉ thấy ở KNN trên histogram 3 chiều: 16³ = 4096 chiều, 87% phần tử bằng 0, KNN giảm còn 0.917, trong khi LogReg vẫn 0.992. Histogram RGB từng kênh từ 8 đến 256 bin cho kết quả ngang nhau (chênh nhỏ hơn độ lệch chuẩn).
@@ -671,6 +705,8 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | CCV (64 màu) | 128 | 1.90 | 0.946 ± 0.011 | 0.003 | 0.012 | 0.975 ± 0.006 | 0.016 | 0.001 | 0.965 ± 0.014 |
 | Hist 64 màu | 64 | 0.50 | 0.966 ± 0.010 | 0.002 | 0.008 | 0.968 ± 0.008 | 0.014 | 0.001 | 0.945 ± 0.020 |
 
+Bảng: M4: So sánh các đặc trưng màu: macro-F1 5-fold, số chiều, thời gian (nguồn: `results/M4/table.md`)
+
 ![M4: Các đặc trưng màu](../results/figures/M4_color_features.png)
 
 *Kết luận:* khớp với bộ phân lớp tuyến tính (LogReg 0.908, Linear SVM 0.838). **Trái dự đoán với KNN** (0.972, ngang histogram) và về thời gian: rút moment màu (khoảng 4 ms/ảnh) chậm hơn rút histogram (0.2 ms/ảnh) vì phải tính lũy thừa trên từng điểm ảnh. Giải thích ở P6: 9 con số đủ tách 4 lớp nếu biên quyết định được phép cong.
@@ -683,6 +719,8 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | Hist 64 màu | 64 | LogReg | 0.968 ± 0.008 | 0.966 ± 0.009 | +0.002 ± 0.004 |
 | CCV (64 màu) | 128 | KNN (k=5) | 0.946 ± 0.011 | 0.864 ± 0.018 | +0.082 ± 0.015 |
 | CCV (64 màu) | 128 | LogReg | 0.975 ± 0.006 | 0.922 ± 0.011 | +0.053 ± 0.009 |
+
+Bảng: M5: CCV so với histogram cùng mức lượng tử hóa (64 màu); macro-F1 5-fold (nguồn: `results/M5/table.md`)
 
 *Kết luận:* vế "nhạy với bố cục" khớp (xáo trộn làm CCV sụt 0.05 đến 0.08, histogram ≤ 0.003). Vế "tốt hơn histogram" không được xác nhận: với LogReg 0.975 so với 0.968 (chênh nhỏ hơn độ lệch chuẩn), với KNN còn kém hơn. Trên ảnh một quả chuối nền trơn, hầu hết điểm ảnh cùng màu nằm trong vùng liên thông lớn, nên phần "không liên kết" gần như rỗng và mang ít thông tin.
 
@@ -705,6 +743,8 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | HOG 64×128 (màu, kênh gradient lớn nhất) | KNN (k=5) | 0.944 ± 0.013 | 0.943 ± 0.012 | 0.945 ± 0.012 | -0.001 |
 | HOG 64×128 (màu, kênh gradient lớn nhất) | LogReg | 0.982 ± 0.005 | 0.984 ± 0.005 | 0.986 ± 0.005 | -0.005 |
 
+Bảng: M6: Bỏ thông tin màu (ảnh xám); macro-F1 5-fold (nguồn: `results/M6/table.md`)
+
 ![M6: Ảnh xám](../results/figures/M6_grayscale.png)
 
 *Kết luận:* khớp. Khi học lại trên ảnh xám, đặc trưng màu sụt 0.04 đến 0.23; cạnh và HOG đổi ≤ 0.005, và HOG trên ảnh xám vẫn đạt 0.986. Bốn giống phân biệt được bằng cả màu (hist HSV 0.991) lẫn hình dạng (HOG 0.986). Mục 5.10 (S2) cho thấy một phần của cả hai con số này đến từ nền ảnh.
@@ -724,12 +764,16 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | Laplacian (bậc hai) | KNN (k=5) | 0.886 ± 0.014 | +0.601 ± 0.008 | +0.797 ± 0.014 | +0.798 ± 0.014 | +0.798 ± 0.014 |
 | Laplacian (bậc hai) | LogReg | 0.914 ± 0.015 | +0.826 ± 0.015 | +0.827 ± 0.015 | +0.827 ± 0.015 | +0.827 ± 0.015 |
 
+Bảng: C1: Vector cạnh (512 chiều) theo toán tử; nhiễu Gauss trên ảnh chấm; macro-F1 5-fold (nguồn: `results/C1/table.md`)
+
 | Toán tử | σ=2 | σ=5 | σ=10 | σ=20 |
 |---|---|---|---|---|
 | Roberts (2×2) | 0.35 | 1.00 | 2.14 | 4.47 |
 | Prewitt (3×3) | 0.14 | 0.43 | 0.98 | 2.11 |
 | Sobel (3×3) | 0.15 | 0.46 | 1.03 | 2.22 |
 | Laplacian (bậc hai) | 0.78 | 2.16 | 4.55 | 9.37 |
+
+Bảng: C1: Thay đổi tương đối của vector đặc trưng khi thêm nhiễu (‖f(nhiễu) − f(gốc)‖ / ‖f(gốc)‖) (nguồn: `results/C1/table_feature_change.md`)
 
 ![C1: Toán tử cạnh và nhiễu](../results/figures/C1_edge_noise.png)
 
@@ -750,11 +794,15 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | Hist H-S (8,8) | 64 | KNN (k=5) | 0.976 ± 0.006 | +0.000 ± 0.008 | +0.001 ± 0.002 |
 | Hist H-S (8,8) | 64 | LogReg | 0.985 ± 0.008 | +0.027 ± 0.011 | +0.011 ± 0.004 |
 
+Bảng: C2: Đổi độ sáng (nhân kênh V) với HOG có và không chuẩn hóa block, so với histogram màu; macro-F1 5-fold (nguồn: `results/C2/table.md`)
+
 | Ảnh | Tỉ lệ cell gần như không có gradient | Tỉ lệ điểm ảnh bão hòa (kênh lớn nhất = 255) |
 |---|---|---|
 | Ảnh gốc | 0.002 | 0.005 |
 | V×0.6 | 0.003 | 0.000 |
 | V×1.4 | 0.141 | 0.687 |
+
+Bảng: C2: Bão hòa và vùng phẳng khi đổi độ sáng (tập train+val) (nguồn: `results/C2/table_saturation.md`)
 
 *Kết luận:* khớp khi làm tối (V×0.6: sụt 0.004 đến 0.009 so với 0.08 đến 0.39). **Trái dự đoán khi làm sáng** (V×1.4: bản chuẩn hóa sụt 0.16 đến 0.22, bản không chuẩn hóa chỉ -0.03 đến +0.06). Nguyên nhân: V×1.4 làm 68.7% điểm ảnh bão hòa ở 255 và 14.1% số cell mất hẳn gradient. Đây không còn là phép đổi độ sáng tuyến tính mà chuẩn hóa khử được. Chuẩn hóa L2 còn khuếch đại các block nền có gradient yếu lên độ dài đơn vị, nên khi nền bão hòa thì vector đã chuẩn hóa đổi nhiều hơn.
 
@@ -775,6 +823,8 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | 128×128 | 16×16 | 9 | 1764 | 1.96 | 0.951 ± 0.014 | 0.982 ± 0.007 | 0.981 ± 0.011 |
 | 128×128 | 16×16 | 12 | 2352 | 1.89 | 0.954 ± 0.011 | 0.984 ± 0.006 | 0.981 ± 0.010 |
 
+Bảng: C3: Quét tham số HOG (ảnh xám, block 2×2 cell, chuẩn hóa L2, chia phiếu cho hai bin gần nhất); macro-F1 5-fold (nguồn: `results/C3/table.md`)
+
 *Kết luận:* khớp một phần. Chỉ tỉ lệ kích thước cell so với kích thước ảnh tạo khác biệt đo được: cell 16×16 trên ảnh 64×128 còn 0.959. Với LogReg, 9/12 cấu hình nằm trong khoảng 0.982 đến 0.986 và số bin (6, 9, 12) không tạo khác biệt vượt độ lệch chuẩn. Đồ án giữ cấu hình của bài giảng (64×128, cell 8, 9 bin, 3780 chiều).
 
 **C4: Đặc trưng toàn cục và cục bộ khi bị che.** *Dự đoán:* che một hình vuông 25% diện tích thì histogram (toàn cục) sụt nhiều hơn HOG (ghép từ đặc trưng cục bộ).
@@ -794,6 +844,8 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | Cạnh Sobel | cục bộ ghép lại | KNN (k=5) | 0.890 ± 0.019 | 0.322 ± 0.006 | +0.568 ± 0.023 |
 | Cạnh Sobel | cục bộ ghép lại | LogReg | 0.894 ± 0.008 | 0.272 ± 0.014 | +0.621 ± 0.017 |
 
+Bảng: C4: Che một hình vuông 25% diện tích (tô đen, vị trí ngẫu nhiên) trên ảnh chấm; macro-F1 5-fold (nguồn: `results/C4/table.md`)
+
 | Đặc trưng | KNN (k=5), chuẩn hóa | Ảnh gốc | Che 25% | Độ sụt |
 |---|---|---|---|---|
 | Hist RGB (3×32) | z-score | 0.964 ± 0.012 | 0.085 ± 0.000 | +0.879 ± 0.012 |
@@ -805,6 +857,8 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | Hist H-S (8,8) | z-score | 0.976 ± 0.006 | 0.843 ± 0.030 | +0.133 ± 0.029 |
 | Hist H-S (8,8) | không chuẩn hóa | 0.947 ± 0.011 | 0.556 ± 0.103 | +0.391 ± 0.107 |
 | Hist H-S (8,8) | Hellinger | 0.979 ± 0.005 | 0.605 ± 0.136 | +0.374 ± 0.138 |
+
+Bảng: C4 (phụ): Histogram dưới phép che 25% theo cách chuẩn hóa của KNN (nguồn: `results/C4/table_hist_scaling.md`)
 
 ![C4: Che 25%](../results/figures/C4_occlusion.png)
 
@@ -824,9 +878,11 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | Hist HSV + moment + HOG | ghép thẳng, z-score chung | 4301 | 0.945 ± 0.008 | 0.993 ± 0.003 | 0.992 ± 0.003 |
 | Hist HSV + moment + HOG | chuẩn hóa từng phần rồi ghép | 4301 | 0.985 ± 0.009 | 0.991 ± 0.004 | 0.959 ± 0.007 |
 
+Bảng: C5: Ghép đặc trưng màu và HOG; macro-F1 5-fold (nguồn: `results/C5/table.md`)
+
 ![C5: Ghép đặc trưng](../results/figures/C5_fusion.png)
 
-*Kết luận:* khớp với KNN: chuẩn hóa từng phần nâng Hist H-S + HOG từ 0.948 (ghép thẳng) lên 0.977. Sau khi chọn siêu tham số (mục 5.7), cấu hình ghép đạt 0.996 ± 0.003, hơn HOG riêng 0.010 (lớn hơn độ lệch chuẩn) và hơn màu riêng 0.005 (bằng độ lệch chuẩn, chưa đủ cơ sở phân biệt). Bảng trên cũng có một dấu hiệu chưa giải thích được ở bước này: với Linear SVM, chuẩn hóa từng phần lại kém ghép thẳng (0.966 so với 0.989). Lưới L1 (mục 5.15.3) tìm ra nguyên nhân: C5 dùng một giá trị C cố định cho cả hai cách ghép, trong khi chuẩn hóa từng phần cần C lớn hơn. Khi mỗi cách ghép được chọn C tốt nhất của nó, chuẩn hóa từng phần tốt hơn ở cả ba bộ phân lớp.
+*Kết luận:* khớp với KNN: chuẩn hóa từng phần nâng Hist H-S + HOG từ 0.948 (ghép thẳng) lên 0.977. Sau khi chọn siêu tham số (mục 5.7, `results/select_traditional/table_selected.md`), cấu hình ghép đạt 0.9964 ± 0.0031, hơn HOG riêng 0.010 (lớn hơn độ lệch chuẩn) và hơn màu riêng 0.005 (bằng độ lệch chuẩn, chưa đủ cơ sở phân biệt). Bảng trên cũng có một dấu hiệu chưa giải thích được ở bước này: với Linear SVM, chuẩn hóa từng phần lại kém ghép thẳng (0.966 so với 0.989). Lưới L1 (mục 5.15.3) tìm ra nguyên nhân: C5 dùng một giá trị C cố định cho cả hai cách ghép, trong khi chuẩn hóa từng phần cần C lớn hơn. Khi mỗi cách ghép được chọn C tốt nhất của nó, chuẩn hóa từng phần tốt hơn ở cả ba bộ phân lớp.
 
 ### 5.7 Thí nghiệm bộ phân lớp: P1-P6 và cấu hình truyền thống đã chốt
 
@@ -837,6 +893,8 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | Moment màu (9 chiều) | 0.972 ± 0.008 | 1 | 0.977 ± 0.003 | +0.006 | 0.977 ± 0.003 | 0.937 ± 0.012 |
 | Hist HSV (512 chiều) | 0.965 ± 0.014 | 1 | 0.975 ± 0.005 | +0.011 | 0.975 ± 0.005 | 0.867 ± 0.026 |
 | HOG 64×128 (3780 chiều) | 0.946 ± 0.007 | 1 | 0.967 ± 0.011 | +0.020 | 0.967 ± 0.011 | 0.871 ± 0.012 |
+
+Bảng: P1: Quy tắc k = số lớp + 1 so với k chọn bằng cross-validation (nguồn: `results/P1/table.md`)
 
 ![P1: KNN theo k](../results/figures/P1_knn_k.png)
 
@@ -856,11 +914,15 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | Cosine | vector đơn vị (L2) | 0.970 ± 0.005 | 0.936 ± 0.011 | 0.954 ± 0.008 |
 | Hellinger | L1 rồi lấy căn | không áp dụng (có giá trị âm) | 0.976 ± 0.015 | 0.957 ± 0.011 |
 
+Bảng: P2: KNN (k=5) theo độ đo và cách chuẩn hóa; macro-F1 5-fold (nguồn: `results/P2/table.md`)
+
 | Đặc trưng | Đã chuẩn hóa đơn vị: cùng 10 láng giềng, cùng thứ tự | Đã chuẩn hóa đơn vị: cùng tập 10 láng giềng | Chưa chuẩn hóa: cùng tập 10 láng giềng |
 |---|---|---|---|
 | Moment màu (9 chiều) | 99.5% | 100.0% | 11.2% |
 | Hist HSV (512 chiều) | 100.0% | 100.0% | 18.1% |
 | HOG 64×128 (3780 chiều) | 100.0% | 100.0% | 99.3% |
+
+Bảng: P2: Euclidean so với cosine: tỉ lệ ảnh truy vấn có cùng 10 láng giềng gần nhất (420 ảnh truy vấn, 1680 ảnh tham chiếu) (nguồn: `results/P2/table_rank_agreement.md`)
 
 *Kết luận:* khớp. Sau chuẩn hóa đơn vị, 100% ảnh truy vấn có cùng tập 10 láng giềng theo Euclidean và theo cosine (trước chuẩn hóa: 11% với moment, 18% với hist HSV); macro-F1 của hai cách trùng nhau. Manhattan tốt nhất trên HOG (0.978 so với 0.954 của Euclidean). P2 cố định k = 5. Lưới L1 (mục 5.15.3) so các độ đo và cách chuẩn hóa ở mọi k và trên 11 đặc trưng: Manhattan hơn Euclidean ở 92.1% số cặp cấu hình, z-score hơn vector đơn vị ở 85.5% số cặp (ngoại lệ là HOG), Hellinger hơn z-score + Euclidean ở 97.5% số cặp trên đặc trưng dạng histogram.
 
@@ -875,6 +937,8 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | HOG 64×128 (3780 chiều) | 5 | 0.946 ± 0.007 | 0.949 ± 0.008 | 0.955 ± 0.021 | 0.952 ± 0.026 | 0.816 → 0.830 |
 | HOG 64×128 (3780 chiều) | 15 | 0.912 ± 0.011 | 0.914 ± 0.010 | 0.920 ± 0.033 | 0.923 ± 0.036 | 0.697 → 0.706 |
 
+Bảng: P3: Bình chọn đa số (uniform) so với ưu tiên điểm gần (distance); 5-fold (nguồn: `results/P3/table.md`)
+
 *Kết luận:* trong từng phép so riêng lẻ ở bảng này thì chưa đủ cơ sở phân biệt. Macro-F1 đổi ≤ 0.006; recall của Bangla Kola (lớp ít ảnh nhất) đổi từ -0.003 đến +0.026, nhỏ hơn hoặc xấp xỉ độ lệch chuẩn giữa các fold. Lưới L1 (mục 5.15.3) bổ sung bằng chứng về dấu: trên 785 cặp cấu hình, ưu tiên điểm gần tốt hơn ở 78.1% số cặp và kém hơn ở 1.5% số cặp, dù mức hơn trung bình vẫn nhỏ (+0.0022, `results/L1/table_factors.md`). Với k = 1, giá trị k được chọn, hai cách bình chọn cho cùng kết quả.
 
 **P4: K-D Tree và Ball Tree.** *Dự đoán:* chỉ tăng tốc, không đổi kết quả, và kém hiệu quả khi nhiều chiều.
@@ -885,6 +949,8 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | Hist HSV (512 chiều) | 1.5 | 8.1 | 38.1 | 363.7 | có | 32.7 | 271.6 | có |
 | HOG 64×128 (3780 chiều) | 7.3 | 63.3 | 276.2 | 3795.9 | có | 303.9 | 3196.5 | có |
 
+Bảng: P4: Brute Force, K-D Tree, Ball Tree (k=5, 1680 ảnh tham chiếu, 420 ảnh truy vấn, 1 luồng, trung vị 3 lần) (nguồn: `results/P4/table.md`)
+
 | Số điểm tham chiếu | brute: dự đoán 420 ảnh (ms) | kd_tree: dự đoán 420 ảnh (ms) | ball_tree: dự đoán 420 ảnh (ms) |
 |---|---|---|---|
 | 1680 | 1.9 | 3.7 | 4.5 |
@@ -892,9 +958,11 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | 33600 | 111.3 | 10.6 | 24.0 |
 | 100800 | 487.0 | 20.6 | 68.3 |
 
+Bảng: P4 (phụ): Đặc trưng 9 chiều, tập tham chiếu nhân bản kèm nhiễu Gauss σ=0.05 (dữ liệu tổng hợp, chỉ để đo thời gian) (nguồn: `results/P4/table_scaling.md`)
+
 ![P4: Thuật toán tìm láng giềng](../results/figures/P4_knn_algorithms.png)
 
-*Kết luận:* khớp, kèm điều kiện. Kết quả trùng Brute Force trong mọi trường hợp. Với 3780 chiều, K-D Tree chậm hơn Brute Force khoảng 60 lần. Ngay cả với 9 chiều, khi chỉ có 1680 ảnh tham chiếu thì cây vẫn chậm hơn; từ 8400 điểm trở lên K-D Tree mới nhanh hơn (6.1 ms so với 22.3 ms). Cây chỉ có lợi khi **ít chiều và tập tham chiếu đủ lớn**.
+*Kết luận:* khớp, kèm điều kiện. Kết quả trùng Brute Force trong mọi trường hợp. Với 3780 chiều, K-D Tree chậm hơn Brute Force khoảng 60 lần. Ngay cả với 9 chiều, khi chỉ có 1680 ảnh tham chiếu thì cây vẫn chậm hơn; từ 8400 điểm trở lên K-D Tree mới nhanh hơn (0.0058 s so với 0.0213 s cho 420 ảnh). Cây chỉ có lợi khi **ít chiều và tập tham chiếu đủ lớn**.
 
 **P5: Thời gian huấn luyện và dự đoán.** *Dự đoán:* KNN không tốn thời gian huấn luyện nhưng dự đoán chậm; mô hình tuyến tính thì ngược lại.
 
@@ -910,7 +978,9 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | HOG 64×128 (3780 chiều) | Logistic Regression | 1019.2 | 13.8 | 0.0328 | 0.985 ± 0.004 |
 | HOG 64×128 (3780 chiều) | Linear SVM | 2211.7 | 8.3 | 0.0197 | 0.982 ± 0.004 |
 
-*Kết luận:* khớp. Trên HOG, KNN "huấn luyện" 0.07 s (chỉ lưu dữ liệu) nhưng dự đoán 0.22 ms/ảnh; LogReg huấn luyện 1.2 s nhưng dự đoán chỉ 0.02 ms/ảnh.
+Bảng: P5: Thời gian huấn luyện và dự đoán (trung bình mỗi fold, đặc trưng đã rút sẵn) (nguồn: `results/P5/table.md`)
+
+*Kết luận:* khớp. Trên HOG, KNN "huấn luyện" 0.07 s (chỉ lưu dữ liệu) nhưng dự đoán 0.2014 ms/ảnh; LogReg huấn luyện 1.0 s nhưng dự đoán chỉ 0.0328 ms/ảnh.
 
 **P6: Biên quyết định tuyến tính.** *Dự đoán:* LogReg kém KNN khi đặc trưng ít chiều, tốt hơn khi nhiều chiều.
 
@@ -919,6 +989,8 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | Moment màu (9 chiều) | 0.972 ± 0.008 | 0.908 ± 0.009 | 0.838 ± 0.011 | -0.064 |
 | Hist HSV (512 chiều) | 0.965 ± 0.014 | 0.991 ± 0.005 | 0.989 ± 0.008 | +0.027 |
 | HOG 64×128 (3780 chiều) | 0.946 ± 0.007 | 0.985 ± 0.004 | 0.982 ± 0.004 | +0.039 |
+
+Bảng: P6: Bộ phân lớp tuyến tính so với KNN theo số chiều của đặc trưng; macro-F1 5-fold (nguồn: `results/P6/table.md`)
 
 ![P6: KNN so với bộ phân lớp tuyến tính](../results/figures/P6_linear_vs_knn.png)
 
@@ -932,6 +1004,8 @@ Mọi số liệu dưới đây là macro-F1, 5-fold CV trên train+val; phép b
 | trad_edge | Cạnh Roberts + KNN k=1, Manhattan, ưu tiên điểm gần | 0.9550 ± 0.0147 | 0.9590 |
 | trad_hog | HOG 64×128 + LogReg C=0.1 | 0.9861 ± 0.0069 | 0.9886 |
 | trad_fusion | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần | 0.9964 ± 0.0031 | 0.9967 |
+
+Bảng: Cấu hình truyền thống đã chốt (nguồn: `results/select_traditional/table_selected.md`)
 
 Bước chốt này mới quét 8 bộ đặc trưng và ba giá trị k, nên chưa chứng minh được bốn cấu hình trên là tốt nhất khi so với mọi phương án thay thế. Bằng chứng đầy đủ nằm ở lưới L1 (mục 5.15), gồm 2280 cấu hình trên 41 bộ đặc trưng:
 
@@ -966,6 +1040,8 @@ Các thí nghiệm trong mục này đổi từng yếu tố huấn luyện mộ
 | a_dropout | softmax | (64+1)×4 | 260 | 260 | có |  |
 | a_dropout | Tổng |  | 1746260 | 1746260 | có | đầu vào 128×128×3 |
 
+Bảng: N1: Số tham số từng lớp: tính tay theo công thức so với Keras (nguồn: `results/N1/table.md`)
+
 | Mô hình | Tổng số tham số | Tham số được huấn luyện |
 |---|---|---|
 | a_lenet | 337976 | 337976 |
@@ -973,6 +1049,8 @@ Các thí nghiệm trong mục này đổi từng yếu tố huấn luyện mộ
 | a_vgg16 | 40669252 | 25954564 |
 | b_mobilenetv3 | 941428 | giai đoạn 1: 2308; giai đoạn 2: 917204 |
 | b_resnet50 | 23595908 | giai đoạn 1: 8196; giai đoạn 2: 14961668 |
+
+Bảng: N1: Tổng số tham số của năm mô hình (nguồn: `results/N1/table_totals.md`)
 
 *Kết luận:* 10/10 lớp khớp đúng `model.summary()`. Lớp Dense đầu tiên chiếm 96% số tham số của `a_lenet` và 99% của `a_dropout`.
 
@@ -986,6 +1064,8 @@ Kết quả huấn luyện của hướng A trên val: `a_lenet` 0.973 (ảnh v�
 | a_vgg16 (đóng băng) | 0.967 | 0.963 | 0.984 | +0.016 |
 | b_mobilenetv3 (fine-tune) | 0.975 | 0.974 | 0.993 | +0.018 |
 
+Bảng: N2: Macro-F1 trên val theo tỉ lệ tập train được dùng (nguồn: `results/N2/table.md`)
+
 ![N2: Đường cong học](../results/figures/N2_learning_curve.png)
 
 *Kết luận:* khớp. Từ 25% lên 100% train, `a_lenet` tăng 0.050, hai mô hình pretrained chỉ tăng 0.016 đến 0.018. Với 25% train (432 ảnh), `a_vgg16` (0.967) và `b_mobilenetv3` (0.975) đã ngang hoặc hơn `a_lenet` dùng đủ 1729 ảnh (0.973).
@@ -996,6 +1076,8 @@ Kết quả huấn luyện của hướng A trên val: `a_lenet` 0.973 (ảnh v�
 |---|---|---|---|---|---|
 | Có Dropout(0.5) | 3 | 0.940, 0.947, 0.935 | 0.941 ± 0.005 | 0.456 ± 0.061 | 0.248 ± 0.021 |
 | Không Dropout | 3 | 0.951, 0.960, 0.947 | 0.953 ± 0.006 | 0.376 ± 0.081 | 0.202 ± 0.055 |
+
+Bảng: N3: Lặp lại với 3 seed khởi tạo (cùng cách chia dữ liệu) (nguồn: `results/N3/table_seeds.md`)
 
 ![N3: Dropout](../results/figures/N3_dropout.png)
 
@@ -1009,6 +1091,8 @@ Kết quả huấn luyện của hướng A trên val: `a_lenet` 0.973 (ảnh v�
 | a_dropout, có tăng cường | 25 / 40 | 0.948 | 0.967 | 0.954 | 0.2613 | 0.3150 | 0.0536 | 0.1286 |
 | b_mobilenetv3 giai đoạn 2, không tăng cường | 4 / 9 | 0.997 | 0.999 | 0.997 | 0.0045 | 0.0107 | 0.0062 | 0.0107 |
 | b_mobilenetv3 giai đoạn 2, có tăng cường | 12 / 17 | 0.993 | 0.997 | 0.995 | 0.0125 | 0.0183 | 0.0058 | 0.0183 |
+
+Bảng: N5: Tăng cường ảnh (lật, xoay ±30°, zoom ±10%) lúc huấn luyện (nguồn: `results/N5/table.md`)
 
 ![N5: a_dropout có và không có tăng cường](../results/figures/N5_augment_a_dropout.png)
 
@@ -1027,9 +1111,11 @@ Kết quả huấn luyện của hướng A trên val: `a_lenet` 0.973 (ảnh v�
 | ResNet50, giai đoạn 1 (đóng băng thân) | 8196 | 0.996 | 0.997 | 0.0269 | 0.942 | 0.942 | 10 / 20 | 0.2 |
 | ResNet50, giai đoạn 2 (mở băng conv5), lr = 1e-5 | 14961668 | 0.998 | 0.997 | 0.0140 | 0.984 | 0.984 | 3 / 8 | 91.2 |
 
+Bảng: N4: Đóng băng (giai đoạn 1) so với fine-tune (giai đoạn 2) và ảnh hưởng của learning rate (nguồn: `results/N4/table.md`)
+
 ![N4: Giai đoạn 1 và giai đoạn 2 theo learning rate](../results/figures/N4_finetune_lr.png)
 
-*Kết luận:* vế đầu khớp, nhưng mức tăng nhỏ vì giai đoạn 1 đã rất cao: MobileNetV3 từ 0.987 lên 0.993 đến 1.000, ResNet50 từ 0.996 lên 0.998. Vế learning rate: lr 1e-3 làm quá trình huấn luyện mất ổn định (macro-F1 tụt xuống 0.917 ở epoch 2 và dao động tới cuối, trong khi lr 1e-5 không xuống dưới 0.978). Tuy vậy, nhờ dừng sớm theo val, kết quả cuối không kém. ResNet50 chạy được giai đoạn 2 trên CPU (mở băng khối conv5, khoảng 61 s mỗi epoch, 8 epoch).
+*Kết luận:* vế đầu khớp, nhưng mức tăng nhỏ vì giai đoạn 1 đã rất cao: MobileNetV3 từ 0.987 lên 0.993 đến 1.000, ResNet50 từ 0.996 lên 0.998. Vế learning rate: lr 1e-3 làm quá trình huấn luyện mất ổn định (macro-F1 tụt xuống 0.917 ở epoch 2 và dao động tới cuối, trong khi lr 1e-5 không xuống dưới 0.978). Tuy vậy, nhờ dừng sớm theo val, kết quả cuối không kém. ResNet50 chạy được giai đoạn 2 trên CPU (mở băng khối conv5, khoảng 91 s mỗi epoch, 8 epoch).
 
 **Một chi tiết cài đặt quan trọng.** Lần fine-tune đầu để các lớp BatchNormalization mở băng: accuracy trên train ở epoch 1 chỉ 0.356. Phép đo lặp lại được cho thấy nguyên nhân:
 
@@ -1039,6 +1125,8 @@ Kết quả huấn luyện của hướng A trên val: `a_lenet` 0.973 (ảnh v�
 | b_mobilenetv3 | BN đóng băng (cách đồ án dùng) | 0.000 | 1.000 | 1.000 |
 | b_resnet50 | BN mở (trainable=True) | 0.838 | 1.000 | 0.125 |
 | b_resnet50 | BN đóng băng (cách đồ án dùng) | 0.000 | 1.000 | 1.000 |
+
+Bảng: N4 (phụ): BatchNorm khi fine-tune: 64 ảnh train, lô 64 (nguồn: `results/N4/table_batchnorm.md`)
 
 Khi BN ở chế độ huấn luyện, nó dùng thống kê của từng lô thay cho thống kê đã học trên ImageNet. Embedding đổi 82 đến 84%, và đầu phân lớp học ở giai đoạn 1 chỉ còn đoán đúng 4.7 đến 12.5% ảnh. Giữ BN đóng băng khi fine-tune thì vấn đề biến mất.
 
@@ -1053,6 +1141,8 @@ Khi BN ở chế độ huấn luyện, nó dùng thống kê của từng lô th
 | A | a_vgg16 | a_vgg16_lr1e-3 | 0.990 | 0.992 | 40669252 | 162.8 | 226 | 130.4 | 67.5 | tính đặc trưng thân đóng băng cho 1729 ảnh train: 129 s; đầu phân lớp 24 epoch × 4.0 s |
 | B | b_mobilenetv3 | b_mobilenetv3_lr1e-4 | 1.000 | 1.000 | 941428 | 4.3 | 216 | 12.5 | 2.6 | tính đặc trưng thân đóng băng cho 1729 ảnh train: 25 s; giai đoạn 1: 31 epoch, 4 s; giai đoạn 2: 12 epoch × 15.6 s |
 | B | b_resnet50 | b_resnet50 | 0.998 | 0.997 | 23595908 | 95.1 | 591 | 61.1 | 28.0 | tính đặc trưng thân đóng băng cho 1729 ảnh train: 98 s; giai đoạn 1: 20 epoch, 4 s; giai đoạn 2: 8 epoch × 61.2 s |
+
+Bảng: N6: So sánh hướng A với hướng B (chấm trên val; thời gian đo riêng trên CPU 4 nhân) (nguồn: `results/N6/table.md`)
 
 ![N6: Hướng A và hướng B](../results/figures/N6_a_vs_b.png)
 
@@ -1070,6 +1160,8 @@ Khi BN ở chế độ huấn luyện, nó dùng thống kê của từng lô th
 | MobileNetV3 ImageNet, sau GAP (chưa fine-tune) | embedding | 576 | 0.981 | 0.993 |
 | b_mobilenetv3_lr1e-4, sau GAP (đã fine-tune) | embedding | 576 | 1.000 | 0.996 |
 
+Bảng: N7: Feature vector thủ công so với embedding của CNN: học trên train (1729 ảnh), macro-F1 trên val (371 ảnh) (nguồn: `results/N7/table.md`)
+
 ![N7: Đặc trưng thủ công và embedding](../results/figures/N7_embedding.png)
 
 *Kết luận:* khớp với KNN (embedding MobileNetV3 đã fine-tune: 1.000; đặc trưng thủ công tốt nhất: 0.990). Với LogReg thì ngang nhau (0.996 so với 0.998). Embedding ImageNet **chưa học trên chuối** (VGG16) cho KNN chỉ 0.932, kém histogram HSV (0.982). Embedding chỉ vượt trội sau khi được học trên chính dữ liệu này.
@@ -1078,7 +1170,7 @@ Khi BN ở chế độ huấn luyện, nó dùng thống kê của từng lô th
 
 ![N8: Độ bền theo phép biến đổi](../results/figures/N8_robustness.png)
 
-*Kết luận:* CNN bền hơn hẳn với **nhiễu** (MobileNetV3 0.953 ở σ = 20, histogram và H-S + HOG ≤ 0.101), **xoay** và **ảnh xám**. **Trái dự đoán** với phép che 25%: MobileNetV3 còn 0.659, kém HOG (0.801) và H-S + HOG (0.918). Với xáo trộn 4×4, `a_vgg16` sập về 0.097 vì dùng Flatten, mỗi trọng số gắn với một vị trí cố định; MobileNetV3 dùng GlobalAveragePooling nên giữ được 0.850. Không có phương pháp nào bền với mọi phép biến đổi; mỗi phương pháp bền với đúng loại thay đổi mà cấu trúc của nó bất biến.
+*Kết luận:* CNN bền hơn hẳn với **nhiễu** (MobileNetV3 0.953 ở σ = 20, histogram và H-S + HOG ≤ 0.101). Với **xoay**, CNN hơn HOG nhưng Hist HSV cũng bền (0.987 đến 0.994, hơn `a_vgg16` ở ±30°: 0.888 và 0.906). Với **ảnh xám**, CNN hơn đặc trưng màu nhưng kém HOG (0.953 và 0.963 so với 0.981). **Trái dự đoán** với phép che 25%: MobileNetV3 còn 0.659, kém HOG (0.801) và H-S + HOG (0.918). Với xáo trộn 4×4, `a_vgg16` sập về 0.097 vì dùng Flatten, mỗi trọng số gắn với một vị trí cố định; MobileNetV3 dùng GlobalAveragePooling nên giữ được 0.850. Không có phương pháp nào bền với mọi phép biến đổi; mỗi phương pháp bền với đúng loại thay đổi mà cấu trúc của nó bất biến.
 
 Số liệu của hình trên (`results/N8/table.md`):
 
@@ -1091,6 +1183,8 @@ Số liệu của hình trên (`results/N8/table.md`):
 | Hướng B tốt nhất: b_mobilenetv3_lr1e-4 | 1.000 | 0.850 | 0.913 | 0.907 | 0.963 | 0.997 | 0.987 | 0.953 | 0.659 | 0.993 | 1.000 | 0.997 | 0.996 |
 | Hướng B, lr 1e-5, có tăng cường (N5): b_mobilenetv3 | 0.993 | 0.775 | 0.899 | 0.936 | 0.914 | 0.980 | 0.972 | 0.949 | 0.506 | 0.987 | 0.990 | 0.993 | 0.993 |
 | Hướng B, lr 1e-5, không tăng cường (N5): b_mobilenetv3_noaug | 0.997 | 0.717 | 0.952 | 0.911 | 0.959 | 0.977 | 0.955 | 0.908 | 0.555 | 0.958 | 0.977 | 0.993 | 0.978 |
+
+Bảng: N8: Macro-F1 trên val khi ảnh chấm bị biến đổi (mô hình học trên ảnh train sạch) (nguồn: `results/N8/table.md`)
 
 ### 5.9 Mất cân bằng dữ liệu: I1-I2
 
@@ -1116,7 +1210,9 @@ Số liệu của hình trên (`results/N8/table.md`):
 | CNN b_resnet50_s1 | val | 0.997 | 0.996 | +0.001 | 0.985 | 1.000 | 1.000 | 1.000 | 0.985 (Bangla) |
 | CNN b_resnet50 | val | 0.997 | 0.998 | -0.000 | 1.000 | 1.000 | 1.000 | 0.987 | 0.987 (Sagor) |
 
-*Kết luận:* khớp. Bộ phân lớp "luôn đoán Champa Kola" đạt accuracy 0.402 nhưng macro-F1 chỉ 0.143. KNN k = 31 trên HOG đạt accuracy 0.884 nhưng recall Sagor Kola chỉ 0.552. Ở các mô hình tốt, accuracy và macro-F1 chênh ≤ 0.003. Lớp bị nhận kém nhất thường là Sagor Kola (524 ảnh) chứ không phải lớp ít ảnh nhất (Bangla Kola, 444 ảnh).
+Bảng: I1: Accuracy so với macro-F1 và recall từng lớp (mô hình chưa xử lý mất cân bằng) (nguồn: `results/I1/table.md`)
+
+*Kết luận:* khớp. Bộ phân lớp "luôn đoán Champa Kola" đạt accuracy 0.402 nhưng macro-F1 chỉ 0.143. KNN k = 31 trên HOG đạt accuracy 0.884 nhưng recall Sagor Kola chỉ 0.552. Ở các mô hình tốt, accuracy và macro-F1 chênh ≤ 0.003. Trong 7 mô hình có recall thấp nhất dưới 0.9 (không tính bộ luôn đoán Champa Kola), lớp bị nhận kém nhất là Sagor Kola (524 ảnh) ở 5 mô hình và Bangla Kola (444 ảnh, lớp ít ảnh nhất) ở 2 mô hình: lớp bị nhận kém không phải do ít ảnh.
 
 **I2: Các cách xử lý mất cân bằng.** Mọi phép lấy mẫu lại chỉ áp dụng trên phần huấn luyện.
 
@@ -1141,6 +1237,8 @@ Số liệu của hình trên (`results/N8/table.md`):
 | Hướng B tốt nhất: b_mobilenetv3_lr1e-4 | Oversampling | val | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 (Bangla) |
 | Hướng B tốt nhất: b_mobilenetv3_lr1e-4 | Tăng cường lớp ít | val | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 (Bangla) |
 
+Bảng: I2: Các cách xử lý mất cân bằng (lấy mẫu lại chỉ trên phần huấn luyện) (nguồn: `results/I2/table.md`)
+
 *Kết luận:* ở mô hình yếu (cạnh Sobel + LogReg), các cách xử lý **đổi precision lấy recall** của lớp ít: tăng cường lớp ít nâng recall Bangla từ 0.822 lên 0.857 nhưng hạ precision Bangla từ 0.849 xuống 0.776. Ở các mô hình mạnh không đo được tác động (truyền thống tốt nhất: cả bốn cách 0.995 đến 0.996; `b_mobilenetv3`: cả bốn cách 1.000 trên val). Với tỉ lệ mất cân bằng 2.2 lần, mất cân bằng không phải vấn đề chính của bộ dữ liệu này, nên cấu hình cuối không thêm bước xử lý.
 
 ### 5.10 Phân đoạn tách nền: S1-S2
@@ -1155,6 +1253,8 @@ Số liệu của hình trên (`results/N8/table.md`):
 | K-means màu (k=2) | 2.5 | 1 | 0.027 | 0.140 | 0.859 |
 | Otsu trên khoảng cách màu tới nền | 2.5 | 1 | 0.010 | 0.145 | 0.971 |
 | Otsu khoảng cách màu + hậu xử lý (dùng cho S2) | 1.0 | 1 | 0.000 | 0.144 | 1.000 |
+
+Bảng: S1: Chỉ số không cần nhãn mask trên 400 ảnh (100 ảnh mỗi lớp) (nguồn: `results/S1/table.md`)
 
 ![S1: Các phương pháp phân đoạn](../results/figures/S1_segmentation.png)
 
@@ -1174,10 +1274,14 @@ Số liệu của hình trên (`results/N8/table.md`):
 | HOG 64×128 + LogReg C=0.1 | Chỉ vùng nền | 0.980 ± 0.009 | 0.983 ± 0.008 |
 | Hist H-S + HOG + LogReg C=100 [truyền thống tốt nhất] | Chỉ vùng nền | 0.986 ± 0.005 | 0.988 ± 0.005 |
 
+Bảng: S2: Đặc trưng rút trên toàn ảnh, chỉ vùng chuối, chỉ vùng nền; macro-F1 5-fold (train+val) (nguồn: `results/S2/table.md`)
+
 | Đặc trưng + bộ phân lớp | Số chiều | Macro-F1 | Accuracy |
 |---|---|---|---|
 | HOG của 4 góc ảnh (128×128) + LogReg C=0.1 | 8100 | 0.968 ± 0.008 | 0.973 ± 0.007 |
 | Hist HSV (8,8,8) của 4 góc ảnh + LogReg C=0.1 | 512 | 0.939 ± 0.009 | 0.948 ± 0.008 |
+
+Bảng: S2: Chỉ dùng 4 góc ảnh 64×64 (không cần mask; trung bình 2.5% điểm ảnh ở góc thuộc vùng chuối đã nới rộng) (nguồn: `results/S2/table_corners.md`)
 
 | Đặc trưng + bộ phân lớp | Số chiều | Macro-F1 | Accuracy |
 |---|---|---|---|
@@ -1186,6 +1290,8 @@ Số liệu của hình trên (`results/N8/table.md`):
 | Tỉ lệ diện tích quả chuối trong ảnh (1 số) + KNN k=5 | 1 | 0.619 ± 0.022 | 0.642 ± 0.016 |
 | HOG của mask nhị phân (chỉ hình bóng) + LogReg C=0.1 | 3780 | 0.857 ± 0.017 | 0.861 ± 0.014 |
 
+Bảng: S2: Hai phép thử cực đoan: chỉ màu nền, chỉ kích thước/hình bóng (nguồn: `results/S2/table_extreme.md`)
+
 | Lớp | Nền: L trung bình ± std | Nền: a | Nền: b | Tỉ lệ diện tích quả chuối |
 |---|---|---|---|---|
 | Bangla Kola | 201.1 ± 13.7 | 128.1 ± 1.1 | 128.3 ± 2.1 | 0.136 |
@@ -1193,11 +1299,15 @@ Số liệu của hình trên (`results/N8/table.md`):
 | Sabri Kola | 207.4 ± 12.4 | 127.3 ± 1.0 | 119.9 ± 10.4 | 0.054 |
 | Sagor Kola | 196.1 ± 20.1 | 128.2 ± 0.7 | 128.2 ± 2.3 | 0.220 |
 
+Bảng: S2: Màu nền (Lab của OpenCV, thang 0-255) và kích thước quả theo lớp (train+val) (nguồn: `results/S2/table_background_stats.md`)
+
 | Mô hình (học trên ảnh đầy đủ) | Toàn ảnh | Chỉ vùng chuối | Chỉ vùng nền |
 |---|---|---|---|
 | a_vgg16_lr1e-3 | 0.990 | 0.952 | 0.792 |
 | b_mobilenetv3_lr1e-4 | 1.000 | 0.927 | 0.683 |
 | b_resnet50 | 0.998 | 0.926 | 0.725 |
+
+Bảng: S2: CNN học trên ảnh đầy đủ, dự đoán trên ảnh val đã bỏ nền hoặc bỏ quả chuối (macro-F1, 371 ảnh) (nguồn: `results/S2/table_cnn.md`)
 
 ![S2: Toàn ảnh, chỉ chuối, chỉ nền](../results/figures/S2_background_bias.png)
 
@@ -1223,13 +1333,15 @@ Biến thể của mỗi CNN là run có macro-F1 trên val cao nhất trong lư
 | CNN hướng B | b_mobilenetv3 (biến thể: b_mobilenetv3_lr1e-4) | 1.0000 | [1.0000; 1.0000] | 1.0000 | 0 | 1.0000 (Bangla) | 1.0000 |
 | CNN hướng B | b_resnet50 (biến thể: b_resnet50_lr1e-4_noaug) | 0.9968 | [0.9892; 1.0000] | 0.9973 | 1 | 0.9870 (Sabri) | 1.0000 |
 
+Bảng: Đánh giá cuối trên tập test (371 ảnh; mỗi ảnh sai tương ứng 0.27% accuracy) (nguồn: `results/final/table.md`)
+
 ![Macro-F1 trên test kèm khoảng tin cậy](../results/figures/final_test_macro_f1.png)
 
 **Mô hình tốt nhất của từng nhóm (chọn theo CV/val, kết quả trên test):**
 
 - Truyền thống: **Hist H-S + HOG + Logistic Regression** (C = 100, chuẩn hóa từng phần): macro-F1 1.0000, đúng 371/371 ảnh.
 - CNN hướng A: **a_vgg16** (VGG16 đóng băng, lr 1e-2), mô hình có macro-F1 trên val cao nhất của hướng A: macro-F1 test 0.9836, sai 5 ảnh. Trên test, `a_dropout` cao hơn một chút (0.9843, cùng sai 5 ảnh), nhưng việc chọn chỉ dựa vào val.
-- CNN hướng B: **b_mobilenetv3** (MobileNetV3-Small fine-tune, lr 1e-4): macro-F1 1.0000, đúng 371/371 ảnh. `b_resnet50` cũng đạt 1.000 trên val; khi hai mô hình bằng điểm, quy tắc có sẵn là lấy mô hình đứng trước trong danh sách, và `b_mobilenetv3` cũng là mô hình nhẹ hơn.
+- CNN hướng B: **b_mobilenetv3** (MobileNetV3-Small fine-tune, lr 1e-4): macro-F1 1.0000, đúng 371/371 ảnh. `b_resnet50` cũng đạt 1.0000 trên val; khi hai mô hình bằng điểm, quy tắc có sẵn là lấy mô hình đứng trước trong danh sách, và `b_mobilenetv3` cũng là mô hình nhẹ hơn.
 
 Hai cấu hình đúng toàn bộ tập test không phân biệt được với nhau. Khoảng tin cậy của các cấu hình từ 0.9774 trở lên chồng lên nhau; chỉ kết luận được rằng cạnh Roberts + KNN (0.9641, khoảng tin cậy tới 0.9824) kém hơn nhóm dẫn đầu. Ba CNN hướng A (0.9774 đến 0.9843, sai 5 đến 7 ảnh) thấp hơn hai cấu hình đúng 371/371 ảnh, nhưng chưa phân biệt được với Hist HSV, HOG hay `b_resnet50`. Với 0/371 ảnh sai, cận trên 95% của tỉ lệ lỗi thật xấp xỉ 3/371 ≈ 0.8% (quy tắc ba). Điểm trên test bằng hoặc cao hơn điểm lúc chọn ở 6/9 cấu hình; 3 cấu hình còn lại giảm trong khoảng 1 đến 2 ảnh. Không thấy dấu hiệu quá khớp vào tập chọn siêu tham số.
 
@@ -1247,6 +1359,8 @@ Hai cấu hình đúng toàn bộ tập test không phân biệt được với 
 | Champa Kola | Bangla Kola | 2 |
 | Champa Kola | Sagor Kola | 2 |
 
+Bảng: Các cặp lớp bị nhầm trên test, cộng dồn qua 9 mô hình đã chốt (nguồn: `results/final/table_error_pairs.md`)
+
 | Lớp | Số ảnh test | Ảnh bị ≥ 1 mô hình đoán sai | Diện tích quả TB (ảnh đúng hết) | Diện tích quả TB (ảnh bị sai) |
 |---|---|---|---|---|
 | Bangla Kola | 67 | 8 | 0.1260 | 0.1481 |
@@ -1254,9 +1368,11 @@ Hai cấu hình đúng toàn bộ tập test không phân biệt được với 
 | Sabri Kola | 77 | 3 | 0.0537 | 0.0793 |
 | Sagor Kola | 78 | 11 | 0.2341 | 0.1719 |
 
+Bảng: Diện tích quả chuối (tỉ lệ trong ảnh, theo mask S1) của ảnh test bị đoán sai so với ảnh đoán đúng (nguồn: `results/final/table_error_context.md`)
+
 ![Ảnh test bị đoán sai, gộp 9 mô hình](../results/figures/final_errors_all.png)
 
-Lỗi tập trung ở hai lớp Sagor Kola và Bangla Kola: 11/78 ảnh Sagor và 8/67 ảnh Bangla bị ít nhất một mô hình đoán sai, và ba cặp nhầm nhiều nhất đều thuộc hai lớp này (Bangla thành Sagor 7 lượt, Sagor thành Bangla 6 lượt, Sagor thành Champa 5 lượt). Ảnh Sagor bị sai có quả nhỏ hơn trung bình của lớp (diện tích 0.172 so với 0.234). Ảnh bị nhiều mô hình đoán sai nhất (`Sabri_Kola_5.jpg`, 6/9 mô hình) là một quả Sabri to trên nền trắng, không giống ảnh Sabri điển hình (quả nhỏ, nền xanh nhạt). Cả hai quan sát khớp với thiên lệch theo kích thước quả và nền đã đo ở S2.
+Lỗi tập trung ở hai lớp Sagor Kola và Bangla Kola: 11/78 ảnh Sagor và 8/67 ảnh Bangla bị ít nhất một mô hình đoán sai, và ba cặp nhầm nhiều nhất đều thuộc hai lớp này (Bangla thành Sagor 7 lượt, Sagor thành Bangla 6 lượt, Sagor thành Champa 5 lượt). Ảnh Sagor bị sai có quả nhỏ hơn trung bình của lớp (diện tích 0.1719 so với 0.2341). Ảnh bị nhiều mô hình đoán sai nhất (`Sabri_Kola_5.jpg`, 6/9 mô hình) là một quả Sabri to trên nền trắng, không giống ảnh Sabri điển hình (quả nhỏ, nền xanh nhạt). Cả hai quan sát khớp với thiên lệch theo kích thước quả và nền đã đo ở S2.
 
 **Phân tích lỗi: từng mô hình.** Mỗi hình dưới đây là ảnh bị đoán sai thật của một mô hình (code: `src/experiments/chung/error_figs.py`, nguồn `results/final/errors.csv`). Mỗi hình hiện tối đa 6 ảnh, xếp theo xác suất của lớp bị đoán sai giảm dần (sai mà tự tin nhất đứng trước); tiêu đề mỗi ảnh ghi lớp thật, lớp đoán, xác suất và tên file. Với mô hình có nhiều hơn 6 ảnh sai, hình đủ mọi ảnh nằm ở `results/figures/errors_<mô hình>_all.png` (dùng ở phụ lục của slide). Hai mô hình không sai ảnh test nào được thay bằng phép đo khác, ghi ở chú thích hình.
 
@@ -1290,7 +1406,7 @@ Lỗi tập trung ở hai lớp Sagor Kola và Bangla Kola: 11/78 ảnh Sagor v�
 
 ### 5.13 Phần mở rộng: ba nhánh so sánh độc lập với pipeline gốc
 
-Sau khi hoàn tất 30 thí nghiệm, đồ án thêm ba nhánh (mục 12 của kế hoạch). Mỗi nhánh chỉ đổi **một thứ** so với pipeline gốc và được so sánh độc lập với nhau và với pipeline gốc; các nhánh không chồng lên nhau.
+Sau khi hoàn tất 31 thí nghiệm, đồ án thêm ba nhánh (mục 12 của kế hoạch). Mỗi nhánh chỉ đổi **một thứ** so với pipeline gốc và được so sánh độc lập với nhau và với pipeline gốc; các nhánh không chồng lên nhau.
 
 | Nhánh | Thay đổi so với pipeline gốc | Giữ nguyên |
 |---|---|---|
@@ -1298,6 +1414,8 @@ Sau khi hoàn tất 30 thí nghiệm, đồ án thêm ba nhánh (mục 12 của 
 | **X**: xử lý dữ liệu | Thêm làm sạch, tiền xử lý và tăng cường dữ liệu do nhóm thiết kế | 9 cấu hình, siêu tham số, cách chia tập |
 | **T**: bản Augmented của tác giả | Tập huấn luyện lấy từ bản "Augmented Banana Classification Dataset" (7413 ảnh) của tác giả bộ dữ liệu [1] | 9 cấu hình, siêu tham số |
 | **B**: phương pháp của bài báo | Phương pháp phân loại lấy từ bài báo của Ergün [18] trên chính bộ dữ liệu này | Dữ liệu và cách chia tập |
+
+Bảng: Nhánh G và ba nhánh mở rộng
 
 **Cùng một tập chấm.** Mọi nhánh báo cáo trên 371 ảnh test gốc; mọi lựa chọn bên trong một nhánh chỉ dùng train và val.
 
@@ -1323,9 +1441,13 @@ Bảng của nhánh G nằm ở trang sau (`results/so_sanh_nhanh/G/table.md`). 
 | CNN hướng B | b_mobilenetv3 | 1.0000 | 1.0000 | [1.0000; 1.0000] | 1.0000 | 0 | 0.7939 | 0.9194 | 0.8904 | 0.9890 | 1.0000 | 0.6588 | 0.8753 |
 | CNN hướng B | b_resnet50 | 0.9976 | 0.9965 | [0.9884; 1.0000] | 0.9973 | 1 | 0.7921 | 0.9162 | 0.9663 | 0.9904 | 0.9931 | 0.7138 | 0.8953 |
 
+Bảng: Nhánh G: 9 cấu hình của pipeline gốc (pipeline gốc, ảnh gốc resize 256×256; 1729 ảnh train, chấm trên 371 ảnh test) (nguồn: `results/so_sanh_nhanh/G/table.md`)
+
 #### 5.13.2 Nhánh X: xử lý dữ liệu do nhóm thiết kế
 
 **Pipeline gốc xử lý dữ liệu tới đâu?** Chỉ resize ảnh về 256×256 và chuẩn hóa giá trị điểm ảnh bên trong mô hình. Không có bước làm sạch, không cân bằng trắng, không tách nền. Tăng cường ảnh chỉ bật lúc huấn luyện cho các CNN có tăng cường (`a_dropout`, hướng B); nhóm truyền thống không có. Nhánh X bổ sung cả ba phần: làm sạch, tiền xử lý, tăng cường, và chọn tổ hợp bằng số liệu trên val.
+
+Nhãn X1 đến X4 dưới đây là các bước của nhánh. Mã thí nghiệm trong bảng ở mục 5.3 gom khác: X1 là làm sạch; X2 gồm ba bước tiền xử lý, tăng cường và chọn tổ hợp (X2 đến X4 ở đây); X3 là phép kiểm cân bằng trắng theo nền (`results/E1_xu_ly/table_wb_leak.md`); XRUN chạy 9 cấu hình.
 
 **X1: Làm sạch và kiểm tra dữ liệu** (`results/E1_xu_ly/table_cleaning.md`):
 
@@ -1341,6 +1463,8 @@ Bảng của nhánh G nằm ở trang sau (`results/so_sanh_nhanh/G/table.md`). 
 | Ảnh có độ nét dưới 1/4 trung vị (nghi mờ; giữ lại, chỉ liệt kê) | 18 |
 | Mask của bước S1 lớn hơn mask mới từ 1.5 lần (mask cũ tràn ra nền) | 129 / 2471 (5.2%) |
 
+Bảng: X1: Kiểm tra và làm sạch dữ liệu (nguồn: `results/E1_xu_ly/table_cleaning.md`)
+
 Không có ảnh nào bị cả hai mô hình kiểm tra (truyền thống tốt nhất, embedding CNN) cùng đoán sai ngoài phần học, nên không có ảnh nghi sai nhãn. Bài báo mô tả dữ liệu [17] cho biết **mỗi quả chuối được chụp từ bốn mặt**. Điều này để lại dấu vết trong dữ liệu:
 
 | Chỉ số | Đo được | Nếu ngẫu nhiên |
@@ -1348,12 +1472,16 @@ Không có ảnh nào bị cả hai mô hình kiểm tra (truyền thống tốt
 | Ảnh có láng giềng gần nhất cùng lớp (embedding MobileNetV3) mang số thứ tự cách ≤ 3 | 20.0% | 1.0% |
 | … cách đúng 1 | 10.1% | 0.3% |
 
+Bảng: X1: Ảnh mang số thứ tự liền kề giống nhau tới mức nào (toàn bộ 2471 ảnh) (nguồn: `results/E1_xu_ly/table_adjacent.md`)
+
 | Mô hình | 5-fold ngẫu nhiên phân tầng | 5-fold theo khối ảnh liên tiếp | Chênh |
 |---|---|---|---|
 | Hist HSV (8,8,8) + LogReg C=0.1 | 0.991 ± 0.005 | 0.922 ± 0.042 | +0.069 |
 | HOG 64×128 + LogReg C=0.1 | 0.986 ± 0.007 | 0.933 ± 0.062 | +0.053 |
 | Hist H-S + HOG + LogReg C=100 | 0.996 ± 0.003 | 0.973 ± 0.017 | +0.024 |
 | Embedding MobileNetV3 (ImageNet) + LogReg | 0.995 ± 0.005 | 0.964 ± 0.025 | +0.031 |
+
+Bảng: X1: Macro-F1 trên train+val: chia ngẫu nhiên so với chia theo khối ảnh có số thứ tự liên tiếp (nguồn: `results/E1_xu_ly/table_blocked_cv.md`)
 
 *Kết luận X1.* Làm sạch chỉ loại 35/1729 ảnh train. Quan trọng hơn là phát hiện về cách chia tập: ảnh mang số thứ tự liền kề giống nhau gấp khoảng 20 lần mức ngẫu nhiên (20.0% so với 1.0%), và cross-validation chia theo khối ảnh liên tiếp cho macro-F1 thấp hơn chia ngẫu nhiên 0.024 đến 0.069. Ảnh của cùng một quả hoặc cùng một đợt chụp nằm ở cả train lẫn test khi chia ngẫu nhiên, nên mọi con số chấm bằng cách chia ngẫu nhiên (kể cả bảng ở mục 5.11) lạc quan hơn so với khi gặp quả chuối chưa từng thấy. pHash không bắt được hiện tượng này (mục 5.1) vì các mặt của một quả không giống nhau từng điểm ảnh.
 
@@ -1366,6 +1494,8 @@ Không có ảnh nào bị cả hai mô hình kiểm tra (truyền thống tốt
 | Nền phẳng | Tách quả chuối bằng mask (mô hình nền bậc hai + Otsu), giữ nguyên màu quả, thay toàn bộ nền bằng một màu trắng |
 | Cân bằng trắng + nền phẳng | Cả hai bước trên |
 | Cân bằng trắng + nền phẳng + cắt theo quả | Thêm: cắt theo khung bao của quả, đệm thành hình vuông, resize |
+
+Bảng: Năm mức tiền xử lý của nhánh X
 
 Mask của bước S1 không dùng lại được: nó tràn ra nền ở 5.2% số ảnh (những ảnh có vệt sáng của đèn quanh quả). Nhánh X dùng mask mới: khớp một mặt bậc hai theo (x, y) cho màu nền rồi tách ngưỡng Otsu trên khoảng cách màu tới mặt đó.
 
@@ -1394,6 +1524,8 @@ Hai tổ hợp được chạy lại đủ pipeline:
 | Cân bằng trắng theo nền | 0.977 | 0.750 | +0.226 | 12.9 |
 | Cân bằng trắng + nền phẳng | 0.983 | 0.632 | +0.351 | 12.9 |
 
+Bảng: X3: Cân bằng trắng theo nền có đưa thông tin của nền vào màu quả chuối không (371 ảnh val) (nguồn: `results/E1_xu_ly/table_wb_leak.md`)
+
 - **Cắt theo quả không giúp** (0.804 đến 0.813): nó xóa thông tin kích thước quả và làm phép che 25% tệ hẳn (0.20 đến 0.30), vì ô đen bị coi là vật thể và khung cắt sai.
 - Tăng cường hình học + quang học giúp ở 4/5 mức tiền xử lý (+0.009 đến +0.031); riêng với cân bằng trắng + nền phẳng thì giảm 0.006. Thay nền ngẫu nhiên nâng phép nền hoán đổi từ 0.57 lên 0.91 mà không cần tách nền lúc suy luận.
 
@@ -1416,6 +1548,8 @@ Hai tổ hợp được chạy lại đủ pipeline:
 | Cân bằng trắng + nền phẳng + cắt theo quả | Không tăng cường | 1694 | 0.950 / 0.977 | 0.759 / 0.968 | 0.956 / 0.977 | 0.938 / 0.983 | 0.635 / 0.974 | 0.788 / 0.952 | 0.289 / 0.113 | 0.759 | 0.849 | 0.804 ± 0.005 | 0.085 [+0.071; +0.099] | có |
 | Cân bằng trắng + nền phẳng + cắt theo quả | Hình học + quang học | 5082 | 0.937 / 0.961 | 0.752 / 0.940 | 0.952 / 0.963 | 0.929 / 0.970 | 0.652 / 0.930 | 0.839 / 0.951 | 0.287 / 0.316 | 0.764 | 0.862 | 0.813 ± 0.007 | 0.077 [+0.063; +0.091] | có |
 
+Bảng: X2-X4: Chọn tổ hợp tiền xử lý × tăng cường trên val (macro-F1; TT = Hist H-S + HOG + LogReg, CNN = embedding MobileNetV3 đóng băng + LogReg; ± là độ lệch chuẩn bootstrap) (nguồn: `results/E1_xu_ly/table_selection.md`)
+
 | Nhóm | Mô hình | Macro-F1 val | Macro-F1 test | KTC 95% | Accuracy test | Số ảnh sai / 371 | Nền hoán đổi | V×0.6 | V×1.4 | Nhiễu σ=10 | Xoay +30° | Che 25% | Điểm bền |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Truyền thống (màu) | Hist HSV (8,8,8) + LogReg C=0.1 | 0.990 | 0.993 | [0.981; 1.000] | 0.995 | 2 | 0.966 | 0.834 | 0.784 | 0.354 | 0.993 | 0.169 | 0.683 |
@@ -1428,6 +1562,8 @@ Hai tổ hợp được chạy lại đủ pipeline:
 | CNN hướng B | b_mobilenetv3 | 1.000 | 0.995 | [0.987; 1.000] | 0.995 | 2 | 0.995 | 0.943 | 0.915 | 0.988 | 0.998 | 0.450 | 0.881 |
 | CNN hướng B | b_resnet50 | 0.987 | 0.997 | [0.989; 1.000] | 0.997 | 1 | 0.997 | 0.983 | 0.956 | 0.985 | 0.990 | 0.397 | 0.885 |
 
+Bảng: Nhánh X: 9 cấu hình của pipeline gốc (làm sạch; tiền xử lý: nền phẳng (không cân bằng trắng); tăng cường train: hình học + quang học; 5082 ảnh train, chấm trên 371 ảnh test) (nguồn: `results/E1_xu_ly/pipeline/table.md`)
+
 | Nhóm | Mô hình | Macro-F1 val | Macro-F1 test | KTC 95% | Accuracy test | Số ảnh sai / 371 | Nền hoán đổi | V×0.6 | V×1.4 | Nhiễu σ=10 | Xoay +30° | Che 25% | Điểm bền |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Truyền thống (màu) | Hist HSV (8,8,8) + LogReg C=0.1 | 0.980 | 0.988 | [0.974; 0.998] | 0.989 | 4 | 0.963 | 0.459 | 0.714 | 0.184 | 0.982 | 0.143 | 0.574 |
@@ -1436,6 +1572,8 @@ Hai tổ hợp được chạy lại đủ pipeline:
 | Truyền thống (ghép) | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần | 0.998 | 0.984 | [0.969; 0.995] | 0.984 | 6 | 0.853 | 0.977 | 0.930 | 0.128 | 0.908 | 0.842 | 0.773 |
 | CNN hướng A | a_vgg16 | 0.987 | 0.977 | [0.960; 0.991] | 0.978 | 8 | 0.907 | 0.960 | 0.953 | 0.965 | 0.943 | 0.516 | 0.874 |
 | CNN hướng B | b_mobilenetv3 | 1.000 | 1.000 | [1.000; 1.000] | 1.000 | 0 | 0.975 | 0.954 | 0.935 | 0.995 | 1.000 | 0.441 | 0.883 |
+
+Bảng: Nhánh Xb: 9 cấu hình của pipeline gốc (làm sạch; tiền xử lý: không xử lý; tăng cường train: hình học + quang học + thay nền ngẫu nhiên; 5082 ảnh train, chấm trên 371 ảnh test) (nguồn: `results/E1_xu_ly/pipeline_b/table.md`)
 
 *Kết luận nhánh X.*
 
@@ -1466,6 +1604,8 @@ T-kr, chấm trên test gốc và bộ kiểm tra khó (`results/E2_aug_tac_gia/
 | CNN hướng B | b_mobilenetv3 | 1.000 | 0.998 | [0.991; 1.000] | 0.997 | 1 | 0.867 | 0.954 | 0.904 | 0.993 | 1.000 | 0.736 | 0.909 |
 | CNN hướng B | b_resnet50 | 1.000 | 0.997 | [0.989; 1.000] | 0.997 | 1 | 0.817 | 0.925 | 0.971 | 0.991 | 0.997 | 0.844 | 0.924 |
 
+Bảng: Nhánh T-kr: 9 cấu hình của pipeline gốc (bản Augmented của tác giả, chia theo ảnh gốc (không rò rỉ); 5187 ảnh train, chấm trên 371 ảnh test) (nguồn: `results/E2_aug_tac_gia/khong_ro_ri/table.md`)
+
 T-tl, chấm trên tập test của chính cách chia này (`results/E2_aug_tac_gia/thong_le/table.md`; không chạy `a_dropout` và `b_resnet50`):
 
 | Nhóm | Mô hình | Macro-F1 val | Macro-F1 test | KTC 95% | Accuracy test | Số ảnh sai / 1112 |
@@ -1478,12 +1618,16 @@ T-tl, chấm trên tập test của chính cách chia này (`results/E2_aug_tac_
 | CNN hướng A | a_vgg16 | 0.971 | 0.967 | [0.956; 0.978] | 0.970 | 33 |
 | CNN hướng B | b_mobilenetv3 | 0.999 | 0.995 | [0.990; 0.999] | 0.996 | 5 |
 
+Bảng: Nhánh T-tl: 9 cấu hình của pipeline gốc (bản Augmented của tác giả, chia ngẫu nhiên 70/15/15 không quan tâm ảnh gốc; 5189 ảnh train, chấm trên 1112 ảnh test) (nguồn: `results/E2_aug_tac_gia/thong_le/table.md`)
+
 | Chỉ số | Giá trị |
 |---|---|
 | Số ảnh test | 1112 |
 | Ảnh test có ít nhất 1 file cùng ảnh gốc trong train | 1008 (90.6%) |
 | … có đúng 2 file cùng ảnh gốc trong train | 546 (49.1%) |
 | Ảnh test không có file cùng ảnh gốc trong train | 104 |
+
+Bảng: T-tl: Mức trùng nguồn giữa train và test khi chia ngẫu nhiên bản Augmented (nguồn: `results/E2_aug_tac_gia/table_leak_stats.md`)
 
 | Mô hình | Accuracy (ảnh test có anh em trong train) | Số ảnh | Accuracy (ảnh test không có) | Số ảnh  |
 |---|---|---|---|---|
@@ -1495,10 +1639,12 @@ T-tl, chấm trên tập test của chính cách chia này (`results/E2_aug_tac_
 | a_vgg16 | 0.970 | 1008 | 0.971 | 104 |
 | b_mobilenetv3 | 0.997 | 1008 | 0.981 | 104 |
 
+Bảng: T-tl: Accuracy trên test tách theo việc ảnh có file cùng ảnh gốc trong train (nguồn: `results/E2_aug_tac_gia/table_leak_accuracy.md`)
+
 *Kết luận.*
 
 - **Trên ảnh gốc, bản Augmented của tác giả không cải thiện kết quả** so với G: trung bình 9 cấu hình 0.979 so với 0.983 (bảng ở mục 5.13.5). Các mô hình nhạy với hướng và vị trí giảm: HOG + LogReg từ 0.990 xuống 0.972, Hist H-S + HOG từ 1.000 xuống 0.989, `a_lenet` từ 0.978 xuống 0.966. Ảnh xoay 90° và lật thêm độ đa dạng mà các mô hình này không biểu diễn được, trong khi ảnh test gốc không bị xoay. `a_dropout` tăng (từ 0.942 lên 0.963), khớp N5. Hai mô hình hướng B gần như không đổi (chênh 1 ảnh).
-- **Trên bộ kiểm tra khó, bản Augmented giúp một ít:** điểm bền trung bình 0.769 so với 0.750; các mô hình pretrained tăng 0.02 đến 0.03. Phần tăng đến đúng từ các phép có trong công thức tăng cường (HOG với xoay +30°: từ 0.505 lên 0.688); phép không có trong công thức thì không cải thiện (nền hoán đổi).
+- **Trên bộ kiểm tra khó, bản Augmented giúp một ít:** điểm bền trung bình 0.769 so với 0.750; các mô hình pretrained tăng 0.02 đến 0.03. Phần tăng đến đúng từ các phép có trong công thức tăng cường (HOG với xoay +30°: từ 0.505 lên 0.688); phép không có trong công thức (nền hoán đổi) cải thiện không đều (tăng ở 6/9 cấu hình, ví dụ `b_mobilenetv3` từ 0.794 lên 0.867) và còn xa mức của nhánh X (0.975 đến 0.995).
 - **T-tl trái với suy đoán thông thường:** điểm của cách chia ngẫu nhiên không cao hơn mà thấp hơn T-kr ở phần lớn mô hình (HOG 0.847; `a_vgg16` 0.967), vì tập test của T-tl gồm cả ảnh đã xoay, lật, thêm nhiễu nên khó hơn tập test gốc. Hai con số không cùng thước đo. Mức rò rỉ phải đọc ở bảng tách nhóm: 90.6% ảnh test có file cùng ảnh gốc trong train; trên nhóm đó HOG đúng 0.859 so với 0.808 ở nhóm còn lại, `b_mobilenetv3` 0.997 so với 0.981, còn histogram màu gần như không chênh. Nhóm "không có" chỉ gồm 104 ảnh nên sai số lớn. Phép đo chặt hơn nằm ở nhánh B (5-fold có và không giữ nhóm).
 
 #### 5.13.4 Nhánh B: phương pháp của bài báo trên chính bộ dữ liệu này
@@ -1514,6 +1660,8 @@ Cả hai bài báo đều không dùng YOLO. Đồ án chạy phương pháp c�
 |---|---|---|
 | **B1: trong phạm vi môn học (tới mức CNN)** | CNN pretrained ImageNet: ResNet50, MobileNetV3-Small, SqueezeNet 1.1 [20] (hai CNN đối chứng của bài báo là ResNet và SqueezeNet) | SVM (RBF và tuyến tính), Logistic Regression, KNN, MLP |
 | **B2: đúng như bài báo** | ViT-B/16 [19] pretrained ImageNet (trọng số của torchvision [38]), vector 768 chiều của token phân lớp. ViT nằm ngoài nội dung môn học; hướng này chỉ để đối chiếu | SVM (RBF và tuyến tính), MLP, GBM |
+
+Bảng: Hai hướng chạy lại phương pháp của bài báo [18]
 
 Bài báo không nêu tên checkpoint ViT, kernel và siêu tham số của SVM, biến thể ResNet/SqueezeNet; các lựa chọn của đồ án ghi ở `src/experiments/khoa/papers.py`. Bộ phân lớp "CNN" trên vector đặc trưng không được tái hiện vì bài báo không mô tả kiến trúc.
 
@@ -1543,6 +1691,8 @@ Giao thức (i) và (ii) (`results/E3_bai_bao/table_protocols.md`):
 | B2 | ViT-B/16 (ImageNet), token phân lớp, 768 chiều | MLP (1 lớp ẩn 256) | 99.29 | 99.50 ± 0.21 | 0.9942 | 99.03 ± 0.38 | 0.9886 | +0.47 |
 | B2 | ViT-B/16 (ImageNet), token phân lớp, 768 chiều | GBM (HistGradientBoosting) | 97.39 | 97.71 ± 0.36 | 0.9734 | 97.14 ± 0.60 | 0.9666 | +0.57 |
 
+Bảng: E3: Phương pháp của bài báo trên bản Augmented (7413 ảnh), 5-fold: như bài báo (i) so với giữ nhóm theo ảnh gốc (ii) (nguồn: `results/E3_bai_bao/table_protocols.md`)
+
 ![Nhánh B: 5-fold như bài báo so với 5-fold giữ nhóm theo ảnh gốc](../results/figures/E3_papers_protocols.png)
 
 Giao thức (iii) (`results/E3_bai_bao/table_test.md`):
@@ -1569,12 +1719,14 @@ Giao thức (iii) (`results/E3_bai_bao/table_test.md`):
 | B2 | ViT-B/16 (ImageNet) | MLP (1 lớp ẩn 256) | 0.995 ± 0.004 | 0.994 | [0.984; 1.000] | 2 | 0.864 | 0.988 | 0.958 | 0.988 | 0.981 | 0.751 | 0.922 |
 | B2 | ViT-B/16 (ImageNet) | GBM (HistGradientBoosting) | 0.975 ± 0.005 | 0.972 | [0.952; 0.988] | 9 | 0.849 | 0.958 | 0.942 | 0.939 | 0.943 | 0.658 | 0.881 |
 
+Bảng: E3: Phương pháp của bài báo theo giao thức của đồ án: học trên train+val gốc (2100 ảnh), chấm trên test gốc (371 ảnh) và bộ kiểm tra khó (nguồn: `results/E3_bai_bao/table_test.md`)
+
 *Kết luận.*
 
 - **Tái hiện được kết quả chính của bài báo:** ViT + SVM đạt 99.49 ± 0.15% theo giao thức (i); bài báo công bố 99.70%. Thứ hạng bộ phân lớp trên đặc trưng ViT cũng khớp: SVM ≈ MLP > GBM.
 - **Không tái hiện được khoảng cách lớn giữa ViT và CNN.** Bài báo công bố ViT + SVM hơn ResNet + SVM 3.01 điểm phần trăm; đo được chỉ 0.22 đến 0.90 điểm (ResNet50 + SVM 99.16%, MobileNetV3 + SVM 99.27%, SqueezeNet + SVM 98.58%). CNN pretrained làm bộ rút đặc trưng, một kỹ thuật trong phạm vi môn học, gần như đạt cùng mức với ViT trên giao thức này.
-- **Giao thức của bài báo có rò rỉ, mức thổi phồng nhỏ nhưng nhất quán:** (i) cao hơn (ii) ở cả 19/19 tổ hợp, từ +0.11 đến +0.90 điểm phần trăm (ViT + SVM: từ 99.49 xuống 99.20). Từng tổ hợp riêng lẻ thì chênh lệch xấp xỉ độ lệch chuẩn giữa các fold; dấu nhất quán ở 19/19 tổ hợp mới là bằng chứng. KNN bị thổi phồng nhiều nhất (+0.90), khớp D1.
-- **Theo giao thức của đồ án:** trên ảnh gốc, phương pháp của bài báo ngang pipeline gốc (ViT + SVM RBF sai 1/371 ảnh; ViT + SVM tuyến tính đúng 371/371; nhánh G có hai cấu hình đúng 371/371). Trên bộ kiểm tra khó, đặc trưng ViT bền hơn mọi cấu hình của nhánh G: điểm bền 0.919 đến 0.937 so với cao nhất 0.895, dù ViT không được fine-tune. Đổi lại, ViT-B/16 có khoảng 86 triệu tham số và rút đặc trưng chậm hơn MobileNetV3 khoảng 23 lần trên CPU (105.7 ms so với 4.5 ms mỗi ảnh).
+- **Giao thức của bài báo có rò rỉ, mức thổi phồng nhỏ nhưng nhất quán:** (i) cao hơn (ii) ở cả 19/19 tổ hợp, từ +0.11 đến +0.90 điểm phần trăm (ViT + SVM: từ 99.49 xuống 99.20). Từng tổ hợp riêng lẻ thì chênh lệch xấp xỉ độ lệch chuẩn giữa các fold; dấu nhất quán ở 19/19 tổ hợp mới là bằng chứng. Mức thổi phồng lớn nhất là KNN trên ResNet50 (+0.90), khớp D1.
+- **Theo giao thức của đồ án:** trên ảnh gốc, phương pháp của bài báo ngang pipeline gốc (ViT + SVM RBF sai 1/371 ảnh; ViT + SVM tuyến tính đúng 371/371; nhánh G có hai cấu hình đúng 371/371). Trên bộ kiểm tra khó, đặc trưng ViT với SVM hoặc MLP bền hơn mọi cấu hình của nhánh G: điểm bền 0.919 đến 0.937 so với cao nhất 0.895 (ViT + GBM chỉ 0.881), dù ViT không được fine-tune. Đổi lại, ViT-B/16 có khoảng 86 triệu tham số và rút đặc trưng chậm hơn MobileNetV3 khoảng 23 lần trên CPU (105.7 ms so với 4.5 ms mỗi ảnh).
 - **Hướng B1 ngang ViT trên ảnh gốc nhưng kém bền hơn:** macro-F1 test 0.990 đến 0.997 với SVM, LogReg, MLP; điểm bền 0.63 đến 0.89. So với fine-tune cùng mạng ở nhánh G: MobileNetV3 đóng băng + SVM tuyến tính 0.836, MobileNetV3 fine-tune có tăng cường 0.875.
 - **Ngoài dự đoán:** SVM kernel RBF sập khi ảnh bị che 25% trên đặc trưng CNN (0.087 đến 0.130), còn SVM tuyến tính giữ 0.41 đến 0.58. Với ảnh lệch xa phân bố huấn luyện, giá trị kernel RBF tới mọi vector hỗ trợ đều gần 0, nên mọi ảnh rơi vào cùng một lớp.
 
@@ -1596,9 +1748,11 @@ Từng cấu hình qua các nhánh dữ liệu (`results/so_sanh_nhanh/table_mod
 | **Trung bình 9 cấu hình** | **0.9834** | **5.6** | **0.7497** | **0.9417** | **20.7** | **0.8015** | - | - | - | **0.9793** | **6.8** | **0.7693** |
 | **Trung bình 6 cấu hình có ở mọi nhánh** | **0.9890** | **3.5** | **0.7076** | **0.9330** | **24.0** | **0.7890** | **0.9770** | **8.0** | **0.7361** | **0.9814** | **6.2** | **0.7373** |
 
+Bảng: So sánh từng cấu hình qua các nhánh: macro-F1 trên test gốc (371 ảnh), số ảnh sai, điểm bền (trung bình macro-F1 trên 6 phép thử khó) (nguồn: `results/so_sanh_nhanh/table_models.md`)
+
 ![So sánh các nhánh dữ liệu trên 9 cấu hình](../results/figures/E_compare_arms.png)
 
-Cấu hình đại diện của mỗi nhánh, chọn theo điểm lúc phát triển (`results/so_sanh_nhanh/table_arms.md`, `results/so_sanh_nhanh/table_stress.md`):
+Cấu hình đại diện của mỗi nhánh, chọn theo điểm lúc phát triển (`results/so_sanh_nhanh/table_arms.md`, `results/so_sanh_nhanh/table_stress.md`). Riêng B2 lấy ViT + SVM RBF đúng như bài báo, dù theo điểm lúc phát triển SVM tuyến tính cao hơn (`results/E3_bai_bao/summary.json`, khóa `best_by_dev_cv`):
 
 | Nhánh | Cấu hình đại diện | Điểm lúc chọn | Macro-F1 test | KTC 95% | Số ảnh sai / 371 | Điểm bền |
 |---|---|---|---|---|---|---|
@@ -1609,6 +1763,8 @@ Cấu hình đại diện của mỗi nhánh, chọn theo điểm lúc phát tri
 | B1: bài báo, trong phạm vi môn học (CNN + bộ phân lớp) | MobileNetV3-Small + SVM tuyến tính | 0.9959 (5-fold trên train+val) | 0.9930 | [0.9815; 1.0000] | 2 | 0.8360 |
 | B2: bài báo, đúng phương pháp (ViT + SVM) | ViT-B/16 + SVM | 0.9936 (5-fold trên train+val) | 0.9968 | [0.9892; 1.0000] | 1 | 0.9195 |
 
+Bảng: So sánh các nhánh qua cấu hình đại diện (chọn theo điểm lúc phát triển, không theo test) (nguồn: `results/so_sanh_nhanh/table_arms.md`)
+
 | Nhánh | Cấu hình đại diện | Ảnh gốc | Nền hoán đổi | V×0.6 | V×1.4 | Nhiễu σ=10 | Xoay +30° | Che 25% | Điểm bền |
 |---|---|---|---|---|---|---|---|---|---|
 | G: pipeline gốc | b_mobilenetv3 | 1.0000 | 0.7939 | 0.9194 | 0.8904 | 0.9890 | 1.0000 | 0.6588 | 0.8753 |
@@ -1617,6 +1773,8 @@ Cấu hình đại diện của mỗi nhánh, chọn theo điểm lúc phát tri
 | T: Augmented của tác giả (không rò rỉ) | b_mobilenetv3 | 0.9976 | 0.8673 | 0.9543 | 0.9042 | 0.9931 | 1.0000 | 0.7359 | 0.9091 |
 | B1: bài báo, trong phạm vi môn học (CNN + bộ phân lớp) | MobileNetV3-Small + SVM tuyến tính | 0.9930 | 0.7421 | 0.9653 | 0.8563 | 0.8966 | 0.9813 | 0.5745 | 0.8360 |
 | B2: bài báo, đúng phương pháp (ViT + SVM) | ViT-B/16 + SVM | 0.9968 | 0.8571 | 0.9896 | 0.9776 | 0.9861 | 0.9784 | 0.7281 | 0.9195 |
+
+Bảng: Cấu hình đại diện của mỗi nhánh trên từng phép thử của bộ kiểm tra khó (macro-F1, 371 ảnh test) (nguồn: `results/so_sanh_nhanh/table_stress.md`)
 
 ![Cấu hình đại diện của mỗi nhánh theo từng phép thử](../results/figures/E_compare_stress.png)
 
@@ -1633,12 +1791,14 @@ Phép che 25% tách theo mức quả chuối bị che (`results/so_sanh_nhanh/ta
 | T | b_mobilenetv3 | 0.5500 | 0.7168 | 1.0000 |
 | T | Hist H-S + HOG + LogReg | 0.9750 | 0.9615 | 1.0000 |
 
+Bảng: Phép che 25%: accuracy trên test theo tỉ lệ diện tích quả chuối bị ô đen che (nhóm bị che ≥ 90% gồm 5 ảnh Bangla Kola, 35 ảnh Sabri Kola) (nguồn: `results/so_sanh_nhanh/table_occlusion_split.md`)
+
 *Kết luận chung của phần mở rộng.*
 
 1. **Trên ảnh gốc, không nhánh nào hơn pipeline gốc.** Cấu hình đại diện của cả sáu dòng sai từ 0 đến 2 ảnh trên 371; khoảng tin cậy chồng lên nhau. Pipeline gốc đã ở mức trần của tập test này.
 2. **Khác biệt nằm ở bộ kiểm tra khó, và mỗi nhánh mạnh ở một chỗ khác nhau.** Nhánh X gần như xóa được sự phụ thuộc vào nền (nền hoán đổi 0.975 đến 0.995 so với 0.794 của G). Nhánh T tăng độ bền đều hơn ở các phép có trong công thức tăng cường của tác giả (điểm bền 0.909). Nhánh B2 (ViT + SVM) có điểm bền cao nhất (0.919) mà không cần huấn luyện mạng, đổi lại mô hình nặng và nằm ngoài môn học. Nhánh B1 (CNN đóng băng + SVM) kém bền nhất (0.836).
 3. **Điểm bền trung bình che mất sự đánh đổi.** X-a và X-b có điểm bền (0.881; 0.883) chỉ nhỉnh hơn G (0.875) vì phần được ở nền hoán đổi bị trừ đi ở phép che 25% (0.44 đến 0.45 so với 0.66). Một phần lợi thế của pipeline gốc ở phép che đến từ nền: ở 40 ảnh mà quả bị che gần hết, cấu hình truyền thống của nhánh G vẫn đúng 0.950 vì nhận ra Sabri Kola từ nền; với `b_mobilenetv3` thì chưa tách được nguyên nhân.
-4. **Về dữ liệu tăng cường:** tăng cường chỉ có ích khi (a) áp dụng sau khi chia tập và (b) nhắm đúng loại biến đổi cần bền. Bản Augmented của tác giả không có phép nào liên quan tới nền nên không giảm được thiên lệch nền; phép thay nền ngẫu nhiên của nhánh X thì có.
+4. **Về dữ liệu tăng cường:** tăng cường chỉ có ích khi (a) áp dụng sau khi chia tập và (b) nhắm đúng loại biến đổi cần bền. Bản Augmented của tác giả không có phép nào liên quan tới nền nên chỉ giảm thiên lệch nền một phần và không đều (nền hoán đổi tăng ở 6/9 cấu hình); phép thay nền ngẫu nhiên của nhánh X gần như khử được nó (0.975 đến 0.995).
 5. **Về các con số đã công bố:** kết quả 99.70% của bài báo tái hiện được (99.49%) nhưng lạc quan khoảng 0.3 điểm do rò rỉ trong cách chia fold; và giống mọi kết quả chia ngẫu nhiên trên bộ dữ liệu này, nó còn chịu hai nguồn lạc quan mà đồ án đo được: thiên lệch nền (S2) và ảnh của cùng một quả nằm ở cả hai phía (X1).
 
 ### 5.14 Những thực nghiệm khác với tài liệu tham khảo
@@ -1651,7 +1811,7 @@ Cột "Ai thực hiện" theo chủ của mã thí nghiệm (`results/OWNERS.md`
 |---|---|---|---|
 | Cách chia dữ liệu | Chia fold ngẫu nhiên trên bản Augmented, ảnh gốc và bản tăng cường của nó có thể nằm ở hai phía [18] | Chia trên ảnh gốc trước, chỉ tăng cường phần huấn luyện. Đo được mức thổi phồng của cách chia trong bài báo (mục 5.4, 5.13.4) | Hoàng Quốc Duy (D1, nhánh T); Nguyễn Anh Khoa (5-fold giữ nhóm theo ảnh gốc, nhánh B) |
 | Phương pháp so sánh | ViT, ResNet, SqueezeNet kết hợp SVM, GBM, MLP [18] | Thêm toàn bộ đặc trưng thủ công (màu, cạnh, HOG), KNN, bộ phân lớp tuyến tính và CNN huấn luyện từ đầu, fine-tune (mục 5.5 đến 5.8) | cả ba người, theo bảng phân công ở mục 4.1 |
-| Kiểm chứng tính chất của phương pháp | Không có | 30 thí nghiệm theo kiểu dự đoán rồi kiểm chứng (mục 5.4 đến 5.10) | cả ba người: D1, D2, M1-M6, P1-P4, N1, N3, S1, S2 (Hoàng Quốc Duy); C1-C5, P5, P6 (Nguyễn Thái Duy); N2, N4-N8, I1, I2, S2 với CNN (Nguyễn Anh Khoa) |
+| Kiểm chứng tính chất của phương pháp | Không có | 31 thí nghiệm theo kiểu dự đoán rồi kiểm chứng (mục 5.4 đến 5.10) | cả ba người: D1, D2, M1-M6, P1-P4, N1, N3, S1, S2 (Hoàng Quốc Duy); C1-C5, P5, P6 (Nguyễn Thái Duy); N2, N4-N8, I1, I2, S2 với CNN (Nguyễn Anh Khoa) |
 | Mô hình dựa vào quả hay vào nền | Không có | Thí nghiệm S2 và phép nền hoán đổi của bộ kiểm tra khó (mục 5.10, 5.13) | Hoàng Quốc Duy (S2 với đặc trưng thủ công, tách nền); Nguyễn Anh Khoa (S2 với CNN, Grad-CAM) |
 | Độ bền khi ảnh thay đổi | Không có | Bộ kiểm tra khó gồm 6 phép biến đổi trên tập test (mục 5.13) | bước chung |
 | Ảnh của cùng một quả ở cả train và test | Không đề cập | Đo bằng cross-validation chia theo khối ảnh liên tiếp (mục 5.13.2) | Nguyễn Thái Duy (nhánh X) |
@@ -1660,7 +1820,9 @@ Cột "Ai thực hiện" theo chủ của mã thí nghiệm (`results/OWNERS.md`
 | Phiên bản dữ liệu | Không so sánh hai phiên bản của bộ dữ liệu | Đo việc thêm 41 ảnh chỉ có ở Version 1 (thí nghiệm D2, mục 5.4) | Hoàng Quốc Duy |
 | Các yếu tố còn thiếu trong lưới | Không có | Lưới bổ sung L4 đến L9: C mở rộng, ghép 3 phần, tham số HOG, vùng ảnh, số bin, learning rate và nhiều seed cho CNN, embedding với bộ phân lớp truyền thống (mục 5.16, **chưa chạy**) | Nguyễn Thái Duy (L4); Hoàng Quốc Duy (L5, L6, L7); Nguyễn Anh Khoa (L8, L9) |
 
-### 5.15 Lưới đầy đủ: mọi lựa chọn đều so với mọi phương án thay thế
+Bảng: Thực nghiệm của đồ án so với tài liệu tham khảo
+
+### 5.15 Lưới đầy đủ: các lựa chọn chính đều so với mọi phương án thay thế
 
 Các thí nghiệm ở mục 5.4 đến 5.10 đổi từng yếu tố một và giữ các yếu tố khác ở giá trị mặc định. Ví dụ P1 chỉ đổi k với độ đo Euclidean, C5 chỉ đổi cách ghép với k = 5 và C mặc định, bước chốt ở mục 5.7 chỉ quét 8 bộ đặc trưng. Cách đó cho biết một yếu tố có tác dụng gì, nhưng chưa chứng minh được hai điều:
 
@@ -1676,6 +1838,8 @@ Mục này bổ sung lưới đầy đủ (full factorial): mỗi mức của m�
 | L1 | Trong mọi tổ hợp của hướng truyền thống, tổ hợp nào tốt nhất? Cấu hình đã chốt đứng thứ mấy? | Đặc trưng: 11 đặc trưng đơn (6 đặc trưng màu, 4 toán tử cạnh, HOG) và 30 cặp ghép (6 màu × 5 hình dạng). Bộ phân lớp: KNN, LogReg, Linear SVM. KNN: k ∈ {1, 3, 5, 7, 9} × chuẩn hóa và độ đo (z-score + Euclidean, z-score + Manhattan, vector đơn vị + Euclidean, Hellinger) × cách bình chọn (số đông, ưu tiên điểm gần). LogReg: C ∈ {0.01, 0.1, 1, 10, 100}. Linear SVM: C ∈ {0.001, 0.01, 0.1, 1, 10}. Cặp ghép: mọi cấu hình chạy với cả hai cách ghép (z-score chung, chuẩn hóa từng phần) | 2280 | 5-fold CV trên train+val |
 | L3 | Vì sao chọn cấu hình theo cross-validation mà không theo tập test? | 2280 cấu hình của L1, mỗi cấu hình học lại trên train+val rồi chấm trên test | 2280 | test (chỉ để kiểm chứng quy trình) |
 | L2 | Với từng CNN, tổ hợp cấu hình huấn luyện nào tốt nhất? | Kích thước ảnh vào, Dropout, tăng cường ảnh, learning rate (chi tiết ở mục 5.15.6) | 24 | val |
+
+Bảng: Thiết kế các lưới L1, L2, L3
 
 Ghi chú về L1: vector đơn vị và Hellinger chỉ chạy cho đặc trưng đơn, và Hellinger chỉ áp dụng cho đặc trưng dạng histogram (Hist RGB, Hist HSV, Hist H-S, HOG). Vì vậy mỗi đặc trưng đơn có 40 hoặc 50 cấu hình, mỗi cặp ghép có 60 cấu hình, tổng cộng 4 × 50 + 7 × 40 + 30 × 60 = 2280. Code ở `src/experiments/chung/grid.py`, số liệu thô của từng cấu hình ở `results/L1/metrics.json`.
 
@@ -1703,6 +1867,8 @@ Quy tắc đọc kết quả giữ như mục 4.7: A chỉ được coi là hơn
 | 14 | Hist RGB + HOG | LogReg | C=10, chuẩn hóa từng phần | 3876 | 0.9935 ± 0.0034 | 0.9943 |  |
 | 15 | Hist HSV + HOG | Linear SVM | C=0.1, chuẩn hóa từng phần | 4292 | 0.9933 ± 0.0040 | 0.9943 |  |
 
+Bảng: L1: 15 cấu hình có macro-F1 5-fold CV cao nhất trong 2280 cấu hình (17 cấu hình nằm trong một độ lệch chuẩn của cấu hình đứng đầu) (nguồn: `results/L1/table_top.md`)
+
 Cấu hình nhóm chốt ở mục 5.7 (Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần) đứng **hạng 1 trên 2280 cấu hình**, với macro-F1 0.9964 ± 0.0031. Lưới không tìm ra cấu hình nào tốt hơn, nên cấu hình đã chốt được giữ nguyên.
 
 Lưới cũng cho thấy đây không phải cấu hình duy nhất ở mức này: 17 cấu hình, kể cả chính nó, nằm trong một độ lệch chuẩn của cấu hình đứng đầu (`results/L1/summary.json`). Cả 15 cấu hình đầu bảng có chung ba đặc điểm: đặc trưng là một histogram màu hoặc CCV ghép với HOG, bộ phân lớp là tuyến tính (8 LogReg, 7 Linear SVM), và 14/15 dùng chuẩn hóa từng phần. Theo quy tắc ở trên, các cấu hình này chưa đủ cơ sở để phân biệt với nhau. Trong nhóm đó, nhóm giữ Hist H-S + HOG + LogReg vì ba lý do:
@@ -1727,10 +1893,12 @@ Lưới cũng cho thấy đây không phải cấu hình duy nhất ở mức n�
 | cạnh | Cạnh Sobel | 512 | 40 | 0.9524 ± 0.0138 | 0.8938 ± 0.0080 | 0.8833 ± 0.0141 |
 | cạnh | Cạnh Laplacian | 512 | 40 | 0.9406 ± 0.0135 | 0.9162 ± 0.0164 | 0.9088 ± 0.0128 |
 
-- Đặc trưng đơn tốt nhất là Hist HSV (0.991), kế đó là Hist H-S, HOG và Hist RGB (0.985 đến 0.986). Không đặc trưng đơn nào lọt vào nhóm 17 cấu hình dẫn đầu.
-- Bốn vector cạnh thấp nhất (0.941 đến 0.955), dù có 512 chiều. Vì sao: tổng độ lớn gradient theo hàng và theo cột chỉ giữ lại hình chiếu của các cạnh lên hai trục, mất hướng của cạnh và vị trí hai chiều. HOG giữ cả hai thứ đó nên hơn vector cạnh 0.031 đến 0.045.
-- Trong bốn toán tử cạnh, Roberts cao nhất (0.955), nhưng chỉ hơn Prewitt và Sobel 0.002 đến 0.003, nhỏ hơn nhiều so với độ lệch chuẩn (0.012 đến 0.015). Trên ảnh sạch, ba toán tử đạo hàm bậc nhất chưa đủ cơ sở để phân biệt; Laplacian thấp hơn Roberts 0.014, xấp xỉ một độ lệch chuẩn. Nhóm lấy Roberts cho cấu hình họ cạnh vì nó có điểm CV cao nhất, và ghi rõ cái giá đã đo ở C1: Roberts kém bền với nhiễu hơn Prewitt và Sobel.
-- Moment màu và màu chủ đạo (9 và 12 chiều) chỉ tốt với KNN (0.978 và 0.960), kém hẳn với bộ phân lớp tuyến tính (0.869 đến 0.911). Lý do đã nêu ở P6: quá ít chiều để một biên tuyến tính tách được 4 lớp.
+Bảng: L1: đặc trưng đơn × bộ phân lớp (macro-F1, 5-fold CV) (nguồn: `results/L1/table_single.md`)
+
+- Đặc trưng đơn tốt nhất là Hist HSV (0.9913), kế đó là Hist H-S, HOG và Hist RGB (0.9854 đến 0.9861). Không đặc trưng đơn nào lọt vào nhóm 17 cấu hình dẫn đầu.
+- Bốn vector cạnh thấp nhất (0.9406 đến 0.9550), dù có 512 chiều. Vì sao: tổng độ lớn gradient theo hàng và theo cột chỉ giữ lại hình chiếu của các cạnh lên hai trục, mất hướng của cạnh và vị trí hai chiều. HOG (0.9861) giữ cả hai thứ đó nên hơn vector cạnh 0.0311 đến 0.0455.
+- Trong bốn toán tử cạnh, Roberts cao nhất (0.9550), nhưng chỉ hơn Prewitt (0.9527) và Sobel (0.9524) 0.0023 đến 0.0026, nhỏ hơn nhiều so với độ lệch chuẩn (0.0125 đến 0.0147). Trên ảnh sạch, ba toán tử đạo hàm bậc nhất chưa đủ cơ sở để phân biệt; Laplacian (0.9406) thấp hơn Roberts 0.0144, xấp xỉ một độ lệch chuẩn. Nhóm lấy Roberts cho cấu hình họ cạnh vì nó có điểm CV cao nhất, và ghi rõ cái giá đã đo ở C1: Roberts kém bền với nhiễu hơn Prewitt và Sobel.
+- Moment màu và màu chủ đạo (9 và 12 chiều) chỉ tốt với KNN (0.9785 và 0.9601), kém hẳn với bộ phân lớp tuyến tính (0.8689 đến 0.9108). Lý do đã nêu ở P6: quá ít chiều để một biên tuyến tính tách được 4 lớp.
 
 **Ghép màu với hình dạng: ghép cái gì với cái gì.**
 
@@ -1738,7 +1906,7 @@ Lưới cũng cho thấy đây không phải cấu hình duy nhất ở mức n�
 
 - **Ghép với HOG giúp ở cả 6/6 đặc trưng màu.** So với phần tốt hơn trong hai phần khi dùng riêng, cặp ghép tăng từ 0.0031 (màu chủ đạo) đến 0.0103 (Hist H-S). Mức tăng lớn hơn độ lệch chuẩn ở 4 cặp: Hist RGB, Hist HSV, Hist H-S và CCV.
 - **Ghép với vector cạnh hầu như không giúp.** Với ba histogram màu, moment màu và CCV, cặp ghép thay đổi từ -0.0063 đến +0.0041 so với phần tốt hơn, đều nhỏ hơn độ lệch chuẩn. Riêng màu chủ đạo, đặc trưng màu yếu nhất, tăng 0.0046 đến 0.0143.
-- **Vì sao:** ghép chỉ có lợi khi phần thêm vào vừa mang thông tin mà phần kia không có, vừa đủ mạnh. Histogram màu không biết vị trí (thí nghiệm M1), HOG không biết màu (thí nghiệm M6), nên hai phần bù cho nhau. Vector cạnh cũng là thông tin hình dạng nhưng yếu hơn HOG nhiều (0.941 đến 0.955), nên khi đứng cạnh một histogram đã đạt 0.985 đến 0.991 nó thêm nhiễu nhiều hơn thêm thông tin.
+- **Vì sao:** ghép chỉ có lợi khi phần thêm vào vừa mang thông tin mà phần kia không có, vừa đủ mạnh. Histogram màu không biết vị trí (thí nghiệm M1), HOG không biết màu (thí nghiệm M6), nên hai phần bù cho nhau. Vector cạnh cũng là thông tin hình dạng nhưng yếu hơn HOG nhiều (0.9406 đến 0.9550), nên khi đứng cạnh một histogram đã đạt 0.9854 đến 0.9913 nó thêm nhiễu nhiều hơn thêm thông tin.
 
 **Bộ phân lớp: vì sao là Logistic Regression.**
 
@@ -1748,10 +1916,12 @@ Lưới cũng cho thấy đây không phải cấu hình duy nhất ở mức n�
 | LogReg | 13 | 0.9684 |
 | Linear SVM | 9 | 0.9640 |
 
+Bảng: L1: so ba bộ phân lớp trên 41 bộ đặc trưng (nguồn: `results/L1/table_clf.md`)
+
 - Không bộ phân lớp nào thắng ở mọi nơi. KNN cho điểm cao nhất ở 19/41 bộ đặc trưng: các đặc trưng ít chiều (moment màu, màu chủ đạo, Hist H-S, Hist RGB), cả bốn vector cạnh, và 11 cặp ghép giữa đặc trưng màu ít chiều với vector cạnh. Bộ phân lớp tuyến tính thắng ở Hist HSV, CCV, HOG và ở cả 6 cặp ghép với HOG (`results/L1/table_matrix.md`).
-- Ở các cặp ghép với HOG, tức nơi có điểm cao nhất, bộ phân lớp tuyến tính hơn KNN: trên Hist H-S + HOG, LogReg và Linear SVM cùng đạt 0.996 ± 0.003, KNN đạt 0.990 ± 0.003 (`results/L1/table_top_features.md`). Vì sao: vector ghép có 3844 chiều, nhiều hơn số ảnh huấn luyện của mỗi fold (1680), nên các lớp tách được bằng siêu phẳng. Bộ phân lớp tuyến tính còn tự học được chiều nào quan trọng, trong khi KNN coi mọi chiều như nhau khi đo khoảng cách.
-- LogReg và Linear SVM không phân biệt được với nhau (cùng 0.996 ± 0.003). Nhóm chọn LogReg vì nó cho ra xác suất.
-- Bảng đặc trưng đơn cho thấy số chiều không phải yếu tố duy nhất quyết định "KNN hay tuyến tính": vector cạnh có 512 chiều nhưng KNN hơn LogReg 0.024 đến 0.061. Giải thích của nhóm (chưa đo riêng): tổng gradient theo hàng và cột dịch chuyển theo vị trí của quả trong ảnh, nên ảnh của cùng một giống không nằm về một phía của một siêu phẳng; KNN chỉ cần một ảnh huấn luyện có quả ở vị trí tương tự.
+- Ở các cặp ghép với HOG, tức nơi có điểm cao nhất, bộ phân lớp tuyến tính hơn KNN: trên Hist H-S + HOG, LogReg đạt 0.9964 ± 0.0031, Linear SVM 0.9964 ± 0.0032, KNN 0.9898 ± 0.0032 (`results/L1/table_top_features.md`). Vì sao: vector ghép có 3844 chiều, nhiều hơn số ảnh huấn luyện của mỗi fold (1680), nên các lớp tách được bằng siêu phẳng. Bộ phân lớp tuyến tính còn tự học được chiều nào quan trọng, trong khi KNN coi mọi chiều như nhau khi đo khoảng cách.
+- LogReg và Linear SVM không phân biệt được với nhau (cùng 0.9964). Nhóm chọn LogReg vì nó cho ra xác suất.
+- Bảng đặc trưng đơn cho thấy số chiều không phải yếu tố duy nhất quyết định "KNN hay tuyến tính": vector cạnh có 512 chiều nhưng KNN hơn LogReg 0.024 đến 0.061 (`results/L1/table_single.md`). Giải thích của nhóm (chưa đo riêng): tổng gradient theo hàng và cột dịch chuyển theo vị trí của quả trong ảnh, nên ảnh của cùng một giống không nằm về một phía của một siêu phẳng; KNN chỉ cần một ảnh huấn luyện có quả ở vị trí tương tự.
 
 #### 5.15.3 L1: từng lựa chọn so với phương án thay thế
 
@@ -1771,6 +1941,8 @@ Bảng dưới đây so từng cặp phương án của một yếu tố. Với 
 | Số láng giềng k=7 so với k=1 | k=7 | k=1 | 314 | -0.0156 | 3.2% | 0.0% | 96.8% |
 | Số láng giềng k=9 so với k=1 | k=9 | k=1 | 314 | -0.0213 | 2.5% | 0.0% | 97.5% |
 
+Bảng: L1: so từng cặp phương án của một yếu tố, mọi yếu tố khác giữ nguyên (macro-F1 5-fold CV) (nguồn: `results/L1/table_factors.md`)
+
 **Số láng giềng: vì sao k = 1.**
 
 | Đặc trưng | k=1 | k=3 | k=5 | k=7 | k=9 | Cấu hình tốt nhất | Accuracy | Macro-F1 |
@@ -1787,9 +1959,11 @@ Bảng dưới đây so từng cặp phương án của một yếu tố. Với 
 | Cạnh Laplacian | 0.9406 | 0.9373 | 0.9355 | 0.9328 | 0.9248 | k=1, Manhattan, bình chọn số đông | 0.9462 | 0.9406 ± 0.0135 |
 | HOG | 0.9831 | 0.9818 | 0.9770 | 0.9714 | 0.9671 | k=1, Manhattan, bình chọn số đông | 0.9838 | 0.9831 ± 0.0040 |
 
-- k = 1 tốt nhất trên 11/11 đặc trưng đơn, và điểm giảm đều khi k tăng (ví dụ HOG: từ 0.9831 ở k = 1 xuống 0.9671 ở k = 9).
+Bảng: L1: KNN trên từng đặc trưng đơn, macro-F1 5-fold CV tốt nhất theo k (mỗi đặc trưng 30 hoặc 40 cấu hình KNN) (nguồn: `results/L1/table_knn.md`)
+
+- k = 1 tốt nhất trên 11/11 đặc trưng đơn, và điểm giảm khi k tăng (ví dụ HOG: từ 0.9831 ở k = 1 xuống 0.9671 ở k = 9; ngoại lệ duy nhất là CCV, 0.9552 ở k = 5 và 0.9553 ở k = 7).
 - Trên toàn lưới, k = 3, 5, 7, 9 kém k = 1 ở 89.8%, 96.2%, 96.8%, 97.5% số cặp cấu hình, và mức kém tăng dần từ 0.0049 lên 0.0213. Kết luận của P1 (mới thử 3 đặc trưng với Euclidean) vì vậy đúng với mọi đặc trưng, mọi độ đo và mọi cách chuẩn hóa.
-- **Vì sao:** k nhỏ chỉ có hại khi dữ liệu có nhiễu, mà ở đây bước làm sạch X1 không tìm thấy ảnh nào nghi sai nhãn. Thêm vào đó, mỗi quả được chụp bốn mặt nên láng giềng gần nhất của một ảnh thường là ảnh khác của chính quả đó (X1: 20.0% số ảnh có láng giềng gần nhất mang số thứ tự liền kề). Tăng k chỉ kéo thêm ảnh của quả khác, phần nhiều thuộc lớp đông nhất.
+- **Vì sao:** k nhỏ chỉ có hại khi dữ liệu có nhiễu, mà ở đây bước làm sạch X1 không tìm thấy ảnh nào nghi sai nhãn. Thêm vào đó, mỗi quả được chụp bốn mặt nên láng giềng gần nhất của một ảnh thường là ảnh khác của chính quả đó (X1: 20.0% số ảnh có láng giềng gần nhất mang số thứ tự cách nhau không quá 3). Tăng k chỉ kéo thêm ảnh của quả khác, phần nhiều thuộc lớp đông nhất.
 - **Điều kiện kèm theo:** ưu thế của k = 1 một phần đến từ việc ảnh của cùng một quả nằm ở cả phần học lẫn phần chấm khi chia ngẫu nhiên (hạn chế ở mục 6.3). Với quả chưa từng thấy, k tốt nhất có thể khác.
 - Cột "Cấu hình tốt nhất" ghi "bình chọn số đông" vì khi hai cấu hình bằng điểm, bảng lấy cấu hình đứng trước. Với k = 1 hai cách bình chọn là cùng một mô hình.
 
@@ -1809,6 +1983,8 @@ Bảng dưới đây so từng cặp phương án của một yếu tố. Với 
 | Cạnh Laplacian | 0.8904 | 0.9406 | 0.8764 | - |
 | HOG | 0.9665 | 0.9831 | 0.9731 | 0.9711 |
 
+Bảng: L1: KNN theo cách chuẩn hóa và độ đo trên từng đặc trưng đơn, macro-F1 5-fold CV tốt nhất trên mọi k và cách bình chọn (nguồn: `results/L1/table_knn_scale.md`)
+
 - **Manhattan hơn Euclidean** (cùng z-score) ở 92.1% trong 710 cặp cấu hình, trung bình +0.0230. Mức hơn lớn nhất ở vector cạnh (Roberts: 0.9116 lên 0.9550) và HOG (0.9665 lên 0.9831). Vì sao: Euclidean bình phương từng hiệu, nên vài chiều lệch lớn chi phối khoảng cách. Sau z-score, các chiều gần như không đổi trên tập huấn luyện (bin hiếm của histogram, cell nền của HOG) bị chia cho một độ lệch chuẩn rất nhỏ nên dễ thành chiều lệch lớn (cơ chế đã đo ở C4). Manhattan cộng trị tuyệt đối nên ít bị vài chiều đó chi phối. P2 thấy điều này trên HOG; L1 cho thấy nó đúng trên 10/11 đặc trưng (ngoại lệ là màu chủ đạo, hai độ đo ngang nhau: 0.9599 và 0.9601).
 - **Hellinger hơn z-score + Euclidean** ở 97.5% trong 40 cặp cấu hình (+0.0072), và là cấu hình KNN tốt nhất của Hist HSV (0.9875). Nhưng nó không hơn z-score + Manhattan trên Hist RGB, Hist H-S và HOG, nên không được chọn làm mặc định.
 - **Vector đơn vị kém z-score** ở 85.5% trong 110 cặp cấu hình (-0.0253): kém trên mọi histogram màu và mọi vector cạnh (Roberts: 0.8498 so với 0.9116). Vì sao: chuẩn hóa về vector đơn vị chỉ đổi độ dài của cả vector, không cân bằng thang đo giữa các chiều, nên các chiều có giá trị lớn vẫn chi phối khoảng cách. HOG là ngoại lệ (0.9731 so với 0.9665): mỗi block của HOG đã được chuẩn hóa L2 nên các chiều vốn cùng thang đo, và z-score khi đó chỉ khuếch đại các cell nền gần như không đổi.
@@ -1816,7 +1992,7 @@ Bảng dưới đây so từng cặp phương án của một yếu tố. Với 
 **Cách bình chọn: số đông hay ưu tiên điểm gần.**
 
 - Ưu tiên điểm gần tốt hơn ở 78.1% trong 785 cặp cấu hình, bằng nhau ở 20.4% và kém hơn ở 1.5%; trung bình +0.0022.
-- Phần "bằng nhau" chính là các cấu hình k = 1, chiếm một phần năm số cặp: chỉ có một láng giềng thì không có gì để bình chọn.
+- Phần "bằng nhau" gần như toàn bộ là các cấu hình k = 1 (chỉ 3 trong 160 cặp bằng nhau có k > 1), chiếm một phần năm số cặp: chỉ có một láng giềng thì không có gì để bình chọn.
 - So với P3: P3 kết luận "chưa đủ cơ sở phân biệt" vì từng phép so riêng lẻ chênh không quá 0.006, nhỏ hơn độ lệch chuẩn. L1 không đổi độ lớn đó nhưng bổ sung bằng chứng về dấu: với k từ 3 trở lên, ưu tiên điểm gần gần như không bao giờ kém hơn. Vì sao: trọng số 1/khoảng cách giảm tiếng nói của các láng giềng ở xa, tức đưa KNN về gần hành vi của k = 1, vốn là k tốt nhất trên dữ liệu này.
 - Lựa chọn này không ảnh hưởng tới cấu hình đã chốt vì k = 1.
 
@@ -1837,11 +2013,13 @@ Với KNN, kết quả rõ ràng: chuẩn hóa từng phần tốt hơn ở 85.0
 | Linear SVM | 1 | 0.9637 | 0.9749 | +0.0112 | 30 |
 | Linear SVM | 10 | 0.9625 | 0.9755 | +0.0130 | 29 |
 
+Bảng: L1: hai cách ghép theo từng mức C, macro-F1 5-fold CV trung bình trên 30 cặp đặc trưng màu × hình dạng (nguồn: `results/L1/table_fusion_by_c.md`)
+
 Chênh lệch âm đến hoàn toàn từ các mức C nhỏ. Ở C nhỏ nhất, chuẩn hóa từng phần sập còn 0.7034 (LogReg) và 0.6775 (Linear SVM), trong khi z-score chung vẫn đạt 0.9631 và 0.9581. Từ C = 10 (LogReg) và C = 1 (Linear SVM) trở lên, chiều đảo lại: chuẩn hóa từng phần hơn 0.0091 đến 0.0130 và thắng ở 23 đến 30 trên 30 cặp đặc trưng.
 
 **Vì sao.** Chuẩn hóa từng phần chia mỗi phần cho căn bậc hai số chiều d của nó, nên giá trị đặc trưng nhỏ đi √d lần. Với bộ phân lớp tuyến tính có điều chuẩn L2, chia đặc trưng cho √d tương đương với giữ nguyên đặc trưng và chia C của phần đó cho d. Từ đó có ba hệ quả:
 
-1. **Cùng một giá trị C, hai cách ghép ứng với hai mức điều chuẩn rất khác nhau.** Với Hist H-S + HOG, C = 100 của chuẩn hóa từng phần tương đương C = 100 / 3780 ≈ 0.026 cho phần HOG và C = 100 / 64 ≈ 1.6 cho phần màu trên thang z-score. Còn C = 0.01 tương đương khoảng 0.000003 cho phần HOG: điều chuẩn mạnh tới mức mô hình gần như không dùng được phần này, và điểm trung bình trên 30 cặp sập về 0.70.
+1. **Cùng một giá trị C, hai cách ghép ứng với hai mức điều chuẩn rất khác nhau.** Với Hist H-S + HOG, C = 100 của chuẩn hóa từng phần tương đương C = 100 / 3780 ≈ 0.026 cho phần HOG và C = 100 / 64 ≈ 1.6 cho phần màu trên thang z-score. Còn C = 0.01 tương đương khoảng 0.000003 cho phần HOG: điều chuẩn mạnh tới mức mô hình gần như không dùng được phần này, và điểm trung bình trên 30 cặp sập về 0.7034.
 2. **Lưới C dùng chung chứa hai mức quá nhỏ đối với chuẩn hóa từng phần**, và hai mức đó kéo trung bình của nó xuống. So từng cặp cùng C vì vậy không công bằng với cách ghép này. (Ở bước chốt cấu hình tại mục 5.7, nhóm đã dùng lưới C cao hơn cho chuẩn hóa từng phần; L1 dùng chung một lưới cho cả hai cách nên hiện tượng mới lộ ra.)
 3. **Điểm khác biệt thật của chuẩn hóa từng phần** là nó điều chuẩn phần màu nhẹ hơn phần HOG (59 lần, với Hist H-S + HOG). Một giá trị C chung trên z-score chung không làm được điều này.
 
@@ -1852,6 +2030,8 @@ Phép so công bằng là cho mỗi cách ghép dùng siêu tham số tốt nh�
 | KNN | 0.9672 | 0.9767 | +0.0095 | 26 / 4 / 0 | 17 | 0 | k=1 (27/30) | k=1 (26/30) |
 | LogReg | 0.9714 | 0.9776 | +0.0062 | 26 / 0 / 4 | 10 | 0 | C=0.1 (16/30) | C=100 (23/30) |
 | Linear SVM | 0.9680 | 0.9762 | +0.0081 | 28 / 0 / 2 | 14 | 0 | C=0.01 (16/30) | C=10 (19/30) |
+
+Bảng: L1: hai cách ghép, mỗi cách lấy cấu hình tốt nhất của nó trên từng cặp đặc trưng (macro-F1 5-fold CV trung bình trên 30 cặp; các cột sau đếm số cặp) (nguồn: `results/L1/table_fusion_best.md`)
 
 - Khi mỗi cách được dùng siêu tham số tốt nhất của nó, **chuẩn hóa từng phần tốt hơn ở cả ba bộ phân lớp**: 26/30 cặp đặc trưng với KNN (4 cặp bằng nhau, không cặp nào kém), 26/30 với LogReg, 28/30 với Linear SVM. Mức hơn trung bình từ +0.0062 đến +0.0095.
 - Chuẩn hóa từng phần hơn quá một độ lệch chuẩn ở 10 đến 17 cặp, tùy bộ phân lớp. Chiều ngược lại không xảy ra ở cặp nào.
@@ -1869,10 +2049,12 @@ Bảng tiếp theo cho thấy cơ chế "phần nhiều chiều lấn át" mà m
 | Màu chủ đạo | 0.9601 | 0.9831 | 0.9829 | 0.9853 | 0.9090 | 0.9861 | 0.9861 | 0.9884 |
 | CCV | 0.9674 | 0.9831 | 0.9834 | 0.9844 | 0.9752 | 0.9861 | 0.9879 | 0.9944 |
 
+Bảng: L1: ghép từng đặc trưng màu với HOG so với dùng riêng từng phần, macro-F1 5-fold CV của cấu hình tốt nhất (nguồn: `results/L1/table_fusion_hog.md`)
+
 - **Với KNN, z-score chung đúng là để HOG lấn át.** Dù ghép với đặc trưng màu nào (điểm riêng từ 0.9601 đến 0.9875), cặp ghép theo z-score chung luôn cho 0.9829 đến 0.9850, gần như trùng điểm của HOG dùng riêng (0.9831). Phần màu hầu như không có tiếng nói trong khoảng cách. Chuẩn hóa từng phần đưa điểm lên 0.9844 đến 0.9922, cao hơn cả hai phần dùng riêng ở cả 6 cặp.
 - **Với LogReg, cơ chế khác.** Bộ phân lớp tuyến tính tự học trọng số cho từng chiều, nên ngay cả z-score chung cũng dùng được một phần thông tin màu (Hist HSV + HOG: 0.9940, hơn HOG riêng 0.0079, HOG riêng với LogReg là 0.9861). Chuẩn hóa từng phần vẫn cao hơn ở cả 6 cặp (0.9874 đến 0.9964) nhờ điều chuẩn khác nhau cho hai phần, như hệ quả 3 ở trên.
 
-**Kết luận về cách ghép.** Lựa chọn "chuẩn hóa từng phần" đứng vững ở cả ba bộ phân lớp, với một điều kiện mà báo cáo trước đây chưa nêu: với bộ phân lớp tuyến tính phải chọn lại C cho nó (C lớn hơn khoảng 100 đến 1000 lần so với z-score chung). Nếu giữ C mặc định thì chuẩn hóa từng phần cho kết quả kém hơn, đúng như cột Linear SVM của bảng C5 đã cho thấy. Còn một giới hạn: C tốt nhất của chuẩn hóa từng phần nằm ở mức cao nhất của lưới ở phần lớn số cặp (C = 100 ở 23/30 cặp với LogReg, C = 10 ở 19/30 cặp với Linear SVM), nên lưới chưa bao hết phía C lớn và nhóm chưa thử C lớn hơn.
+**Kết luận về cách ghép.** Lựa chọn "chuẩn hóa từng phần" đứng vững ở cả ba bộ phân lớp, với một điều kiện mà thí nghiệm C5 (mục 5.6) chưa nêu: với bộ phân lớp tuyến tính phải chọn lại C cho nó (C lớn hơn khoảng 100 đến 1000 lần so với z-score chung). Nếu giữ C mặc định thì chuẩn hóa từng phần cho kết quả kém hơn, đúng như cột Linear SVM của bảng C5 đã cho thấy. Còn một giới hạn: C tốt nhất của chuẩn hóa từng phần nằm ở mức cao nhất của lưới ở phần lớn số cặp (C = 100 ở 23/30 cặp với LogReg, C = 10 ở 19/30 cặp với Linear SVM), nên lưới chưa bao hết phía C lớn và nhóm chưa thử C lớn hơn.
 
 #### 5.15.4 L3: vì sao chọn cấu hình theo cross-validation mà không theo tập test
 
@@ -1888,6 +2070,8 @@ Bảng tiếp theo cho thấy cơ chế "phần nhiều chiều lấn át" mà m
 | ghép | 1800 | 0.9964 | 1.0000 | 1.0000 | +0.0000 | 0 | 0.9345 |
 | tất cả | 2280 | 0.9964 | 1.0000 | 1.0000 | +0.0000 | 0 | 0.9302 |
 
+Bảng: L3: mức lạc quan nếu chọn cấu hình theo tập test (macro-F1); bản rút gọn của table.md (nguồn: `results/L3/table_short.md`)
+
 ![L3: điểm 5-fold CV (trục ngang) và điểm trên test (trục dọc) của 2280 cấu hình. Đường đứt nét là đường hai điểm bằng nhau](../results/figures/L3_cv_vs_test.png)
 
 Tên cấu hình được chọn ở từng dòng có trong `results/L3/table.md`.
@@ -1896,10 +2080,10 @@ Tên cấu hình được chọn ở từng dòng có trong `results/L3/table.md
 
 - **Ở từng họ đặc trưng đơn, chọn theo test lạc quan thật:** +0.0035 (màu), +0.0090 (cạnh), +0.0035 (HOG). Ví dụ ở họ cạnh: chọn theo test sẽ lấy Laplacian (test 0.9731) thay cho Roberts (test 0.9641), trong khi theo CV thì Laplacian là toán tử kém nhất (0.9406 so với 0.9550). Con số 0.9731 khi đó phản ánh một phần may mắn trên 371 ảnh test, không còn là ước lượng trung thực.
 - **Ở nhóm "ghép" và "tất cả", mức lạc quan bằng 0.0000**, vì cấu hình chọn theo CV đã đúng 371/371 ảnh test. Đây là hiệu ứng trần: 73 trong 2280 cấu hình đúng toàn bộ tập test (`results/L3/metrics.json`), nên tập test không còn phân biệt được chúng với nhau. Chọn theo test khi đó là chọn tùy ý một trong 73 cấu hình.
-- **Chọn theo CV gần như không mất gì:** thứ hạng theo CV và theo test tương quan cao (hệ số tương quan hạng Spearman [51], tính bằng SciPy [54]: 0.787 đến 0.954), và trong mỗi họ chỉ có 0 đến 7 cấu hình có điểm test cao hơn cấu hình chọn theo CV.
+- **Chọn theo CV gần như không mất gì:** thứ hạng theo CV và theo test tương quan cao (hệ số tương quan hạng Spearman [51], tính bằng SciPy [54]: 0.7873 đến 0.9535), và trong mỗi họ chỉ có 0 đến 7 cấu hình có điểm test cao hơn cấu hình chọn theo CV.
 - **CV hơi bi quan chứ không lạc quan:** trên hình, phần lớn điểm nằm phía trên đường đứt nét. Trung bình trên 2280 cấu hình, điểm test cao hơn điểm CV 0.0132. Vì sao: mô hình chấm trên test được học trên cả 2100 ảnh train+val, còn mỗi mô hình trong CV chỉ học trên 1680 ảnh.
 
-Vậy quy trình "chọn theo CV, tập test chỉ dùng một lần" vừa giữ được tập test làm thước đo chưa bị dùng, vừa không tốn điểm: cấu hình chọn theo CV đạt đúng mức cao nhất có thể trên test.
+Vậy quy trình "chọn theo CV, không dùng tập test để chọn" vừa giữ con số trên test không bị thổi phồng bởi việc chọn, vừa không tốn điểm: cấu hình chọn theo CV đạt đúng mức cao nhất có thể trên test.
 
 #### 5.15.5 Tổng hợp: mỗi lựa chọn của hướng truyền thống và bằng chứng của nó
 
@@ -1909,15 +2093,17 @@ Số liệu của bảng lấy từ các bảng ở mục 5.15.2 đến 5.15.4 v
 |---|---|---|---|
 | Đặc trưng Hist H-S + HOG | 40 bộ đặc trưng khác | Hạng 1/2280 (0.9964 ± 0.0031); 17 cấu hình trong một độ lệch chuẩn, đều là histogram màu hoặc CCV ghép với HOG | Giữ. Chưa phân biệt được với Hist HSV + HOG |
 | Ghép màu với HOG, không ghép với vector cạnh | 24 cặp màu + cạnh | Ghép với HOG tăng 0.0031 đến 0.0103 ở 6/6 đặc trưng màu; ghép với cạnh đổi -0.0063 đến +0.0041 ở 5/6 đặc trưng màu | Giữ |
-| Bộ phân lớp Logistic Regression | KNN, Linear SVM | Trên Hist H-S + HOG: LogReg 0.996, Linear SVM 0.996, KNN 0.990 | Giữ. Ngang Linear SVM, chọn LogReg vì cho xác suất |
+| Bộ phân lớp Logistic Regression | KNN, Linear SVM | Trên Hist H-S + HOG: LogReg 0.9964, Linear SVM 0.9964, KNN 0.9898 | Giữ. Ngang Linear SVM, chọn LogReg vì cho xác suất |
 | Cách ghép: chuẩn hóa từng phần | z-score chung | Tốt hơn ở 26 đến 28 trên 30 cặp đặc trưng khi mỗi cách dùng siêu tham số tốt nhất; +0.0062 đến +0.0095 | Giữ, kèm điều kiện phải chọn lại C |
 | C = 100 cho LogReg | 0.01, 0.1, 1, 10 | Với chuẩn hóa từng phần: 0.7034, 0.9328, 0.9696, 0.9763, 0.9769 (trung bình 30 cặp, C tăng dần) | Giữ. C = 100 là mức cao nhất của lưới |
 | KNN: k = 1 | 3, 5, 7, 9 | k = 1 tốt nhất trên 11/11 đặc trưng đơn; k lớn hơn kém ở 89.8% đến 97.5% số cặp | Giữ, kèm điều kiện về cách chia dữ liệu |
 | KNN: Manhattan trên z-score | Euclidean, vector đơn vị, Hellinger | Hơn Euclidean ở 92.1% số cặp (+0.0230); z-score hơn vector đơn vị ở 85.5% số cặp | Giữ. Ngoại lệ: Hist HSV tốt nhất với Hellinger |
 | KNN: ưu tiên điểm gần | Bình chọn số đông | Tốt hơn 78.1%, bằng 20.4%, kém 1.5% số cặp (+0.0022) | Giữ. Với k = 1 hai cách trùng nhau |
 | Toán tử cạnh Roberts | Prewitt, Sobel, Laplacian | 0.9550 so với 0.9527, 0.9524, 0.9406 | Cao nhất, nhưng chưa phân biệt được với Prewitt và Sobel |
-| Chọn cấu hình theo CV | Chọn theo test | Mức lạc quan của chọn theo test: 0.0000 đến +0.0090; Spearman 0.787 đến 0.954 | Giữ |
+| Chọn cấu hình theo CV | Chọn theo test | Mức lạc quan của chọn theo test: 0.0000 đến +0.0090; Spearman 0.7873 đến 0.9535 | Giữ |
 | Dữ liệu Version 2 | Version 1 (thêm 41 ảnh) | Thí nghiệm D2: chênh CV -0.0019 đến +0.0005, nhỏ hơn độ lệch chuẩn | Giữ |
+
+Bảng: Mỗi lựa chọn của hướng truyền thống và bằng chứng của nó
 
 #### 5.15.6 L2: lưới đầy đủ của từng CNN
 
@@ -1933,12 +2119,14 @@ Số liệu của bảng lấy từ các bảng ở mục 5.15.2 đến 5.15.4 v
 | `b_mobilenetv3` | Learning rate của giai đoạn 2 (1e-3, 1e-4, 1e-5) × tăng cường ảnh (có, không) | 6 | 1e-4, có tăng cường |
 | `b_resnet50` | Learning rate của giai đoạn 2 (1e-4, 1e-5) × tăng cường ảnh (có, không) | 4 | 1e-5, có tăng cường |
 
+Bảng: Thiết kế lưới L2 của từng CNN
+
 Tổng cộng 24 run. Quy tắc chọn:
 
 - Chọn theo macro-F1 trên val. Nếu hai run bằng điểm thì giữ run đã chốt, sau đó mới xét run có loss trên val thấp hơn.
 - Tập test chỉ được chấm cho run được chọn và run đã chốt, không dùng để chọn.
 - CNN không dùng cross-validation vì giới hạn CPU (mục 4.7), nên lưới này chấm trên một tập val 371 ảnh, mỗi ảnh ứng với khoảng 0.003 accuracy.
-- Các run mới được huấn luyện trên máy khác với máy đã sinh các run cũ (cùng mã nguồn, cùng seed, cùng phiên bản thư viện), nên bảng không so thời gian huấn luyện giữa các run.
+- Các run mới chạy trên máy khác với các run cũ (mục 5.3; cùng mã nguồn, cùng seed, cùng phiên bản thư viện), nên bảng không so thời gian huấn luyện giữa các run.
 
 **Kết quả.** Mỗi bảng dưới đây là lưới của một mô hình. Cột "Accuracy train" đo ở chế độ suy luận trên tập train; cột "Macro-F1 test" chỉ có ở hai run: run cao nhất trên val và run đã chốt ở bước 4-5.
 
@@ -1953,6 +2141,8 @@ Tổng cộng 24 run. Quy tắc chọn:
 | Ảnh vào: 128×128, Tăng cường: không | a_lenet_s128 | 0.9562 | 0.9623 | 1.0000 | 0.1840 | 13 / 23 |  |  |
 | Ảnh vào: 128×128, Tăng cường: có | a_lenet_s128_aug | 0.9802 | 0.9838 | 0.9867 | 0.0484 | 25 / 35 | 0.9774 (7 ảnh sai) | cao nhất trên val |
 
+Bảng: L2: lưới đầy đủ của a_lenet (Ảnh vào × Tăng cường), chấm trên val (nguồn: `results/L2/table_a_lenet.md`)
+
 - Run cao nhất trên val là ảnh 128 × 128 có tăng cường (0.9802). Run đã chốt ở bước 4-5 là ảnh 64 × 64 không tăng cường (0.9735).
 - **Hai yếu tố tương tác với nhau.** Không tăng cường thì 64 × 64 tốt nhất (0.9735, so với 0.9543 và 0.9562), đúng như bước 4-5 đã thấy. Có tăng cường thì thứ tự đảo lại: 128 × 128 tốt nhất (0.9802), còn 64 × 64 giảm xuống 0.9653. Kết luận "64 × 64 là kích thước tốt nhất" của bước 4-5 vì vậy chỉ đúng khi không tăng cường. Đây là điều mà cách đổi từng yếu tố một không thấy được.
 - **Vì sao:** với ảnh 128 × 128, lớp Dense đầu tiên nhận 13456 giá trị thay vì 2704, nên mô hình có 1.6 triệu tham số thay vì 0.34 triệu. Không tăng cường thì nó khớp hết tập train (accuracy train 1.0000) và loss trên val cao (0.1840). Tăng cường ảnh chặn quá khớp ở đầu vào (accuracy train 0.9867, loss trên val 0.0484), nên mạng dùng được phần chi tiết mà ảnh lớn có thêm.
@@ -1966,6 +2156,8 @@ Tổng cộng 24 run. Quy tắc chọn:
 | Dropout(0.5): có, Tăng cường: có | a_dropout_aug | 0.9480 | 0.9542 | 0.9670 | 0.1286 | 25 / 40 | 0.9419 (21 ảnh sai) | đã chốt ở bước 4-5 |
 | Dropout(0.5): không, Tăng cường: không | a_dropout_nodrop | 0.9512 | 0.9569 | 1.0000 | 0.3368 | 33 / 40 |  |  |
 | Dropout(0.5): không, Tăng cường: có | a_dropout_nodrop_aug | 0.9739 | 0.9784 | 0.9867 | 0.0941 | 18 / 40 | 0.9843 (5 ảnh sai) | cao nhất trên val |
+
+Bảng: L2: lưới đầy đủ của a_dropout (Dropout(0.5) × Tăng cường), chấm trên val (nguồn: `results/L2/table_a_dropout.md`)
 
 - Run cao nhất trên val là **không Dropout, có tăng cường** (0.9739). Run đã chốt ở bước 4-5 là có Dropout, có tăng cường (0.9480).
 - **Dropout làm giảm điểm ở cả hai mức tăng cường:** -0.0113 khi không tăng cường (0.9399 so với 0.9512) và -0.0259 khi có tăng cường (0.9480 so với 0.9739). **Tăng cường làm tăng điểm ở cả hai mức Dropout:** +0.0081 khi có Dropout và +0.0227 khi không có.
@@ -1982,6 +2174,8 @@ Tổng cộng 24 run. Quy tắc chọn:
 | Learning rate: 1e-4 | a_vgg16 | 0.9835 | 0.9865 | 1.0000 | 0.1181 | 7 / 15 |  |  |
 | Learning rate: 1e-5 | a_vgg16_lr1e-5 | 0.9413 | 0.9488 | 1.0000 | 0.3386 | 11 / 19 |  |  |
 
+Bảng: L2: lưới đầy đủ của a_vgg16 (Learning rate), chấm trên val (nguồn: `results/L2/table_a_vgg16.md`)
+
 - Learning rate 1e-5 kém hẳn (0.9413): sau 19 epoch, loss trên val còn 0.3386, gấp khoảng ba lần các mức khác. Từ 1e-4 trở lên điểm tăng dần: 0.9835, 0.9895, 0.9907.
 - **Vì sao learning rate lớn vẫn ổn:** phần thân VGG16 đóng băng, chỉ phần đầu mới được huấn luyện trên các đặc trưng cố định, nên learning rate lớn không phá được đặc trưng đã học. Điều này khác với fine-tune ở N4, nơi learning rate 1e-3 làm quá trình huấn luyện dao động.
 - **Hai mức cao nhất không phân biệt được:** 1e-2 và 1e-3 có cùng accuracy trên val (0.9919, cùng 3 ảnh sai). Macro-F1 lệch 0.0012 (0.9907 so với 0.9895) chỉ vì ảnh sai rơi vào các lớp khác nhau. Trên test, run 1e-2 sai 5 ảnh, run 1e-3 sai 4 ảnh.
@@ -1997,6 +2191,8 @@ Tổng cộng 24 run. Quy tắc chọn:
 | Learning rate (giai đoạn 2): 1e-5, Tăng cường: có | b_mobilenetv3 | 0.9930 | 0.9946 | 0.9965 | 0.0203 | 12 / 17 |  |  |
 | Learning rate (giai đoạn 2): 1e-5, Tăng cường: không | b_mobilenetv3_noaug | 0.9965 | 0.9973 | 0.9988 | 0.0218 | 4 / 9 |  |  |
 
+Bảng: L2: lưới đầy đủ của b_mobilenetv3 (Learning rate (giai đoạn 2) × Tăng cường), chấm trên val (nguồn: `results/L2/table_b_mobilenetv3.md`)
+
 - Run cao nhất trên val trùng với run đã chốt: learning rate 1e-4 có tăng cường (1.0000 trên val, 1.0000 trên test). Ô 1e-4 không tăng cường cũng đạt 1.0000; khi bằng điểm thì giữ run đã chốt, run này cũng có loss trên val thấp hơn (0.0045 so với 0.0140).
 - Cả 6 ô nằm trong khoảng 0.9930 đến 1.0000, tức sai từ 0 đến 2 ảnh val. Với mạng huấn luyện sẵn, các lựa chọn huấn luyện này gần như không đổi kết quả trên val.
 - Tăng cường ảnh không làm tăng điểm trên ảnh val sạch vì điểm đã chạm trần. Lợi ích của nó nằm ở độ bền với phép xoay, đã đo ở N8.
@@ -2009,6 +2205,8 @@ Tổng cộng 24 run. Quy tắc chọn:
 | Learning rate (giai đoạn 2): 1e-4, Tăng cường: không | b_resnet50_lr1e-4_noaug | 1.0000 | 1.0000 | 1.0000 | 0.0002 | 5 / 10 | 0.9968 (1 ảnh sai) | cao nhất trên val |
 | Learning rate (giai đoạn 2): 1e-5, Tăng cường: có | b_resnet50 | 0.9976 | 0.9973 | 1.0000 | 0.0140 | 3 / 8 | 0.9965 (1 ảnh sai) | đã chốt ở bước 4-5 |
 | Learning rate (giai đoạn 2): 1e-5, Tăng cường: không | b_resnet50_noaug | 1.0000 | 1.0000 | 1.0000 | 0.0073 | 1 / 6 |  |  |
+
+Bảng: L2: lưới đầy đủ của b_resnet50 (Learning rate (giai đoạn 2) × Tăng cường), chấm trên val (nguồn: `results/L2/table_b_resnet50.md`)
 
 - Ba trong bốn ô đạt 1.0000 trên val. Ô còn lại, chính là run đã chốt ở bước 4-5 (1e-5, có tăng cường), đạt 0.9976, tức sai 1 ảnh val.
 - Ba ô bằng điểm được phân xử bằng loss trên val: run 1e-4 không tăng cường thấp nhất (0.0002). Trên test, run này và run đã chốt cùng sai 1 ảnh (0.9968 và 0.9965).
@@ -2025,6 +2223,8 @@ Tổng cộng 24 run. Quy tắc chọn:
 | `b_mobilenetv3` | Learning rate 1e-4, có tăng cường | 1.0000 | 1.0000 (0 ảnh sai) | Không đổi | 1.0000 | 1.0000 (0 ảnh sai) | 0 |
 | `b_resnet50` | Learning rate 1e-5, có tăng cường | 0.9976 | 0.9965 (1 ảnh sai) | Learning rate 1e-4, không tăng cường | 1.0000 | 0.9968 (1 ảnh sai) | +0.0024 (1 ảnh) |
 
+Bảng: Biến thể CNN trước và sau L2
+
 Những điều cần nói rõ về cách áp dụng:
 
 1. **Chỉ một lần đổi phân biệt được với nhiễu.** Với `a_dropout`, chênh lệch là 9 ảnh val và số ảnh sai trên test giảm từ 21 xuống 5. Ba lần đổi còn lại chênh từ 0 đến 2 ảnh val, cùng cỡ hoặc nhỏ hơn nhiễu giữa các lần huấn luyện (N3 đo trên `a_dropout`: độ lệch chuẩn 0.005 đến 0.006 qua 3 seed), và trên test thay đổi không quá 1 ảnh (7 và 7, 4 và 5, 1 và 1).
@@ -2032,7 +2232,7 @@ Những điều cần nói rõ về cách áp dụng:
 3. **Với a_vgg16, quy tắc cho kết quả test kém hơn 1 ảnh** (5 so với 4 ảnh sai). Nhóm vẫn báo cáo biến thể chọn theo val, vì chọn biến thể theo test là điều thí nghiệm L3 đã chỉ ra là lạc quan.
 4. **Tập test đã được chấm cho hai bộ biến thể CNN**: bộ của bước 4-5 trong lần đánh giá đầu, và bộ chốt sau L2. Việc chọn chỉ dựa trên val, và bảng trên ghi cả hai để không con số nào bị giấu.
 5. **Phạm vi áp dụng.** Bảng kết quả cuối và phân tích lỗi (mục 5.11) dùng biến thể chốt sau L2. Các thí nghiệm N6 đến N8, I1, I2, S2 giữ biến thể của bước 4-5, vì chúng đã được đo và đối chiếu trên các biến thể đó. Mô hình `a_lenet` trong demo dùng biến thể chốt sau L2 (ảnh 128 có tăng cường), cùng run với bảng kết quả cuối. Các nhánh mở rộng (mục 5.13) cũng giữ biến thể của bước 4-5: nhánh X và nhánh T đã huấn luyện lại CNN theo công thức đó, nên chỉ khi nhánh G giữ cùng công thức thì các nhánh mới khác nhau ở đúng một thứ.
-6. **Các kết luận chính không đổi.** `b_mobilenetv3` và cấu hình truyền thống tốt nhất không đổi và vẫn đúng 371/371 ảnh test. Mô hình tốt nhất của hướng A vẫn là `a_vgg16`. Thay đổi đáng kể duy nhất là `a_dropout`: khi bỏ lớp Dropout, mô hình học từ đầu này lên ngang `a_vgg16` trên test (0.9843 so với 0.9836).
+6. **Các kết luận chính không đổi.** `b_mobilenetv3` và cấu hình truyền thống tốt nhất không đổi và vẫn đúng 371/371 ảnh test. Mô hình tốt nhất của hướng A theo val vẫn là `a_vgg16` (0.9907 so với 0.9739 của `a_dropout`); trên test hai mô hình cùng sai 5 ảnh. Thay đổi đáng kể duy nhất là `a_dropout`: khi bỏ lớp Dropout, mô hình học từ đầu này lên ngang `a_vgg16` trên test (0.9843 so với 0.9836).
 
 ### 5.16 Thí nghiệm bổ sung L4-L9 (đã thiết kế, chưa chạy)
 
@@ -2040,21 +2240,31 @@ Lưới L1 và L2 (mục 5.15) còn để lại một số yếu tố chưa nằ
 
 #### 5.16.1 Thiết kế và quy tắc chọn ghi trước khi chạy
 
-Thời gian là ước lượng từ log của L1 và L2 (máy CPU 16 luồng), chưa đo; riêng L8b chưa có số đo nào để ước lượng.
+Thời gian ước tính ở bảng thứ hai, chép từ mục 14 của kế hoạch thực nghiệm (cùng nguồn với README).
 
-| Mã | Câu hỏi | Yếu tố và các mức | Số cấu hình hoặc run mới | Chủ | CPU ước tính |
-|---|---|---|---|---|---|
-| L4a | C tốt nhất có vượt biên trên của lưới L1 không? | LogReg C ∈ {1000, 10000}, Linear SVM C ∈ {100, 1000} (`LOGREG_C_EXT`, `SVM_C_EXT`), trên cả 41 bộ đặc trưng của L1; bộ ghép chạy cả hai cách ghép | 284 | Nguyễn Thái Duy | 15 phút |
-| L4b | Ghép thêm vector cạnh thành ba phần có lợi không? | 6 đặc trưng màu × 4 toán tử cạnh × HOG = 24 bộ, thêm cạnh + HOG = 4 bộ; mỗi bộ chạy lưới ghép của L1 (60 cấu hình) và C mở rộng (8) | 1904 | Nguyễn Thái Duy | 30 phút |
-| L4c | Tham số HOG có còn đúng khi đổi cả bộ phân lớp không? | Kích thước {64×128, 128×128} × cell {8, 16} × bin {6, 9, 12} (`HOG_GRID`, 11 biến thể mới), mỗi biến thể chạy lưới đặc trưng đơn (50) | 550 | Nguyễn Thái Duy | 20 phút |
-| L5 | Tách nền hoặc cắt theo quả có giúp đặc trưng thủ công không? | Vùng ảnh (`L5_LEVELS`): nền phẳng, cắt theo khung bao của mask, nền phẳng rồi cắt (mức toàn ảnh là L1) × 11 đặc trưng đơn và 6 cặp màu + HOG × lưới bộ phân lớp của L1. Cấu hình chọn theo CV của mỗi mức được chấm thêm trên test gốc và test nền hoán đổi, không dùng để chọn | 2520 | Hoàng Quốc Duy | 50 phút |
-| L6 | Số bin histogram có còn đúng khi đổi cả bộ phân lớp không? | Hist RGB {16, 32, 64}; Hist HSV {(4,4,4), (8,8,8), (16,16,16)}; Hist H-S {(4,4), (8,8), (16,16)} (`COLOR_BINS_GRID`, 6 biến thể mới) × lưới đặc trưng đơn (50) | 300 | Hoàng Quốc Duy | 8 phút |
-| L7 | Learning rate của CNN học từ đầu; chênh lệch giữa các ô có vượt nhiễu giữa các seed không? | `a_lenet`: ảnh vào {32, 64, 128} × tăng cường {không, có} × lr {1e-2, 1e-3, 1e-4} (`SCRATCH_LRS`, 18 ô, 6 ô đã có). `a_dropout`: Dropout {có, không} × tăng cường × lr (12 ô, 4 ô đã có). Sau đó vòng 2 nhiều seed | 20 run ở vòng 1; vòng 2 theo kết quả | Hoàng Quốc Duy | 45 phút và 25 phút |
-| L8a | VGG16 đóng băng có lợi từ tăng cường ảnh không? | lr {1e-2, 1e-3, 1e-4, 1e-5} × tăng cường {không, ngoại tuyến 2 bản mỗi ảnh} (`OFFLINE_AUG`) | 4 run | Nguyễn Anh Khoa | 16 phút |
-| L8b | Mở băng block5 của VGG16 có hơn đóng băng không? | lr {1e-4, 1e-5} (`FT5_LRS`), không tăng cường, phần đầu lấy từ run tốt nhất của L8a | 2 run | Nguyễn Anh Khoa | 30 đến 60 phút, chưa đo |
-| L8c | Mức đóng băng của hướng B với learning rate khác | lr giai đoạn 1 {1e-2, 1e-3, 1e-4} (`B_S1_LRS`) cho MobileNetV3 và ResNet50 | 4 run | Nguyễn Anh Khoa | 2 phút |
-| L8d | Chênh lệch giữa các ô của `a_vgg16` và hướng B có vượt nhiễu giữa các seed không? | Vòng 2 (seed 43, 44) cho các ô của L8a, L8b (`a_vgg16`), L2 và L8c (hướng B) | khoảng 20 run | Nguyễn Anh Khoa | 6, 30 và 90 phút |
-| L9 | Embedding ImageNet đóng băng với bộ phân lớp truyền thống, cùng giao thức với L1 | Embedding (`EMBEDDINGS`): VGG16 (512 chiều), ResNet50 (2048), MobileNetV3-Small (576) × lưới bộ phân lớp của đặc trưng đơn (KNN 30, LogReg 5, Linear SVM 5), 5-fold CV trên train+val, chấm test cho cấu hình chọn theo CV | 120 | Nguyễn Anh Khoa | 15 phút |
+| Mã | Câu hỏi | Yếu tố và các mức | Số cấu hình hoặc run mới | Chủ |
+|---|---|---|---|---|
+| L4a | C tốt nhất có vượt biên trên của lưới L1 không? | LogReg C ∈ {1000, 10000}, Linear SVM C ∈ {100, 1000} (`LOGREG_C_EXT`, `SVM_C_EXT`), trên cả 41 bộ đặc trưng của L1; bộ ghép chạy cả hai cách ghép | 284 | Nguyễn Thái Duy |
+| L4b | Ghép thêm vector cạnh thành ba phần có lợi không? | 6 đặc trưng màu × 4 toán tử cạnh × HOG = 24 bộ, thêm cạnh + HOG = 4 bộ; mỗi bộ chạy lưới ghép của L1 (60 cấu hình) và C mở rộng (8) | 1904 | Nguyễn Thái Duy |
+| L4c | Tham số HOG có còn đúng khi đổi cả bộ phân lớp không? | Kích thước {64×128, 128×128} × cell {8, 16} × bin {6, 9, 12} (`HOG_GRID`, 11 biến thể mới), mỗi biến thể chạy lưới đặc trưng đơn (50) | 550 | Nguyễn Thái Duy |
+| L5 | Tách nền hoặc cắt theo quả có giúp đặc trưng thủ công không? | Vùng ảnh (`L5_LEVELS`): nền phẳng, cắt theo khung bao của mask, nền phẳng rồi cắt (mức toàn ảnh là L1) × 11 đặc trưng đơn và 6 cặp màu + HOG × lưới bộ phân lớp của L1. Cấu hình chọn theo CV của mỗi mức được chấm thêm trên test gốc và test nền hoán đổi, không dùng để chọn | 2520 | Hoàng Quốc Duy |
+| L6 | Số bin histogram có còn đúng khi đổi cả bộ phân lớp không? | Hist RGB {16, 32, 64}; Hist HSV {(4,4,4), (8,8,8), (16,16,16)}; Hist H-S {(4,4), (8,8), (16,16)} (`COLOR_BINS_GRID`, 6 biến thể mới) × lưới đặc trưng đơn (50) | 300 | Hoàng Quốc Duy |
+| L7 | Learning rate của CNN học từ đầu; chênh lệch giữa các ô có vượt nhiễu giữa các seed không? | `a_lenet`: ảnh vào {32, 64, 128} × tăng cường {không, có} × lr {1e-2, 1e-3, 1e-4} (`SCRATCH_LRS`, 18 ô, 6 ô đã có). `a_dropout`: Dropout {có, không} × tăng cường × lr (12 ô, 4 ô đã có). Sau đó vòng 2 nhiều seed | 20 run ở vòng 1; vòng 2 theo kết quả | Hoàng Quốc Duy |
+| L8a | VGG16 đóng băng có lợi từ tăng cường ảnh không? | lr {1e-2, 1e-3, 1e-4, 1e-5} × tăng cường {không, ngoại tuyến 2 bản mỗi ảnh} (`OFFLINE_AUG`) | 4 run | Nguyễn Anh Khoa |
+| L8b | Mở băng block5 của VGG16 có hơn đóng băng không? | lr {1e-4, 1e-5} (`FT5_LRS`), không tăng cường, phần đầu lấy từ run tốt nhất của L8a | 2 run | Nguyễn Anh Khoa |
+| L8c | Mức đóng băng của hướng B với learning rate khác | lr giai đoạn 1 {1e-2, 1e-3, 1e-4} (`B_S1_LRS`) cho MobileNetV3 và ResNet50 | 4 run | Nguyễn Anh Khoa |
+| L8d | Chênh lệch giữa các ô của `a_vgg16` và hướng B có vượt nhiễu giữa các seed không? | Vòng 2 (seed 43, 44) cho các ô của L8a, L8b (`a_vgg16`), L2 và L8c (hướng B) | khoảng 20 run | Nguyễn Anh Khoa |
+| L9 | Embedding ImageNet đóng băng với bộ phân lớp truyền thống, cùng giao thức với L1 | Embedding (`EMBEDDINGS`): VGG16 (512 chiều), ResNet50 (2048), MobileNetV3-Small (576) × lưới bộ phân lớp của đặc trưng đơn (KNN 30, LogReg 5, Linear SVM 5), 5-fold CV trên train+val, chấm test cho cấu hình chọn theo CV | 120 | Nguyễn Anh Khoa |
+
+Bảng: Thiết kế các thí nghiệm bổ sung L4-L9
+
+| Người | Mã | Ước tính |
+|---|---|---|
+| quocduy | L5 khoảng 35-45 phút; L6 khoảng 10 phút; L7 vòng 1 khoảng 45 phút, vòng 2 kỳ vọng 10-35 phút | 1.7-2.3 giờ (xấu nhất khoảng 3.7 giờ) |
+| thaiduy | L4a khoảng 15, L4b khoảng 30, L4c khoảng 20 phút | khoảng 1.1 giờ |
+| khoa | L8a 25-30, L8c 4, L9 5-10, L8b 20-45 phút (chưa đo); L8d 90-145 phút, thêm 30-80 phút nếu ô mở băng vào vòng 2 | 2.5-4 giờ (xấu nhất khoảng 5.5 giờ); bỏ L8b và ngắt ở ResNet50: 1.2-1.5 giờ |
+
+Bảng: Thời gian ước tính của L4-L9 (một người chạy một lúc, CPU 16 luồng) (nguồn: `docs/ke-hoach-thuc-nghiem.md`)
 
 **Quy tắc chọn**, ghi vào `docs/ke-hoach-thuc-nghiem.md` (mục 14) ngày 26/11/2026, trước khi chạy bất kỳ mã nào của L4-L9. Sau khi chạy, quy tắc được áp dụng nguyên văn; ghi chú nào thêm sau khi thấy số liệu phải ghi rõ là ghi sau.
 
@@ -2181,20 +2391,20 @@ L9, quy tắc chọn (`results/L9/table_rule.md`):
 ### 6.1 Nhận xét về kết quả
 
 - **Bài toán trên bộ dữ liệu này được giải gần như trọn vẹn.** Hai cấu hình đúng 371/371 ảnh test: Hist H-S + HOG + Logistic Regression (hướng truyền thống) và MobileNetV3-Small fine-tune (hướng học sâu). Với 0 ảnh sai trên 371 ảnh, tỉ lệ lỗi thật vẫn có thể lên tới khoảng 0.8%, nên nhóm không kết luận mô hình nào hơn mô hình nào trong nhóm dẫn đầu.
-- **Giống chuối phân biệt được bằng cả màu lẫn hình dạng.** Histogram HSV đạt macro-F1 0.991, HOG trên ảnh xám đạt 0.986 (5-fold). Ghép hai loại đặc trưng cho kết quả tốt nhất trong hướng truyền thống (0.996).
+- **Giống chuối phân biệt được bằng cả màu lẫn hình dạng.** Histogram HSV đạt macro-F1 0.9913, HOG trên ảnh xám đạt 0.9861 (5-fold). Ghép hai loại đặc trưng cho kết quả tốt nhất trong hướng truyền thống (0.9964).
 - **Cấu hình truyền thống đã chốt đứng vững khi so với mọi phương án thay thế.** Trong lưới đầy đủ 2280 cấu hình (mục 5.15), nó đứng hạng 1 theo cross-validation (0.9964 ± 0.0031). Có 17 cấu hình, kể cả chính nó, nằm trong một độ lệch chuẩn của cấu hình đứng đầu, đều là histogram màu hoặc CCV ghép với HOG và dùng bộ phân lớp tuyến tính: thứ quyết định kết quả là cặp "màu + HOG", còn lựa chọn giữa các cấu hình trong nhóm đó chưa đủ cơ sở để phân biệt.
 - **Một lựa chọn chỉ đúng kèm điều kiện của nó.** Chuẩn hóa từng phần khi ghép đặc trưng tốt hơn z-score chung ở 26 đến 28 trên 30 cặp đặc trưng, nhưng với bộ phân lớp tuyến tính thì chỉ khi chọn lại C. Nếu so ở cùng một giá trị C thì kết luận đảo ngược (mục 5.15.3). k = 1 tốt nhất cho KNN ở mọi đặc trưng, nhưng một phần nhờ ảnh của cùng một quả nằm ở cả hai phía của cách chia ngẫu nhiên.
 - **Với CNN, lựa chọn huấn luyện chỉ quan trọng ở mô hình học từ đầu.** Lưới đầy đủ L2 (24 run, mục 5.15.6) cho thấy (`results/L2/table_*.md`) điểm trên val của `a_lenet` và `a_dropout` trải từ 0.9399 đến 0.9802 tùy kích thước ảnh, Dropout và tăng cường ảnh, còn mọi ô của hai mô hình fine-tune đều từ 0.9930 trở lên. Theo quy tắc đã ghi trước, 4/5 CNN đổi biến thể cho bảng kết quả cuối, nhưng chỉ một lần đổi vượt nhiễu: `a_dropout` bỏ lớp Dropout, số ảnh sai trên test giảm từ 21 xuống 5. Hai mô hình đúng 371/371 ảnh test không đổi.
-- **Đặc trưng thủ công chọn đúng vẫn cạnh tranh được với CNN** trên dữ liệu nhỏ và sạch như bộ này. CNN huấn luyện từ đầu (`a_lenet` 0.9774, `a_dropout` 0.9843 trên test, sai 7 và 5 ảnh; `results/final/table.md`) còn kém cấu hình truyền thống tốt nhất (sai 0 ảnh). CNN chỉ vượt lên khi dùng trọng số huấn luyện sẵn trên ImageNet.
+- **Đặc trưng thủ công chọn đúng vẫn cạnh tranh được với CNN** trên dữ liệu nhỏ và sạch như bộ này. CNN huấn luyện từ đầu (`a_lenet` 0.9774, `a_dropout` 0.9843 trên test, sai 7 và 5 ảnh; `results/final/table.md`) còn kém cấu hình truyền thống tốt nhất (sai 0 ảnh). CNN chỉ bắt kịp (`b_mobilenetv3` cũng đúng 371/371 ảnh) khi dùng trọng số huấn luyện sẵn trên ImageNet.
 - **Transfer learning là yếu tố quyết định với CNN.** Với 25% dữ liệu huấn luyện, mô hình dùng trọng số ImageNet đã ngang `a_lenet` dùng đủ dữ liệu (thí nghiệm N2). MobileNetV3-Small vừa chính xác hơn vừa nhẹ hơn VGG16 nhiều lần (4.3 MB so với 163 MB).
 - **Một số kết quả trái với dự đoán ban đầu**, và nhóm đã tìm được lời giải thích bằng phép đo phụ: Dropout không giảm quá khớp ở `a_dropout` (N3, và lặp lại ở cả hai mức tăng cường trong lưới L2), HOG có chuẩn hóa block lại kém bền khi ảnh bị làm sáng tới mức bão hòa (C2), histogram sập khi bị che là do bước chuẩn hóa z-score chứ không phải do tính toàn cục (C4), k = 1 là lựa chọn tốt nhất cho KNN (P1).
 - **Con số gần 100% phải đọc kèm điều kiện.** Chỉ dùng vùng nền của ảnh vẫn phân loại được với macro-F1 từ 0.93 đến 0.99 (S2). Mỗi giống được chụp trong một điều kiện riêng, nên mô hình học được cả đặc điểm của nền. Khi ghép quả chuối lên nền của ảnh thuộc lớp khác, macro-F1 của MobileNetV3 giảm từ 1.000 xuống 0.794.
 
 ### 6.2 Ưu điểm
 
-- So sánh đầy đủ các phương pháp đã học trên cùng một quy trình đánh giá: 30 thí nghiệm kiểm chứng và ba nhánh mở rộng, 979 dòng kết quả, mỗi nhận định dẫn tới một bảng hoặc hình.
+- So sánh đầy đủ các phương pháp đã học trên cùng một quy trình đánh giá: 31 thí nghiệm kiểm chứng và ba nhánh mở rộng, 979 dòng kết quả, mỗi nhận định dẫn tới một bảng hoặc hình.
 - **Các lựa chọn quyết định kết quả (dữ liệu, đặc trưng, cách ghép, bộ phân lớp, siêu tham số của bộ phân lớp, cấu hình huấn luyện CNN) đều có thực nghiệm so sánh với phương án thay thế**: đặc trưng, cách ghép, bộ phân lớp, k, độ đo, cách chuẩn hóa, cách bình chọn và toán tử cạnh được so trong lưới đầy đủ 2280 cấu hình (mục 5.15.5 tổng hợp từng lựa chọn kèm số liệu); cách chọn cấu hình theo cross-validation được so với chọn theo test (L3); phiên bản dữ liệu được so ở D2; cấu hình huấn luyện của từng CNN được so trong lưới giai thừa L2.
-- Quy trình đánh giá chặt: chia tập cố định, tập test chỉ dùng một lần, chọn siêu tham số bằng cross-validation, báo cáo độ lệch chuẩn và khoảng tin cậy, chỉ số chính là macro-F1. Mức lạc quan nếu chọn theo test được đo riêng (0.0000 đến +0.0090 tùy họ đặc trưng, `results/L3/table_short.md`).
+- Quy trình đánh giá chặt: chia tập cố định, tập test không dùng để chọn cấu hình (các lần chấm thêm để kiểm chứng ghi ở mục 6.3), chọn siêu tham số bằng cross-validation, báo cáo độ lệch chuẩn và khoảng tin cậy, chỉ số chính là macro-F1. Mức lạc quan nếu chọn theo test được đo riêng (0.0000 đến +0.0090 tùy họ đặc trưng, `results/L3/table_short.md`).
 - Ghi nhận cả các kết quả trái dự đoán và tìm cách giải thích (D1 với HOG, M5, P1, C2, C4, N3, N8), kể cả khi số liệu mới buộc phải sửa cách đọc kết luận cũ (P3, P6 và cách ghép đặc trưng, mục 5.15).
 - Phát hiện và đo được thiên lệch theo bối cảnh chụp của bộ dữ liệu (S2), điều mà chỉ nhìn con số accuracy sẽ không thấy.
 - Có hai mô hình đúng 371/371 ảnh test, trong đó một mô hình chỉ 4.3 MB và dự đoán 12.5 ms mỗi ảnh trên CPU.
@@ -2204,8 +2414,8 @@ L9, quy tắc chọn (`results/L9/table_rule.md`):
 
 ### 6.3 Hạn chế
 
-- **Thiên lệch theo bối cảnh chụp (hạn chế lớn nhất).** Chỉ nhìn nền vẫn phân loại được với macro-F1 từ 0.93 đến 0.99 (S2). Con số 1.000 trên test là độ chính xác trên bộ dữ liệu này, không phải độ chính xác nhận diện giống chuối trong điều kiện bất kỳ. Với ảnh chụp ở bối cảnh khác, kết quả có thể thấp hơn nhiều. Đồ án chưa có dữ liệu như vậy để đo.
-- **Mỗi quả được chụp nhiều mặt, và cách chia ngẫu nhiên không tách theo quả.** Theo bài báo mô tả dữ liệu [17], mỗi quả chụp từ bốn mặt. Đo được: 20.0% số ảnh có láng giềng gần nhất mang số thứ tự liền kề (nếu ngẫu nhiên thì chỉ 1.0%), và cross-validation chia theo khối ảnh liên tiếp thấp hơn chia ngẫu nhiên từ 0.024 đến 0.069 (mục 5.13.2). Mọi kết quả chia ngẫu nhiên, kể cả bảng ở mục 5.11, vì vậy lạc quan hơn so với khi gặp quả chuối chưa từng thấy. Dữ liệu không có nhãn "quả nào" nên đồ án chưa chia lại được theo quả.
+- **Thiên lệch theo bối cảnh chụp (hạn chế lớn nhất).** Chỉ nhìn nền vẫn phân loại được (S2, mục 6.1). Con số 1.0000 trên test là độ chính xác trên bộ dữ liệu này, không phải độ chính xác nhận diện giống chuối trong điều kiện bất kỳ. Với ảnh chụp ở bối cảnh khác, kết quả có thể thấp hơn nhiều. Đồ án chưa có dữ liệu như vậy để đo.
+- **Mỗi quả được chụp nhiều mặt, và cách chia ngẫu nhiên không tách theo quả.** Theo bài báo mô tả dữ liệu [17], mỗi quả chụp từ bốn mặt. Đo được: 20.0% số ảnh có láng giềng gần nhất mang số thứ tự cách nhau không quá 3 (nếu ngẫu nhiên thì chỉ 1.0%), và cross-validation chia theo khối ảnh liên tiếp thấp hơn chia ngẫu nhiên từ 0.024 đến 0.069 (mục 5.13.2). Mọi kết quả chia ngẫu nhiên, kể cả bảng ở mục 5.11, vì vậy lạc quan hơn so với khi gặp quả chuối chưa từng thấy. Dữ liệu không có nhãn "quả nào" nên đồ án chưa chia lại được theo quả.
 - **Chương trình không từ chối được ảnh ngoài phạm vi.** Đầu ra chỉ có 4 lớp, nên ảnh của giống khác hoặc ảnh không phải chuối vẫn được gán vào một trong 4 giống (mục 3.4).
 - **Ảnh gần trùng:** 42 cặp ảnh gần như y hệt, 7 ảnh test có bản gần trùng trong train. Đo được ảnh hưởng không đáng kể, nhưng pHash không bắt được cùng một quả chụp ở tư thế khác, nên con số này là cận dưới.
 - Tập test và val nhỏ (371 ảnh). Các mô hình tốt nhất đều trên 0.99 nên không phân biệt được bằng thống kê.
@@ -2216,7 +2426,7 @@ L9, quy tắc chọn (`results/L9/table_rule.md`):
 - **Lưới L2 chưa được lan tới mọi phần của đồ án.** Biến thể CNN chốt sau L2 chỉ dùng cho bảng kết quả cuối và phân tích lỗi. Các nhánh mở rộng X và T đã huấn luyện CNN theo công thức của bước 4-5, và huấn luyện lại chúng cần nhiều giờ trên CPU, nên các nhánh (kể cả nhánh G ở mục 5.13), các thí nghiệm N6 đến N8, I1, I2, S2 vẫn dùng biến thể của bước 4-5. Với 4 CNN đã đổi biến thể, số ở mục 5.13 vì vậy không trùng số ở mục 5.11.
 <!-- CAP-NHAT-SAU-L7-L8 -->
 - **Quy tắc chọn biến thể CNN không có ngưỡng hòa.** Ba trong bốn lần đổi biến thể sau L2 chỉ chênh 0 đến 2 ảnh val, nằm trong nhiễu giữa các lần huấn luyện. Nhóm không thêm ngưỡng sau khi đã thấy số liệu, nên ba lần đổi này phải được đọc là "không phân biệt được", không phải "tốt hơn". Mỗi ô của lưới cũng mới chạy một seed, và tập test đã được chấm cho hai bộ biến thể CNN.
-- Các run mới của L2 được huấn luyện trên máy khác với máy đã sinh các run cũ (cùng mã nguồn, seed và phiên bản thư viện). Nhóm chưa kiểm tra hai máy có cho kết quả giống hệt nhau khi huấn luyện cùng một cấu hình hay không.
+- Các run mới của L2 chạy trên máy khác với các run cũ (mục 5.3). Nhóm chưa kiểm tra hai máy có cho kết quả giống hệt nhau khi huấn luyện cùng một cấu hình hay không.
 - **Các lưới bổ sung L4 đến L9 (mục 5.16) mới có thiết kế, quy tắc chọn ghi trước và code, chưa chạy**, nên hai giới hạn trên và các yếu tố còn thiếu khác (tham số HOG và số bin với đủ lưới bộ phân lớp, tách nền làm yếu tố của lưới, learning rate của CNN học từ đầu, tăng cường ảnh cho VGG16, nhiều seed) vẫn còn nguyên.
 - Thí nghiệm L3 chấm 2280 cấu hình trên tập test. Nó chỉ dùng để kiểm chứng quy trình và không cấu hình nào được chọn theo nó, nhưng sau thí nghiệm này tập test không còn là tập "chưa từng được nhìn" đối với hướng truyền thống.
 - Phân đoạn chưa có nhãn mask nên chưa tính được IoU và Dice. Mask của bước S1 tràn ra nền ở 5.2% số ảnh. Phần mở rộng dùng mask khác, và S2 chạy lại với mask mới cho cùng kết luận.
@@ -2235,7 +2445,7 @@ L9, quy tắc chọn (`results/L9/table_rule.md`):
 
 Đồ án đã xây dựng được chương trình nhận diện 4 giống chuối từ ảnh và so sánh các phương pháp đã học trong môn CS231 trên cùng một quy trình đánh giá. Trên tập test 371 ảnh, cấu hình truyền thống tốt nhất (Hist H-S + HOG + Logistic Regression) và CNN tốt nhất (MobileNetV3-Small fine-tune) đều đạt macro-F1 1.0000.
 
-Các lựa chọn dẫn tới hai cấu hình này đều có thực nghiệm so sánh với phương án thay thế: cấu hình truyền thống đứng hạng 1 trong lưới đầy đủ 2280 cấu hình, và quy trình chọn theo cross-validation cho đúng cấu hình đạt mức cao nhất trên test.
+Các lựa chọn chính dẫn tới hai cấu hình này (đặc trưng, cách ghép, bộ phân lớp và siêu tham số, cấu hình huấn luyện CNN) có thực nghiệm so sánh với phương án thay thế; vài lựa chọn phụ (bộ tối ưu Adam, lô 32 ảnh, tỉ lệ chia 70/15/15) chưa có (mục 6.3). Cấu hình truyền thống đứng hạng 1 trong lưới đầy đủ 2280 cấu hình, và quy trình chọn theo cross-validation cho đúng cấu hình đạt mức cao nhất trên test.
 
 Qua đồ án, nhóm rút ra ba điều. Thứ nhất, một phương pháp tốt hay không phụ thuộc vào việc tính chất của nó có khớp với dữ liệu không: histogram không biết vị trí, HOG không biết màu, CNN học từ đầu cần nhiều dữ liệu, và các thí nghiệm đều cho thấy đúng những điểm đó. Thứ hai, cách đánh giá quan trọng không kém mô hình: tăng cường ảnh trước khi chia tập, hoặc để ảnh của cùng một quả nằm ở cả hai phía, đều làm kết quả đẹp hơn thực tế. Thứ ba, độ chính xác cao trên một bộ dữ liệu chưa nói lên mô hình đã học đúng thứ cần học: ở đây mô hình dựa một phần vào nền ảnh.
 
@@ -2248,19 +2458,19 @@ Nhóm đã cố gắng làm đầy đủ và kiểm tra kỹ từng kết quả,
 1. Ferdaus, M. H., Prito, R. H., Rasel, A. A. S., Ahmed, M., Saykot, M. J. H., Shanta, S. S., Akter, S., Das, A. C., Islam, M. M., Hasan, M., Ali, S. (2024). *BananaImageBD: A Comprehensive Image Dataset of Common Banana Varieties with Different Ripeness Stages in Bangladesh* (Version 2) [Data set]. Mendeley Data. DOI: 10.17632/ptfscwtnyz.2. Giấy phép CC BY 4.0. https://data.mendeley.com/datasets/ptfscwtnyz/2
 2. Bài giảng môn CS231, Nhập môn Thị giác máy tính, Trường Đại học Công nghệ Thông tin, ĐHQG-HCM: ảnh số, đặc trưng màu, phân loại ảnh, KNN và bộ phân lớp tuyến tính, đặc trưng cạnh, HOG, CNN, phân đoạn ảnh, xác định vị trí và phát hiện đối tượng.
 3. Swain, M. J., Ballard, D. H. (1991). Color Indexing. *International Journal of Computer Vision*, 7(1), 11-32.
-4. Stricker, M., Orengo, M. (1995). Similarity of Color Images. *Proc. SPIE Storage and Retrieval for Image and Video Databases III*.
+4. Stricker, M., Orengo, M. (1995). Similarity of Color Images. *Proc. SPIE Storage and Retrieval for Image and Video Databases III*, 2420, 381.
 5. Pass, G., Zabih, R., Miller, J. (1996). Comparing Images Using Color Coherence Vectors. *Proc. ACM Multimedia*.
-6. Dalal, N., Triggs, B. (2005). Histograms of Oriented Gradients for Human Detection. *CVPR*.
+6. Dalal, N., Triggs, B. (2005). Histograms of Oriented Gradients for Human Detection. *CVPR*, 1, 886-893.
 7. Otsu, N. (1979). A Threshold Selection Method from Gray-Level Histograms. *IEEE Trans. Systems, Man, and Cybernetics*, 9(1), 62-66.
 8. Cover, T., Hart, P. (1967). Nearest Neighbor Pattern Classification. *IEEE Trans. Information Theory*, 13(1), 21-27.
-9. LeCun, Y., Bottou, L., Bengio, Y., Haffner, P. (1998). Gradient-Based Learning Applied to Document Recognition. *Proceedings of the IEEE*, 86(11).
+9. LeCun, Y., Bottou, L., Bengio, Y., Haffner, P. (1998). Gradient-Based Learning Applied to Document Recognition. *Proceedings of the IEEE*, 86(11), 2278-2324.
 10. Simonyan, K., Zisserman, A. (2015). Very Deep Convolutional Networks for Large-Scale Image Recognition. *ICLR*. https://arxiv.org/abs/1409.1556
-11. He, K., Zhang, X., Ren, S., Sun, J. (2016). Deep Residual Learning for Image Recognition. *CVPR*. https://arxiv.org/abs/1512.03385
+11. He, K., Zhang, X., Ren, S., Sun, J. (2016). Deep Residual Learning for Image Recognition. *CVPR*, 770-778. https://arxiv.org/abs/1512.03385
 12. Howard, A. et al. (2019). Searching for MobileNetV3. *ICCV*. https://arxiv.org/abs/1905.02244
-13. Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I., Salakhutdinov, R. (2014). Dropout: A Simple Way to Prevent Neural Networks from Overfitting. *JMLR*, 15.
+13. Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I., Salakhutdinov, R. (2014). Dropout: A Simple Way to Prevent Neural Networks from Overfitting. *JMLR*, 15, 1929-1958.
 14. Ioffe, S., Szegedy, C. (2015). Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift. *ICML*.
-15. Telea, A. (2004). An Image Inpainting Technique Based on the Fast Marching Method. *Journal of Graphics Tools*, 9(1).
-16. Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python. *JMLR*, 12.
+15. Telea, A. (2004). An Image Inpainting Technique Based on the Fast Marching Method. *Journal of Graphics Tools*, 9(1), 23-34.
+16. Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python. *JMLR*, 12, 2825-2830.
 17. Ferdaus, M. H., Prito, R. H., Rasel, A. A. S., Ahmed, M., Saykot, M. J. H., Shanta, S. S., Akter, S., Das, A. C., Islam, M. M., Hasan, M., Ali, M. S. (2025). BananaImageBD: A comprehensive banana image dataset for classification of banana varieties and detection of ripeness stages in Bangladesh. *Data in Brief*, 58, 111239. DOI: 10.1016/j.dib.2024.111239.
 18. Ergün, E. (2025). High precision banana variety identification using vision transformer based feature extraction and support vector machine. *Scientific Reports*, 15, 10366. DOI: 10.1038/s41598-025-95466-0.
 19. Dosovitskiy, A. et al. (2021). An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. *ICLR*. https://arxiv.org/abs/2010.11929
@@ -2272,7 +2482,7 @@ Nhóm đã cố gắng làm đầy đủ và kiểm tra kỹ từng kết quả,
 25. Kingma, D. P., Ba, J. (2015). Adam: A Method for Stochastic Optimization. *ICLR*. https://arxiv.org/abs/1412.6980
 26. Deng, J., Dong, W., Socher, R., Li, L.-J., Li, K., Fei-Fei, L. (2009). ImageNet: A Large-Scale Hierarchical Image Database. *CVPR*.
 27. Abadi, M. et al. (2016). TensorFlow: A System for Large-Scale Machine Learning. *OSDI*. https://www.tensorflow.org
-28. Chollet, F. và cộng sự (2015). Keras. https://keras.io. Trọng số ImageNet của VGG16, ResNet50, MobileNetV3-Small lấy từ Keras Applications: https://keras.io/api/applications/
+28. Chollet, F. et al. (2015). Keras. https://keras.io. Trọng số ImageNet của VGG16, ResNet50, MobileNetV3-Small lấy từ Keras Applications: https://keras.io/api/applications/
 29. van der Walt, S. et al. (2014). scikit-image: Image Processing in Python. *PeerJ*, 2, e453.
 30. Zauner, C. (2010). *Implementation and Benchmarking of Perceptual Image Hash Functions*. Luận văn thạc sĩ, Upper Austria University of Applied Sciences, Hagenberg.
 31. Buchner, J. Thư viện ImageHash. https://github.com/JohannesBuchner/imagehash
@@ -2322,9 +2532,11 @@ Nhóm đã cố gắng làm đầy đủ và kiểm tra kỹ từng kết quả,
 | Claude Code (Anthropic), với các mô hình Claude Opus và Claude Fable | **Đề xuất** (nhóm duyệt rồi mới dùng): kế hoạch đợt sửa đồ án và thứ tự công việc; thiết kế các thí nghiệm bổ sung L4–L9 (mục 5.16) cùng quy tắc chọn cấu hình ghi trước khi chạy; dàn ý slide và kịch bản thuyết trình; danh sách câu hỏi dự trù. **Thực hiện theo yêu cầu của nhóm:** viết và tổ chức lại mã nguồn (gồm đợt tổ chức lại theo người phụ trách, `src/params.py`, các bộ kiểm tra tự động trong `tests/`); chạy và theo dõi thí nghiệm; soạn bản nháp báo cáo, slide và kịch bản; rà soát chéo kết quả, slide, báo cáo và rà lỗi; tra cứu và đối chiếu thông tin trích dẫn của tài liệu tham khảo với nguồn chính (DOI, trang nhà xuất bản) |
 | Codex CLI (OpenAI) | các việc lập trình nhỏ, rà soát chéo mã nguồn |
 
+Bảng: Công cụ AI nhóm đã dùng
+
 Cách nhóm kiểm soát phần do AI làm:
 
-- Mọi số liệu trong báo cáo do code chạy trên máy của nhóm sinh ra và lưu trong `results/`. AI không tự đặt ra số liệu: bảng trong báo cáo được chép tự động từ các file kết quả, và `tests/test_report.py` kiểm tra mọi số có 4 chữ số thập phân viết trong bài đều có trong file kết quả mà mục đó dẫn tới.
+- Mọi số liệu trong báo cáo do code của nhóm chạy trên máy của các thành viên sinh ra và lưu trong `results/`; cấu hình máy ghi trong `results/environment*.txt`. AI không tự đặt ra số liệu: bảng trong báo cáo được chép tự động từ các file kết quả, và `tests/test_report.py` kiểm tra mọi số có 4 chữ số thập phân viết trong bài đều có trong file kết quả mà mục đó dẫn tới.
 - Khi tổ chức lại mã nguồn, nhóm dùng bộ kiểm tra `tests/test_equivalence.py` để chứng minh code mới cho đúng kết quả của code cũ (đặc trưng, tên file cache, dự đoán của các mô hình đã chốt, các bảng dựng lại), không phải huấn luyện lại.
 - Tài liệu tham khảo do AI bổ sung được đối chiếu với nguồn chính; mục nào chưa xác minh được đầy đủ thì ghi rõ phần chưa xác minh (mục [42], [43], [57]).
 - Kế hoạch, thiết kế thí nghiệm và dàn ý do AI đề xuất là bản đề xuất: nhóm xem xét, sửa rồi mới dùng; quy tắc chọn cấu hình của thí nghiệm bổ sung được ghi lại trước khi chạy (`docs/ke-hoach-thuc-nghiem.md` mục 14).

@@ -41,7 +41,7 @@ STEPS = [*TRAIN, "N4BN", "N2", "N4", "N5", "N6", "N7", "N8",   # bước 4-5: tr
          "S2V2CNN",                                            # bước 13: kiểm tra lại S2 (CNN) bằng mask mới
          *L2_TRAIN, "L2-K"]                                    # bước 15: lưới đầy đủ
 STEPS_NEW = ["L8a", "L8c", "L9", "L8b", "L8d"]                # thí nghiệm bổ sung (A.3), chỉ chạy với --new; L8b cần L8a, L8d cần L8a-c
-OUTPUTS = ["results/cnn/a_vgg16*/", "results/cnn/b_*/", "checkpoints/a_vgg16*/", "checkpoints/b_*/"]
+OUTPUTS = ["results/environment_khoa.txt", "results/cnn/a_vgg16*/", "results/cnn/b_*/", "checkpoints/a_vgg16*/", "checkpoints/b_*/"]
 
 if __name__ == "__main__":
     from ...run import main

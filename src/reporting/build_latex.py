@@ -74,10 +74,11 @@ def esc(l: str) -> str:
     return "".join(p if k % 2 else p.replace("\\", "\\\\") for k, p in enumerate(re.split(r"(`[^`]*`|\$[^$ ][^$]*\$)", l)))
 
 
-def table(block: list[str], max_size: str | None = None) -> list[str]:
+def table(block: list[str], max_size: str | None = None, caption: str = "") -> list[str]:
     """Viết lại một bảng: bề rộng từng cột theo nội dung (số gạch ở dòng phân cách), kèm lệnh chọn cỡ chữ
     và xoay ngang trang nếu bảng quá nhiều cột. `max_size`: cỡ chữ lớn nhất được thử (dòng chú thích
-    `<!-- table-size: footnotesize -->` ngay trước bảng trong report.md), dùng khi bảng ngang tràn vài hàng sang trang sau."""
+    `<!-- table-size: footnotesize -->` ngay trước bảng trong report.md), dùng khi bảng ngang tràn vài hàng sang trang sau.
+    `caption`: tên bảng (dòng "Bảng: ..." ngay sau bảng trong report.md); pandoc đặt thành \\caption nên bảng có số."""
     rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in block if not re.match(r"^\|\s*:?-{2,}", l.strip())]
     n = max(len(r) for r in rows)
     rows = [r + [""] * (n - len(r)) for r in rows]
@@ -115,7 +116,8 @@ def table(block: list[str], max_size: str | None = None) -> list[str]:
            + (f"\\setlength{{\\linewidth}}{{{part:.3f}\\linewidth}}" if part < 0.95 else ""))
     lines = ["| " + " | ".join(esc(c.replace(" ± ", PM if glue else " ± ")) for c in r) + " |" for r in rows]
     lines.insert(1, "|" + "|".join("-" * max(3, round(300 * x / sum(w))) for x in w) + "|")
-    return [RAW % ("\\begin{landscape}\n" * land + pre), "", *lines, "", RAW % ("\\endgroup" + "\n\\end{landscape}" * land)]
+    capt = ["", ": " + esc(caption)] if caption else []        # đoạn ": tên" ngay sau bảng là caption của pandoc
+    return [RAW % ("\\begin{landscape}\n" * land + pre), "", *lines, *capt, "", RAW % ("\\endgroup" + "\n\\end{landscape}" * land)]
 
 
 def heading(l: str) -> list[str]:
@@ -154,7 +156,14 @@ def prepare(md: str) -> tuple[str, int, int]:
         elif k == "table":
             while j < len(lines) and lines[j].startswith("|"):
                 j += 1
-            out += table(lines[i:j], size_hint); n_tab += 1; size_hint = None
+            end, capt = j, ""
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            if j < len(lines) and lines[j].startswith("Bảng: "):     # tên bảng ngay sau bảng (build_report thêm sau mỗi {{T:...}})
+                capt, j = lines[j][len("Bảng: "):].strip(), j + 1
+            else:
+                j = end
+            out += table(lines[i:end], size_hint, capt); n_tab += 1; size_hint = None
         elif k == "head":
             out += heading(l); n_head += 1
         elif k == "img" and not (ROOT / "report" / re.search(r"\(([^()]+)\)$", l.strip()).group(1)).exists():

@@ -427,7 +427,8 @@ def main():
             print(f"  {c:12s} {v:.4f}")
         print(f"Thời gian dự đoán: {ms:.1f} ms")
         return
-    build_ui().launch(server_name="0.0.0.0", server_port=a.port, share=a.share)
+    # chỉ mở trên máy này; muốn máy khác trong mạng LAN vào được thì đổi thành server_name="0.0.0.0" (hoặc dùng --share)
+    build_ui().launch(server_name="127.0.0.1", server_port=a.port, share=a.share)
 
 
 if __name__ == "__main__":

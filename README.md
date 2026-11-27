@@ -1,6 +1,6 @@
 # Nhận diện giống chuối từ ảnh: Đồ án CS231
 
-Nhận diện 4 giống chuối Bangladesh (Bangla Kola, Champa Kola, Sabri Kola, Sagor Kola) từ ảnh. Đồ án thử tất cả các phương pháp đã học trong môn: đặc trưng màu, đặc trưng cạnh, HOG, KNN, bộ phân lớp tuyến tính, CNN (hướng theo bài giảng và hướng fine-tune mạng lớn hơn), xử lý mất cân bằng dữ liệu và phân đoạn tách nền. Các phương pháp được so sánh qua 30 thí nghiệm kiểm chứng và một lưới đầy đủ mọi tổ hợp cấu hình (L1-L3), để mỗi lựa chọn đều có số liệu so với phương án thay thế.
+Nhận diện 4 giống chuối Bangladesh (Bangla Kola, Champa Kola, Sabri Kola, Sagor Kola) từ ảnh. Đồ án thử tất cả các phương pháp đã học trong môn: đặc trưng màu, đặc trưng cạnh, HOG, KNN, bộ phân lớp tuyến tính, CNN (hướng theo bài giảng và hướng fine-tune mạng lớn hơn), xử lý mất cân bằng dữ liệu và phân đoạn tách nền. Các phương pháp được so sánh qua 31 thí nghiệm kiểm chứng và một lưới đầy đủ mọi tổ hợp cấu hình (L1-L3), để mỗi lựa chọn chính đều có số liệu so với phương án thay thế.
 
 - **Input:** ảnh chụp chuối. **Output:** giống chuối dự đoán và xác suất từng lớp.
 - Kế hoạch thực nghiệm: [docs/ke-hoach-thuc-nghiem.md](docs/ke-hoach-thuc-nghiem.md)
@@ -10,7 +10,7 @@ Nhận diện 4 giống chuối Bangladesh (Bangla Kola, Champa Kola, Sabri Kola
 
 ## Kết quả chính
 
-Đánh giá cuối trên tập test (371 ảnh, chỉ dùng một lần). Nhóm truyền thống học trên train+val và chọn siêu tham số bằng 5-fold CV; CNN học trên train và chọn theo val. Nguồn: [results/final/table.md](results/final/table.md).
+Đánh giá cuối trên tập test (371 ảnh, không dùng để chọn cấu hình; các lần chấm thêm để kiểm chứng quy trình ghi ở mục 6.3 của báo cáo). Nhóm truyền thống học trên train+val và chọn siêu tham số bằng 5-fold CV; CNN học trên train và chọn theo val. Nguồn: [results/final/table.md](results/final/table.md).
 
 <!-- T:results/final/table.md -->
 | Nhóm | Mô hình | Macro-F1 test | KTC 95% (bootstrap) | Accuracy test | Số ảnh sai / 371 | Recall thấp nhất | Macro-F1 lúc chọn (5-fold CV hoặc val) |
@@ -26,10 +26,10 @@ Nhận diện 4 giống chuối Bangladesh (Bangla Kola, Champa Kola, Sabri Kola
 | CNN hướng B | b_resnet50 (biến thể: b_resnet50_lr1e-4_noaug) | 0.9968 | [0.9892; 1.0000] | 0.9973 | 1 | 0.9870 (Sabri) | 1.0000 |
 <!-- /T -->
 
-- Mô hình tốt nhất của nhóm truyền thống: **Hist H-S + HOG + Logistic Regression**. Hướng A: **`a_vgg16`**. Hướng B: **`b_mobilenetv3`** (4.3 MB, khoảng 12.5 ms/ảnh trên CPU).
+- Mô hình tốt nhất của nhóm truyền thống: **Hist H-S + HOG + Logistic Regression**. Hướng A: **`a_vgg16`** (cao nhất theo val; trên test ngang `a_dropout`, cùng sai 5 ảnh). Hướng B: **`b_mobilenetv3`** (4.3 MB, khoảng 12.5 ms/ảnh trên CPU).
 - **Lưu ý quan trọng (thí nghiệm S2):** bộ dữ liệu có thiên lệch theo bối cảnh chụp. Chỉ dùng 4 góc ảnh 64×64, hầu như không chứa quả chuối, HOG + LogReg vẫn đạt macro-F1 0.968 (5-fold CV). Con số gần 100% là độ chính xác trên bộ dữ liệu này, không phải trong điều kiện chụp bất kỳ. Xem [results/S2/](results/S2/) và mục 5.10 của báo cáo.
 
-## Lưới đầy đủ: mọi lựa chọn đều so với mọi phương án thay thế (L1-L3)
+## Lưới đầy đủ: các lựa chọn chính đều so với mọi phương án thay thế (L1-L3)
 
 Mỗi cấu hình đã chốt được đặt cạnh mọi tổ hợp thay thế (mục 13 của kế hoạch, mục 5.15 của báo cáo, nhật ký bước 18). Code: `src/experiments/chung/grid.py` (phần dùng chung, gộp L1, bảng L2 tổng), `src/experiments/quocduy/color_grid.py`, `src/experiments/thaiduy/grid.py` (L1 theo họ, L3); chạy lại: `python -m src.run L1-QD L1-TD L1 L3 L2-QD L2-K L2` (L3 đọc `results/L1/records/` nên chỉ cần chạy sau L1-QD và L1-TD, không phải đợi bước gộp L1).
 
@@ -125,7 +125,7 @@ Cấu hình đại diện của mỗi nhánh (nguồn: [results/so_sanh_nhanh/ta
 git clone https://github.com/Rod-HD/banana-classification.git
 ```
 
-Bản clone đầy đủ tải khoảng 1.5 GB (3.2 GB trên đĩa), phần lớn là trọng số CNN trong `checkpoints/`. Nếu chỉ cần code, kết quả, báo cáo, slide và mô hình demo (khoảng 120 MB), clone không kèm `checkpoints/` và `data/aug_author/`:
+Bản clone đầy đủ tải khoảng 2.1 GB (khoảng 4.3 GB trên đĩa), phần lớn là trọng số CNN trong `checkpoints/`. Nếu chỉ cần code, kết quả, báo cáo, slide và mô hình demo (khoảng 120 MB), clone không kèm `checkpoints/` và `data/aug_author/`:
 
 ```bash
 git clone --filter=blob:none --sparse https://github.com/Rod-HD/banana-classification.git
@@ -143,7 +143,7 @@ Với bản clone gọn, demo và mọi kết quả vẫn dùng được; muốn
 
 ## Cài đặt
 
-Cần Python 3.13 và kết nối mạng (lần đầu chạy, Keras và torchvision tải trọng số ImageNet của VGG16, ResNet50, MobileNetV3, SqueezeNet, ViT-B/16). Máy chỉ cần CPU. PyTorch chỉ dùng cho bước 12. Slide Beamer và báo cáo PDF cần `pdflatex` (TeX Live hoặc TinyTeX có gói `vntex`); báo cáo cần thêm `pandoc`. Hai công cụ được tìm trên PATH, rồi ở `D:\Programs\TinyTeX\bin\windows` và `D:\Programs\pandoc`; script cài đặt trên Linux thử cài bằng `apt-get`. Nếu không có thì bước dựng slide chỉ sinh file `.tex` và `.pptx`, bước dựng báo cáo bỏ qua file PDF.
+Cần Python 3.13 và kết nối mạng (lần đầu chạy, Keras và torchvision tải trọng số ImageNet của VGG16, ResNet50, MobileNetV3, SqueezeNet, ViT-B/16). Máy chỉ cần CPU. `torch` và `torchvision` (trong `requirements.txt`) là tùy chọn: chỉ nhánh B (bước 12, mã `E3_bai_bao`) cần, bỏ hai dòng đó khi cài nếu không chạy lại nhánh B. `pymupdf` chỉ dùng cho `tests.test_slides`. Slide Beamer và báo cáo PDF cần `pdflatex` (TeX Live hoặc TinyTeX có gói `vntex`); báo cáo cần thêm `pandoc`. Hai công cụ được tìm trên PATH, rồi ở `D:\Programs\TinyTeX\bin\windows` và `D:\Programs\pandoc`; script cài đặt trên Linux thử cài bằng `apt-get`. Nếu không có thì bước dựng slide chỉ sinh file `.tex` và `.pptx`, bước dựng báo cáo bỏ qua file PDF.
 
 ```bash
 bash scripts/setup_env.sh
@@ -160,7 +160,7 @@ Các script `.sh` chạy bằng Git Bash sau khi đã kích hoạt `.venv` (`sou
 
 Báo cáo PDF dựng bằng LaTeX theo template UIT: cần `pdflatex` (TinyTeX hoặc TeX Live có gói `vntex`) và `pandoc`; `python -m src.reporting.build_latex` tự tìm hai công cụ này trên PATH, hoặc ở `D:\Programs\TinyTeX\bin\windows` và `D:\Programs\pandoc`.
 
-Lệnh `setup_env.sh` cài đúng các phiên bản trong `requirements.txt`, tức các phiên bản đã dùng để sinh `results/` (`results/environment.txt`). Ảnh gốc đã có sẵn trong `data/raw/`. Để tải lại từ nguồn và kiểm tra mã băm:
+Lệnh `setup_env.sh` cài đúng các phiên bản trong `requirements.txt`, tức các phiên bản đã dùng để sinh `results/` (`results/environment*.txt`: `environment.txt` của bước chung, `environment_<người>.txt` do `python -m src.run --who <người>` ghi trên máy của từng thành viên). Ảnh gốc đã có sẵn trong `data/raw/`. Để tải lại từ nguồn và kiểm tra mã băm:
 
 ```bash
 bash scripts/download_data.sh
@@ -171,7 +171,7 @@ bash scripts/download_data.sh
 | Thứ có sẵn | Vị trí | Ghi chú |
 |---|---|---|
 | Kết quả mọi thí nghiệm | `results/` | bảng, hình, `metrics.json` của từng thí nghiệm |
-| Trọng số của 54 lần huấn luyện CNN | `checkpoints/<run>/best.keras` | kiến trúc + trọng số tốt nhất theo macro-F1 trên val; `state.json` là lịch sử huấn luyện |
+| Trọng số của 65 lần huấn luyện CNN | `checkpoints/<run>/best.keras` | kiến trúc + trọng số tốt nhất theo macro-F1 trên val; `state.json` là lịch sử huấn luyện |
 | Mô hình cho demo | `models/` | chạy `python app/app.py` được ngay |
 | Bản Augmented của tác giả | `data/aug_author/` | 7413 ảnh, dùng ở bước 11-12 |
 | Log của lần chạy đã sinh ra `results/` | `logs/` | |
@@ -315,7 +315,7 @@ Vì trọng số đã có trong `checkpoints/`, các bước huấn luyện CNN 
 RETRAIN=1 bash scripts/run_all.sh
 ```
 
-Thời gian trên CPU 4 nhân: chạy lại với trọng số có sẵn (mặc định) mất khoảng 2.5 giờ, đo bằng một bản clone mới từ GitHub, chưa có `data/cache/` (cột "Chạy lại, dùng trọng số có sẵn"); huấn luyện lại từ đầu mất khoảng 8 giờ (bước 1-9: khoảng 3 giờ; phần mở rộng: khoảng 5 giờ; cột "Huấn luyện lại từ đầu"). Bảng dưới giữ cách chia bước cũ (trước đợt v2) để tra thời gian; danh sách bước hiện nay của từng người ở `src/experiments/<người>/__main__.py`.
+Thời gian trên CPU 4 nhân (máy đã sinh các run trước lưới L2): chạy lại với trọng số có sẵn (mặc định) mất khoảng 2.5 giờ, đo bằng một bản clone mới từ GitHub, chưa có `data/cache/` (cột "Chạy lại, dùng trọng số có sẵn"); huấn luyện lại từ đầu mất khoảng 8 giờ (bước 1-9: khoảng 3 giờ; phần mở rộng: khoảng 5 giờ; cột "Huấn luyện lại từ đầu"). Bảng dưới giữ cách chia bước cũ (trước đợt v2) để tra thời gian; danh sách bước hiện nay của từng người ở `src/experiments/<người>/__main__.py`.
 
 | Bước | Nội dung | Module chính | Huấn luyện lại từ đầu (ước lượng) | Chạy lại, dùng trọng số có sẵn (đo) |
 |---|---|---|---|---|
@@ -357,17 +357,19 @@ python -m src.run --who thaiduy --new --dry-run    # xem trước
 python -m src.run --who thaiduy --new              # chạy; chạy lại là chạy tiếp (cấu hình/run đã có được bỏ qua)
 ```
 
-Thời gian ước tính (review G11, chia lại theo plan_rebalance: L5 nay của quocduy; một người chạy một lúc, CPU 16 luồng; ba người chạy cùng lúc trên một máy thì không còn đúng):
+Thời gian ước tính (một người chạy một lúc, CPU 16 luồng; ba người chạy cùng lúc trên một máy thì không còn đúng). Bảng chép từ mục 14 của kế hoạch, cùng nguồn với mục 5.16 của báo cáo:
 
+<!-- T:docs/ke-hoach-thuc-nghiem.md#19 -->
 | Người | Mã | Ước tính |
 |---|---|---|
 | quocduy | L5 khoảng 35-45 phút; L6 khoảng 10 phút; L7 vòng 1 khoảng 45 phút, vòng 2 kỳ vọng 10-35 phút | 1.7-2.3 giờ (xấu nhất khoảng 3.7 giờ) |
 | thaiduy | L4a khoảng 15, L4b khoảng 30, L4c khoảng 20 phút | khoảng 1.1 giờ |
 | khoa | L8a 25-30, L8c 4, L9 5-10, L8b 20-45 phút (chưa đo); L8d 90-145 phút, thêm 30-80 phút nếu ô mở băng vào vòng 2 | 2.5-4 giờ (xấu nhất khoảng 5.5 giờ); bỏ L8b và ngắt ở ResNet50: 1.2-1.5 giờ |
+<!-- /T -->
 
 - Đĩa: khoảng 6-7 GB (cache khoảng 4 GB, checkpoint 2-3 GB).
 - Giới hạn mỗi file của GitHub là 100 MiB (104857600 byte). Các `best.keras` hiện có đều dưới giới hạn, đẩy lên được (đo ngày 27/11/2026, mọi file trên 90 MB trong repo, không tính `.venv/`, `data/cache/`): 13 file của a_vgg16 (`a_vgg16`, `a_vgg16_lr1e-2` (run chốt), `a_vgg16_lr1e-3`, `a_vgg16_lr1e-3_cw`, `a_vgg16_lr1e-3_minaug`, `a_vgg16_lr1e-3_os`, `a_vgg16_lr1e-5`, `a_vgg16_frac25`, `a_vgg16_frac50`, `T-kr__a_vgg16`, `T-tl__a_vgg16`, `X__a_vgg16`, `Xb__a_vgg16`) mỗi file 103841460 byte = 99.0 MiB; 6 file của b_resnet50 (`b_resnet50`, `b_resnet50_lr1e-4`, `b_resnet50_lr1e-4_noaug` (run chốt), `b_resnet50_noaug`, `T-kr__b_resnet50`, `X__b_resnet50`) mỗi file 95039770-95050280 byte = 90.6 MiB. `data/cache/` có 7 file trên 90 MB (lớn nhất `images_256.npy` 463.3 MiB) nhưng đã nằm trong `.gitignore`.
-- Riêng run L8b (`checkpoints/a_vgg16_ft5_*`, mở băng block5) có thể vượt giới hạn: ước khoảng 132 MB, chưa đo. Chạy xong thì đo bằng `ls -l checkpoints/a_vgg16_ft5_*/best.keras`; nếu vượt 100 MiB thì không commit file đó (thêm `checkpoints/a_vgg16_ft5*/best.keras` vào `.gitignore`, vẫn commit `state.json` và `results/`), hoặc dùng Git LFS (`git lfs track "checkpoints/a_vgg16_ft5*/best.keras"`) nếu run đó được chọn làm run chốt.
+- Riêng run L8b (`checkpoints/a_vgg16_ft5_*`, mở băng block5) có thể vượt giới hạn: ước khoảng 132 MB, chưa đo. `.gitignore` đã bỏ qua `checkpoints/a_vgg16_ft5*/best.keras` (vẫn commit `state.json` và `results/`). Chạy xong thì đo bằng `ls -l checkpoints/a_vgg16_ft5_*/best.keras`; nếu run đó được chọn làm run chốt thì dùng Git LFS (`git lfs track "checkpoints/a_vgg16_ft5*/best.keras"`) và bỏ dòng đó khỏi `.gitignore`.
 - Thứ tự: L8b cần L8a xong; L8d cần L8a-L8c. Bỏ vòng 2 của ResNet50: `python -m src.experiments.khoa.grid_l8_l9 --only L8d --skip b_resnet50`.
 - Không mã nào tự đổi cấu hình đã chốt: quy tắc chỉ in bảng (`results/<mã>/table_rule.md`, `table_<mô hình>.md`). Chạy xong thì dựng lại báo cáo, slide, kịch bản (mục dưới) là có số.
 
@@ -391,7 +393,7 @@ Mọi bài kiểm tra chạy bằng `python -m tests.<tên>`, không huấn luy�
 
 | Lệnh | Kiểm gì | Thời gian |
 |---|---|---|
-| `tests.test_equivalence` | T1-T7, T10: code sau tổ chức lại cho đúng kết quả của code cũ (đặc trưng trùng từng bit, tên file cache, dự đoán và CV của 4 cấu hình truyền thống, 5 CNN, L1, các bảng dựng lại, bảng L2, demo), so với `tests/golden/` và bản đối chứng `../_v1_snapshot_2026-11-26/results`; chạy riêng: `python -m tests.test_equivalence T1 T6` | khoảng 20-25 phút |
+| `tests.test_equivalence` | T1-T7, T10: code sau tổ chức lại cho đúng kết quả của code cũ (đặc trưng trùng từng bit, tên file cache, dự đoán và CV của 4 cấu hình truyền thống, 5 CNN, L1, các bảng dựng lại, bảng L2, demo), so với `tests/golden/` và bản đối chứng `../_v1_snapshot_2026-11-26/results`; chạy riêng: `python -m tests.test_equivalence T1 T6`. T2 cần `data/cache/` đã sinh; T8 luôn in "bỏ qua" (thay bằng `test_slides`, `test_report`) | khoảng 20-25 phút |
 | `tests.test_smoke` | T9: import mọi module, `--help` của mọi module có argparse | khoảng 30 giây |
 | `tests.test_registry` | T11: mỗi mã một chủ, mọi file trong `results/` có chủ, `OWNERS.md` khớp registry, gộp L1 giống từng byte | vài giây |
 | `tests.test_params` | `src/params.py` khớp giá trị còn nằm trong code | vài giây |
@@ -399,13 +401,15 @@ Mọi bài kiểm tra chạy bằng `python -m tests.<tên>`, không huấn luy�
 | `tests.test_new_grids` | code L4-L9: số cấu hình từng lưới, quy tắc chọn trên số giả, `--dry-run` | vài giây |
 | `tests.check_g6` | bảng 4 chữ số: từng ô trùng JSON nguồn của đúng dòng, đúng cột | vài giây |
 | `tests.check_g13` | `results/` chỉ khác bản đối chứng ở các file được phép (`../_v2_work/G13_allowed.md`) | vài giây |
+
+Bản đối chứng `../_v1_snapshot_2026-11-26/results` và `../_v2_work/G13_allowed.md` nằm ngoài repo, chỉ có trên máy đã làm đợt v2 (đặt chỗ khác bằng biến môi trường `V1_SNAPSHOT`). Máy không có chúng (ví dụ bản clone mới): T6, T7, `check_g6`, `check_g13` in "bỏ qua" và thoát 0; T3, T4 so dự đoán với `results/final/test_predictions.npz` của repo thay cho bản đối chứng. Các bài còn lại chạy được ngay sau khi clone.
 | `tests.test_slides` | slide: số khớp nguồn, 65 trang chính, mỗi phương pháp có slide ý tưởng và cách áp dụng | vài giây (đọc PDF đã dựng) |
-| `tests.test_script` | kịch bản: thứ tự trang, số tiếng trong giới hạn thời gian, số khớp nguồn, `file:dòng` đúng, bản rút khoảng 22 phút | vài giây |
+| `tests.test_script` | kịch bản: thứ tự trang, số giây mỗi trang theo số tiếng, số khớp nguồn, `file:dòng` đúng, bản rút trong khoảng `CUT_RANGE` của `src/reporting/script.py` (tổng thời lượng in ở đầu `docs/kich-ban-thuyet-trinh.md`) | vài giây |
 | `tests.test_report` | báo cáo: bản dựng từ template hiện tại, số 4 chữ số có trong file nguồn của mục, trích dẫn khớp danh mục | vài giây |
 
 ## Dùng công cụ AI
 
-Nhóm dùng Claude Code (Anthropic, mô hình Claude Opus và Claude Fable) và Codex CLI (OpenAI). AI **đề xuất**, nhóm xem xét rồi mới dùng: kế hoạch đợt sửa, thiết kế thí nghiệm bổ sung L4-L9 và quy tắc chọn cấu hình (ghi trước khi chạy), dàn ý slide và kịch bản, câu hỏi dự trù. AI **hỗ trợ thực hiện** theo yêu cầu của nhóm: viết và tổ chức lại code, chạy và theo dõi thí nghiệm, soạn bản nháp báo cáo, slide, kịch bản, rà soát chéo kết quả, rà lỗi và đối chiếu tài liệu tham khảo. Cách kiểm soát: mọi số liệu do code chạy trên máy nhóm sinh ra và lưu trong `results/`, tài liệu đọc số từ đó lúc dựng; các bài kiểm tra ở mục trên chứng minh việc tổ chức lại code không đổi kết quả và mọi số trong báo cáo, slide có nguồn. Khai báo đầy đủ: mục 7.3 của [báo cáo](report/report.pdf).
+Nhóm dùng Claude Code (Anthropic, mô hình Claude Opus và Claude Fable) và Codex CLI (OpenAI). AI **đề xuất**, nhóm xem xét rồi mới dùng: kế hoạch đợt sửa, thiết kế thí nghiệm bổ sung L4-L9 và quy tắc chọn cấu hình (ghi trước khi chạy), dàn ý slide và kịch bản, câu hỏi dự trù. AI **hỗ trợ thực hiện** theo yêu cầu của nhóm: viết và tổ chức lại code, chạy và theo dõi thí nghiệm, soạn bản nháp báo cáo, slide, kịch bản, rà soát chéo kết quả, rà lỗi và đối chiếu tài liệu tham khảo. Cách kiểm soát: mọi số liệu do code của nhóm chạy trên máy của các thành viên sinh ra và lưu trong `results/` (cấu hình máy ghi trong `results/environment*.txt`), tài liệu đọc số từ đó lúc dựng; các bài kiểm tra ở mục trên chứng minh việc tổ chức lại code không đổi kết quả và mọi số trong báo cáo, slide có nguồn. Khai báo đầy đủ: mục 7.3 của [báo cáo](report/report.pdf).
 
 ## Demo
 
@@ -413,7 +417,7 @@ Nhóm dùng Claude Code (Anthropic, mô hình Claude Opus và Claude Fable) và 
 python app/app.py
 ```
 
-Lệnh trên mở giao diện web tại http://127.0.0.1:7860 (thêm `--share` để Gradio cấp một link công khai tạm thời). Giao diện có 7 tab:
+Lệnh trên mở giao diện web tại http://127.0.0.1:7860, chỉ máy đang chạy vào được (thêm `--share` để Gradio cấp một link công khai tạm thời; muốn máy khác trong mạng LAN vào thì đổi `server_name` trong `app/app.py` thành `"0.0.0.0"`). Giao diện có 7 tab:
 
 | Tab | Chức năng | Nút và điều khiển chính |
 |---|---|---|

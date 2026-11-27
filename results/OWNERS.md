@@ -73,8 +73,9 @@ Ghi thêm ngoài các mã thí nghiệm (khai báo `OUTPUTS` trong `src/experime
 
 | Chủ | Ghi vào |
 |---|---|
-| quocduy | `results/cnn/a_lenet*/`, `results/cnn/a_dropout*/`, `checkpoints/a_lenet*/`, `checkpoints/a_dropout*/` |
-| khoa | `results/cnn/a_vgg16*/`, `results/cnn/b_*/`, `checkpoints/a_vgg16*/`, `checkpoints/b_*/` |
+| quocduy | `results/environment_quocduy.txt`, `results/cnn/a_lenet*/`, `results/cnn/a_dropout*/`, `checkpoints/a_lenet*/`, `checkpoints/a_dropout*/` |
+| thaiduy | `results/environment_thaiduy.txt` |
+| khoa | `results/environment_khoa.txt`, `results/cnn/a_vgg16*/`, `results/cnn/b_*/`, `checkpoints/a_vgg16*/`, `checkpoints/b_*/` |
 | chung | `results/environment.txt`, `results/data/`, `results/figures/data_*`, `results/figures/near_duplicates_*`, `results/final/`, `results/summary.*`, `results/hand_calc/`, `results/figures/E_stress_examples.png`, `results/figures/problem_io.png`, `results/figures/method_overview.png`, `results/figures/demo_*`, `results/figures/errors_*`, `results/figures/idea_*`, `results/cnn/table_checkpoints.md`, `results/cnn/table_slim.md`, `results/OWNERS.md`, `data/splits/`, `models/`, `report/`, `slides/`, `docs/kich-ban-thuyet-trinh.md` |
 
 ## Ai đọc kết quả của ai

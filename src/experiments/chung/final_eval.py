@@ -4,7 +4,7 @@ Nhóm truyền thống: 4 cấu hình trong results/select_traditional/selected.
 CNN: 5 mô hình (biến thể được chọn theo val), học trên train. Tập test (371 ảnh) chỉ được dùng ở đây.
 
     python -m src.experiments.chung.final_eval
-    python -m src.experiments.chung.final_eval --tables     # chỉ dựng lại table.md, table_near_duplicates.md từ kết quả đã lưu, không chấm lại
+    python -m src.experiments.chung.final_eval --tables     # chỉ dựng lại table.md, table_near_duplicates.md, hình final_test_macro_f1.png từ kết quả đã lưu, không chấm lại
 Kết quả: results/final/<tên>/ (metrics.json, classification_report.txt, confusion_matrix.png),
 results/final/table.md, results/final/errors.csv, results/final/test_predictions.npz,
 results/final/test_probs.npz (xác suất test, khóa <mô hình> và <mô hình>__config là tên cấu hình/biến thể), hình results/figures/final_*.png.
@@ -67,8 +67,8 @@ def near_dup_table(preds: dict, yte, ite, idev, bk: list):
 
 
 def tables():
-    """--tables: dựng lại results/final/table.md từ results/final/<mô hình>/metrics.json (thứ tự của summary.json) và
-    table_near_duplicates.md từ test_predictions.npz (mô hình tốt nhất mỗi nhóm theo summary.json), không chấm lại."""
+    """--tables: dựng lại results/final/table.md và hình final_test_macro_f1.png từ results/final/<mô hình>/metrics.json (thứ tự của
+    summary.json), table_near_duplicates.md từ test_predictions.npz (mô hình tốt nhất mỗi nhóm theo summary.json), không chấm lại."""
     out = RESULTS_DIR / "final"
     sel = json.loads((RESULTS_DIR / "select_traditional" / "selected.json").read_text())
     summ = json.loads((out / "summary.json").read_text())
@@ -81,6 +81,22 @@ def tables():
     dev, te = dev_and_test()
     assert np.array_equal(z["idx"], te["idx"].values) and np.array_equal(z["y"], te["label_id"].values), "test_predictions.npz khác tập test hiện tại"
     near_dup_table({k: z[k] for k in z.files}, z["y"], z["idx"], dev["idx"].values, list(summ["best_per_group"].values()))
+    fig_macro_f1(out, summ["models"])
+
+
+def fig_macro_f1(out, keys: list):
+    """results/figures/final_test_macro_f1.png: macro-F1 test kèm KTC 95% từ results/final/<mô hình>/metrics.json."""
+    fig, ax = plt.subplots(figsize=(9, 4))
+    ms = [json.loads((out / k / "metrics.json").read_text()) for k in keys]
+    f = [m["macro_f1"] for m in ms]; lo = [m["macro_f1"] - m["macro_f1_ci95"][0] for m in ms]; hi = [m["macro_f1_ci95"][1] - m["macro_f1"] for m in ms]
+    col = ["tab:green" if k.startswith("trad") else "tab:blue" if k.startswith("a_") else "tab:orange" for k in keys]
+    ax.bar(range(len(keys)), f, yerr=[lo, hi], capsize=4, color=col)
+    for i, v in enumerate(f):
+        ax.text(i, v + hi[i] + 0.003, f"{v:.4f}", ha="center", fontsize=8)
+    ax.set_xticks(range(len(keys))); ax.set_xticklabels(keys, rotation=20, fontsize=8); ax.set_ylim(min(f) - 0.06, 1.02)
+    # tiêu đề hai dòng: một dòng dài bị cắt ở mép phải (hình 26 của báo cáo)
+    ax.set_ylabel("Macro-F1 trên test"); ax.set_title("Đánh giá cuối trên test (thanh: KTC 95%)\nxanh lá: truyền thống, xanh dương: hướng A, cam: hướng B", fontsize=10)
+    fig.tight_layout(); fig.savefig(FIG_DIR / "final_test_macro_f1.png", dpi=130); plt.close(fig)
 
 
 def bootstrap_ci(y, p, n: int = BOOTSTRAP_N, seed: int = SEED):
@@ -95,7 +111,7 @@ def bootstrap_ci(y, p, n: int = BOOTSTRAP_N, seed: int = SEED):
 @experiment("final", "Đánh giá cuối trên test")
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--tables", action="store_true", help="chỉ dựng lại results/final/table.md, table_near_duplicates.md từ kết quả đã lưu (không chấm lại test)")
+    ap.add_argument("--tables", action="store_true", help="chỉ dựng lại results/final/table.md, table_near_duplicates.md, hình final_test_macro_f1.png từ kết quả đã lưu (không chấm lại test)")
     if ap.parse_args(argv).tables:
         return tables()
     from ...models.cnn.runs import A_RUNS, B_RUNS, final_run, meta
@@ -195,16 +211,7 @@ def main(argv=None):
         fig.suptitle(f"Ảnh test bị đoán sai: {k} ({int((preds[k] != yte).sum())} ảnh sai / 371)", fontsize=10)
         fig.tight_layout(); fig.savefig(FIG_DIR / f"final_errors_{k}.png", dpi=110); plt.close(fig)
     # hình: macro-F1 test kèm khoảng tin cậy
-    fig, ax = plt.subplots(figsize=(9, 4))
-    ms = [json.loads((out / k / "metrics.json").read_text()) for k in keys]
-    f = [m["macro_f1"] for m in ms]; lo = [m["macro_f1"] - m["macro_f1_ci95"][0] for m in ms]; hi = [m["macro_f1_ci95"][1] - m["macro_f1"] for m in ms]
-    col = ["tab:green" if k.startswith("trad") else "tab:blue" if k.startswith("a_") else "tab:orange" for k in keys]
-    ax.bar(range(len(keys)), f, yerr=[lo, hi], capsize=4, color=col)
-    for i, v in enumerate(f):
-        ax.text(i, v + hi[i] + 0.003, f"{v:.3f}", ha="center", fontsize=8)
-    ax.set_xticks(range(len(keys))); ax.set_xticklabels(keys, rotation=20, fontsize=8); ax.set_ylim(min(f) - 0.06, 1.02)
-    ax.set_ylabel("Macro-F1 trên test"); ax.set_title("Đánh giá cuối trên test (xanh lá: truyền thống, xanh dương: hướng A, cam: hướng B; thanh: KTC 95%)")
-    fig.tight_layout(); fig.savefig(FIG_DIR / "final_test_macro_f1.png", dpi=130); plt.close(fig)
+    fig_macro_f1(out, keys)
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@ Từ G10 report.md không còn so với golden từng byte được (nội dung 
 5. {{T?:...}} chỉ dùng ở mục 5.16; mỗi file chưa có in đúng một "(chưa chạy)" tại chỗ của nó, file đã có thì in bảng.
 6. Ô "Mức độ hoàn thành" ở mục 1 không trống. Còn dòng nhắc CHO_XAC_NHAN thì chỉ cảnh báo, in mục và số dòng trong template, không báo lỗi;
    nhóm điền xong thì dấu <!-- NHOM-XAC-NHAN --> giữ hay xóa đều được.
+7. Cú pháp phụ của build_report: mỗi {{T:...}} có dòng "Bảng: tên" (PDF, docx đánh số), {{IF?:...}} tự mất khi đủ file, {{C:...}} đếm đúng 31 mã.
 """
 import json
 import re
@@ -102,10 +103,16 @@ for p in opt:                                     # mỗi chỗ: dòng chú thí
     assert m, f"không thấy chỗ của {p} trong 5.16"
     want = PENDING if p in missing else table(p).splitlines()[0]
     assert m.group(1) == want, f"{p}: in '{m.group(1)[:40]}', cần '{want[:40]}'"
-assert render("{{T?:results/final/table.md}}") == table("results/final/table.md")      # file đã có thì in bảng như {{T:...}}
+assert render("{{T?:results/final/table.md}}") == render("{{T:results/final/table.md}}")      # file đã có thì in bảng như {{T:...}}
+# cú pháp phụ: tên bảng sau mỗi {{T:...}}, ghi chú có điều kiện {{IF?:...}}, đếm mã {{C:...}}
+assert render("{{T:results/final/table.md}}").split("\n")[-1].startswith("Bảng: Đánh giá cuối trên tập test")
+assert render("{{IF?:results/final/table.md|x}}") == "" and render("{{IF?:results/final/table.md,results/khong_co.md|x}}") == "x"
+assert render(r"{{C:results/OWNERS.md#1|[DMCPNIS]\d}}") == "31", "D 2, M 6, C 5, P 6, N 8, I 2, S 2 = 31 thí nghiệm kiểm chứng"
+n_cap = MD.count("\nBảng: ")
+assert n_cap >= len(re.findall(r"\{\{T:", BODY_TPL)), "mỗi bảng chép từ {{T:...}} phải có dòng tên bảng"
 
 # 6
-s1 = BODY_TPL.split("## 1. ")[1].split("\n## 2.")[0]
+s1 = MD.split("## 1. ")[1].split("\n## 2.")[0]        # bản đã dựng: ô có {{IF?:...}} chứa dấu |
 done = [r.split("|")[5].strip() for r in s1.splitlines() if re.match(r"\| \d \|", r)]
 assert len(done) == 3 and all(done), f"ô Mức độ hoàn thành ở mục 1 bị trống: {done}"
 waiting, sec = [], ""                                                   # (mục, các dòng trong template) còn dòng nhắc: chỉ cảnh báo
@@ -119,7 +126,7 @@ for no, line in enumerate(TPL.splitlines(), 1):
             waiting.append((sec, [no]))
 
 print(f"test_report: ok ({n_hand} số 4 chữ số gõ trong bài khớp nguồn của mục; {len(listed)} tài liệu, đều được trích; "
-      f"{len(opt)} bảng tùy chọn ở 5.16, {len(missing)} chỗ '(chưa chạy)'; không còn tên module cũ)")
+      f"{len(opt)} bảng tùy chọn ở 5.16, {len(missing)} chỗ '(chưa chạy)'; {n_cap} bảng có tên; không còn tên module cũ)")
 if waiting:
     print(f"CẢNH BÁO (không phải lỗi): còn {sum(len(ls) for _, ls in waiting)} dòng nhắc {CHO_XAC_NHAN} trong report/report_template.md: "
           + "; ".join(f"{s} (dòng {', '.join(map(str, ls))})" for s, ls in waiting))

@@ -4,6 +4,7 @@ Số liệu trong ghi chú lấy từ results/; bảng và hình đọc trực t
 from __future__ import annotations
 
 import json
+import re
 
 from ...config import RESULTS_DIR
 from ..pptx_builder import md_rows
@@ -15,6 +16,9 @@ R = RESULTS_DIR
 
 def j(path):
     return json.loads((R / path).read_text(encoding="utf-8"))
+
+
+OLD_CNN = "4 CNN ở bảng này (a_lenet, a_dropout, a_vgg16, b_resnet50) giữ biến thể chốt ban đầu, trước lưới L2 ({PL:L2-switch}); bảng kết quả cuối dùng biến thể chốt sau lưới."
 
 
 def vn(x, d=3):
@@ -33,7 +37,7 @@ def extension_slides():
                       "Bộ kiểm tra khó: 6 phép biến đổi; **điểm bền** = trung bình macro-F1"],
           "notes": "Trên ảnh gốc, hai cấu hình của pipeline gốc đã đúng 371/371 ảnh nên không còn chỗ để so sánh. Vì vậy mỗi mô hình được chấm thêm trên 6 phiên bản "
                    "biến đổi của tập test, trong đó nền hoán đổi là ghép quả chuối lên nền của ảnh thuộc lớp khác. Ba nhánh độc lập, không chồng lên nhau."},
-         {"title": "Nhánh G trên bộ kiểm tra khó", "table": SS / "G" / "table.md",
+         {"title": "Nhánh G trên bộ kiểm tra khó", "table": SS / "G" / "table.md", "lead": OLD_CNN,
           "cols": ["Mô hình", "Macro-F1 test", "Nền hoán đổi", "V×0.6", "V×1.4", "Nhiễu σ=10", "Xoay +30°", "Che 25%", "Điểm bền"], "table_size": 10,
           "notes": f"Macro-F1 trên ảnh gốc 0.94 đến 1.00 nhưng điểm bền chỉ 0.49 đến 0.90. Nền hoán đổi làm mọi cấu hình tụt: HOG còn {vn(g['trad_hog']['stress']['swapbg']['macro_f1'])}, "
                    f"cấu hình truyền thống tốt nhất còn {vn(g['trad_fusion']['stress']['swapbg']['macro_f1'])}, b_mobilenetv3 còn {vn(g['b_mobilenetv3']['stress']['swapbg']['macro_f1'])}. "
@@ -72,7 +76,7 @@ def extension_slides():
                                f"b_mobilenetv3 vẫn sai {xb['n_errors']}/371 ảnh gốc và đạt {vn(xb['stress']['swapbg']['macro_f1'])} khi nền bị hoán đổi (pipeline gốc: 0.794). "
                                "Đây là lựa chọn cân bằng nhất cho mô hình tốt nhất; mô hình này có trong demo."})
     if (E2 / "khong_ro_ri" / "table.md").exists() and (SS / "table_models.md").exists():
-        s.append({"title": "Nhánh T: bản Augmented của tác giả (7413 ảnh)", "table": SS / "table_models.md",
+        s.append({"title": "Nhánh T: bản Augmented của tác giả (7413 ảnh)", "table": SS / "table_models.md", "lead": OLD_CNN,
                   "cols": ["Cấu hình", "G: macro-F1 test", "G: điểm bền", "T: macro-F1 test", "T: điểm bền"], "table_size": 10,
                   "bullets": ["Bản xuất Roboflow: mỗi ảnh gốc 3 file (1 gần nguyên gốc + 2 tăng cường)", "**T-kr** (chia theo ảnh gốc): so được với G",
                               "Ảnh gốc: không cải thiện (0.979 so với 0.983); HOG giảm", "Điểm bền tăng nhẹ (0.769 so với 0.750)",
@@ -213,15 +217,17 @@ def _old_slides():
     s.append({"title": "Hướng A: N3, N5: Dropout và tăng cường ảnh", "image": F / "N5_augment_a_dropout.png",
               "bullets": ["N3 (3 seed): có Dropout 0.941 ± 0.005; không Dropout 0.953 ± 0.006 → **trái dự đoán**",
                           "N5: tăng cường ảnh: khoảng cách loss val - train 0.542 → 0.054",
-                          "Quá khớp nằm ở lớp Dense trước Dropout"],
-              "notes": "Dropout(0.5) đặt sau lớp Dense chứa 99% tham số nên không chặn được quá khớp ở đó. Tăng cường ảnh tác động vào đầu vào nên hiệu quả hơn nhiều."})
+                          "Chưa có thí nghiệm tách nguyên nhân; một khả năng là dừng sớm (cộng tăng cường) đã đủ điều chuẩn nên Dropout thành thừa"],
+              "notes": "Nhóm chưa có thí nghiệm tách nguyên nhân Dropout làm kém đi; một khả năng là dừng sớm theo val đã đủ điều chuẩn. Không dùng lập luận "
+                       "\"tham số nằm trước Dropout\": Dropout sau Dense(128) tắt đầu ra của chính lớp đó nên vẫn điều chuẩn trọng số của lớp đó. "
+                       "Tăng cường ảnh tác động vào đầu vào và giảm rõ khoảng cách loss val - train."})
     s.append({"title": "Hướng B: N4: đóng băng và fine-tune", "image": F / "N4_finetune_lr.png",
               "bullets": ["MobileNetV3: GĐ1 0.987 → GĐ2 0.993 (1e-5) / 1.000 (1e-4)",
                           "lr 1e-3: dao động, tụt tới 0.917",
                           "BatchNorm để mở khi fine-tune: embedding đổi 82%, đầu phân lớp chỉ đúng 4.7% → phải đóng băng BN"],
               "notes": "Fine-tune giúp nhưng mức tăng nhỏ vì giai đoạn 1 đã cao. Learning rate lớn làm mất ổn định. Chi tiết BatchNorm là bài học cài đặt quan trọng: "
                        "results/N4/table_batchnorm.md."})
-    s.append({"title": "N6: So sánh hướng A và hướng B", "table": R / "N6" / "table.md",
+    s.append({"title": "N6: So sánh hướng A và hướng B", "table": R / "N6" / "table.md", "lead": OLD_CNN,
               "cols": ["Hướng", "Mô hình", "Macro-F1 val", "Số tham số", "File mô hình (MB)", "Thời gian huấn luyện (s)", "Dự đoán 1 ảnh (ms, CPU)"],
               "notes": "Hướng B tốt hơn. Nhưng 'lớn hơn' không có nghĩa là nặng hơn: MobileNetV3 chỉ 0.94 triệu tham số, 4.3 MB, 12.5 ms mỗi ảnh, "
                        "trong khi a_vgg16 của hướng A nặng 163 MB và mất 130 ms."})
@@ -292,6 +298,9 @@ def detail_slides():
     out = s[i0:i1 + 1] + extension_slides()
     for x in out:
         x.pop("section", None)
+        txt = " ".join(map(str, x.get("bullets") or [])) + (" ".join(" ".join(r) for r in md_rows(x["table"])) if x.get("table") else "")
+        if re.search(r"(?<![\d.])\d\.\d{3}(?!\d)", txt):          # bảng gốc của các thí nghiệm này ghi 3 chữ số thập phân
+            x["lead"] = (x.get("lead", "") + " Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.").strip()
         key = next((k for pre, k in DETAIL_KEYS if x["title"].startswith(pre)), None)
         if key:
             x["key"] = key
@@ -345,7 +354,7 @@ def appendix_slides():
                         rename={"Số cặp cấu hình": "Số cặp", "Chênh macro-F1 trung bình (A - B)": "Chênh (A - B)"}),
          "notes": "Bảng đầy đủ của results/L1/table_factors.md. Ba dòng \"Cách ghép\" so ở cùng một giá trị C; với LogReg và Linear SVM phép so này không công bằng, xem hai slide sau."},
         {"key": "L1-fusion-best", "title": "L1: hai cách ghép, mỗi cách dùng siêu tham số tốt nhất của nó", "stack": True, "tab_h": "0.30\\textheight",
-         "lead": "Macro-F1 5-fold CV, trung bình trên 30 cặp đặc trưng màu × hình dạng; mỗi cách ghép lấy C hoặc k tốt nhất của chính nó trên từng cặp.",
+         "lead": "Macro-F1 5-fold CV, trung bình trên 30 cặp đặc trưng màu × hình dạng; mỗi cách ghép lấy C hoặc k tốt nhất của chính nó trên từng cặp. Chênh tính trước khi làm tròn.",
          "table": table("L1/table_fusion_best.md", ["Bộ phân lớp", "z-score chung", "Chuẩn hóa từng phần", "Chênh trung bình", "Từng phần tốt hơn / bằng / kém hơn",
                                                      "C hoặc k hay gặp nhất, z-score chung", "C hoặc k hay gặp nhất, từng phần"],
                         rename={"Chuẩn hóa từng phần": "Từng phần", "Chênh trung bình": "Chênh", "Từng phần tốt hơn / bằng / kém hơn": "Tốt hơn / bằng / kém (30 cặp)",
@@ -365,10 +374,11 @@ def appendix_slides():
          "notes": "Với KNN, ghép theo z-score chung cho 0.9829 đến 0.9850, gần như trùng điểm của HOG dùng riêng (0.9831): phần màu hầu như không có tiếng nói trong khoảng cách. "
                   "Chuẩn hóa từng phần đưa điểm lên 0.9844 đến 0.9922, cao hơn cả hai phần dùng riêng ở cả 6 cặp."},
         {"title": "L1: KNN theo k trên từng đặc trưng đơn (5-fold CV)", "table": R / "L1" / "table_knn.md",
+         "lead": "k = 1 thì hai cách bình chọn cho cùng kết quả: bảng ghi \"bình chọn số đông\", cấu hình đã chốt ghi \"ưu tiên điểm gần\", điểm như nhau.",
          "notes": "Macro-F1 tốt nhất của KNN theo từng giá trị k, lấy trên mọi độ đo, mọi cách chuẩn hóa và hai cách bình chọn. k = 1 tốt nhất trên 11/11 đặc trưng đơn."},
         {"title": "L1: KNN theo cách chuẩn hóa và độ đo", "table": R / "L1" / "table_knn_scale.md",
          "notes": "Manhattan hơn Euclidean (cùng z-score) trên 10/11 đặc trưng; ngoại lệ là màu chủ đạo, hai độ đo ngang nhau. Hellinger là cấu hình KNN tốt nhất của Hist HSV."},
-        {"title": "L1: 15 cấu hình cao nhất và cấu hình đã chốt", "table": R / "L1" / "table_top.md",
+        {"title": "L1: 15 cấu hình cao nhất và cấu hình đã chốt", "table_size": 8, "table": R / "L1" / "table_top.md",
          "cols": ["Hạng (CV)", "Đặc trưng", "Bộ phân lớp", "Cấu hình", "Số chiều", "Macro-F1 (5-fold CV)", "Ghi chú"],
          "notes": "Cấu hình đã chốt đứng hạng 1. Cả 15 cấu hình đầu bảng là một histogram màu hoặc CCV ghép với HOG, bộ phân lớp tuyến tính (8 LogReg, 7 Linear SVM), 14/15 dùng chuẩn hóa từng phần."},
         {"title": "L1: so ba bộ phân lớp trên 41 bộ đặc trưng", "table": R / "L1" / "table_clf.md",
@@ -376,6 +386,7 @@ def appendix_slides():
         {"title": "L1: 12 bộ đặc trưng cao nhất × bộ phân lớp", "table": R / "L1" / "table_top_features.md",
          "notes": "Mười hai bộ đặc trưng có macro-F1 cao nhất trong 41 bộ."},
         {"key": "L3", "title": "L3: chọn cấu hình theo CV hay theo test, theo từng họ đặc trưng", "table": R / "L3" / "table.md",
+         "lead": "Mức lạc quan tính trước khi làm tròn. k = 1 thì hai cách bình chọn KNN cho cùng kết quả (\"bình chọn số đông\" ở đây và \"ưu tiên điểm gần\" ở cấu hình đã chốt cùng điểm).",
          "cols": ["Nhóm", "Số cấu hình", "Chọn theo CV", "CV của nó", "Test của nó", "Chọn theo test", "CV", "Test", "Mức lạc quan (test chọn theo test - test chọn theo CV)"],
          "colspec": "l l p{3.6cm} l l p{3.6cm} l l p{2.6cm}",
          "notes": "Cột CV của nó, Test của nó: cấu hình chọn theo CV. Cột CV, Test: cấu hình chọn theo test. Thí nghiệm này chỉ để kiểm chứng quy trình."},
@@ -392,10 +403,10 @@ def appendix_slides():
         {"key": "errors-all", "title": "Phân tích lỗi: ảnh test bị ít nhất một trong 9 mô hình đoán sai", "image": F / "final_errors_all.png", "ratio": 0.42,
          "table": R / "final" / "table_error_pairs.md",
          "notes": "Hình gộp của bản cũ (mỗi mô hình nay có slide lỗi riêng ở phần chính). Bảng: results/final/table_error_pairs.md, table_hard_images.md, table_error_context.md."},
-        {"title": "L2: lưới đầy đủ của CNN hướng A (đủ các cột)", "table": R / "L2" / "table_huong_a.md",
+        {"title": "L2: lưới đầy đủ của CNN hướng A (đủ các cột)", "table": R / "L2" / "table_huong_a.md", "table_size": 8,
          "cols": ["Mô hình", "Cấu hình", "Run", "Macro-F1 val", "Accuracy val", "Accuracy train", "Loss val", "Epoch chọn / tổng", "Macro-F1 test", "Ghi chú"],
          "notes": "Ghi chú \"đã chốt ở bước 4-5\" là biến thể chốt ban đầu, khi mới đổi từng yếu tố một."},
-        {"title": "L2: lưới đầy đủ của CNN hướng B (đủ các cột)", "table": R / "L2" / "table_huong_b.md",
+        {"title": "L2: lưới đầy đủ của CNN hướng B (đủ các cột)", "table": R / "L2" / "table_huong_b.md", "table_size": 7,
          "cols": ["Mô hình", "Cấu hình", "Run", "Macro-F1 val", "Accuracy val", "Accuracy train", "Loss val", "Epoch chọn / tổng", "Macro-F1 test", "Ghi chú"],
          "notes": "Ghi chú \"đã chốt ở bước 4-5\" là biến thể chốt ban đầu, khi mới đổi từng yếu tố một."},
     ]

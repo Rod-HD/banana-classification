@@ -50,12 +50,12 @@ def j(path):
     return json.loads((R / path).read_text(encoding="utf-8"))
 
 
-def crop(name: str, *boxes) -> "Path":
-    """Bản cắt của results/figures/<name>.png để hình to hơn trên slide: các vùng (trái, trên, phải, dưới) theo pixel, cùng bề rộng,
-    ghép dọc theo thứ tự. Ghi vào slides/figures/ (không ghi gì vào results/)."""
+def crop(name: str, *boxes, src=None) -> "Path":
+    """Bản cắt của results/figures/<name>.png (hoặc của file src) để hình to hơn trên slide: các vùng (trái, trên, phải, dưới) theo pixel,
+    cùng bề rộng, ghép dọc theo thứ tự. Ghi slides/figures/<name>_cat.png (không ghi gì vào results/)."""
     from PIL import Image
     from ...config import ROOT
-    im = Image.open(F / f"{name}.png").convert("RGB")
+    im = Image.open(src or F / f"{name}.png").convert("RGB")
     parts = [im.crop(b) for b in boxes]
     assert len({p.width for p in parts}) == 1, "các vùng cắt phải cùng bề rộng"
     out = Image.new("RGB", (parts[0].width, sum(p.height for p in parts)), "white")
@@ -66,6 +66,11 @@ def crop(name: str, *boxes) -> "Path":
     f.parent.mkdir(exist_ok=True)
     out.save(f)
     return f
+
+
+def cm_counts(m: str) -> "Path":
+    """Nửa trái (ma trận số lượng) của results/final/<m>/confusion_matrix.png: bỏ ma trận chuẩn hóa để số trong ô đủ lớn khi chiếu."""
+    return crop(f"cm_{m}", (55, 48, 545, 495), src=R / "final" / m / "confusion_matrix.png")
 
 
 def have(path) -> bool:

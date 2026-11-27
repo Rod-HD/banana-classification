@@ -1,7 +1,10 @@
-"""Ghi phiên bản Python, thư viện và cấu hình máy vào results/environment.txt.
+"""Ghi phiên bản Python, thư viện và cấu hình máy vào results/environment.txt (bước chung-truoc), hoặc vào
+results/environment_<người>.txt khi một thành viên chạy phần của mình trên máy riêng (`python -m src.run --who <người>` tự gọi bước này).
 
     python -m src.experiments.chung.env_info
+    python -m src.experiments.chung.env_info --who khoa
 """
+import argparse
 import importlib
 import os
 import platform
@@ -16,6 +19,9 @@ LIBS = [("numpy", "numpy"), ("pandas", "pandas"), ("scikit-learn", "sklearn"), (
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--who", choices=["quocduy", "thaiduy", "khoa"], help="ghi results/environment_<người>.txt")
+    who = ap.parse_args().who
     os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
     lines = [f"python {platform.python_version()}", f"platform {platform.platform()}",
              f"cpu_count {os.cpu_count()}", "gpu none (chỉ dùng CPU)", f"seed {SEED}", ""]
@@ -30,7 +36,7 @@ def main():
         lines.insert(3, f"ram_gb {int(mem) / 1e6:.1f}")
     except Exception:
         pass
-    (RESULTS_DIR / "environment.txt").write_text("\n".join(lines) + "\n")
+    (RESULTS_DIR / (f"environment_{who}.txt" if who else "environment.txt")).write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 

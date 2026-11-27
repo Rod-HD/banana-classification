@@ -782,7 +782,7 @@ Giải thích các điểm trái dự đoán:
 - S2 thêm phép thử **chỉ dùng 4 góc ảnh 64×64**, không phụ thuộc mask, để loại hẳn nghi vấn còn sót hình bóng. **[đo]** `results/S2/table_corners.md`.
 
 **Phương án khác và vì sao không chọn.**
-- K-means màu (k = 2) làm mask cho S2: không chọn; còn lỗ thủng (0.027) và mảnh rời ở quả có vết thâm lớn. **[đo]** `results/S1/table.md`, `results/figures/S1_segmentation.png`.
+- K-means màu (k = 2) làm mask cho S2: không chọn; còn lỗ thủng (0.027) ở phần vỏ sáng màu, nhiều hơn ở quả có mảng thâm lớn (mảng thâm thành cụm vật, vỏ sáng rơi về cụm nền), và còn mảnh rời ngoài quả. **[đo]** `results/S1/table.md`, `results/figures/S1_segmentation.png`.
 - Tính IoU/Dice với nhãn mask: chưa làm được, vì dữ liệu không có nhãn mask và nhóm chưa tự gán. Cột "IoU với phương pháp được chọn" trong `results/S1/table.md` chỉ đo mức giống nhau giữa các phương pháp, không phải độ chính xác. **[lập luận]**
 - Chọn một cách xử lý mất cân bằng cho cấu hình cuối: không chọn cách nào. Không cách nào cải thiện vượt độ lệch chuẩn (truyền thống) hoặc vượt 1-2 ảnh val (CNN); giữ cấu hình "không xử lý". **[đo]** `results/I2/table.md`.
 
@@ -1969,7 +1969,7 @@ Thử cài lỗi giả vào bản dựng lại trong thư mục tạm (đổi s�
 - P (bộ phân lớp, quocduy/thaiduy): `P1/table.md` (27), `P1/table_all_k.md` (96), `P2/table.md` (52), `P3/table.md` (60), `P5/table.md` (18), `P6/table.md` (21)
 - N (CNN, quocduy/khoa): `N2/table.md` (12), `N3/table.md` (6), `N3/table_seeds.md` (18), `N4/table.md` (24), `N4/table_batchnorm.md` (12), `N5/table.md` (12), `N6/table.md` (10), `N7/table.md` (14), `N8/table.md` (91)
 - I (lệch lớp, khoa): `I1/table.md` (136), `I2/table.md` (120), `I2/table_per_class.md` (128)
-- S (tách nền, thaiduy/khoa): `S1/table.md` (18), `S2/table.md` (36), `S2/table_background_stats.md` (4), `S2/table_background_stats_mask_v2.md` (4), `S2/table_cnn.md` (9), `S2/table_cnn_mask_v2.md` (9), `S2/table_corners.md` (8), `S2/table_corners_mask_v2.md` (8), `S2/table_extreme.md` (16), `S2/table_extreme_mask_v2.md` (16), `S2/table_mask_v2.md` (36)
+- S (tách nền, quocduy/khoa): `S1/table.md` (18), `S2/table.md` (36), `S2/table_background_stats.md` (4), `S2/table_background_stats_mask_v2.md` (4), `S2/table_cnn.md` (9), `S2/table_cnn_mask_v2.md` (9), `S2/table_corners.md` (8), `S2/table_corners_mask_v2.md` (8), `S2/table_extreme.md` (16), `S2/table_extreme_mask_v2.md` (16), `S2/table_mask_v2.md` (36)
 - E (ba nhánh mở rộng): `E1_xu_ly/pipeline/table.md` (108), `E1_xu_ly/pipeline_b/table.md` (72), `E1_xu_ly/table_blocked_cv.md` (20), `E1_xu_ly/table_selection.md` (249), `E1_xu_ly/table_wb_leak.md` (12), `E2_aug_tac_gia/khong_ro_ri/table.md` (108), `E2_aug_tac_gia/table_leak_accuracy.md` (14), `E2_aug_tac_gia/thong_le/table.md` (35), `E3_bai_bao/table_test.md` (228)
 - Khác: `D1/table.md` (70), `D1/table_near_duplicates.md` (40) (quocduy), `select_traditional/table.md` (120) (thaiduy). `L1/table_fusion_by_c.md` có một số `0.001` là giá trị C, không phải độ đo.
 - Đã sang 4 chữ số ở G12: `summary.md`, `cnn/table_runs.md`, `final/table_error_context.md`, `final/table_near_duplicates.md`, `so_sanh_nhanh/table_{arms,models,stress,occlusion_split}.md`, `so_sanh_nhanh/G/table.md`. Văn bản báo cáo và hỏi đáp còn trích vài số 3 chữ số từ các bảng trên (đúng khi làm tròn, chỉ khác số chữ số).
@@ -1979,7 +1979,7 @@ Thử cài lỗi giả vào bản dựng lại trong thư mục tạm (đổi s�
 **Ảnh hưởng tới bước sau.**
 - Chạy L4-L9 theo người (`python -m src.run --who <người> --new`), áp quy tắc chọn ở mục 14 của kế hoạch nguyên văn; chạy xong thì dựng lại báo cáo, slide, kịch bản. Nếu quy tắc đổi cấu hình chốt: chạy lại `final_eval`, `error_figs`, rồi `summarize` (khi đó `results/final/test_probs.npz` mới có).
 - Mỗi người chạy lại thí nghiệm của mình thì bảng tương ứng sang 4 chữ số.
-- Trước buổi báo cáo: `SHOW_PENDING = False` (`src/reporting/slides/helpers.py`); nhóm điền các chỗ `NHOM-XAC-NHAN` trong `report/report_template.md`.
+- Trước buổi báo cáo: `SHOW_PENDING = False` (`src/reporting/slides/helpers.py`); nhóm điền các chỗ `NHOM-XAC-NHAN` trong `report/report_template.md` (đã điền 27/11: mức hoàn thành 100%, cam kết, hỗ trợ khác: Không có).
 
 ### Phần G6 (ghi ngày 26/11/2026)
 
@@ -1999,6 +1999,13 @@ Thử cài lỗi giả vào bản dựng lại trong thư mục tạm (đổi s�
 - Mô hình `a_lenet` của demo đổi sang biến thể chốt sau L2 (`a_lenet_s128_aug`, ảnh 128 có tăng cường): `models/a_lenet.keras` xuất lại từ `checkpoints/a_lenet_s128_aug/best.keras` (không huấn luyện), `export_demo` dùng `final_run`. Tab 6 của demo tính lại trên test: macro-F1 0.9774, accuracy 0.9811, 7 ảnh sai, trùng `results/final/a_lenet/metrics.json`. Lý do: lời nói demo không còn phải giải thích "demo giữ biến thể chốt ban đầu" (review G8-G12 lỗi 2.6). Dòng "`a_lenet` của demo giữ biến thể của bước 4-5" trong bảng quyết định dưới đây không còn đúng cho demo; nhánh G, X, T và N6-N8, I1, I2, S2 vẫn giữ.
 - Slide: bảng "điểm khác biệt giữa các phương pháp" chuyển từ phụ lục lên trang 30 (phần chung); bộ slide chính thành 65 trang, tổng giây theo người không đổi.
 - Chia lại phần thực nghiệm (27/11, `_v2_work/plan_rebalance.md`): tách nền (S1, S2, S2V2, L5) chuyển từ Thái Duy sang Quốc Duy; `git mv` `thaiduy/segment.py` → `quocduy/segment.py`, `thaiduy/grid_l4_l5.py` → `thaiduy/grid_l4.py`, `quocduy/grid_l6_l7.py` → `quocduy/grid_l5_l7.py` (khối L5 dời sang, thân hàm không đổi); slide tách nền thành trang 15 và 38 do Quốc Duy nói; giây riêng 355 / 356 / 350 (chung 450), bản rút 1332 s; không chạy lại thí nghiệm nào, `results/` chỉ đổi `OWNERS.md`.
+
+### Sửa sau kiểm toàn bộ (ghi ngày 27/11/2026)
+
+- Báo cáo: mỗi bảng có số và tên (bảng chép từ `results/` lấy tên từ dòng tiêu đề của file nguồn, kèm đường dẫn); mục lục PDF có mục cấp 2; số đọc thẳng từ JSON thay cho số gõ tay ở P4, P5, N4 (sửa 3 câu lệch bảng); "31 thí nghiệm" đếm từ `results/OWNERS.md`; ghi chú "(đã viết code, chưa chạy)" của L4-L9 ở mục 1 tự mất khi có kết quả (`{{IF?:...}}` của `build_report`); thời gian ước tính của L4-L9 có một nguồn (mục 14 của kế hoạch), báo cáo và README chép lại.
+- Mỗi người chạy trên máy riêng: `python -m src.run --who <người>` ghi thêm `results/environment_<người>.txt`.
+- Test cần bản đối chứng ngoài repo in "bỏ qua" khi thiếu nó (T6, T7, `check_g6`, `check_g13`); T3, T4 khi đó so với `results/final/test_predictions.npz`.
+- `results/cnn/table_checkpoints.md` dựng lại (đủ 65 run, không huấn luyện).
 
 ## Bảng quyết định
 

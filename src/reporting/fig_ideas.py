@@ -259,7 +259,7 @@ def idea_linear(a: int = 0, b: int = 1):
     cs = ax[0].contourf(xs, ys, P, levels=np.linspace(0, 1, 11), cmap="RdBu_r", alpha=0.35)
     ax[0].contour(xs, ys, P, levels=[0.5], colors="k", linewidths=2.5)
     cb = fig.colorbar(cs, ax=ax[0], ticks=[0, 0.5, 1]); cb.set_label(f"P({SHORT[b]})", fontsize=FS); cb.ax.tick_params(labelsize=TICK)
-    ax[0].set_title("Logistic Regression: biên tuyến tính,\nxác suất qua sigmoid (nhiều lớp: softmax)", fontsize=FS)
+    ax[0].set_title("Logistic Regression: biên tuyến tính,\nxác suất qua sigmoid\n(nhiều lớp: softmax)", fontsize=FS)   # 3 dòng: không đè số 1.0 của thang màu
     D = sv.decision_function(G).reshape(len(ys), len(xs))
     ax[1].contour(xs, ys, D, levels=[-1, 0, 1], colors="k", linestyles=["--", "-", "--"], linewidths=[1.5, 2.5, 1.5])
     ax[1].set_title("Linear SVM: lề mềm (nét đứt),\ncho phép điểm nằm trong lề", fontsize=FS)
@@ -278,12 +278,11 @@ def idea_transfer():
     fig, ax = _canvas(W, H)
     top = _image(ax, cv2.resize(_sample(), (112, 112), interpolation=cv2.INTER_AREA), 0.0, 0.085, 0.5, W, H)
     ax.text(0.0425, top + 0.04, "Ảnh vào", ha="center", fontsize=FS)
-    _box(ax, 0.125, 0.16, 0.39, 0.68, "Thân VGG16: 13 lớp tích chập,\ntrọng số đã học trên ImageNet\n(1.2 triệu ảnh, 1000 lớp)\n\nĐÓNG BĂNG: không đổi",
+    _box(ax, 0.125, 0.16, 0.39, 0.68, "Thân VGG16: 13 lớp tích chập,\ntrọng số đã học trên ImageNet\n(1.2 triệu ảnh, 1000 lớp)\nĐÓNG BĂNG: không đổi\nra đặc trưng 7 × 7 × 512",
          fc="#DCE3EE", ec=BLUE)
     _box(ax, 0.60, 0.16, 0.235, 0.68, "Đầu mới\nFlatten → Dense\n→ Dense → Softmax\n\nHỌC trên ảnh chuối", fc="#FFF3E6", ec=ORANGE)
     _box(ax, 0.88, 0.34, 0.11, 0.32, "4 giống\nchuối", fc="#F4F7FB", ec=GRAY)
     _arrow(ax, (0.09, 0.5), (0.117, 0.5)); _arrow(ax, (0.523, 0.5), (0.592, 0.5)); _arrow(ax, (0.843, 0.5), (0.872, 0.5))
-    ax.text(0.557, 0.57, "đặc\ntrưng", ha="center", fontsize=FS, color=GRAY)
     ax.set_title("Transfer learning: dùng lại phần rút đặc trưng đã học, chỉ học phần phân lớp", fontsize=FS + 3, color=BLUE, weight="bold")
     _save(fig, "transfer")
 

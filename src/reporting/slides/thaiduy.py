@@ -3,7 +3,7 @@ và Linear SVM, ghép đặc trưng. Mỗi hàm trả danh sách slide của m�
 from __future__ import annotations
 
 from ... import params as P
-from .helpers import (num, F, PRESENTERS, R, dicts, err_name, err_pairs, errors, f4, fin, j, l1_record, n_test, selected, table, test_card, test_rows)
+from .helpers import (cm_counts, crop, num, F, PRESENTERS, R, dicts, err_name, err_pairs, errors, f4, fin, j, l1_record, n_test, selected, table, test_card, test_rows)
 
 ME = "thaiduy"
 
@@ -12,7 +12,7 @@ def methods():
     """Trang 18-23: cạnh, HOG, bộ phân lớp tuyến tính và ghép đặc trưng."""
     s = []
     L1 = j("L1/summary.json")
-    s.append({"key": "td-edge-idea", "title": "Đặc trưng cạnh: ý tưởng", "sec": 20, "image": F / "idea_edge.png", "stack": True, "img_h": "0.42\\textheight",
+    s.append({"key": "td-edge-idea", "title": "Đặc trưng cạnh: ý tưởng", "image": F / "idea_edge.png", "stack": True, "img_h": "0.42\\textheight",
               "bullets": ["Mặt nạ đạo hàm (Roberts, Prewitt, Sobel; Laplacian bậc hai) cho **độ lớn gradient**: sáng ở biên quả và vết thâm",
                           "Vector cạnh mô tả **hình dạng** và vị trí biên, không chứa màu",
                           "Là feature vector **giữ một phần vị trí**: mỗi phần tử tính trên một hàng hoặc một cột của ảnh"],
@@ -25,7 +25,7 @@ def methods():
     for d in dicts("C1/table.md"):
         c1.setdefault(d["Toán tử"].split()[0], []).append(float(d["Sụt σ=2"].split(" ±")[0]))
     assert all(min(c1["Roberts"]) > max(c1[o]) for o in ("Prewitt", "Sobel")), "lời nói viết cho: Roberts sụt nhiều hơn Prewitt, Sobel khi thêm nhiễu (C1)"
-    s.append({"key": "td-edge-apply", "title": "Đặc trưng cạnh: cách nhóm áp dụng", "sec": 30, "stack": True, "colspec": "l p{11.2cm}",
+    s.append({"key": "td-edge-apply", "title": "Đặc trưng cạnh: cách nhóm áp dụng", "stack": True, "colspec": "l p{11.2cm}",
               "table": [["Thành phần", "Cách nhóm dùng"],
                         ["Ảnh vào", f"ảnh xám (cv2 RGB → GRAY) {P.IMG_SIZE} × {P.IMG_SIZE}, thang **0-255, không chia 255**"],
                         ["Toán tử", f"cả {len(P.EDGE_OPS)} toán tử: " + ", ".join(o.capitalize() for o in P.EDGE_OPS) + "; Laplacian lấy trị tuyệt đối đạo hàm bậc hai"],
@@ -33,14 +33,15 @@ def methods():
                         ["Trước bộ phân lớp", "z-score từng chiều (trung bình, độ lệch chuẩn tính trên phần huấn luyện)"]],
               "bullets": ["Toán tử không chọn trước: cả 4 toán tử đi vào lưới chọn cấu hình", "Code: src/features/edge.py; tham số: src/params.py (EDGE_OPS)"],
               "links": [("Roberts (1963)", "https://dspace.mit.edu/handle/1721.1/11589"), ("Prewitt (1970)", "https://openlibrary.org/books/OL5757323M"),
-                        ("Marr và Hildreth (1980)", "https://doi.org/10.1098/rspb.1980.0020")],
+                        ("Sobel và Feldman (1968), không xuất bản chính thức", None),
+                        ("Marr và Hildreth (1980), đạo hàm bậc hai để tìm cạnh", "https://doi.org/10.1098/rspb.1980.0020")],
               "why": [("Vì sao chọn Roberts dù Roberts nhạy nhiễu (C1)?", f"Lưới L1 (KNN): Roberts {sg['Cạnh Roberts']}, Prewitt {sg['Cạnh Prewitt']}, Sobel {sg['Cạnh Sobel']}: chênh nhỏ hơn độ lệch chuẩn, "
                        "chưa đủ cơ sở phân biệt; chọn theo điểm CV cao nhất. C1 đo độ nhạy nhiễu khi thêm nhiễu Gauss vào ảnh chấm, ảnh gốc không có nhiễu đó.", "C1-C2")],
               "notes": f"Cách nhóm em biến bản đồ cạnh thành vector: ảnh xám {P.IMG_SIZE} nhân {P.IMG_SIZE}, giữ thang 0 đến 255, không chia; lọc bằng toán tử, "
                        f"rồi cộng độ lớn gradient theo từng hàng và từng cột, được {2 * P.IMG_SIZE} số. Mỗi số cho biết hàng hoặc cột đó có bao nhiêu cạnh, tức là dáng quả. "
                        "Vì thang giá trị lớn và khác nhau giữa các chiều, nhóm em z-score từng chiều trước bộ phân lớp. Toán tử không chọn trước: cả bốn toán tử đều vào lưới. "
                        "Thí nghiệm C1 cho thấy mặt nạ nhỏ như Roberts nhạy nhiễu hơn Prewitt và Sobel."})
-    s.append({"key": "td-hog-idea", "title": "HOG: ý tưởng", "sec": 20, "image": F / "idea_hog.png", "stack": True, "img_h": "0.54\\textheight",
+    s.append({"key": "td-hog-idea", "title": "HOG: ý tưởng", "image": F / "idea_hog.png", "stack": True, "img_h": "0.54\\textheight",
               "bullets": ["Chia ảnh thành ô nhỏ (cell); trong mỗi ô đếm **hướng gradient** theo histogram", "Chuẩn hóa theo khối (block) nên bền khi ảnh sáng tối khác nhau"],
               "notes": "HOG mô tả hình dạng bằng hướng của cạnh chứ không chỉ độ lớn. Ảnh được chia thành các ô nhỏ, mỗi ô đếm hướng gradient thành một histogram có trọng số là độ lớn; "
                        "sau đó các ô được gom thành khối và chuẩn hóa, nên đặc trưng ít bị ảnh hưởng khi ảnh sáng hay tối hơn. "
@@ -48,7 +49,7 @@ def methods():
     hp = P.HOG
     nbx, nby = hp["size"][0] // hp["cell"] - hp["block"] + 1, hp["size"][1] // hp["cell"] - hp["block"] + 1
     hog_d = nbx * nby * hp["block"] ** 2 * hp["bins"]
-    s.append({"key": "td-hog-apply", "title": "HOG: cách nhóm áp dụng", "sec": 35, "stack": True, "colspec": "l p{11.2cm}",
+    s.append({"key": "td-hog-apply", "title": "HOG: cách nhóm áp dụng", "stack": True, "colspec": "l p{11.2cm}",
               "table": [["Thành phần", "Cách nhóm dùng"],
                         ["Ảnh vào", f"ảnh xám resize {hp['size'][0]} × {hp['size'][1]} (rộng × cao), thang 0-255"],
                         ["Cell, bin", f"cell {hp['cell']} × {hp['cell']}, {hp['bins']} bin hướng không dấu (0-180°), chia phiếu cho hai bin gần nhất"],
@@ -65,7 +66,7 @@ def methods():
                        "Điểm khác là nhóm em tự cài HOG thay vì gọi thư viện, để bật tắt được bước chuẩn hóa khối khi làm thí nghiệm; "
                        "bản tự cài đã được đối chiếu với scikit-image và lệch không đáng kể. Vì có chuẩn hóa theo khối, thang 0 đến 255 của ảnh xám không ảnh hưởng. "
                        f"Thí nghiệm C3 quét {len(dicts('C3/table.md'))} bộ tham số: kích thước ô và kích thước ảnh tạo khác biệt, số bin thì không."})
-    s.append({"key": "td-linear-idea", "title": "Logistic Regression và Linear SVM: ý tưởng", "sec": 25, "image": F / "idea_linear.png", "stack": True, "img_h": "0.52\\textheight",
+    s.append({"key": "td-linear-idea", "title": "Logistic Regression và Linear SVM: ý tưởng", "image": F / "idea_linear.png", "stack": True, "img_h": "0.52\\textheight",
               "bullets": ["Cả hai tìm một **biên tuyến tính** trong không gian đặc trưng; C lớn thì điều chuẩn yếu",
                           "Logistic Regression cho **xác suất** từng lớp (softmax). **Linear SVM** (ngoài bài giảng): chọn biên có **lề rộng nhất**"],
               "links": [("Cortes và Vapnik (1995), SVM", "https://doi.org/10.1007/BF00994018"), ("Fan và cộng sự (2008), LIBLINEAR", "https://www.jmlr.org/papers/v9/fan08a.html")],
@@ -73,7 +74,7 @@ def methods():
                        "Linear SVM nằm ngoài bài giảng, nhưng bài giảng có nhắc cặp HOG cộng SVM: nó cũng tìm biên tuyến tính, "
                        "nhưng chọn biên cách xa nhất các điểm gần biên của hai lớp, tức lề rộng nhất. "
                        "Cả hai có tham số C; C lớn thì điều chuẩn yếu, mô hình bám dữ liệu train hơn. Hình dùng hai đặc trưng thật của ảnh Bangla và Champa."})
-    s.append({"key": "td-linear-apply", "title": "Bộ phân lớp tuyến tính và ghép đặc trưng: cách nhóm áp dụng", "sec": 45, "stack": True, "colspec": "l p{11.4cm}",
+    s.append({"key": "td-linear-apply", "title": "Bộ phân lớp tuyến tính và ghép đặc trưng: cách nhóm áp dụng", "stack": True, "colspec": "l p{11.4cm}",
               "src": ["L1/summary.json"],
               "table": [["Thành phần", "Cách nhóm dùng"],
                         ["Logistic Regression", "C ∈ {" + ", ".join(num(c) for c in P.LOGREG_C) + "}, đa lớp, z-score trước"],
@@ -110,7 +111,12 @@ def experiments():
     knn4 = {d["Đặc trưng"]: float(d["KNN"].split(" ±")[0]) for d in dicts("L1/table_single.md") if d["Họ"] == "cạnh"}
     assert min(knn4, key=knn4.get) == "Cạnh Laplacian", "lời nói viết cho: ở cột KNN, Laplacian thấp nhất trong bốn toán tử"
     assert gap < se["cv_macro_f1_std"], "lời nói viết cho trường hợp ba toán tử chênh nhỏ hơn độ lệch chuẩn"
-    s.append({"key": "td-shape-dev", "title": "4.5 Cạnh và HOG: chọn cấu hình trên dev", "sec": 40, "stack": True, "tab_h": "0.40\\textheight",
+    fac = {d["Yếu tố"]: d for d in dicts("L1/table_factors.md")}
+    kk = [fac[f"Số láng giềng k={k} so với k=1"]["B tốt hơn"] for k in (3, 5, 7, 9)]
+    man, vote = fac["Độ đo KNN (z-score)"], fac["Cách bình chọn KNN"]
+    ks = next(d for d in dicts("L1/table_knn_scale.md") if d["Đặc trưng"] == "Cạnh Roberts")
+    assert se["cparams"] == {"n_neighbors": 1, "metric": "manhattan", "weights": "distance"}, "lý giải viết cho Cạnh Roberts + KNN k=1, Manhattan"
+    s.append({"key": "td-shape-dev", "title": "4.5 Cạnh và HOG: chọn cấu hình trên dev", "stack": True, "tab_h": "0.40\\textheight",
               "src": ["L1/table_single.md", "select_traditional/selected.json"],
               "lead": f"Macro-F1 ({P.N_FOLDS}-fold CV, train + val) của cấu hình tốt nhất mỗi bộ phân lớp; {sum(int(r[2]) for r in rows[1:])} cấu hình.",
               "table": rows,
@@ -121,8 +127,14 @@ def experiments():
                        f"Nhưng Roberts, Prewitt, Sobel chỉ nằm trong khoảng {min(knn3):.4f} đến {max(knn3):.4f}, chênh nhỏ hơn độ lệch chuẩn, nên nhóm em không nói Roberts tốt hơn; nó chỉ có điểm CV cao nhất. "
                        f"Với HOG thì ngược lại, bộ phân lớp tuyến tính nhỉnh hơn; phương án chọn là HOG với Logistic Regression, đạt {f4(sh['cv_macro_f1'])}. "
                        "HOG cao hơn hẳn vector cạnh vì nó giữ hướng của cạnh theo từng ô, còn vector cạnh chỉ cộng theo hàng và cột. "
-                       f"Với KNN, Laplacian, đạo hàm bậc hai, thấp nhất trong bốn toán tử, đạt {knn4['Cạnh Laplacian']:.4f}."})
-    s.append({"key": "td-shape-test", "title": "4.5 Cạnh và HOG: đánh giá trên test", "sec": 12, "src": ["final/trad_edge/metrics.json", "final/trad_hog/metrics.json"],
+                       f"Riêng Laplacian, là đạo hàm bậc hai, thấp nhất khi dùng KNN: {knn4['Cạnh Laplacian']:.4f}.",
+              "why": [("Vì sao vector cạnh dùng KNN k = 1?", f"L1, so từng cặp cấu hình chỉ khác k: k = 3, 5, 7, 9 kém k = 1 ở {kk[0]} đến {kk[-1]} số cặp. "
+                       "Mỗi quả chụp nhiều mặt nên láng giềng gần nhất thường là ảnh khác của chính quả đó; với quả chưa từng thấy, k tốt nhất có thể khác.", "L1-factors"),
+                      ("Vì sao Manhattan?", f"Manhattan hơn Euclidean (cùng z-score) ở {man['A tốt hơn']} số cặp, trung bình {man['Chênh macro-F1 trung bình (A - B)']}; "
+                       f"riêng Cạnh Roberts với KNN: {ks['z-score, Euclidean']} lên {ks['z-score, Manhattan']}. Euclidean bình phương từng hiệu nên vài chiều lệch lớn chi phối khoảng cách.", "L1-factors"),
+                      ("Sao chỗ ghi \"ưu tiên điểm gần\", chỗ ghi \"bình chọn số đông\"?", f"k = 1 thì chỉ có một láng giềng nên hai cách bình chọn cho cùng kết quả, cùng điểm. "
+                       f"Trên toàn lưới, ưu tiên điểm gần hơn ở {vote['A tốt hơn']}, bằng ở {vote['Bằng nhau']} (các cấu hình k = 1), kém ở {vote['B tốt hơn']} số cặp.", "L1-factors")]})
+    s.append({"key": "td-shape-test", "title": "4.5 Cạnh và HOG: đánh giá trên test", "src": ["final/trad_edge/metrics.json", "final/trad_hog/metrics.json"],
               "lead": "Cấu hình chọn theo CV, học lại trên train + val, chấm 371 ảnh test. Hình: ma trận nhầm lẫn của vector cạnh.",
               "table": test_rows(["trad_edge", "trad_hog"], {"trad_edge": "Cạnh Roberts + KNN k=1", "trad_hog": "HOG + LogReg C=0.1"}),
               "image": R / "final" / "trad_edge" / "confusion_matrix.png", "stack": True, "tab_h": "0.20\\textheight", "img_h": "0.48\\textheight",
@@ -130,7 +142,7 @@ def experiments():
                        f"trên {n_test('trad_hog')}, cùng thứ tự với cross-validation. Ma trận bên dưới cho thấy lỗi của vector cạnh dồn vào lớp Sagor Kola."})
     hard = {d["Ảnh"].rsplit("/", 1)[-1].rsplit(".", 1)[0]: d["Số mô hình sai / 9"] for d in dicts("final/table_hard_images.md")}
     e = errors("trad_edge")
-    s.append({"key": "td-edge-errors", "title": "4.5 Vector cạnh: phân tích lỗi", "sec": 24, "image": F / "errors_trad_edge.png", "ratio": 0.36, "src": ["final/errors.csv"],
+    s.append({"key": "td-edge-errors", "title": "4.5 Vector cạnh: phân tích lỗi", "image": F / "errors_trad_edge.png", "ratio": 0.36, "src": ["final/errors.csv"],
               "bullets": [f"**{len(e)} ảnh sai**, {sum(r['true'] == 'Sagor Kola' for r in e)} ảnh là Sagor Kola (lớp có quả to nhất)",
                           "Cặp nhầm: " + ", ".join(f"{p} {n}" for p, n in err_pairs("trad_edge")),
                           "KNN k = 1: xác suất luôn bằng 1, không có độ tự tin để xếp lỗi",
@@ -138,11 +150,11 @@ def experiments():
               "notes": f"Vector cạnh sai {len(e)} ảnh, nhiều nhất trong chín mô hình, và {sum(r['true'] == 'Sagor Kola' for r in e)} ảnh trong đó là Sagor Kola bị đoán thành Bangla hoặc Champa. "
                        "Vector cạnh không có màu, chỉ có dáng quả; khi quả Sagor có dáng gần quả Bangla hay Champa thì nó không còn gì để phân biệt. "
                        "Vì dùng KNN với k bằng 1 nên mô hình không có xác suất để xếp lỗi theo độ tự tin; đủ mọi ảnh sai có ở phụ lục. "
-                       "Đây là lý do nhóm em ghép thêm màu."})
+                       "Vì vậy nhóm em ghép màu với đặc trưng hình dạng, ở phần ghép đặc trưng."})
     e = errors("trad_hog")
     pr = dicts("final/table_error_pairs.md")[:2]
     pair_top = ", ".join(f"{d['Thực tế'].split()[0]} → {d['Đoán thành'].split()[0]}: {d['Số lượt sai (cộng trên 9 mô hình)']} lượt" for d in pr)
-    s.append({"key": "td-hog-errors", "title": "4.5 HOG: phân tích lỗi", "sec": 20, "image": F / "errors_trad_hog.png", "ratio": 0.34, "src": ["final/errors.csv"],
+    s.append({"key": "td-hog-errors", "title": "4.5 HOG: phân tích lỗi", "image": F / "errors_trad_hog.png", "ratio": 0.34, "src": ["final/errors.csv"],
               "bullets": [f"**{len(e)} ảnh sai:** " + "; ".join(f"{err_name(r)} → {r['pred'].split()[0]} ({f4(float(r['prob_pred']))})" for r in e),
                           "Ảnh bị nhiều mô hình cùng sai: " + ", ".join(f"{n} ({hard[n]}/9)" for n in map(err_name, e) if n in hard),
                           f"Hai lỗi còn lại: Sagor ↔ Bangla, cũng là cặp nhầm nhiều nhất cộng trên 9 mô hình ({pair_top})"],
@@ -152,11 +164,13 @@ def experiments():
     L1 = j("L1/summary.json"); b = L1["best"]
     fb = {d["Bộ phân lớp"]: d["Từng phần tốt hơn / bằng / kém hơn"].split(" / ")[0] for d in dicts("L1/table_fusion_best.md")}
     assert L1["selected_rank"] == 1, "lời trên slide viết cho trường hợp cấu hình đã chốt đứng hạng 1 trong L1"
-    s.append({"key": "td-fusion-dev", "title": "4.5 Ghép đặc trưng: chọn cấu hình trên dev", "sec": 45, "image": F / "L1_fusion_matrix.png", "ratio": 0.44,
+    s.append({"key": "td-fusion-dev", "title": "4.5 Ghép đặc trưng: chọn cấu hình trên dev", "image": crop("L1_fusion_matrix", (300, 48, 1180, 690)), "ratio": 0.38, "img_h": "0.66\\textheight",   # bỏ tiêu đề và lề trắng trái để số trong ô đủ lớn
               "src": ["L1/summary.json", "L1/table_fusion_best.md"],
-              "bullets": [f"6 đặc trưng màu × 5 đặc trưng hình dạng = 30 cặp, mỗi cặp 60 cấu hình (hai cách ghép); hình: macro-F1 {P.N_FOLDS}-fold CV tốt nhất mỗi cặp",
+              "bullets": [f"30 cặp màu × hình dạng, mỗi cặp 60 cấu hình (hai cách ghép); hình: macro-F1 {P.N_FOLDS}-fold CV tốt nhất mỗi cặp",
                           f"**Phương án chọn:** {b['feature']} + Logistic Regression ({b['config']}): **{f4(b['macro_f1'])} ± {f4(b['macro_f1_std'])}**, hạng 1 / {L1['n_configs']}",
-                          f"{L1['n_within_one_std_of_best']} cấu hình nằm trong một độ lệch chuẩn của cấu hình đứng đầu: chưa đủ cơ sở phân biệt"],
+                          f"{L1['n_within_one_std_of_best']} cấu hình nằm trong một độ lệch chuẩn của cấu hình đứng đầu: chưa đủ cơ sở phân biệt",
+                          f"**Cách ghép nhóm đề xuất:** chuẩn hóa từng phần hơn z-score chung ở {fb['LogReg']}/30 cặp (LogReg), {fb['Linear SVM']}/30 (Linear SVM), "
+                          "mỗi cách dùng C tốt nhất của nó ({PL:L1-fusion-best})"],
               "pending": ["L4a", "L4b"],
               "why": [("Vì sao C = 100?", "C tốt nhất của chuẩn hóa từng phần nằm ở biên trên của lưới (C = 100) ở phần lớn số cặp: đây là hạn chế đã ghi; L4a mở rộng C.", "L1-fusion-by-c"),
                       ("Vì sao ghép với HOG mà không với vector cạnh?", "Ghép với HOG tăng điểm ở 6/6 đặc trưng màu; ghép với vector cạnh hầu như không giúp (hình ma trận).", "L1-fusion-hog"),
@@ -169,14 +183,14 @@ def experiments():
                        f"Phương án chọn là histogram H-S ghép HOG, Logistic Regression {b['config']}, đạt {f4(b['macro_f1'])}, đứng hạng {L1['selected_rank']} trong {L1['n_configs']} cấu hình. "
                        f"Có {L1['n_within_one_std_of_best']} cấu hình nằm trong một độ lệch chuẩn, nên nhóm em không nói nó hơn hẳn các cấu hình đó."})
     tf = fin("trad_fusion")
-    s.append({"key": "td-fusion-test", "title": "4.5 Ghép đặc trưng: đánh giá trên test", "sec": 10, "src": ["final/trad_fusion/metrics.json"],
+    s.append({"key": "td-fusion-test", "title": "4.5 Ghép đặc trưng: đánh giá trên test", "src": ["final/trad_fusion/metrics.json"],
               "lead": f"**Cấu hình:** {tf['config']}, 3844 chiều; học lại trên train + val.",
-              "table": test_card("trad_fusion"), "image": R / "final" / "trad_fusion" / "confusion_matrix.png", "ratio": 0.40, "img_h": "0.62\\textheight",
+              "table": test_card("trad_fusion"), "image": cm_counts("trad_fusion"), "ratio": 0.44, "img_h": "0.70\\textheight",
               "notes": f"Trên test, cấu hình ghép đúng cả {n_test('trad_fusion') - tf['n_errors']} trên {n_test('trad_fusion')} ảnh; ma trận nhầm lẫn chỉ có đường chéo. "
                        "Vì không có ảnh sai, trang sau em xem lỗi trên cross-validation."})
     oof = j("select_traditional/trad_fusion/metrics.json")
     n_oof = sum(map(sum, oof["confusion_matrix"])); n_wrong = n_oof - sum(oof["confusion_matrix"][i][i] for i in range(4))
-    s.append({"key": "td-fusion-errors", "title": "4.5 Ghép đặc trưng: phân tích lỗi", "sec": 30, "image": F / "errors_trad_fusion.png", "ratio": 0.32,
+    s.append({"key": "td-fusion-errors", "title": "4.5 Ghép đặc trưng: phân tích lỗi", "image": F / "errors_trad_fusion.png", "ratio": 0.32,
               "src": ["select_traditional/trad_fusion/metrics.json"],
               "bullets": ["Không sai ảnh test nào, nên xem ảnh sai **out-of-fold** của 5-fold CV (cùng cấu hình, mỗi ảnh được đoán bởi mô hình chưa thấy nó)",
                           f"**{n_wrong} / {n_oof} ảnh** train + val bị sai",

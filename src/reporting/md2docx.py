@@ -59,12 +59,17 @@ def _section(doc, landscape: bool):
     return sec
 
 
-def add_table(doc, lines, size=None):
+def add_table(doc, lines, size=None, caption=None):
+    """`caption`: (số bảng, tên) in phía trên bảng, như bản PDF."""
     rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines if not re.match(r"^\|\s*:?-{2,}", l.strip())]
     ncol = max(len(r) for r in rows)
     wide = ncol >= 11
     if wide:
         _section(doc, True)
+    if caption:
+        p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.keep_with_next = True
+        r = p.add_run(f"Bảng {caption[0]}. "); r.bold = True; r.font.size = Pt(10)
+        add_inline(p, caption[1], 10)
     t = doc.add_table(rows=len(rows), cols=ncol)
     t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER
     size = size or (9 if ncol <= 5 else 8 if ncol <= 8 else 7)
@@ -137,7 +142,7 @@ def convert(src: Path, dst: Path):
     page_number_footer(doc.sections[0])
     i = 0
     title_done = False
-    n_fig = 0
+    n_fig = n_tab = 0
     while i < len(lines):
         l = lines[i]
         if l.strip() == "<!-- cover -->":                      # trang bìa: mọi dòng canh giữa, hết khối thì sang trang
@@ -160,7 +165,13 @@ def convert(src: Path, dst: Path):
             j = i
             while j < len(lines) and lines[j].startswith("|"):
                 j += 1
-            add_table(doc, lines[i:j]); i = j; continue
+            k = j
+            while k < len(lines) and not lines[k].strip():
+                k += 1
+            cap = None
+            if k < len(lines) and lines[k].startswith("Bảng: "):     # tên bảng ngay sau bảng (giống build_latex)
+                n_tab += 1; cap = (n_tab, lines[k][len("Bảng: "):].strip())
+            add_table(doc, lines[i:j], caption=cap); i = k + 1 if cap else j; continue
         m = re.match(r"^(#{1,4})\s+(.*)", l)
         if m:
             level, text = len(m.group(1)), m.group(2)
@@ -168,7 +179,7 @@ def convert(src: Path, dst: Path):
                 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 r = p.add_run(text); r.bold = True; r.font.size = Pt(18); title_done = True
             else:
-                h = doc.add_heading(level=min(level, 3) if level > 1 else 1); add_inline(h, text)
+                h = doc.add_heading(level=level); add_inline(h, text)
             i += 1; continue
         m = re.match(r"^!\[(.*)\]\(([^()]+)\)$", l.strip())
         if m:

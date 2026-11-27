@@ -16,6 +16,8 @@ keras==3.15.1
 gradio==6.31.0
 python-docx==1.2.0
 python-pptx==1.0.2
-# chỉ dùng cho bước 12 (ViT và SqueezeNet của bài báo đối chiếu)
+# tùy chọn: chỉ dùng cho bước 12, nhánh B (ViT và SqueezeNet của bài báo đối chiếu); bỏ hai dòng này nếu không chạy lại nhánh B
 torch==2.15.0
 torchvision==0.29.2
+# chỉ dùng cho tests/test_slides.py (đọc PDF slide đã dựng)
+pymupdf==2.1

@@ -2,7 +2,8 @@
 
 1. File trong docs/ trùng với bản sinh lại từ danh sách slide (đã dựng lại bằng python -m src.reporting.slides.build).
 2. Đủ 65 trang chính (N_MAIN_PAGES), đúng thứ tự và tiêu đề của slide; người nói và số giây mỗi trang khớp slide.
-3. Tổng giây theo người khớp plan_rebalance mục 3.2 (bảng đầu file và danh sách slide).
+3. Tổng giây theo phần khớp script.PLAN_SEC (bảng đầu file và danh sách slide); số giây mỗi trang = số tiếng ÷ 3.5 (trừ demo);
+   ba phần riêng lệch dưới 5% cả theo giây lẫn theo số tiếng.
 4. Lời nói mỗi trang không quá số giây × 3.5 × 1.15 tiếng, và không ngắn hơn 0.75 lần (trừ trang demo có thao tác).
 5. Trang nào có why thì có mục "Nếu thầy hỏi" chứa đủ các câu hỏi; mọi dòng của bảng F.2 nằm dưới đúng trang.
 6. Câu chuyển người đúng ở các trang đổi người nói (6 chỗ); trang chờ L4-L9 có câu tạm và câu "khi đã có kết quả".
@@ -10,7 +11,7 @@
 8. Hỏi đáp: mỗi người ít nhất 8 câu; mọi chỗ `file:dòng` (`đoạn code`) trỏ tới dòng có thật và dòng đó chứa đoạn code được nhắc.
 9. Câu "khi đã có kết quả" sinh đúng từ results/<mã>/table_rule.md và metrics.json (thử trên thư mục tạm).
 10. Bản rút (plan_rebalance mục 4): đúng 18 trang Fable chốt; câu nói mỗi trang rút không quá số giây × 3.5 × 1.15 tiếng; tổng trong
-    khoảng 1290-1350 s (khoảng 22 phút); ba phần riêng lệch dưới 10%; bảng trong kịch bản in đúng số giây và câu nói đó.
+    khoảng script.CUT_RANGE (1390-1460 s); ba phần riêng lệch dưới 10%; bảng trong kịch bản in đúng số giây và câu nói đó.
 """
 from __future__ import annotations
 
@@ -106,6 +107,13 @@ def main():
     for r in re.findall(r"^\| (Phần chung|Phần riêng) \| (.+?) \| [\d, ]+ \| \d+ \| (\d+) \|", md, re.M):
         table["chung" if r[0] == "Phần chung" else next(k for k, v in PRESENTERS.items() if v == r[1])] = int(r[2])
     assert table == plan, table
+    own_sec = [sec[k] for k in ("quocduy", "thaiduy", "khoa")]
+    own_tieng = [sum(script.n_tieng(script.spoken(x)) for x in main_s if x["who"] == k) for k in ("quocduy", "thaiduy", "khoa")]
+    for v in (own_sec, own_tieng):
+        assert (max(v) - min(v)) / (sum(v) / 3) < 0.05, ("ba phần riêng lệch từ 5% trở lên", own_sec, own_tieng)
+    for x in main_s:                                     # câu chờ L4-L9 luôn tính (khi có kết quả, câu "đã có kết quả" nói vào chỗ đó)
+        say = " ".join(t for t in (x["notes"], script.pending_now(x["pending"]) if x.get("pending") else "", x.get("handoff", "")) if t)
+        assert x["key"] == "chung-demo" or abs(x["sec"] - script.n_tieng(say) / WORDS_PER_SEC) <= 1, (x["key"], x["sec"], script.n_tieng(say))
     # 4
     for p, x in zip(pages, main_s):
         n, lim = script.n_tieng(script.spoken(x)), script.limit(x)
@@ -169,7 +177,7 @@ def main():
         assert sec_k < next(x["sec"] for x in main_s if x["key"] == k), k
     cut_total = sum(cs["sec"].values())
     lo, hi = script.CUT_RANGE
-    assert lo <= cut_total <= hi == 1350 and lo == 1290, cut_total
+    assert lo <= cut_total <= hi, (cut_total, script.CUT_RANGE)
     own = [cs["sec"][k] for k in ("quocduy", "thaiduy", "khoa")]
     cut_dev = (max(own) - min(own)) / (sum(own) / 3)
     assert cut_dev < 0.10, (own, cut_dev)
@@ -179,7 +187,7 @@ def main():
         r = rows[next(x["title"] for x in main_s if x["key"] == k)]
         assert f"| {sec_k} s | " in r and f"\"{t}\" ({script.n_tieng(t)} tiếng)" in r, (k, r[:80])
     assert f"Tổng {cut_total} s" in cut_md, "dòng tổng của bản rút"
-    print(f"ok ({len(B)} trang; giây {sec}; {n_num} số 4 chữ số trong lời nói khớp nguồn; hỏi đáp {count}; {len(refs)} chỗ file:dòng đúng dòng; "
+    print(f"ok ({len(B)} trang; giây {sec}, tổng {sum(sec.values())} s; tiếng ba phần riêng {own_tieng}; {n_num} số 4 chữ số trong lời nói khớp nguồn; hỏi đáp {count}; {len(refs)} chỗ file:dòng đúng dòng; "
           f"bản rút {cut_total} s = {cut_total / 60:.1f} phút, ba phần riêng {own}, lệch {100 * cut_dev:.1f}%)")
 
 

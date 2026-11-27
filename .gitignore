@@ -13,6 +13,8 @@ checkpoints/*/last.keras
 checkpoints/*/full.keras
 checkpoints/*/best.weights.h5
 checkpoints/*/*.tmp.keras
+# run L8b (mở băng block5 của VGG16) ước khoảng 132 MB, vượt giới hạn 100 MiB mỗi file của GitHub; vẫn commit state.json
+checkpoints/a_vgg16_ft5*/best.keras
 
 # OS / editor
 .DS_Store

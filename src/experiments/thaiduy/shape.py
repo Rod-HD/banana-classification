@@ -84,7 +84,6 @@ def c2():
     thr = 0.01 * np.median(energy["clean"])
     flat = {"Ảnh gốc": float((energy["clean"] < thr).mean()), "V×0.6": float((energy["v0.6"] < thr).mean()),
             "V×1.4": float((energy["v1.4"] < thr).mean())}
-    from ...core.data import load_all_images
     from ...core.transforms import transformed_images
     ids, _ = dev_set()
     sat = {lab: float(np.mean([(np.asarray(transformed_images(v)[i]).max(-1) == 255).mean() for i in ids[::10]]))

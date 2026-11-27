@@ -99,7 +99,7 @@ Nhãn $\hat{y}\in\mathcal{L}$ (tên giống) và xác suất $p$ của 4 lớp
 \item \textbf{Nguyễn Thái Duy:} vector cạnh, HOG, Logistic Regression và Linear SVM, ghép đặc trưng
 \item \textbf{Nguyễn Anh Khoa:} transfer learning VGG16, MobileNetV3, ResNet50, đóng băng rồi fine-tune, Grad-CAM
 \end{itemize}
-\note{Nhóm em giải bài toán theo hai hướng. Hướng truyền thống: rút một feature vector do mình thiết kế, như màu, cạnh hay HOG, rồi đưa vào bộ phân lớp KNN hoặc tuyến tính. Hướng học sâu: dùng CNN, hoặc tự huấn luyện từ đầu, hoặc dùng lại mạng đã học trên ImageNet. Mỗi bạn trình bày các phương pháp mình phụ trách, theo đúng thứ tự trên slide; mỗi phương pháp có một trang ý tưởng ngắn và một trang cấu hình nhóm em dùng. Mọi lựa chọn đều có thực nghiệm so sánh: lưới 2280 cấu hình cho hướng truyền thống và 24 lần huấn luyện CNN.}
+\note{Nhóm em giải bài toán theo hai hướng. Hướng truyền thống: rút một feature vector do mình thiết kế, như màu, cạnh hay HOG, rồi đưa vào bộ phân lớp KNN hoặc tuyến tính. Hướng học sâu: dùng CNN, hoặc tự huấn luyện từ đầu, hoặc dùng lại mạng đã học trên ImageNet. Mỗi bạn trình bày các phương pháp mình phụ trách, theo đúng thứ tự trên slide; mỗi phương pháp có một trang ý tưởng ngắn và một trang cấu hình nhóm em dùng. Các lựa chọn chính đều có thực nghiệm so sánh: lưới 2280 cấu hình cho hướng truyền thống và 24 lần huấn luyện CNN; chỗ nào chưa có lưới, nhóm em nói rõ ở trang đó.}
 \end{frame}
 
 \begin{frame}{Đặc trưng màu: ý tưởng}\relax
@@ -131,7 +131,7 @@ CCV & 64 màu (4 mức mỗi kênh); vùng liên thông từ 1\% diện tích �
 \item Code: src/features/color.py; tham số: src/params.py
 \end{itemize}
 \vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://doi.org/10.1145/800248.807361}{\color{uitlightblue}Smith (1978), HSV} \textbullet{} \href{https://dl.acm.org/doi/10.5555/1283383.1283494}{\color{uitlightblue}Arthur và Vassilvitskii (2007), k-means++}\par}
-\note{Bảng là sáu đặc trưng màu nhóm em cài đặt. Ảnh đọc vào là ảnh RGB tám bit, thang 0 đến 255, resize về 256. Một chi tiết cần nhớ khi đổi sang HSV bằng OpenCV: kênh H chỉ chạy từ 0 đến 179, nên moment màu chia H cho 179, còn S và V chia cho 255. Mỗi histogram chia cho tổng để thành tỉ lệ, rồi z-score từng chiều trước khi vào bộ phân lớp. Điểm khác bài giảng là nhóm em thêm histogram H-S, bỏ kênh độ sáng V. Cả sáu đặc trưng đều đi vào lưới chọn cấu hình. $|$ Hỏi: Vì sao Hist HSV dùng (8, 8, 8) bin? Đáp: M3 (bộ phân lớp cố định): 4 bin mỗi kênh kém rõ; 16 bin mỗi kênh làm KNN giảm vì 87\% phần tử bằng 0. Lưới số bin $\times$ bộ phân lớp là L6 (đang bổ sung). (PL 24) $|$ Hỏi: Vì sao thêm Hist H-S, bỏ kênh V? Đáp: M2: nhân kênh V với 0.6 thì Hist HSV + LogReg sụt 0.673, Hist H-S + LogReg chỉ sụt 0.027 (bảng M2, 3 chữ số): bỏ V để bền khi ảnh đổi độ sáng. (PL 23)}
+\note{Bảng là sáu đặc trưng màu nhóm em cài đặt. Ảnh đọc vào là ảnh RGB tám bit, thang 0 đến 255, resize về 256. Một chi tiết cần nhớ khi đổi sang HSV bằng OpenCV: kênh H chỉ chạy từ 0 đến 179, nên moment màu chia H cho 179, còn S và V chia cho 255. Mỗi histogram chia cho tổng để thành tỉ lệ, rồi z-score từng chiều trước khi vào bộ phân lớp. Điểm khác bài giảng là nhóm em thêm histogram H-S, bỏ kênh độ sáng V. $|$ Hỏi: Vì sao Hist HSV dùng (8, 8, 8) bin? Đáp: M3 (bộ phân lớp cố định): 4 bin mỗi kênh kém rõ; 16 bin mỗi kênh làm KNN giảm vì 87\% phần tử bằng 0. Lưới số bin $\times$ bộ phân lớp là L6 (đang bổ sung). (PL 24) $|$ Hỏi: Vì sao thêm Hist H-S, bỏ kênh V? Đáp: M2: nhân kênh V với 0.6 thì Hist HSV + LogReg sụt 0.673, Hist H-S + LogReg chỉ sụt 0.027 (bảng M2, 3 chữ số): bỏ V để bền khi ảnh đổi độ sáng. (PL 23)}
 \end{frame}
 
 \begin{frame}{KNN: ý tưởng}\relax
@@ -161,7 +161,7 @@ Số cấu hình mỗi đặc trưng & 30 đến 40, chấm bằng 5-fold CV tr�
 \item Code: src/models/traditional.py (make\_clf), lưới: src/experiments/chung/grid.py (clf\_grid); tham số: src/params.py
 \end{itemize}
 \vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://doi.org/10.1109/CVPR.2012.6248018}{\color{uitlightblue}Arandjelović và Zisserman (2012), Hellinger} \textbullet{} \href{https://doi.org/10.1109/TIT.1967.1053964}{\color{uitlightblue}Cover và Hart (1967), KNN}\par}
-\note{Nhóm em không chọn sẵn k hay độ đo theo kinh nghiệm, mà đưa cả ba yếu tố vào lưới: 5 giá trị k, 4 cách chuẩn hóa kèm độ đo, và 2 cách bình chọn. Thứ nằm ngoài bài giảng là khoảng cách Hellinger: lấy căn bậc hai từng bin của histogram rồi tính Euclidean; nó chỉ dùng cho đặc trưng histogram vì cần giá trị không âm. Mỗi đặc trưng có từ 30 đến 40 cấu hình KNN, tất cả chấm bằng 5-fold cross-validation. $|$ Hỏi: Vì sao không dùng quy tắc k bằng số lớp cộng một, hay chọn k theo kinh nghiệm? Đáp: Nhóm em chọn k bằng CV trong lưới L1 chứ không đặt trước; P1 (bộ phân lớp cố định) cho thấy k = 1 tốt nhất với cả ba đặc trưng thử, hơn k = 5 (bảng P1). Kết quả chọn k ở trang chọn cấu hình 4.3. (PL 27)}
+\note{Nhóm em không chọn sẵn k hay độ đo theo kinh nghiệm, mà đưa cả ba yếu tố vào lưới: 5 giá trị k, 4 cách chuẩn hóa kèm độ đo, và 2 cách bình chọn. Thứ nằm ngoài bài giảng là khoảng cách Hellinger: lấy căn bậc hai từng bin của histogram rồi tính Euclidean. Mỗi đặc trưng có từ 30 đến 40 cấu hình KNN, tất cả chấm bằng 5-fold cross-validation. $|$ Hỏi: Vì sao không dùng quy tắc k bằng số lớp cộng một, hay chọn k theo kinh nghiệm? Đáp: Nhóm em chọn k bằng CV trong lưới L1 chứ không đặt trước; P1 (bộ phân lớp cố định) cho thấy k = 1 tốt nhất với cả ba đặc trưng thử, hơn k = 5 (bảng P1). Kết quả chọn k ở trang chọn cấu hình 4.3. (PL 27)}
 \end{frame}
 
 \begin{frame}{Tách nền (phân đoạn): ý tưởng và cách nhóm áp dụng}\relax
@@ -209,7 +209,7 @@ Huấn luyện & Adam, lr 1e-3, lô 32, tối đa 60 epoch, dừng sớm sau 10 
 \item Ảnh vào, có Dropout, có tăng cường: chọn trên val trong lưới đầy đủ (mục 4.4). Code: src/models/cnn/models.py; tham số: src/params.py
 \end{itemize}
 \vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://jmlr.org/papers/v15/srivastava14a.html}{\color{uitlightblue}Srivastava và cộng sự (2014), Dropout} \textbullet{} \href{https://doi.org/10.1109/5.726791}{\color{uitlightblue}LeCun và cộng sự (1998), LeNet}\par}
-\note{Nhóm em có hai mô hình học từ đầu. a\_lenet giữ đúng kiến trúc LeNet, chỉ đổi đầu vào thành ảnh màu và lớp ra thành bốn lớp; a\_dropout có thêm Dropout sau lớp Dense 128. Cả hai huấn luyện bằng Adam, learning rate 1e-3, lô 32, dừng sớm khi macro-F1 val không tăng sau 10 epoch. Ngoài bài giảng là Dropout và tăng cường ảnh, chỉ áp lên ảnh train. Kích thước ảnh, Dropout và tăng cường được chọn bằng lưới đầy đủ: biến thể chốt là a\_lenet ảnh 128 có tăng cường, và a\_dropout bỏ Dropout, có tăng cường. $|$ Hỏi: Vì sao ảnh 64 rồi chốt 128? Đáp: Lưới L2: không tăng cường thì 64 $\times$ 64 tốt nhất; có tăng cường thì 128 $\times$ 128 tốt nhất trên val (bảng ở trang chọn cấu hình). $|$ Hỏi: Vì sao lr 1e-3, batch 32? Đáp: Nói thật: đó là mặc định của Adam và ví dụ bài giảng, chưa có lưới. Lưới lr là L7 (đang bổ sung). $|$ Hỏi: LeNet bài giảng nhận ảnh xám 32 $\times$ 32, sao nhóm dùng ảnh màu? Đáp: Màu là đặc trưng mạnh của bài toán (Hist HSV đứng đầu đặc trưng đơn). Chưa có thực nghiệm huấn luyện trên ảnh xám (L7 tùy chọn, cờ --gray). $|$ Chuyển: Tiếp theo, bạn Nguyễn Thái Duy trình bày đặc trưng hình dạng và bộ phân lớp tuyến tính.}
+\note{Nhóm em có hai mô hình học từ đầu. a\_lenet theo LeNet-5 của bài giảng, dùng ReLU và max pooling, đổi đầu vào thành ảnh màu và lớp ra thành bốn lớp; a\_dropout có thêm Dropout sau lớp Dense 128. Cả hai huấn luyện bằng Adam, learning rate 1e-3, lô 32, dừng sớm khi macro-F1 val không tăng sau 10 epoch. Ngoài bài giảng là Dropout và tăng cường ảnh, chỉ áp lên ảnh train. Kích thước ảnh, Dropout và tăng cường được chọn bằng lưới đầy đủ: biến thể chốt là a\_lenet ảnh 128 có tăng cường, và a\_dropout bỏ Dropout, có tăng cường. $|$ Hỏi: Vì sao ảnh 64 rồi chốt 128? Đáp: Lưới L2: không tăng cường thì 64 $\times$ 64 tốt nhất; có tăng cường thì 128 $\times$ 128 tốt nhất trên val (bảng ở trang chọn cấu hình). $|$ Hỏi: Vì sao lr 1e-3, batch 32? Đáp: Nói thật: đó là mặc định của Adam và ví dụ bài giảng, chưa có lưới. Lưới lr là L7 (đang bổ sung). $|$ Hỏi: LeNet bài giảng nhận ảnh xám 32 $\times$ 32, sao nhóm dùng ảnh màu? Đáp: Màu là đặc trưng mạnh của bài toán (Hist HSV đứng đầu đặc trưng đơn). Chưa có thực nghiệm huấn luyện trên ảnh xám (L7 tùy chọn, cờ --gray). $|$ Chuyển: Tiếp theo, bạn Nguyễn Thái Duy trình bày đặc trưng hình dạng và bộ phân lớp tuyến tính.}
 \end{frame}
 
 \begin{frame}{Đặc trưng cạnh: ý tưởng}\relax
@@ -237,7 +237,7 @@ Trước bộ phân lớp & z-score từng chiều (trung bình, độ lệch ch
 \item Toán tử không chọn trước: cả 4 toán tử đi vào lưới chọn cấu hình
 \item Code: src/features/edge.py; tham số: src/params.py (EDGE\_OPS)
 \end{itemize}
-\vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://dspace.mit.edu/handle/1721.1/11589}{\color{uitlightblue}Roberts (1963)} \textbullet{} \href{https://openlibrary.org/books/OL5757323M}{\color{uitlightblue}Prewitt (1970)} \textbullet{} \href{https://doi.org/10.1098/rspb.1980.0020}{\color{uitlightblue}Marr và Hildreth (1980)}\par}
+\vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://dspace.mit.edu/handle/1721.1/11589}{\color{uitlightblue}Roberts (1963)} \textbullet{} \href{https://openlibrary.org/books/OL5757323M}{\color{uitlightblue}Prewitt (1970)} \textbullet{} Sobel và Feldman (1968), không xuất bản chính thức \textbullet{} \href{https://doi.org/10.1098/rspb.1980.0020}{\color{uitlightblue}Marr và Hildreth (1980), đạo hàm bậc hai để tìm cạnh}\par}
 \note{Cách nhóm em biến bản đồ cạnh thành vector: ảnh xám 256 nhân 256, giữ thang 0 đến 255, không chia; lọc bằng toán tử, rồi cộng độ lớn gradient theo từng hàng và từng cột, được 512 số. Mỗi số cho biết hàng hoặc cột đó có bao nhiêu cạnh, tức là dáng quả. Vì thang giá trị lớn và khác nhau giữa các chiều, nhóm em z-score từng chiều trước bộ phân lớp. Toán tử không chọn trước: cả bốn toán tử đều vào lưới. Thí nghiệm C1 cho thấy mặt nạ nhỏ như Roberts nhạy nhiễu hơn Prewitt và Sobel. $|$ Hỏi: Vì sao chọn Roberts dù Roberts nhạy nhiễu (C1)? Đáp: Lưới L1 (KNN): Roberts 0.9550 $\pm$ 0.0147, Prewitt 0.9527 $\pm$ 0.0125, Sobel 0.9524 $\pm$ 0.0138: chênh nhỏ hơn độ lệch chuẩn, chưa đủ cơ sở phân biệt; chọn theo điểm CV cao nhất. C1 đo độ nhạy nhiễu khi thêm nhiễu Gauss vào ảnh chấm, ảnh gốc không có nhiễu đó. (PL 25)}
 \end{frame}
 
@@ -339,7 +339,7 @@ Huấn luyện & đặc trưng của thân tính một lần rồi lưu; Adam, l
 \begin{frame}{ResNet50: ý tưởng}\relax
 \begin{center}\includegraphics[width=\linewidth,height=0.46\textheight,keepaspectratio]{../results/figures/idea_resnet.png}\end{center}
 \begin{itemize}\footnotesize
-\item \textbf{Khối có đường tắt:} đầu ra = F(x) + x, khối chỉ cần học phần chênh F(x)
+\item \textbf{Khối có đường tắt:} đầu ra = ReLU(F(x) + x), khối chỉ cần học phần chênh F(x)
 \item Nhờ đường tắt, mạng rất sâu (50 lớp) vẫn huấn luyện được; đã gặp ở bài T10
 \item Lý do dùng: đại diện cho mạng lớn (23595908 tham số) để so với mạng nhẹ
 \end{itemize}
@@ -368,12 +368,12 @@ BatchNorm & giữ đóng băng khi fine-tune & giữ đóng băng khi fine-tune 
 \end{frame}
 
 \begin{frame}{Grad-CAM: ý tưởng}\relax
-\begin{center}\includegraphics[width=\linewidth,height=0.46\textheight,keepaspectratio]{figures/demo_gradcam_cat.png}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=0.46\textheight,keepaspectratio]{figures/gradcam_bangla.png}\end{center}
 \begin{itemize}\footnotesize
 \item \textbf{Ngoài bài giảng.} Lấy gradient của điểm một lớp theo bản đồ đặc trưng của lớp tích chập cuối
 \item Cộng có trọng số các bản đồ đặc trưng: \textbf{bản đồ nhiệt} vùng ảnh làm tăng điểm của lớp
 \item Lý do dùng: xem CNN dựa vào quả hay vào nền (mục 4.6)
-\item \textbf{Cách nhóm áp dụng:} lớp tích chập cuối của MobileNetV3 (bản đồ 7 $\times$ 7); code app/core.py (Model.gradcam); hình: ảnh mô hình nhìn thấy và bản đồ nhiệt chồng lên ảnh
+\item \textbf{Cách nhóm áp dụng:} lớp tích chập cuối của MobileNetV3 (bản đồ 7 $\times$ 7); code app/core.py (Model.gradcam); hình: ảnh test Bangla Kola và bản đồ nhiệt chồng lên ảnh
 \end{itemize}
 \vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://arxiv.org/abs/1610.02391}{\color{uitlightblue}Selvaraju và cộng sự (2017), Grad-CAM}\par}
 \note{Grad-CAM nằm ngoài bài giảng. Nó lấy gradient của điểm một lớp theo các bản đồ đặc trưng của lớp tích chập cuối, lấy trung bình làm trọng số cho từng bản đồ, cộng lại rồi giữ phần dương, được bản đồ nhiệt như hình. Nhóm em dùng nó để trả lời câu hỏi: CNN nhìn quả hay nhìn nền. $|$ Chuyển: Bạn Hoàng Quốc Duy tóm tắt điểm khác biệt giữa các phương pháp.}
@@ -481,7 +481,7 @@ Màu chủ đạo & 12 & 40 & 0.9601 $\pm$ 0.0076 & 0.9090 $\pm$ 0.0061 & 0.8689
 \begin{frame}{4.3 Đặc trưng màu: đánh giá trên test}\relax
 {\small \textbf{Cấu hình:} Hist HSV (8,8,8) + LogReg C=0.1; học lại trên train + val.\par}
 \begin{columns}[c]
-\begin{column}{0.40\textwidth}
+\begin{column}{0.44\textwidth}
 \begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.5\textheight}
 \rowcolors{2}{uitbg}{white}
 \begin{tabular}{ll}\toprule
@@ -494,8 +494,8 @@ KTC 95\% của macro-F1 & [0.9844; 1.0000] \\
 \bottomrule\end{tabular}
 \end{adjustbox}\end{center}
 \end{column}
-\begin{column}{0.58\textwidth}
-\begin{center}\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{../results/final/trad_color/confusion_matrix.png}\end{center}
+\begin{column}{0.54\textwidth}
+\begin{center}\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{figures/cm_trad_color_cat.png}\end{center}
 \end{column}
 \end{columns}
 \note{Học lại trên train cộng val rồi chấm test: đúng 369 trên 371 ảnh, macro-F1 0.9941; ma trận nhầm lẫn chỉ có hai ô ngoài đường chéo.}
@@ -519,7 +519,7 @@ KTC 95\% của macro-F1 & [0.9844; 1.0000] \\
 
 \begin{frame}{4.3 Tách nền: mô hình nhìn quả hay nhìn nền?}\relax
 {\small Macro-F1 5-fold CV khi rút đặc trưng trên từng vùng ảnh (mask Otsu trên khoảng cách màu); giữ cấu hình, chỉ đổi vùng ảnh. Độ lệch chuẩn qua các fold từ 0.0031 đến 0.0102.\par}
-\begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.20\textheight}
+\begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.30\textheight}
 \rowcolors{2}{uitbg}{white}
 \begin{tabular}{llll}\toprule
 \textbf{Cấu hình} & \textbf{Toàn ảnh} & \textbf{Chỉ vùng chuối} & \textbf{Chỉ vùng nền} \\ \midrule
@@ -528,10 +528,10 @@ HOG + LogReg & 0.9861 & 0.8845 & 0.9803 \\
 Hist H-S + HOG + LogReg (ghép) & 0.9964 & 0.9584 & 0.9862 \\
 \bottomrule\end{tabular}
 \end{adjustbox}\end{center}
-\begin{center}\includegraphics[width=\linewidth,height=0.34\textheight,keepaspectratio]{figures/S2_background_bias_cat.png}\end{center}
-\begin{itemize}\footnotesize
+\begin{itemize}\small
 \item Chỉ 4 góc ảnh 64 $\times$ 64, không cần mask: Hist HSV 0.9389, HOG 0.9679
 \item Chỉ nhìn nền vẫn đạt 0.9335 đến 0.9862: \textbf{dữ liệu thiên lệch theo bối cảnh chụp} (mỗi giống có nền và cỡ quả riêng)
+\item Biểu đồ và ví dụ ba phiên bản ảnh: PL 37
 \end{itemize}
 {\scriptsize\color{uitgray}(đang bổ sung: L5, tách nền, cắt vùng quả $\times$ lưới bộ phân lớp)\par}
 \note{Histogram màu tính trên cả ảnh, nên em tự thiết kế thực nghiệm này để xem mô hình nhìn quả hay nhìn nền: giữ nguyên cấu hình, chỉ đổi vùng ảnh. Với đặc trưng màu vừa chốt, chỉ vùng chuối đạt 0.9639, còn chỉ vùng nền vẫn đạt 0.9335. Với HOG và cấu hình ghép của bạn Nguyễn Thái Duy, chỉ vùng nền còn cao hơn chỉ vùng chuối. Nghĩa là mỗi giống được chụp với nền và cỡ quả riêng, và mô hình học cả điều đó. $|$ Hỏi: Tách nền rồi kết quả tăng hay giảm? Đáp: S2: chỉ vùng chuối thấp hơn toàn ảnh, vì mô hình đang dùng cả thông tin nền. L5 đưa tách nền và cắt vùng quả vào lưới (đang bổ sung). (PL 37)}
@@ -559,7 +559,7 @@ a\_dropout & không Dropout, không tăng cường & 0.9512 &  &  \\
 \item \textbf{Phương án chọn:} a\_lenet ảnh vào: 128$\times$128, tăng cường: có (0.9802); a\_dropout \textbf{bỏ Dropout}, có tăng cường (0.9739)
 \end{itemize}
 {\scriptsize\color{uitgray}(đang bổ sung: L7, lr $\times$ ảnh vào $\times$ tăng cường, 3 seed)\par}
-\note{Với hai CNN học từ đầu, nhóm em chạy đủ mọi tổ hợp, mỗi ô một lần huấn luyện, chấm trên 371 ảnh val. Với a\_lenet, hai yếu tố tương tác với nhau: không tăng cường thì ảnh 64 tốt nhất, còn ảnh 128 khớp hết train và tụt điểm; có tăng cường thì ảnh 128 lại tốt nhất, đạt 0.9802. Với a\_dropout, kết quả trái với dự đoán của nhóm em: bỏ Dropout lại cao hơn ở cả hai mức tăng cường; ô tốt nhất là không Dropout, có tăng cường, đạt 0.9739. Theo quy tắc ghi trước khi chạy, ô có macro-F1 val cao nhất được chốt, nên cả hai mô hình đều đổi so với cấu hình chốt ban đầu. Cột test chỉ để đối chiếu, không dùng để chọn. $|$ Hỏi: Vì sao ảnh 128 có tăng cường? Đáp: Hai yếu tố tương tác: không tăng cường thì 64 $\times$ 64 tốt nhất; có tăng cường thì 128 $\times$ 128 tốt nhất. Ảnh 128 làm mô hình có 1628216 tham số; không tăng cường thì khớp hết train (accuracy train 1.0000). Chỉ hơn chốt ban đầu 2 ảnh val, test cùng sai 7 ảnh. (PL 14) $|$ Hỏi: Vì sao bỏ Dropout? Đáp: Theo số liệu: bỏ Dropout cao hơn ở cả hai mức tăng cường (Dropout làm macro-F1 val đổi -0.0113 và -0.0259) và qua 3 seed không tăng cường (N3: có Dropout 0.941 $\pm$ 0.005, không Dropout 0.953 $\pm$ 0.006, bảng 3 chữ số). Nhóm em chưa có thí nghiệm tách nguyên nhân; một khả năng là dừng sớm theo val (cộng tăng cường) đã đủ điều chuẩn nên Dropout 0.5 thành thừa, làm mô hình khớp kém đi. Không dùng lập luận "tham số nằm trước Dropout nên Dropout vô tác dụng": Dropout sau Dense(128) tắt đầu ra của chính lớp đó nên vẫn điều chuẩn trọng số của lớp đó. (PL 31) $|$ Hỏi: Quy tắc đổi biến thể? Đáp: Ghi trước khi chạy lưới: chọn theo macro-F1 val, chốt ban đầu bị thay nếu lưới cao hơn. 3/4 lần đổi chỉ chênh 0 đến 2 ảnh val, nằm trong nhiễu giữa các seed (0.005 đến 0.006); chỉ a\_dropout (9 ảnh val) vượt nhiễu. L7 thêm lr và 3 seed. (PL 14)}
+\note{\scriptsize Với hai CNN học từ đầu, nhóm em chạy đủ mọi tổ hợp, mỗi ô một lần huấn luyện, chấm trên 371 ảnh val. Với a\_lenet, hai yếu tố tương tác với nhau: không tăng cường thì ảnh 64 tốt nhất, còn ảnh 128 khớp hết train và tụt điểm; có tăng cường thì ảnh 128 lại tốt nhất, đạt 0.9802. Với a\_dropout, kết quả trái với dự đoán của nhóm em: bỏ Dropout lại cao hơn ở cả hai mức tăng cường; ô tốt nhất là không Dropout, có tăng cường, đạt 0.9739. Theo quy tắc ghi trước khi chạy, ô có macro-F1 val cao nhất được chốt, nên cả hai mô hình đều đổi so với cấu hình chốt ban đầu. Cột test chỉ để đối chiếu, không dùng để chọn. $|$ Hỏi: Vì sao ảnh 128 có tăng cường? Đáp: Hai yếu tố tương tác: không tăng cường thì 64 $\times$ 64 tốt nhất; có tăng cường thì 128 $\times$ 128 tốt nhất. Ảnh 128 làm mô hình có 1628216 tham số; không tăng cường thì khớp hết train (accuracy train 1.0000). Chỉ hơn chốt ban đầu 2 ảnh val, test cùng sai 7 ảnh. (PL 14) $|$ Hỏi: Vì sao bỏ Dropout? Đáp: Theo số liệu: bỏ Dropout cao hơn ở cả hai mức tăng cường (Dropout làm macro-F1 val đổi -0.0113 và -0.0259) và qua 3 seed không tăng cường (N3: có Dropout 0.941 $\pm$ 0.005, không Dropout 0.953 $\pm$ 0.006, bảng 3 chữ số). Nhóm em chưa có thí nghiệm tách nguyên nhân; một khả năng là dừng sớm theo val (cộng tăng cường) đã đủ điều chuẩn nên Dropout 0.5 thành thừa, làm mô hình khớp kém đi. Không dùng lập luận "tham số nằm trước Dropout" (câu Q12 của kịch bản). (PL 31) $|$ Hỏi: Quy tắc đổi biến thể? Đáp: Ghi trước khi chạy lưới: chọn theo macro-F1 val, chốt ban đầu bị thay nếu lưới cao hơn. 3/4 lần đổi chỉ chênh 0 đến 2 ảnh val, nằm trong nhiễu giữa các seed (0.005 đến 0.006); chỉ a\_dropout (9 ảnh val) vượt nhiễu. L7 thêm lr và 3 seed. (PL 14)}
 \end{frame}
 
 \begin{frame}{4.4 LeNet và LeNet-Dropout: đánh giá trên test}\relax
@@ -583,7 +583,7 @@ a\_dropout (không Dropout, tăng cường) & 366 / 371 & 0.9865 & 0.9843 & [0.9
 \item \textbf{7 ảnh sai}; cặp nhầm: Bangla $\rightarrow$ Sagor 3, Sabri $\rightarrow$ Bangla 2, Champa $\rightarrow$ Sagor 1, Bangla $\rightarrow$ Champa 1
 \item 4/7 ảnh cũng bị LeNet-Dropout đoán sai: Bangla\_Kola\_189, Champa\_Kola\_502, Bangla\_Kola\_422, Sabri\_Kola\_5
 \item Ảnh bị nhiều mô hình cùng sai: Bangla\_Kola\_189 (3/9), Champa\_Kola\_502 (2/9), Bangla\_Kola\_422 (3/9), Sabri\_Kola\_5 (6/9)
-\item Sai mà tự tin: 4/7 ảnh có xác suất của lớp đoán sai trên 0.8
+\item Sai mà tự tin: 4/7 ảnh có xác suất của lớp đoán sai trên 0.8 (không có trong hình: Bangla\_Kola\_195, 0.8016)
 \item Đủ mọi ảnh sai: PL 20
 \end{itemize}
 \end{column}
@@ -608,7 +608,7 @@ a\_dropout (không Dropout, tăng cường) & 366 / 371 & 0.9865 & 0.9843 & [0.9
 \begin{center}\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{../results/figures/errors_a_dropout.png}\end{center}
 \end{column}
 \end{columns}
-\note{a\_dropout sai 5 ảnh, ít hơn a\_lenet 2 ảnh; mỗi cặp nhầm chỉ có một ảnh. Nhưng 4 trong 5 ảnh sai trùng với a\_lenet: hai mạng học từ đầu cùng vấp ở những ảnh khác ảnh điển hình. Có 3 ảnh sai với xác suất trên 0.8. Bỏ Dropout, thêm tăng cường giúp bớt lỗi, nhưng không sửa được các ảnh khó này. $|$ Chuyển: Phần thực nghiệm tiếp theo là cạnh, HOG và ghép đặc trưng, do bạn Nguyễn Thái Duy trình bày.}
+\note{a\_dropout sai 5 ảnh, ít hơn a\_lenet 2 ảnh; mỗi cặp nhầm chỉ có một ảnh. Nhưng 4 trong 5 ảnh sai trùng với a\_lenet: hai mạng học từ đầu cùng vấp ở những ảnh khác ảnh điển hình. Có 3 ảnh sai với xác suất trên 0.8. Bỏ Dropout, thêm tăng cường giúp bớt lỗi, nhưng không sửa được các ảnh khó này. $|$ Hỏi: Biến thể chốt bỏ Dropout, sao vẫn gọi là LeNet-Dropout? Đáp: a\_dropout là tên mô hình trong lưới L2; ngoài Dropout, nó khác a\_lenet ở 32 bộ lọc lớp tích chập đầu (a\_lenet: 6) và hai lớp Dense 128, 64 (a\_lenet: 120, 84). Lưới chọn bỏ Dropout nên tên chỉ còn là tên mô hình. $|$ Chuyển: Phần thực nghiệm tiếp theo là cạnh, HOG và ghép đặc trưng, do bạn Nguyễn Thái Duy trình bày.}
 \end{frame}
 
 \begin{frame}{4.5 Cạnh và HOG: chọn cấu hình trên dev}\relax
@@ -629,7 +629,7 @@ Cạnh Laplacian & 512 & 40 & 0.9406 $\pm$ 0.0135 & 0.9162 $\pm$ 0.0164 & 0.9088
 \item \textbf{HOG:} HOG 64$\times$128 + LogReg C=0.1: \textbf{0.9861 $\pm$ 0.0069}
 \end{itemize}
 {\scriptsize\color{uitgray}(đang bổ sung: L4c, tham số HOG $\times$ bộ phân lớp)\par}
-\note{Với vector cạnh, KNN thắng rõ bộ phân lớp tuyến tính, và Roberts đứng đầu với 0.9550. Nhưng Roberts, Prewitt, Sobel chỉ nằm trong khoảng 0.9524 đến 0.9550, chênh nhỏ hơn độ lệch chuẩn, nên nhóm em không nói Roberts tốt hơn; nó chỉ có điểm CV cao nhất. Với HOG thì ngược lại, bộ phân lớp tuyến tính nhỉnh hơn; phương án chọn là HOG với Logistic Regression, đạt 0.9861. HOG cao hơn hẳn vector cạnh vì nó giữ hướng của cạnh theo từng ô, còn vector cạnh chỉ cộng theo hàng và cột. Với KNN, Laplacian, đạo hàm bậc hai, thấp nhất trong bốn toán tử, đạt 0.9406.}
+\note{Với vector cạnh, KNN thắng rõ bộ phân lớp tuyến tính, và Roberts đứng đầu với 0.9550. Nhưng Roberts, Prewitt, Sobel chỉ nằm trong khoảng 0.9524 đến 0.9550, chênh nhỏ hơn độ lệch chuẩn, nên nhóm em không nói Roberts tốt hơn; nó chỉ có điểm CV cao nhất. Với HOG thì ngược lại, bộ phân lớp tuyến tính nhỉnh hơn; phương án chọn là HOG với Logistic Regression, đạt 0.9861. HOG cao hơn hẳn vector cạnh vì nó giữ hướng của cạnh theo từng ô, còn vector cạnh chỉ cộng theo hàng và cột. Riêng Laplacian, là đạo hàm bậc hai, thấp nhất khi dùng KNN: 0.9406. $|$ Hỏi: Vì sao vector cạnh dùng KNN k = 1? Đáp: L1, so từng cặp cấu hình chỉ khác k: k = 3, 5, 7, 9 kém k = 1 ở 89.8\% đến 97.5\% số cặp. Mỗi quả chụp nhiều mặt nên láng giềng gần nhất thường là ảnh khác của chính quả đó; với quả chưa từng thấy, k tốt nhất có thể khác. (PL 3) $|$ Hỏi: Vì sao Manhattan? Đáp: Manhattan hơn Euclidean (cùng z-score) ở 92.1\% số cặp, trung bình +0.0230; riêng Cạnh Roberts với KNN: 0.9116 lên 0.9550. Euclidean bình phương từng hiệu nên vài chiều lệch lớn chi phối khoảng cách. (PL 3) $|$ Hỏi: Sao chỗ ghi "ưu tiên điểm gần", chỗ ghi "bình chọn số đông"? Đáp: k = 1 thì chỉ có một láng giềng nên hai cách bình chọn cho cùng kết quả, cùng điểm. Trên toàn lưới, ưu tiên điểm gần hơn ở 78.1\%, bằng ở 20.4\% (các cấu hình k = 1), kém ở 1.5\% số cặp. (PL 3)}
 \end{frame}
 
 \begin{frame}{4.5 Cạnh và HOG: đánh giá trên test}\relax
@@ -661,7 +661,7 @@ HOG + LogReg C=0.1 & 368 / 371 & 0.9919 & 0.9899 & [0.9765; 1.0000] \\
 \begin{center}\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{../results/figures/errors_trad_edge.png}\end{center}
 \end{column}
 \end{columns}
-\note{Vector cạnh sai 12 ảnh, nhiều nhất trong chín mô hình, và 9 ảnh trong đó là Sagor Kola bị đoán thành Bangla hoặc Champa. Vector cạnh không có màu, chỉ có dáng quả; khi quả Sagor có dáng gần quả Bangla hay Champa thì nó không còn gì để phân biệt. Vì dùng KNN với k bằng 1 nên mô hình không có xác suất để xếp lỗi theo độ tự tin; đủ mọi ảnh sai có ở phụ lục. Đây là lý do nhóm em ghép thêm màu.}
+\note{Vector cạnh sai 12 ảnh, nhiều nhất trong chín mô hình, và 9 ảnh trong đó là Sagor Kola bị đoán thành Bangla hoặc Champa. Vector cạnh không có màu, chỉ có dáng quả; khi quả Sagor có dáng gần quả Bangla hay Champa thì nó không còn gì để phân biệt. Vì dùng KNN với k bằng 1 nên mô hình không có xác suất để xếp lỗi theo độ tự tin; đủ mọi ảnh sai có ở phụ lục. Vì vậy nhóm em ghép màu với đặc trưng hình dạng, ở phần ghép đặc trưng.}
 \end{frame}
 
 \begin{frame}{4.5 HOG: phân tích lỗi}\relax
@@ -682,15 +682,16 @@ HOG + LogReg C=0.1 & 368 / 371 & 0.9919 & 0.9899 & [0.9765; 1.0000] \\
 
 \begin{frame}{4.5 Ghép đặc trưng: chọn cấu hình trên dev}\relax
 \begin{columns}[T]
-\begin{column}{0.44\textwidth}
+\begin{column}{0.38\textwidth}
 \begin{itemize}\footnotesize
-\item 6 đặc trưng màu $\times$ 5 đặc trưng hình dạng = 30 cặp, mỗi cặp 60 cấu hình (hai cách ghép); hình: macro-F1 5-fold CV tốt nhất mỗi cặp
+\item 30 cặp màu $\times$ hình dạng, mỗi cặp 60 cấu hình (hai cách ghép); hình: macro-F1 5-fold CV tốt nhất mỗi cặp
 \item \textbf{Phương án chọn:} Hist H-S + HOG + Logistic Regression (C=100, chuẩn hóa từng phần): \textbf{0.9964 $\pm$ 0.0031}, hạng 1 / 2280
 \item 17 cấu hình nằm trong một độ lệch chuẩn của cấu hình đứng đầu: chưa đủ cơ sở phân biệt
+\item \textbf{Cách ghép nhóm đề xuất:} chuẩn hóa từng phần hơn z-score chung ở 26/30 cặp (LogReg), 28/30 (Linear SVM), mỗi cách dùng C tốt nhất của nó (PL 4)
 \end{itemize}
 \end{column}
-\begin{column}{0.54\textwidth}
-\begin{center}\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{../results/figures/L1_fusion_matrix.png}\end{center}
+\begin{column}{0.60\textwidth}
+\begin{center}\includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{figures/L1_fusion_matrix_cat.png}\end{center}
 \end{column}
 \end{columns}
 {\scriptsize\color{uitgray}(đang bổ sung: L4a, C mở rộng của LogReg, Linear SVM)\par (đang bổ sung: L4b, ghép 3 phần màu + cạnh + HOG)\par}
@@ -700,7 +701,7 @@ HOG + LogReg C=0.1 & 368 / 371 & 0.9919 & 0.9899 & [0.9765; 1.0000] \\
 \begin{frame}{4.5 Ghép đặc trưng: đánh giá trên test}\relax
 {\small \textbf{Cấu hình:} Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần, 3844 chiều; học lại trên train + val.\par}
 \begin{columns}[c]
-\begin{column}{0.40\textwidth}
+\begin{column}{0.44\textwidth}
 \begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.5\textheight}
 \rowcolors{2}{uitbg}{white}
 \begin{tabular}{ll}\toprule
@@ -713,8 +714,8 @@ KTC 95\% của macro-F1 & [1.0000; 1.0000] \\
 \bottomrule\end{tabular}
 \end{adjustbox}\end{center}
 \end{column}
-\begin{column}{0.58\textwidth}
-\begin{center}\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{../results/final/trad_fusion/confusion_matrix.png}\end{center}
+\begin{column}{0.54\textwidth}
+\begin{center}\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{figures/cm_trad_fusion_cat.png}\end{center}
 \end{column}
 \end{columns}
 \note{Trên test, cấu hình ghép đúng cả 371 trên 371 ảnh; ma trận nhầm lẫn chỉ có đường chéo. Vì không có ảnh sai, trang sau em xem lỗi trên cross-validation.}
@@ -796,7 +797,7 @@ b\_resnet50 (lr 1e-4, không tăng cường) & 370 / 371 & 0.9973 & 0.9968 & [0.
 \begin{itemize}\small
 \item MobileNetV3 đúng toàn bộ; ResNet50 sai 1 ảnh; VGG16 sai 5 ảnh
 \end{itemize}
-\note{Trên test, MobileNetV3 đúng cả 371 ảnh, ResNet50 sai 1 ảnh, VGG16 sai 5 ảnh. Khoảng tin cậy của MobileNetV3 và ResNet50 chồng lên nhau nên nhóm em không nói mạng nào hơn.}
+\note{Trên test, MobileNetV3 đúng cả 371 ảnh, ResNet50 sai 1 ảnh, VGG16 sai 5 ảnh. Khoảng tin cậy của MobileNetV3 và ResNet50 chồng lên nhau nên nhóm em không nói mạng nào hơn. Riêng VGG16, cận trên khoảng tin cậy chỉ 0.9966, nằm hẳn dưới một; VGG16 đóng băng thân và chỉ học phần đầu, nó sai nhiều hơn hai mạng fine-tune.}
 \end{frame}
 
 \begin{frame}{4.6 VGG16: phân tích lỗi}\relax
@@ -872,7 +873,7 @@ b\_mobilenetv3\_lr1e-4 & Tăng cường lớp ít & 1.0000 & 1.0000 (Bangla) \\
 
 \begin{frame}{4.6 Grad-CAM và thay nền: CNN nhìn vào đâu?}\relax
 \begin{columns}[c]
-\begin{column}{0.48\textwidth}
+\begin{column}{0.42\textwidth}
 \begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.5\textheight}
 \rowcolors{2}{uitbg}{white}
 \begin{tabular}{ll}\toprule
@@ -885,19 +886,19 @@ Học thêm ảnh thay nền ngẫu nhiên: nền hoán đổi & 0.9751 \\
 \bottomrule\end{tabular}
 \end{adjustbox}\end{center}
 \end{column}
-\begin{column}{0.50\textwidth}
-\begin{center}\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{figures/demo_gradcam_cat.png}\end{center}
+\begin{column}{0.56\textwidth}
+\begin{center}\includegraphics[width=\linewidth,height=0.60\textheight,keepaspectratio]{figures/gradcam_sabri_xoa_qua.png}\end{center}
 \end{column}
 \end{columns}
 \begin{itemize}\small
-\item Đã xóa quả mà vẫn đoán đúng phần lớn: CNN cũng dựa một phần vào nền
+\item Hình (ảnh test Sabri Kola): xóa quả vẫn đoán đúng, bản đồ nhiệt chuyển ra nền. Cả tập test đã xóa quả vẫn đoán đúng phần lớn: CNN cũng dựa một phần vào nền
 \item Thêm ảnh train có nền thay ngẫu nhiên: bền với nền hoán đổi hơn hẳn, ảnh gốc vẫn đúng hết (PL 45)
 \end{itemize}
-\note{Cùng câu hỏi bạn Hoàng Quốc Duy đặt ra, em kiểm tra trên CNN. Grad-CAM trên slide cho thấy vùng ảnh mô hình dựa vào; để đo bằng số, em xóa quả chuối khỏi ảnh test: MobileNetV3 vẫn đạt 0.6826, trong khi đoán ngẫu nhiên chỉ khoảng 0.25. Khi ghép quả lên nền của ảnh lớp khác, điểm còn 0.7939. Cách khắc phục nhóm em thử là thêm ảnh train có nền thay ngẫu nhiên: ảnh gốc vẫn đúng hết, và nền hoán đổi lên lại 0.9751. $|$ Chuyển: Bạn Hoàng Quốc Duy tổng hợp kết quả của cả chín mô hình.}
+\note{Cùng câu hỏi bạn Hoàng Quốc Duy đặt ra, em kiểm tra trên CNN. Hình là một ảnh test Sabri: ở ảnh gốc, Grad-CAM tập trung vào quả; xóa quả đi, mô hình vẫn đoán Sabri và bản đồ nhiệt chuyển ra nền. Để đo bằng số trên cả tập test, em xóa quả chuối khỏi mọi ảnh: MobileNetV3 vẫn đạt 0.6826, trong khi đoán ngẫu nhiên chỉ khoảng 0.25. Khi ghép quả lên nền của ảnh lớp khác, điểm còn 0.7939. Cách khắc phục nhóm em thử là thêm ảnh train có nền thay ngẫu nhiên: ảnh gốc vẫn đúng hết, và nền hoán đổi lên lại 0.9751. $|$ Chuyển: Bạn Hoàng Quốc Duy tổng hợp kết quả của cả chín mô hình.}
 \end{frame}
 
 \begin{frame}{4.7 So sánh 9 mô hình trên test (371 ảnh)}\relax
-\begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.70\textheight}
+\begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.56\textheight}
 \rowcolors{2}{uitbg}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{6.2cm} l l l}\toprule
 \textbf{Nhóm} & \textbf{Mô hình} & \textbf{Macro-F1} & \textbf{KTC 95\% (bootstrap)} & \textbf{Sai / 371} \\ \midrule
@@ -914,7 +915,8 @@ CNN hướng B & b\_resnet50 & 0.9968 & [0.9892; 1.0000] & 1 \\
 \end{adjustbox}\end{center}
 \begin{itemize}\footnotesize
 \item Hai cấu hình đúng \textbf{371 / 371} ảnh: Hist H-S + HOG + Logistic Regression và MobileNetV3-Small fine-tune
-\item Khoảng tin cậy của các cấu hình dẫn đầu chồng lên nhau: không kết luận cấu hình nào hơn cấu hình nào trong nhóm này
+\item Khoảng tin cậy của các cấu hình dẫn đầu chồng lên nhau: không xếp hạng trong nhóm này
+\item 0 / 371 ảnh sai: KTC bootstrap suy biến thành [1.0000; 1.0000]; quy tắc 3/n cho cận trên 95\% của tỉ lệ lỗi thật khoảng 0.8\%
 \end{itemize}
 \note{Bảng tổng hợp chín mô hình trên cùng 371 ảnh test. Có hai cấu hình độc lập, một truyền thống và một CNN, cùng đúng toàn bộ: histogram H-S ghép HOG với Logistic Regression, và MobileNetV3-Small fine-tune. Khoảng tin cậy của đặc trưng màu, HOG, ResNet50 đều chạm tới một, chồng lên hai cấu hình này, nên nhóm em không xếp hạng trong nhóm dẫn đầu. Khoảng tin cậy của vector cạnh, LeNet, LeNet-Dropout, VGG16 thì nằm hẳn dưới một. Con số tuyệt đối này chỉ đúng trên bộ dữ liệu này, vì như hai bạn đã trình bày, mô hình dựa một phần vào nền. $|$ Hỏi: Vì sao macro-F1 là chỉ số chính? Đáp: Dữ liệu lệch lớp 2.2 lần; macro-F1 cho mỗi lớp trọng số như nhau (I1). $|$ Hỏi: Hai mô hình đạt 1.0000 có phải hoàn hảo không? Đáp: Không: chỉ đúng trên bộ dữ liệu này. Chỉ nhìn nền vẫn đạt 0.9335 đến 0.9862 (S2, truyền thống); MobileNetV3 trên ảnh nền hoán đổi còn 0.7939 (trang Grad-CAM và thay nền). Với 0/371 ảnh sai, cận trên 95\% của tỉ lệ lỗi thật vẫn khoảng 0.8\% (quy tắc 3/n).}
 \end{frame}
@@ -934,7 +936,7 @@ Cách chọn cấu hình & không nêu siêu tham số và cách chọn & lướ
 \item Mỗi thành viên: một thực nghiệm tự thiết kế trong phần của mình (rò rỉ khi tăng cường và tách nền; lưới đầy đủ và cách ghép đặc trưng; tái hiện bài báo và Grad-CAM)
 \end{itemize}
 \vfill{\scriptsize\color{uitgray}Tài liệu: \href{https://doi.org/10.1038/s41598-025-95466-0}{\color{uitlightblue}Ergün (2025), Scientific Reports 15, 10366}\par}
-\note{Bài báo trên cùng bộ dữ liệu chia fold trên bản đã tăng cường, nên ảnh gốc và bản tăng cường của nó có thể nằm ở hai phía. Nhóm em chạy lại cả hai cách chia và đo được cách của bài báo thổi phồng accuracy ở 19 trên 19 tổ hợp. Phương pháp chính của bài báo là ViT cộng SVM; nhóm em tái hiện được 99.49 phần trăm, gần con số công bố 99.70 phần trăm. Ngoài ra nhóm em có các thí nghiệm bài báo không làm: đo rò rỉ dữ liệu, kiểm tra mô hình nhìn quả hay nhìn nền, và lưới chọn cấu hình đầy đủ. $|$ Hỏi: Phần của Hoàng Quốc Duy khác tài liệu ở đâu? Đáp: D1 và nhánh T: đo rò rỉ khi tăng cường trước khi chia tập; bài báo dùng bản Augmented chia ngẫu nhiên; kiểm tra thiên lệch nền bằng tách nền (S2, L5). (PL 22) $|$ Hỏi: Phần của Nguyễn Thái Duy khác tài liệu ở đâu? Đáp: Lưới 2280 cấu hình (L1), cách ghép chuẩn hóa từng phần do nhóm đề xuất, và đo mức lạc quan khi chọn theo test (L3). $|$ Hỏi: Phần của Nguyễn Anh Khoa khác tài liệu ở đâu? Đáp: Tái hiện bài báo với 5-fold giữ nhóm theo ảnh gốc (nhánh B), Grad-CAM và phép thay nền trên CNN.}
+\note{Bài báo trên cùng bộ dữ liệu chia fold trên bản đã tăng cường, nên ảnh gốc và bản tăng cường của nó có thể nằm ở hai phía. Nhóm em chạy lại cả hai cách chia và đo được cách của bài báo thổi phồng accuracy ở 19 trên 19 tổ hợp. Phương pháp chính của bài báo là ViT cộng SVM; nhóm em tái hiện được 99.49 phần trăm, gần con số công bố 99.70 phần trăm. Ngoài ra nhóm em có các thí nghiệm bài báo không làm: đo rò rỉ dữ liệu, kiểm tra mô hình nhìn quả hay nhìn nền, và lưới chọn cấu hình đầy đủ. $|$ Hỏi: Phần của Hoàng Quốc Duy khác tài liệu ở đâu? Đáp: D1 và nhánh T: đo rò rỉ khi tăng cường trước khi chia tập; bài báo dùng bản Augmented chia ngẫu nhiên; kiểm tra thiên lệch nền bằng tách nền (S2, L5). (PL 22) $|$ Hỏi: Phần của Nguyễn Thái Duy khác tài liệu ở đâu? Đáp: Lưới 2280 cấu hình (L1), cách ghép chuẩn hóa từng phần do nhóm đề xuất, và đo mức lạc quan khi chọn theo test (L3). $|$ Hỏi: Phần của Nguyễn Anh Khoa khác tài liệu ở đâu? Đáp: Tái hiện đúng giao thức bài báo (nhánh B): ViT + SVM 99.49\% (công bố 99.70\%); giữ nhóm theo ảnh gốc còn 99.20\%. Thêm Grad-CAM và phép thay nền trên CNN. (PL 47)}
 \end{frame}
 
 \begin{frame}{4.9 Chương trình demo}\relax
@@ -962,7 +964,7 @@ Cách chọn cấu hình & không nêu siêu tham số và cách chọn & lướ
 \item \textbf{Ưu điểm}
 \begin{itemize}
 \item Hai mô hình đúng 371 / 371 ảnh test; MobileNetV3-Small nhẹ, chạy được trên CPU
-\item Mọi lựa chọn có thực nghiệm so sánh: lưới 2280 cấu hình truyền thống (cấu hình chốt hạng 1), lưới của từng CNN
+\item Các lựa chọn chính có thực nghiệm so sánh: lưới 2280 cấu hình truyền thống (cấu hình chốt hạng 1), lưới của từng CNN
 \item Đo được thiên lệch theo nền và rò rỉ dữ liệu, điều chỉ nhìn accuracy sẽ không thấy
 \end{itemize}
 \item \textbf{Hạn chế}
@@ -970,9 +972,10 @@ Cách chọn cấu hình & không nêu siêu tham số và cách chọn & lướ
 \item Dữ liệu thiên lệch theo nền: chỉ nhìn vùng nền vẫn đạt 0.9335 đến 0.9862 (S2)
 \item Mỗi quả chụp nhiều mặt, chia ngẫu nhiên không tách theo quả: kết quả lạc quan hơn chia theo khối ảnh liên tiếp (PL 42)
 \item Test đã bị L3 chấm 2280 cấu hình (chỉ để kiểm chứng); lưới CNN L2 mỗi ô một seed (L7, L8d đang bổ sung)
+\item Chưa có lưới: kích thước lô của CNN, k của màu chủ đạo, lr của LeNet, tham số HOG, tăng cường cho VGG16
 \end{itemize}
 \end{itemize}
-\note{Về ưu điểm: hai mô hình độc lập, một truyền thống và một CNN, cùng đúng toàn bộ tập test; cấu hình chốt đứng đầu lưới 2280 cấu hình; và nhóm em đo được hai vấn đề mà chỉ nhìn accuracy sẽ không thấy, là thiên lệch theo nền và rò rỉ dữ liệu. Về hạn chế, lớn nhất là thiên lệch theo nền: chỉ nhìn vùng nền vẫn đạt từ 0.9335 đến 0.9862, nên kết quả tuyệt đối chỉ đúng trong bộ dữ liệu này. Thứ hai, mỗi quả được chụp nhiều mặt mà nhóm em chia ngẫu nhiên, nên ảnh cùng một quả có thể ở cả train và test. Thứ ba, lưới CNN mới chạy một seed mỗi ô.}
+\note{Về ưu điểm: hai mô hình độc lập, một truyền thống và một CNN, cùng đúng toàn bộ tập test; cấu hình chốt đứng đầu lưới 2280 cấu hình; và nhóm em đo được hai vấn đề mà chỉ nhìn accuracy sẽ không thấy, là thiên lệch theo nền và rò rỉ dữ liệu. Về hạn chế, lớn nhất là thiên lệch theo nền: chỉ nhìn vùng nền vẫn đạt từ 0.9335 đến 0.9862, nên kết quả tuyệt đối chỉ đúng trong bộ dữ liệu này. Thứ hai, mỗi quả được chụp nhiều mặt mà nhóm em chia ngẫu nhiên, nên ảnh cùng một quả có thể ở cả train và test. Thứ ba, lưới CNN mới chạy một seed mỗi ô, và vài tham số như kích thước lô chưa có lưới.}
 \end{frame}
 
 \begin{frame}{Kết luận}\relax
@@ -990,13 +993,13 @@ Cách chọn cấu hình & không nêu siêu tham số và cách chọn & lướ
 \item Số trong ngoặc vuông là số thứ tự trong mục 7.1 của báo cáo
 \item Dữ liệu: [1] Ferdaus và cộng sự (2024), BananaImageBD Version 2, Mendeley Data, DOI 10.17632/ptfscwtnyz.2 (CC BY 4.0); [17] bài báo mô tả, Data in Brief 58, 111239 (2025)
 \item Bài giảng: [2] môn CS231, Nhập môn Thị giác máy tính, Trường ĐH Công nghệ Thông tin
-\item Đối chiếu: [18] Ergün (2025), High precision banana variety identification using vision transformer based feature extraction and SVM, Scientific Reports 15, 10366
+\item Đối chiếu: [18] Ergün (2025), banana variety identification bằng ViT + SVM, Scientific Reports 15, 10366
 \item Đặc trưng, bộ phân lớp: [3] Swain, Ballard (1991); [5] Pass, Zabih, Miller (1996), CCV; [6] Dalal, Triggs (2005), HOG; [7] Otsu (1979); [24] Cortes, Vapnik (1995), SVM
 \item CNN: [9] LeCun và cộng sự (1998); [10] Simonyan, Zisserman (2015); [11] He và cộng sự (2016); [12] Howard và cộng sự (2019)
 \item Ngoài bài giảng: [13] Srivastava và cộng sự (2014), Dropout; [37] Selvaraju và cộng sự (2017), Grad-CAM; [53] Yosinski và cộng sự (2014)
 \item Đánh giá: [32] Efron (1979), bootstrap; [49] Kohavi (1995); [50] Sokolova, Lapalme (2009)
 \item Thư viện: [16] scikit-learn; [29] scikit-image; [33] OpenCV; [27] TensorFlow; [28] Keras; [36] Gradio
-\item \textbf{Khai báo dùng AI:} Claude Code (Anthropic), Codex CLI (OpenAI). AI đề xuất kế hoạch, thiết kế thí nghiệm bổ sung L4-L9, dàn ý slide; hỗ trợ viết và tổ chức lại code, chạy thí nghiệm, soạn nháp, rà soát chéo. Nhóm xem xét mọi đề xuất trước khi dùng; số liệu do code chạy trên máy nhóm (results/). Chi tiết: mục 7.3 báo cáo
+\item \textbf{Khai báo dùng AI:} Claude Code (Anthropic), Codex CLI (OpenAI). AI đề xuất kế hoạch, thiết kế thí nghiệm bổ sung L4-L9, dàn ý slide; hỗ trợ viết và tổ chức lại code, chạy thí nghiệm, soạn nháp, rà soát chéo. Nhóm xem xét mọi đề xuất trước khi dùng; số liệu do code của nhóm chạy trên máy của các thành viên sinh ra (cấu hình máy: results/environment*.txt). Chi tiết: mục 7.3 báo cáo
 \end{itemize}
 \note{Đây là tài liệu tham khảo, kèm khai báo dùng công cụ AI; chi tiết ở mục 7 báo cáo.}
 \end{frame}
@@ -1067,7 +1070,7 @@ Số láng giềng k=9 so với k=1 & k=9 & k=1 & 314 & -0.0213 & 2.5\% & 0.0\% 
 \end{frame}
 
 \begin{frame}{Phụ lục. L1: hai cách ghép, mỗi cách dùng siêu tham số tốt nhất của nó}\relax
-{\small Macro-F1 5-fold CV, trung bình trên 30 cặp đặc trưng màu $\times$ hình dạng; mỗi cách ghép lấy C hoặc k tốt nhất của chính nó trên từng cặp.\par}
+{\small Macro-F1 5-fold CV, trung bình trên 30 cặp đặc trưng màu $\times$ hình dạng; mỗi cách ghép lấy C hoặc k tốt nhất của chính nó trên từng cặp. Chênh tính trước khi làm tròn.\par}
 \begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.30\textheight}
 \rowcolors{2}{uitbg}{white}
 \begin{tabular}{lllllll}\toprule
@@ -1127,6 +1130,7 @@ CCV & 0.9674 & 0.9831 & 0.9834 & 0.9844 & 0.9752 & 0.9861 & 0.9879 & 0.9944 \\
 \end{frame}
 
 \begin{frame}{Phụ lục. L1: KNN theo k trên từng đặc trưng đơn (5-fold CV)}\relax
+{\small k = 1 thì hai cách bình chọn cho cùng kết quả: bảng ghi "bình chọn số đông", cấu hình đã chốt ghi "ưu tiên điểm gần", điểm như nhau.\par}
 \begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.74\textheight}
 \rowcolors{2}{uitbg}{white}
 \begin{tabular}{lllllllll}\toprule
@@ -1229,6 +1233,7 @@ ghép & Hist H-S + Cạnh Roberts & 576 & 60 & 0.9795 $\pm$ 0.0037 & 0.9878 $\pm
 \end{frame}
 
 \begin{frame}{Phụ lục. L3: chọn cấu hình theo CV hay theo test, theo từng họ đặc trưng}\relax
+{\small Mức lạc quan tính trước khi làm tròn. k = 1 thì hai cách bình chọn KNN cho cùng kết quả ("bình chọn số đông" ở đây và "ưu tiên điểm gần" ở cấu hình đã chốt cùng điểm).\par}
 \begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.74\textheight}
 \rowcolors{2}{uitbg}{white}
 \begin{tabular}{l l >{\raggedright\arraybackslash}p{3.6cm} l l >{\raggedright\arraybackslash}p{3.6cm} l l >{\raggedright\arraybackslash}p{2.6cm}}\toprule
@@ -1368,6 +1373,7 @@ b\_resnet50 & Learning rate (giai đoạn 2): 1e-5, Tăng cường: không & b\_
 \end{frame}
 
 \begin{frame}{Phụ lục. D1: Rò rỉ khi tăng cường ảnh trước khi chia}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1384,6 +1390,7 @@ b\_resnet50 & Learning rate (giai đoạn 2): 1e-5, Tăng cường: không & b\_
 \end{frame}
 
 \begin{frame}{Phụ lục. M1, M2: Histogram bỏ vị trí; HSV tách độ sáng}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1400,6 +1407,7 @@ b\_resnet50 & Learning rate (giai đoạn 2): 1e-5, Tăng cường: không & b\_
 \end{frame}
 
 \begin{frame}{Phụ lục. M3-M6: Số bin, moment, CCV, ảnh xám}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1417,6 +1425,7 @@ b\_resnet50 & Learning rate (giai đoạn 2): 1e-5, Tăng cường: không & b\_
 \end{frame}
 
 \begin{frame}{Phụ lục. C1, C2: Toán tử cạnh và HOG}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1433,6 +1442,7 @@ b\_resnet50 & Learning rate (giai đoạn 2): 1e-5, Tăng cường: không & b\_
 \end{frame}
 
 \begin{frame}{Phụ lục. C3-C5: Tham số HOG, che 25\%, ghép đặc trưng}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1449,6 +1459,7 @@ b\_resnet50 & Learning rate (giai đoạn 2): 1e-5, Tăng cường: không & b\_
 \end{frame}
 
 \begin{frame}{Phụ lục. P1-P3: KNN: k, độ đo, cách bình chọn}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1465,6 +1476,7 @@ b\_resnet50 & Learning rate (giai đoạn 2): 1e-5, Tăng cường: không & b\_
 \end{frame}
 
 \begin{frame}{Phụ lục. P4-P6: Tốc độ và biên quyết định}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1495,6 +1507,7 @@ trad\_fusion & Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần & 0.996
 \end{frame}
 
 \begin{frame}{Phụ lục. Hướng A: N1, N2: tham số và lượng dữ liệu}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1511,22 +1524,24 @@ trad\_fusion & Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần & 0.996
 \end{frame}
 
 \begin{frame}{Phụ lục. Hướng A: N3, N5: Dropout và tăng cường ảnh}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
 \item N3 (3 seed): có Dropout 0.941 $\pm$ 0.005; không Dropout 0.953 $\pm$ 0.006 $\rightarrow$ \textbf{trái dự đoán}
 \item N5: tăng cường ảnh: khoảng cách loss val - train 0.542 $\rightarrow$ 0.054
-\item Quá khớp nằm ở lớp Dense trước Dropout
+\item Chưa có thí nghiệm tách nguyên nhân; một khả năng là dừng sớm (cộng tăng cường) đã đủ điều chuẩn nên Dropout thành thừa
 \end{itemize}
 \end{column}
 \begin{column}{0.62\textwidth}
 \begin{center}\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{../results/figures/N5_augment_a_dropout.png}\end{center}
 \end{column}
 \end{columns}
-\note{Dropout(0.5) đặt sau lớp Dense chứa 99\% tham số nên không chặn được quá khớp ở đó. Tăng cường ảnh tác động vào đầu vào nên hiệu quả hơn nhiều.}
+\note{Nhóm chưa có thí nghiệm tách nguyên nhân Dropout làm kém đi; một khả năng là dừng sớm theo val đã đủ điều chuẩn. Không dùng lập luận "tham số nằm trước Dropout": Dropout sau Dense(128) tắt đầu ra của chính lớp đó nên vẫn điều chuẩn trọng số của lớp đó. Tăng cường ảnh tác động vào đầu vào và giảm rõ khoảng cách loss val - train.}
 \end{frame}
 
 \begin{frame}{Phụ lục. Hướng B: N4: đóng băng và fine-tune}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1543,6 +1558,7 @@ trad\_fusion & Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần & 0.996
 \end{frame}
 
 \begin{frame}{Phụ lục. N6: So sánh hướng A và hướng B}\relax
+{\small 4 CNN ở bảng này (a\_lenet, a\_dropout, a\_vgg16, b\_resnet50) giữ biến thể chốt ban đầu, trước lưới L2 (PL 14); bảng kết quả cuối dùng biến thể chốt sau lưới. Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.74\textheight}
 \rowcolors{2}{uitbg}{white}
 \begin{tabular}{lllllll}\toprule
@@ -1558,6 +1574,7 @@ B & b\_resnet50 & 0.998 & 23595908 & 95.1 & 591 & 61.1 \\
 \end{frame}
 
 \begin{frame}{Phụ lục. N7, N8: Embedding và độ bền}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1575,6 +1592,7 @@ B & b\_resnet50 & 0.998 & 23595908 & 95.1 & 591 & 61.1 \\
 \end{frame}
 
 \begin{frame}{Phụ lục. I1, I2: Mất cân bằng dữ liệu}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1596,6 +1614,7 @@ B & b\_resnet50 & 0.998 & 23595908 & 95.1 & 591 & 61.1 \\
 \end{frame}
 
 \begin{frame}{Phụ lục. S2: Mô hình dựa vào quả chuối hay vào nền?}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1633,6 +1652,7 @@ CNN hướng B & b\_resnet50 (biến thể: b\_resnet50\_lr1e-4\_noaug) & 0.9968
 \end{frame}
 
 \begin{frame}{Phụ lục. Phân tích lỗi}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1683,6 +1703,7 @@ Champa Kola & Sagor Kola & 2 \\
 \end{frame}
 
 \begin{frame}{Phụ lục. Nhánh G trên bộ kiểm tra khó}\relax
+{\small 4 CNN ở bảng này (a\_lenet, a\_dropout, a\_vgg16, b\_resnet50) giữ biến thể chốt ban đầu, trước lưới L2 (PL 14); bảng kết quả cuối dùng biến thể chốt sau lưới.\par}
 \begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.74\textheight}
 \rowcolors{2}{uitbg}{white}
 \begin{tabular}{lllllllll}\toprule
@@ -1702,6 +1723,7 @@ b\_resnet50 & 0.9965 & 0.7921 & 0.9162 & 0.9663 & 0.9904 & 0.9931 & 0.7138 & 0.8
 \end{frame}
 
 \begin{frame}{Phụ lục. Nhánh X: làm sạch dữ liệu (X1)}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1729,6 +1751,7 @@ Embedding MobileNetV3 (ImageNet) + LogReg & 0.995 $\pm$ 0.005 & 0.964 $\pm$ 0.02
 \end{frame}
 
 \begin{frame}{Phụ lục. Nhánh X: chọn tiền xử lý và tăng cường trên val (X2-X4)}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize
@@ -1748,6 +1771,7 @@ Embedding MobileNetV3 (ImageNet) + LogReg & 0.995 $\pm$ 0.005 & 0.964 $\pm$ 0.02
 \end{frame}
 
 \begin{frame}{Phụ lục. Nhánh X-a: 9 cấu hình với nền phẳng + tăng cường}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.74\textheight}
 \rowcolors{2}{uitbg}{white}
 \begin{tabular}{lllllllll}\toprule
@@ -1767,6 +1791,7 @@ b\_resnet50 & 0.997 & 0.997 & 0.983 & 0.956 & 0.985 & 0.990 & 0.397 & 0.885 \\
 \end{frame}
 
 \begin{frame}{Phụ lục. Nhánh X-b: tăng cường có thay nền ngẫu nhiên (6 cấu hình)}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{center}\begin{adjustbox}{max width=\linewidth,max totalheight=0.74\textheight}
 \rowcolors{2}{uitbg}{white}
 \begin{tabular}{lllllllll}\toprule
@@ -1783,6 +1808,7 @@ b\_mobilenetv3 & 1.000 & 0.975 & 0.954 & 0.935 & 0.995 & 1.000 & 0.441 & 0.883 \
 \end{frame}
 
 \begin{frame}{Phụ lục. Nhánh T: bản Augmented của tác giả (7413 ảnh)}\relax
+{\small 4 CNN ở bảng này (a\_lenet, a\_dropout, a\_vgg16, b\_resnet50) giữ biến thể chốt ban đầu, trước lưới L2 (PL 14); bảng kết quả cuối dùng biến thể chốt sau lưới. Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{itemize}\footnotesize
 \item Bản xuất Roboflow: mỗi ảnh gốc 3 file (1 gần nguyên gốc + 2 tăng cường)
 \item \textbf{T-kr} (chia theo ảnh gốc): so được với G
@@ -1811,6 +1837,7 @@ b\_resnet50 & 0.9965 & 0.8953 & 0.9968 & 0.9240 \\
 \end{frame}
 
 \begin{frame}{Phụ lục. Nhánh B: phương pháp của bài báo (Ergün 2025): ViT + SVM}\relax
+{\small Số liệu theo bảng gốc của thí nghiệm, 3 chữ số thập phân.\par}
 \begin{columns}[T]
 \begin{column}{0.36\textwidth}
 \begin{itemize}\footnotesize

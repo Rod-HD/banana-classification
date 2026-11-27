@@ -280,7 +280,7 @@ Quy tắc:
 
 ## 14. Thí nghiệm bổ sung L4-L9 và quy tắc chọn (ghi trước khi chạy)
 
-Mục này ghi ngày 26/11/2026, **trước khi chạy bất kỳ mã nào của L4-L9** (bài học của bước 19: ngưỡng hòa phải ghi trước khi thấy số liệu). Văn bản lấy từ kế hoạch v2 (mục A.3) và phần chốt của bản review G11. Sau khi chạy, quy tắc dưới đây được áp dụng nguyên văn; mọi ghi chú thêm sau khi thấy số liệu phải ghi rõ là ghi sau.
+Mục này ghi ngày 26/11/2026, **trước khi chạy bất kỳ mã nào của L4-L9** (bài học của bước 19: ngưỡng hòa phải ghi trước khi thấy số liệu). Văn bản lấy từ kế hoạch v2 (mục A.3) và các điểm nhóm chốt sau khi rà soát thiết kế. Sau khi chạy, quy tắc dưới đây được áp dụng nguyên văn; mọi ghi chú thêm sau khi thấy số liệu phải ghi rõ là ghi sau.
 
 | Mã | Yếu tố và các mức | Số cấu hình / run mới | Chủ |
 |---|---|---|---|
@@ -302,7 +302,7 @@ Quy tắc chọn:
 - **CNN (L7, L8), hai vòng:**
   - Vòng 1: mọi ô của lưới chạy seed 42.
   - Vòng 2: mọi ô có macro-F1 val ≥ (cao nhất của mô hình đó − **0.006**) chạy thêm seed 43 và 44, tức **3 seed** (42, 43, 44). Ngưỡng 0.006 = độ lệch chuẩn giữa các seed đã đo ở N3 (`results/N3/table_seeds.md`).
-  - **Vòng 2 không có trần số run.** Con số "16 run" của L7 chỉ là ước tính. Lý do (Fable chốt): muốn đặt trần thì phải xếp hạng các ô trong cửa sổ theo macro-F1 seed 42, mà ngưỡng 0.006 nói chính thứ hạng đó là nhiễu; trần sẽ đưa lại đúng thiên lệch một seed mà vòng 2 sinh ra để bỏ (bài học bước 19). Thời gian bị chặn: xấu nhất lý thuyết khoảng 2 giờ cho L7, và chạy lại là chạy tiếp.
+  - **Vòng 2 không có trần số run.** Con số "16 run" của L7 chỉ là ước tính. Lý do (AI đề xuất, nhóm duyệt): muốn đặt trần thì phải xếp hạng các ô trong cửa sổ theo macro-F1 seed 42, mà ngưỡng 0.006 nói chính thứ hạng đó là nhiễu; trần sẽ đưa lại đúng thiên lệch một seed mà vòng 2 sinh ra để bỏ (bài học bước 19). Thời gian bị chặn: xấu nhất lý thuyết khoảng 2 giờ cho L7, và chạy lại là chạy tiếp.
   - Seed khác thì mọi phần học được đều học lại với seed đó: hướng B giai đoạn 2 lấy đầu từ run giai đoạn 1 cùng seed; a_vgg16 mở băng block5 lấy đầu từ run đóng băng cùng seed (cùng ô đóng băng đã làm đầu cho seed 42).
   - Chọn ô có trung bình 3 seed cao nhất. Hai ô chênh nhau không quá độ lệch chuẩn (lấy ô lớn hơn trong hai ô, `np.std` như N3) thì coi là hòa; hòa tính so với ô đứng đầu. Trong nhóm hòa: giữ ô đang chốt (`final_run` hiện tại) nếu nó nằm trong nhóm, không thì lấy ô có loss val trung bình thấp hơn. Ô thiếu seed thì không chọn (code dừng).
   - Bảng kết quả cuối chấm test bằng mô hình seed 42 của ô được chọn, kèm trung bình ± độ lệch chuẩn test của 3 seed (chỉ báo cáo, không dùng để chọn).
@@ -318,11 +318,21 @@ Chỗ code (`src/experiments/chung/grid.py`, kiểm bằng số giả ở `tests
 - Lưới của từng người: `src/experiments/thaiduy/grid_l4.py` (L4a, L4b, L4c), `src/experiments/quocduy/grid_l5_l7.py` (L5, L6, L7), `src/experiments/khoa/grid_l8_l9.py` (L8a–L8d, L9).
 - Chạy: `python -m src.run --who <người> --new [--dry-run]`. L8b cần L8a xong; L8d cần L8a–L8c. Bỏ vòng 2 của ResNet50 (mục "nên"): `python -m src.experiments.khoa.grid_l8_l9 --only L8d --skip b_resnet50`.
 
-Hai lưới tùy chọn của kế hoạch v2 (mục A.3, mức "nên") **chưa có code lưới**, ghi ở đây để không bị thêm vào sau khi thấy số liệu (review G6/G7, lỗi 13):
+Hai lưới tùy chọn của kế hoạch v2 (mục A.3, mức "nên") **chưa có code lưới**, ghi ở đây để không bị thêm vào sau khi thấy số liệu:
 
 | Mã | Yếu tố và các mức (nguyên văn A.3) | Số cấu hình / run | Chủ |
 |---|---|---|---|
 | L5 (tùy chọn) | Thêm mức "nền phẳng bằng mask k-means" (phương pháp thứ hai của T12) | ≈ 840 | quocduy |
 | L7 (tùy chọn) | a_lenet kênh màu {RGB, xám} × 3 kích thước, lr tốt nhất | 3 run | quocduy |
 
-Nếu làm, hai lưới này dùng đúng quy tắc chọn ở trên (L5: quy tắc truyền thống; L7: hai vòng của CNN) và phải có code, số cấu hình kiểm bằng `tests/test_new_grids.py`, trước khi chạy. Cờ `--gray` của `src/models/cnn/train.py` đã có (G11).
+Nếu làm, hai lưới này dùng đúng quy tắc chọn ở trên (L5: quy tắc truyền thống; L7: hai vòng của CNN) và phải có code, số cấu hình kiểm bằng `tests/test_new_grids.py`, trước khi chạy. Cờ `--gray` của `src/models/cnn/train.py` đã có.
+
+### Thời gian ước tính của L4-L9 (một người chạy một lúc, CPU 16 luồng)
+
+Ước lượng từ log của L1 và L2, chưa đo; riêng L8b chưa có số đo nào. Ba người chạy cùng lúc trên một máy thì không còn đúng. Báo cáo (mục 5.16) và README chép bảng này khi dựng.
+
+| Người | Mã | Ước tính |
+|---|---|---|
+| quocduy | L5 khoảng 35-45 phút; L6 khoảng 10 phút; L7 vòng 1 khoảng 45 phút, vòng 2 kỳ vọng 10-35 phút | 1.7-2.3 giờ (xấu nhất khoảng 3.7 giờ) |
+| thaiduy | L4a khoảng 15, L4b khoảng 30, L4c khoảng 20 phút | khoảng 1.1 giờ |
+| khoa | L8a 25-30, L8c 4, L9 5-10, L8b 20-45 phút (chưa đo); L8d 90-145 phút, thêm 30-80 phút nếu ô mở băng vào vòng 2 | 2.5-4 giờ (xấu nhất khoảng 5.5 giờ); bỏ L8b và ngắt ở ResNet50: 1.2-1.5 giờ |

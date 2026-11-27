@@ -11,6 +11,7 @@
 
 Mỗi bước chạy trong một tiến trình riêng (như scripts/run_all.sh cũ), log nối vào logs/<bước>.log (mỗi lần chạy một dòng mốc thời gian).
 Danh sách bước của mỗi người: STEPS trong src/experiments/<người>/__main__.py (STEPS_NEW: mã bổ sung, chỉ chạy với --new).
+--who quocduy|thaiduy|khoa (kể cả --new) chạy trước một bước ghi cấu hình máy vào results/environment_<người>.txt.
 Mã bổ sung chạy lại là chạy tiếp: cấu hình/run đã có trong results/ được bỏ qua.
 Lệnh huấn luyện CNN dùng --resume: run đã xong thì dùng lại trọng số trong checkpoints/, không huấn luyện lại.
 """
@@ -137,6 +138,8 @@ def main(argv=None):
     if a.new and not a.who:
         ap.error("--new đi cùng --who")
     steps = (steps_of(a.who, a.new) if a.who else []) + a.codes
+    if a.who in WHO[:3]:            # mỗi người chạy trên máy riêng: ghi cấu hình máy vào results/environment_<người>.txt
+        steps = [("python", "src.experiments.chung.env_info", f"--who {a.who}")] + steps
     if not steps:
         ap.error(f"{a.who} không có mã bổ sung (STEPS_NEW)" if a.new else "cần --who, --list hoặc ít nhất một mã")
     for s in steps:

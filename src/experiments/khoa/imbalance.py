@@ -20,8 +20,7 @@ from sklearn.metrics import precision_recall_fscore_support
 from ...core.cv import cv_eval, folds
 from ...models.traditional import make_clf
 from ...config import CLASS_NAMES, FIG_DIR, RESULTS_DIR, SEED
-from ...core.data import load_split
-from ...core.experiment import dev_features, dev_set, experiment, exps, register, strip, summary_row
+from ...core.experiment import dev_features, dev_set, experiment, exps, register, strip
 from ...core.metrics import compute_metrics
 from ...core.report_utils import exp_dir, pm, save_json, save_table
 from ...models.traditional import build_clf, features_all

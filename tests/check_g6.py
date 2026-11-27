@@ -19,12 +19,14 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SNAPSHOT = ROOT.parent / "_v1_snapshot_2026-11-26" / "results"
+# bản đối chứng nằm ngoài repo; máy không có thì các bài cần nó in "bỏ qua". V1_SNAPSHOT: đặt chỗ khác (hoặc giả lập máy không có)
+SNAPSHOT = Path(os.environ.get("V1_SNAPSHOT", ROOT.parent / "_v1_snapshot_2026-11-26" / "results"))
 NUM = re.compile(r"\d+\.\d+")
 G6_FILES = ["final/table.md", "select_traditional/table_selected.md",
             *(f"L1/{n}.md" for n in ("table_knn", "table_matrix", "table_single", "table_top", "table_top_features")),
@@ -309,7 +311,10 @@ def check(results: Path, snapshot: Path = SNAPSHOT) -> tuple[int, int, list[str]
 if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
     from src.config import RESULTS_DIR
-    n, k, bad = check(RESULTS_DIR)
+    if not SNAPSHOT.exists():
+        print(f"check_g6: bỏ qua: thiếu bản đối chứng {SNAPSHOT} (nằm ngoài repo, chỉ có trên máy đã làm đợt v2)")
+        sys.exit(0)
+    n, k, bad = check(RESULTS_DIR, SNAPSHOT)
     for b in bad:
         print("LỖI", b)
     print(f"check_g6: {'ok' if not bad else 'KHÔNG QUA'} ({len(G6_FILES)} file + {len(EXTRA_FILES)} file thêm dòng; {n} giá trị đổi sang 4 chữ số "

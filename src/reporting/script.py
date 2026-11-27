@@ -20,34 +20,38 @@ from ..config import ROOT
 from .slides.helpers import CHUNG_SPEAKER, PENDING, PRESENTERS, WORDS_PER_SEC, dicts, errors, f4, fin, have, j, n_test, num
 
 TOL = 1.15               # lời nói một trang không quá số giây × WORDS_PER_SEC × TOL tiếng
-PLAN_SEC = {"chung": 450, "quocduy": 355, "thaiduy": 356, "khoa": 350}    # plan_rebalance mục 3.2 (tách nền chuyển sang quocduy)
+# tổng giây theo phần (khóa who), mỗi trang = số tiếng ÷ WORDS_PER_SEC (build.main_slides); ba phần riêng lệch dưới 5% cả giây lẫn số tiếng.
+# Sửa lời nói thì dựng lại rồi cập nhật bảng này theo bảng đầu kịch bản (tests/test_script kiểm).
+PLAN_SEC = {"chung": 491, "quocduy": 384, "thaiduy": 378, "khoa": 376}
 ORDER = ["chung", "quocduy", "thaiduy", "khoa"]
-CUT_RANGE = (1290, 1350)  # bản rút: tổng giây (khoảng 22 phút), theo review_G8-G12 mục 4.1 (giữ ở plan_rebalance mục 4)
+CUT_RANGE = (1390, 1460)  # bản rút: tổng giây (khoảng 23-24 phút; cùng 18 trang rút như plan_rebalance mục 4, giây tính theo số tiếng)
+DEMO_CUT_SEC = 45         # demo của bản rút: chỉ bước 1 và bước 3, gồm thời gian thao tác
 
 
 def cut_plan() -> dict:
-    """Bản rút 22 phút do Fable chốt (plan_rebalance mục 4, thay review_G8-G12 mục 4.1): khóa slide → (số giây, cách nói). Cách nói: chuỗi = nói nguyên văn;
-    1 = câu đầu của lời nói; -k = bỏ k câu cuối; ("tab", a, b) = demo chỉ làm các tab đó. Số trong câu đọc từ results/."""
+    """Bản rút do Fable chốt (plan_rebalance mục 4, thay review_G8-G12 mục 4.1): khóa slide → cách nói. Cách nói: chuỗi = nói nguyên văn;
+    1 = câu đầu của lời nói; -k = bỏ k câu cuối; ("tab", a, b) = demo chỉ làm các tab đó. Số trong câu đọc từ results/.
+    Số giây của trang rút = số tiếng của câu nói ÷ WORDS_PER_SEC (cut_summary), riêng demo DEMO_CUT_SEC."""
     ok = lambda m: n_test(m) - fin(m)["n_errors"]
     res = [r["path"].rsplit("/", 1)[-1].rsplit(".", 1)[0] for r in errors("b_resnet50")]
     assert res == ["Sabri_Kola_5"], "câu rút gọn viết cho kết quả hiện tại"
-    return {"chung-toc": (5, "Bài trình bày gồm năm phần như trên slide."),
-            "chung-illustration": (3, "Hình này minh họa phát biểu vừa nêu."),
-            "chung-methods": (23, -1),
-            "chung-demo": (45, ("tab", 1, 3)),
-            "qd-color-idea": (6, "Đặc trưng màu đếm tỉ lệ điểm ảnh theo từng khoảng màu, bỏ vị trí và gồm cả màu nền."),
-            "qd-knn-idea": (8, 1),
-            "qd-segment": (8, "Tách nền là phân đoạn ảnh đã học ở bài 12; nhóm em dùng Otsu trên khoảng cách màu tới màu nền."),
-            "qd-lenet-idea": (10, 1),
-            "qd-color-test": (4, f"Trên test đúng {ok('trad_color')} trên {n_test('trad_color')} ảnh."),
-            "qd-lenet-test": (8, 1),
-            "td-edge-idea": (7, "Đặc trưng cạnh dựa trên đạo hàm của ảnh xám; hình là độ lớn gradient của bốn toán tử."),
-            "td-hog-idea": (5, 1), "td-linear-idea": (18, -2),
-            "td-shape-test": (7, f"Trên test: vector cạnh đúng {ok('trad_edge')}, HOG đúng {ok('trad_hog')} trên {n_test('trad_hog')} ảnh."),
-            "td-fusion-test": (6, 1),
-            "k-resnet-idea": (7, "ResNet50 đã gặp ở bài 10; nhóm em dùng làm đại diện mạng lớn để so với MobileNetV3."),
-            "k-resnet-errors": (5, f"ResNet50 chỉ sai {fin('b_resnet50')['n_errors']} ảnh, chính là Sabri_Kola_5."),
-            "k-imbalance": (7, "Nhóm em thử ba cách xử lý lệch lớp, không cách nào cải thiện ổn định nên mô hình cuối không dùng.")}
+    return {"chung-toc": "Bài trình bày gồm năm phần như trên slide.",
+            "chung-illustration": "Hình này minh họa phát biểu vừa nêu.",
+            "chung-methods": -1,
+            "chung-demo": ("tab", 1, 3),
+            "qd-color-idea": "Đặc trưng màu đếm tỉ lệ điểm ảnh theo từng khoảng màu, bỏ vị trí và gồm cả màu nền.",
+            "qd-knn-idea": 1,
+            "qd-segment": "Tách nền là phân đoạn ảnh đã học ở bài 12; nhóm em dùng Otsu trên khoảng cách màu tới màu nền.",
+            "qd-lenet-idea": 1,
+            "qd-color-test": f"Trên test đúng {ok('trad_color')} trên {n_test('trad_color')} ảnh.",
+            "qd-lenet-test": 1,
+            "td-edge-idea": "Đặc trưng cạnh dựa trên đạo hàm của ảnh xám; hình là độ lớn gradient của bốn toán tử.",
+            "td-hog-idea": 1, "td-linear-idea": -2,
+            "td-shape-test": f"Trên test: vector cạnh đúng {ok('trad_edge')}, HOG đúng {ok('trad_hog')} trên {n_test('trad_hog')} ảnh.",
+            "td-fusion-test": 1,
+            "k-resnet-idea": "ResNet50 đã gặp ở bài 10; nhóm em dùng làm đại diện mạng lớn để so với MobileNetV3.",
+            "k-resnet-errors": f"ResNet50 chỉ sai {fin('b_resnet50')['n_errors']} ảnh, chính là Sabri_Kola_5.",
+            "k-imbalance": "Nhóm em thử ba cách xử lý lệch lớp, không cách nào cải thiện ổn định nên mô hình cuối không dùng."}
 
 
 def cut_text(x, how) -> str:
@@ -66,10 +70,15 @@ def cut_summary(main) -> dict:
     """Tổng giây của bản rút theo phần (chung, quocduy, thaiduy, khoa) và từng trang rút: {khóa: (giây, lời nói)}."""
     plan = cut_plan()
     part = lambda x: "chung" if x["who"] == "chung" else x["speaker"]
+    pages = {}
+    for x in main:
+        if x["key"] in plan:
+            t = cut_text(x, plan[x["key"]])
+            pages[x["key"]] = (DEMO_CUT_SEC if x["key"] == "chung-demo" else max(3, round(n_tieng(t) / WORDS_PER_SEC)), t)
     sec = dict.fromkeys(ORDER, 0)
     for x in main:
-        sec[part(x)] += plan[x["key"]][0] if x["key"] in plan else x["sec"]
-    return {"sec": sec, "pages": {x["key"]: (plan[x["key"]][0], cut_text(x, plan[x["key"]][1])) for x in main if x["key"] in plan}}
+        sec[part(x)] += pages[x["key"]][0] if x["key"] in pages else x["sec"]
+    return {"sec": sec, "pages": pages}
 # Thang giá trị đầu vào (params.INPUT_SCALE) → dòng code thật làm việc đó: [(file, đoạn code)]
 SCALE_CODE = {
     "Ảnh đọc vào, mọi mô hình": [("src/core/data.py", "cv2.COLOR_BGR2RGB"), ("src/core/data.py", "interpolation=cv2.INTER_AREA")],
@@ -222,7 +231,10 @@ def write_script(main, out, extra=()):
         ps = [p for p, x in zip(pages, main) if part(x) == k]
         who = PRESENTERS[CHUNG_SPEAKER] if k == "chung" else PRESENTERS[k]
         L.append(f"| {'Phần chung' if k == 'chung' else 'Phần riêng'} | {who} | {', '.join(map(str, ps))} | {len(ps)} | {sec[k]} | {sec[k] / 60:.1f} |")
-    L += ["", f"Lệch giữa ba phần riêng: {100 * dev:.1f}% (giới hạn 10%)." + ("" if dev <= 0.10 else " CẢNH BÁO: vượt 10%."),
+    tieng = [sum(n_tieng(spoken(x)) for x in main if part(x) == k) for k in ORDER[1:]]
+    dev_t = (max(tieng) - min(tieng)) / (sum(tieng) / len(tieng))
+    L += ["", f"Lệch giữa ba phần riêng: {100 * dev:.1f}% theo giây, {100 * dev_t:.1f}% theo số tiếng ({', '.join(map(str, tieng))} tiếng; giới hạn 5%)."
+          + ("" if max(dev, dev_t) < 0.05 else " CẢNH BÁO: từ 5% trở lên."),
           f"Tổng thời gian mỗi người nói: " + "; ".join(f"{PRESENTERS[k]} {sum(x['sec'] for x in main if x['speaker'] == k)} s" for k in PRESENTERS) + ".",
           "", "## Mục lục theo người (mỗi người đọc riêng phần của mình)", ""]
     for k in PRESENTERS:

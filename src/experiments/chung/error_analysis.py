@@ -9,7 +9,6 @@ import argparse
 
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 
 from ...config import CLASS_NAMES, FIG_DIR, RESULTS_DIR
 from ...core.data import list_images, load_all_images

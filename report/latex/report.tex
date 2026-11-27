@@ -28,6 +28,7 @@
 % ---------- Bổ sung cho thân bài sinh từ Markdown bằng pandoc ----------
 \usepackage{longtable,booktabs,calc} % bảng của pandoc: longtable, \toprule, \real{}
 \usepackage{pdflscape} % xoay ngang trang cho bảng quá nhiều cột
+\setlength{\LTcapwidth}{\textwidth} % tên bảng (caption của longtable) rộng bằng trang thay cho 4in mặc định
 \hypersetup{hidelinks, pdftitle={\tendetai: Báo cáo đồ án CS231}, pdfauthor={Nhóm đồ án CS231}}
 \graphicspath{{../}} % hình trong report.md ghi đường dẫn tính từ thư mục report/
 \floatplacement{figure}{H} % hình nằm đúng chỗ nó xuất hiện trong bài
@@ -113,8 +114,8 @@
 \DeclareUnicodeCharacter{00EF}{\"{\i}}                    % ï
 % ---------- Hết phần bổ sung ----------
 
-% Đặt độ sâu mục lục chỉ hiển thị section (không hiển thị subsection)
-\setcounter{tocdepth}{1}
+% Độ sâu mục lục: section và subsection (5.1 ... 5.16)
+\setcounter{tocdepth}{2}
 
 % Cài đặt đầu trang/chân trang
 \pagestyle{fancy}

@@ -17,7 +17,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 from ...config import RESULTS_DIR, SEED
-from ...core.data import load_aug_author, load_split
+from ...core.data import load_aug_author
 from ..chung.pipeline import CNN, TRAD, ArmData, base_split, run_arm
 from ...core.report_utils import save_table
 from ...core.experiment import experiment
