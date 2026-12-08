@@ -1,0 +1,137 @@
+
+===== 2026-12-08 08:51:47 python -m src.experiments.quocduy.select
+màu   Hist HSV (8,8,8)   KNN k=1, Euclidean, ưu tiên điểm gần                    0.9753 ± 0.0053
+màu   Hist HSV (8,8,8)   KNN k=1, Manhattan, ưu tiên điểm gần                    0.9822 ± 0.0043
+màu   Hist HSV (8,8,8)   KNN k=1, Hellinger, ưu tiên điểm gần                    0.9875 ± 0.0062
+màu   Hist HSV (8,8,8)   KNN k=3, Euclidean, ưu tiên điểm gần                    0.9714 ± 0.0111
+màu   Hist HSV (8,8,8)   KNN k=3, Manhattan, ưu tiên điểm gần                    0.9709 ± 0.0095
+màu   Hist HSV (8,8,8)   KNN k=3, Hellinger, ưu tiên điểm gần                    0.9803 ± 0.0127
+màu   Hist HSV (8,8,8)   KNN k=5, Euclidean, ưu tiên điểm gần                    0.9665 ± 0.0129
+màu   Hist HSV (8,8,8)   KNN k=5, Manhattan, ưu tiên điểm gần                    0.9639 ± 0.0094
+màu   Hist HSV (8,8,8)   KNN k=5, Hellinger, ưu tiên điểm gần                    0.9765 ± 0.0141
+màu   Hist HSV (8,8,8)   LogReg C=0.01                                           0.9871 ± 0.0079
+màu   Hist HSV (8,8,8)   LogReg C=0.1                                            0.9913 ± 0.0051
+màu   Hist HSV (8,8,8)   LogReg C=1                                              0.9913 ± 0.0051
+màu   Hist HSV (8,8,8)   LogReg C=10                                             0.9901 ± 0.0044
+màu   Hist H-S (8,8)     KNN k=1, Euclidean, ưu tiên điểm gần                    0.9835 ± 0.0046
+màu   Hist H-S (8,8)     KNN k=1, Manhattan, ưu tiên điểm gần                    0.9861 ± 0.0038
+màu   Hist H-S (8,8)     KNN k=1, Hellinger, ưu tiên điểm gần                    0.9847 ± 0.0066
+màu   Hist H-S (8,8)     KNN k=3, Euclidean, ưu tiên điểm gần                    0.9808 ± 0.0045
+màu   Hist H-S (8,8)     KNN k=3, Manhattan, ưu tiên điểm gần                    0.9813 ± 0.0048
+màu   Hist H-S (8,8)     KNN k=3, Hellinger, ưu tiên điểm gần                    0.9810 ± 0.0048
+màu   Hist H-S (8,8)     KNN k=5, Euclidean, ưu tiên điểm gần                    0.9780 ± 0.0059
+màu   Hist H-S (8,8)     KNN k=5, Manhattan, ưu tiên điểm gần                    0.9803 ± 0.0069
+màu   Hist H-S (8,8)     KNN k=5, Hellinger, ưu tiên điểm gần                    0.9793 ± 0.0046
+màu   Hist H-S (8,8)     LogReg C=0.01                                           0.9546 ± 0.0080
+màu   Hist H-S (8,8)     LogReg C=0.1                                            0.9811 ± 0.0054
+màu   Hist H-S (8,8)     LogReg C=1                                              0.9854 ± 0.0078
+màu   Hist H-S (8,8)     LogReg C=10                                             0.9820 ± 0.0050
+màu   Moment màu         KNN k=1, Euclidean, ưu tiên điểm gần                    0.9772 ± 0.0029
+màu   Moment màu         KNN k=1, Manhattan, ưu tiên điểm gần                    0.9785 ± 0.0036
+màu   Moment màu         KNN k=3, Euclidean, ưu tiên điểm gần                    0.9770 ± 0.0071
+màu   Moment màu         KNN k=3, Manhattan, ưu tiên điểm gần                    0.9775 ± 0.0068
+màu   Moment màu         KNN k=5, Euclidean, ưu tiên điểm gần                    0.9721 ± 0.0079
+màu   Moment màu         KNN k=5, Manhattan, ưu tiên điểm gần                    0.9755 ± 0.0079
+màu   Moment màu         LogReg C=0.01                                           0.8379 ± 0.0090
+màu   Moment màu         LogReg C=0.1                                            0.8957 ± 0.0101
+màu   Moment màu         LogReg C=1                                              0.9079 ± 0.0093
+màu   Moment màu         LogReg C=10                                             0.9100 ± 0.0107
+cạnh  Cạnh Roberts       KNN k=1, Euclidean, ưu tiên điểm gần                    0.9012 ± 0.0175
+cạnh  Cạnh Roberts       KNN k=1, Manhattan, ưu tiên điểm gần                    0.9550 ± 0.0147
+cạnh  Cạnh Roberts       KNN k=3, Euclidean, ưu tiên điểm gần                    0.9116 ± 0.0148
+cạnh  Cạnh Roberts       KNN k=3, Manhattan, ưu tiên điểm gần                    0.9497 ± 0.0121
+cạnh  Cạnh Roberts       KNN k=5, Euclidean, ưu tiên điểm gần                    0.9046 ± 0.0171
+cạnh  Cạnh Roberts       KNN k=5, Manhattan, ưu tiên điểm gần                    0.9464 ± 0.0128
+cạnh  Cạnh Roberts       LogReg C=0.01                                           0.9154 ± 0.0146
+cạnh  Cạnh Roberts       LogReg C=0.1                                            0.9310 ± 0.0084
+cạnh  Cạnh Roberts       LogReg C=1                                              0.9315 ± 0.0084
+cạnh  Cạnh Sobel         KNN k=1, Euclidean, ưu tiên điểm gần                    0.9023 ± 0.0192
+cạnh  Cạnh Sobel         KNN k=1, Manhattan, ưu tiên điểm gần                    0.9524 ± 0.0138
+cạnh  Cạnh Sobel         KNN k=3, Euclidean, ưu tiên điểm gần                    0.8993 ± 0.0160
+cạnh  Cạnh Sobel         KNN k=3, Manhattan, ưu tiên điểm gần                    0.9446 ± 0.0141
+cạnh  Cạnh Sobel         KNN k=5, Euclidean, ưu tiên điểm gần                    0.8944 ± 0.0206
+cạnh  Cạnh Sobel         KNN k=5, Manhattan, ưu tiên điểm gần                    0.9403 ± 0.0164
+cạnh  Cạnh Sobel         LogReg C=0.01                                           0.8746 ± 0.0177
+cạnh  Cạnh Sobel         LogReg C=0.1                                            0.8925 ± 0.0137
+cạnh  Cạnh Sobel         LogReg C=1                                              0.8906 ± 0.0079
+HOG   HOG 64×128         KNN k=1, Euclidean, ưu tiên điểm gần                    0.9665 ± 0.0110
+HOG   HOG 64×128         KNN k=1, Manhattan, ưu tiên điểm gần                    0.9831 ± 0.0040
+HOG   HOG 64×128         KNN k=1, Hellinger, ưu tiên điểm gần                    0.9711 ± 0.0077
+HOG   HOG 64×128         KNN k=3, Euclidean, ưu tiên điểm gần                    0.9564 ± 0.0104
+HOG   HOG 64×128         KNN k=3, Manhattan, ưu tiên điểm gần                    0.9818 ± 0.0078
+HOG   HOG 64×128         KNN k=3, Hellinger, ưu tiên điểm gần                    0.9654 ± 0.0065
+HOG   HOG 64×128         KNN k=5, Euclidean, ưu tiên điểm gần                    0.9487 ± 0.0077
+HOG   HOG 64×128         KNN k=5, Manhattan, ưu tiên điểm gần                    0.9770 ± 0.0101
+HOG   HOG 64×128         KNN k=5, Hellinger, ưu tiên điểm gần                    0.9580 ± 0.0108
+HOG   HOG 64×128         LogReg C=0.01                                           0.9841 ± 0.0055
+HOG   HOG 64×128         LogReg C=0.1                                            0.9861 ± 0.0069
+HOG   HOG 64×128         LogReg C=1                                              0.9853 ± 0.0042
+HOG   HOG 64×128         LogReg C=10                                             0.9853 ± 0.0042
+ghép  Hist HSV + HOG     KNN k=1, Euclidean, ưu tiên điểm gần, z-score chung     0.9678 ± 0.0083
+ghép  Hist HSV + HOG     KNN k=1, Manhattan, ưu tiên điểm gần, z-score chung     0.9850 ± 0.0025
+ghép  Hist HSV + HOG     KNN k=3, Euclidean, ưu tiên điểm gần, z-score chung     0.9567 ± 0.0094
+ghép  Hist HSV + HOG     KNN k=3, Manhattan, ưu tiên điểm gần, z-score chung     0.9834 ± 0.0083
+ghép  Hist HSV + HOG     KNN k=5, Euclidean, ưu tiên điểm gần, z-score chung     0.9454 ± 0.0091
+ghép  Hist HSV + HOG     KNN k=5, Manhattan, ưu tiên điểm gần, z-score chung     0.9798 ± 0.0095
+ghép  Hist HSV + HOG     LogReg C=0.01, z-score chung                            0.9903 ± 0.0047
+ghép  Hist HSV + HOG     LogReg C=0.1, z-score chung                             0.9940 ± 0.0031
+ghép  Hist HSV + HOG     LogReg C=1, z-score chung                               0.9932 ± 0.0033
+ghép  Hist HSV + HOG     LogReg C=10, z-score chung                              0.9927 ± 0.0029
+ghép  Hist HSV + HOG     KNN k=1, Euclidean, ưu tiên điểm gần, chuẩn hóa từng phần 0.9781 ± 0.0121
+ghép  Hist HSV + HOG     KNN k=1, Manhattan, ưu tiên điểm gần, chuẩn hóa từng phần 0.9890 ± 0.0027
+ghép  Hist HSV + HOG     KNN k=3, Euclidean, ưu tiên điểm gần, chuẩn hóa từng phần 0.9637 ± 0.0129
+ghép  Hist HSV + HOG     KNN k=3, Manhattan, ưu tiên điểm gần, chuẩn hóa từng phần 0.9857 ± 0.0050
+ghép  Hist HSV + HOG     KNN k=5, Euclidean, ưu tiên điểm gần, chuẩn hóa từng phần 0.9585 ± 0.0119
+ghép  Hist HSV + HOG     KNN k=5, Manhattan, ưu tiên điểm gần, chuẩn hóa từng phần 0.9761 ± 0.0106
+ghép  Hist HSV + HOG     LogReg C=1, chuẩn hóa từng phần                         0.9933 ± 0.0041
+ghép  Hist HSV + HOG     LogReg C=10, chuẩn hóa từng phần                        0.9962 ± 0.0030
+ghép  Hist HSV + HOG     LogReg C=100, chuẩn hóa từng phần                       0.9961 ± 0.0029
+ghép  Hist H-S + HOG     KNN k=1, Euclidean, ưu tiên điểm gần, z-score chung     0.9681 ± 0.0109
+ghép  Hist H-S + HOG     KNN k=1, Manhattan, ưu tiên điểm gần, z-score chung     0.9841 ± 0.0037
+ghép  Hist H-S + HOG     KNN k=3, Euclidean, ưu tiên điểm gần, z-score chung     0.9574 ± 0.0111
+ghép  Hist H-S + HOG     KNN k=3, Manhattan, ưu tiên điểm gần, z-score chung     0.9824 ± 0.0078
+ghép  Hist H-S + HOG     KNN k=5, Euclidean, ưu tiên điểm gần, z-score chung     0.9496 ± 0.0102
+ghép  Hist H-S + HOG     KNN k=5, Manhattan, ưu tiên điểm gần, z-score chung     0.9780 ± 0.0098
+ghép  Hist H-S + HOG     LogReg C=0.01, z-score chung                            0.9880 ± 0.0057
+ghép  Hist H-S + HOG     LogReg C=0.1, z-score chung                             0.9892 ± 0.0043
+ghép  Hist H-S + HOG     LogReg C=1, z-score chung                               0.9890 ± 0.0029
+ghép  Hist H-S + HOG     LogReg C=10, z-score chung                              0.9890 ± 0.0029
+ghép  Hist H-S + HOG     KNN k=1, Euclidean, ưu tiên điểm gần, chuẩn hóa từng phần 0.9883 ± 0.0050
+ghép  Hist H-S + HOG     KNN k=1, Manhattan, ưu tiên điểm gần, chuẩn hóa từng phần 0.9898 ± 0.0032
+ghép  Hist H-S + HOG     KNN k=3, Euclidean, ưu tiên điểm gần, chuẩn hóa từng phần 0.9849 ± 0.0040
+ghép  Hist H-S + HOG     KNN k=3, Manhattan, ưu tiên điểm gần, chuẩn hóa từng phần 0.9857 ± 0.0047
+ghép  Hist H-S + HOG     KNN k=5, Euclidean, ưu tiên điểm gần, chuẩn hóa từng phần 0.9783 ± 0.0057
+ghép  Hist H-S + HOG     KNN k=5, Manhattan, ưu tiên điểm gần, chuẩn hóa từng phần 0.9813 ± 0.0067
+ghép  Hist H-S + HOG     LogReg C=1, chuẩn hóa từng phần                         0.9921 ± 0.0031
+ghép  Hist H-S + HOG     LogReg C=10, chuẩn hóa từng phần                        0.9950 ± 0.0035
+ghép  Hist H-S + HOG     LogReg C=100, chuẩn hóa từng phần                       0.9964 ± 0.0031
+### Chốt cấu hình truyền thống: cấu hình tốt nhất của mỗi bộ phân lớp trên từng đặc trưng (5-fold CV)
+
+| Họ | Đặc trưng | Cấu hình tốt nhất của bộ phân lớp | Số chiều | Macro-F1 | Accuracy | Huấn luyện (s) | Dự đoán (ms/ảnh) |
+|---|---|---|---|---|---|---|---|
+| màu | Hist HSV (8,8,8) | KNN k=1, Hellinger, ưu tiên điểm gần | 512 | 0.9875 ± 0.0062 | 0.9890 ± 0.0058 | 0.00 | 0.070 |
+| màu | Hist HSV (8,8,8) | LogReg C=0.1 | 512 | 0.9913 ± 0.0051 | 0.9924 ± 0.0046 | 0.10 | 0.004 |
+| màu | Hist H-S (8,8) | KNN k=1, Manhattan, ưu tiên điểm gần | 64 | 0.9861 ± 0.0038 | 0.9862 ± 0.0038 | 0.00 | 0.044 |
+| màu | Hist H-S (8,8) | LogReg C=1 | 64 | 0.9854 ± 0.0078 | 0.9857 ± 0.0072 | 0.06 | 0.002 |
+| màu | Moment màu | KNN k=1, Manhattan, ưu tiên điểm gần | 9 | 0.9785 ± 0.0036 | 0.9814 ± 0.0028 | 0.00 | 0.040 |
+| màu | Moment màu | LogReg C=10 | 9 | 0.9100 ± 0.0107 | 0.9257 ± 0.0084 | 0.08 | 0.001 |
+| cạnh | Cạnh Roberts | KNN k=1, Manhattan, ưu tiên điểm gần | 512 | 0.9550 ± 0.0147 | 0.9590 ± 0.0129 | 0.01 | 0.160 |
+| cạnh | Cạnh Roberts | LogReg C=1 | 512 | 0.9315 ± 0.0084 | 0.9400 ± 0.0073 | 0.49 | 0.005 |
+| cạnh | Cạnh Sobel | KNN k=1, Manhattan, ưu tiên điểm gần | 512 | 0.9524 ± 0.0138 | 0.9562 ± 0.0121 | 0.01 | 0.153 |
+| cạnh | Cạnh Sobel | LogReg C=0.1 | 512 | 0.8925 ± 0.0137 | 0.8995 ± 0.0111 | 0.50 | 0.004 |
+| HOG | HOG 64×128 | KNN k=1, Manhattan, ưu tiên điểm gần | 3780 | 0.9831 ± 0.0040 | 0.9838 ± 0.0028 | 0.07 | 1.025 |
+| HOG | HOG 64×128 | LogReg C=0.1 | 3780 | 0.9861 ± 0.0069 | 0.9886 ± 0.0055 | 0.81 | 0.016 |
+| ghép | Hist HSV + HOG | KNN k=1, Manhattan, ưu tiên điểm gần, chuẩn hóa từng phần | 4292 | 0.9890 ± 0.0027 | 0.9890 ± 0.0024 | 0.09 | 1.079 |
+| ghép | Hist HSV + HOG | LogReg C=10, chuẩn hóa từng phần | 4292 | 0.9962 ± 0.0030 | 0.9967 ± 0.0024 | 1.67 | 0.023 |
+| ghép | Hist H-S + HOG | KNN k=1, Manhattan, ưu tiên điểm gần, chuẩn hóa từng phần | 3844 | 0.9898 ± 0.0032 | 0.9900 ± 0.0028 | 0.08 | 0.973 |
+| ghép | Hist H-S + HOG | LogReg C=100, chuẩn hóa từng phần | 3844 | 0.9964 ± 0.0031 | 0.9967 ± 0.0029 | 0.43 | 0.021 |
+
+### Cấu hình truyền thống đã chốt
+
+| Vai trò | Cấu hình | Macro-F1 (5-fold) | Accuracy |
+|---|---|---|---|
+| trad_color | Hist HSV (8,8,8) + LogReg C=0.1 | 0.9913 ± 0.0051 | 0.9924 |
+| trad_edge | Cạnh Roberts + KNN k=1, Manhattan, ưu tiên điểm gần | 0.9550 ± 0.0147 | 0.9590 |
+| trad_hog | HOG 64×128 + LogReg C=0.1 | 0.9861 ± 0.0069 | 0.9886 |
+| trad_fusion | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần | 0.9964 ± 0.0031 | 0.9967 |
+ tốt nhất: trad_fusion

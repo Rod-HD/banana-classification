@@ -1,0 +1,99 @@
+{
+  "accuracy": 0.9973045822102425,
+  "macro_f1": 0.9965352449223417,
+  "macro_precision": 0.9963235294117647,
+  "macro_recall": 0.9967948717948718,
+  "per_class": {
+    "Bangla Kola": {
+      "precision": 0.9852941176470589,
+      "recall": 1.0,
+      "f1": 0.9925925925925926,
+      "support": 67
+    },
+    "Champa Kola": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 149
+    },
+    "Sabri Kola": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 77
+    },
+    "Sagor Kola": {
+      "precision": 1.0,
+      "recall": 0.9871794871794872,
+      "f1": 0.9935483870967742,
+      "support": 78
+    }
+  },
+  "confusion_matrix": [
+    [
+      67,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      149,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      77,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      77
+    ]
+  ],
+  "arm": "G",
+  "config": "CCV (8 mức, ngưỡng 0.5%) + LogReg C=10",
+  "group": "Truyền thống (màu)",
+  "n_train": 1729,
+  "n_test": 371,
+  "val": {
+    "macro_f1": 1.0,
+    "accuracy": 1.0
+  },
+  "macro_f1_ci95": [
+    0.9884408782217924,
+    1.0
+  ],
+  "n_errors": 1,
+  "stress": {
+    "swapbg": {
+      "macro_f1": 0.6355687507597473,
+      "accuracy": 0.6549865229110512
+    },
+    "v0.6": {
+      "macro_f1": 0.14126056580990168,
+      "accuracy": 0.22911051212938005
+    },
+    "v1.4": {
+      "macro_f1": 0.4690392330743208,
+      "accuracy": 0.5121293800539084
+    },
+    "noise10": {
+      "macro_f1": 0.7642026241126478,
+      "accuracy": 0.7762803234501348
+    },
+    "rot30": {
+      "macro_f1": 0.993042850264805,
+      "accuracy": 0.9946091644204852
+    },
+    "occlude25": {
+      "macro_f1": 0.2994336165250708,
+      "accuracy": 0.40700808625336926
+    }
+  },
+  "robust_score": 0.5504246067577488
+}

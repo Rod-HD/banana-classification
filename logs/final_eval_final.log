@@ -1,0 +1,39 @@
+
+===== 2026-12-08 09:15:36 python -m src.experiments.chung.final_eval
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796696140.578278   21744 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796696143.711109   21744 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{'Nhóm': 'Truyền thống (màu)', 'Mô hình': 'CCV (8 mức, ngưỡng 0.5%) + LogReg C=10', 'Macro-F1 test': '0.9965', 'KTC 95% (bootstrap)': '[0.9884; 1.0000]', 'Accuracy test': '0.9973', 'Số ảnh sai / 371': 1, 'Recall thấp nhất': '0.9872 (Sagor)', 'Macro-F1 lúc chọn (5-fold CV hoặc val)': '0.9967 ± 0.0020', '_key': 'trad_color'}
+{'Nhóm': 'Truyền thống (cạnh)', 'Mô hình': 'Cạnh Roberts + KNN k=1, Manhattan, ưu tiên điểm gần', 'Macro-F1 test': '0.9641', 'KTC 95% (bootstrap)': '[0.9437; 0.9824]', 'Accuracy test': '0.9677', 'Số ảnh sai / 371': 12, 'Recall thấp nhất': '0.8846 (Sagor)', 'Macro-F1 lúc chọn (5-fold CV hoặc val)': '0.9550 ± 0.0147', '_key': 'trad_edge'}
+{'Nhóm': 'Truyền thống (HOG)', 'Mô hình': 'HOG 64×128 + LogReg C=0.1', 'Macro-F1 test': '0.9899', 'KTC 95% (bootstrap)': '[0.9765; 1.0000]', 'Accuracy test': '0.9919', 'Số ảnh sai / 371': 3, 'Recall thấp nhất': '0.9851 (Bangla)', 'Macro-F1 lúc chọn (5-fold CV hoặc val)': '0.9861 ± 0.0069', '_key': 'trad_hog'}
+{'Nhóm': 'Truyền thống (ghép)', 'Mô hình': 'Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần', 'Macro-F1 test': '1.0000', 'KTC 95% (bootstrap)': '[1.0000; 1.0000]', 'Accuracy test': '1.0000', 'Số ảnh sai / 371': 0, 'Recall thấp nhất': '1.0000 (Bangla)', 'Macro-F1 lúc chọn (5-fold CV hoặc val)': '0.9964 ± 0.0031', '_key': 'trad_fusion'}
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+{'Nhóm': 'CNN', 'Mô hình': 'a_lenet (biến thể: a_lenet_s128_sgd1e-3_b16)', 'Macro-F1 test': '0.9583', 'KTC 95% (bootstrap)': '[0.9357; 0.9780]', 'Accuracy test': '0.9623', 'Số ảnh sai / 371': 14, 'Recall thấp nhất': '0.9103 (Sagor)', 'Macro-F1 lúc chọn (5-fold CV hoặc val)': '0.9695', '_key': 'a_lenet'}
+{'Nhóm': 'CNN', 'Mô hình': 'a_vgg16 (biến thể: a_vgg16_lr1e-3_adam1e-3_b16)', 'Macro-F1 test': '0.9933', 'KTC 95% (bootstrap)': '[0.9826; 1.0000]', 'Accuracy test': '0.9946', 'Số ảnh sai / 371': 2, 'Recall thấp nhất': '0.9851 (Bangla)', 'Macro-F1 lúc chọn (5-fold CV hoặc val)': '0.9933', '_key': 'a_vgg16'}
+### Đánh giá cuối trên tập test (371 ảnh; mỗi ảnh sai tương ứng 0.27% accuracy)
+
+| Nhóm | Mô hình | Macro-F1 test | KTC 95% (bootstrap) | Accuracy test | Số ảnh sai / 371 | Recall thấp nhất | Macro-F1 lúc chọn (5-fold CV hoặc val) |
+|---|---|---|---|---|---|---|---|
+| Truyền thống (màu) | CCV (8 mức, ngưỡng 0.5%) + LogReg C=10 | 0.9965 | [0.9884; 1.0000] | 0.9973 | 1 | 0.9872 (Sagor) | 0.9967 ± 0.0020 |
+| Truyền thống (cạnh) | Cạnh Roberts + KNN k=1, Manhattan, ưu tiên điểm gần | 0.9641 | [0.9437; 0.9824] | 0.9677 | 12 | 0.8846 (Sagor) | 0.9550 ± 0.0147 |
+| Truyền thống (HOG) | HOG 64×128 + LogReg C=0.1 | 0.9899 | [0.9765; 1.0000] | 0.9919 | 3 | 0.9851 (Bangla) | 0.9861 ± 0.0069 |
+| Truyền thống (ghép) | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần | 1.0000 | [1.0000; 1.0000] | 1.0000 | 0 | 1.0000 (Bangla) | 0.9964 ± 0.0031 |
+| CNN | a_lenet (biến thể: a_lenet_s128_sgd1e-3_b16) | 0.9583 | [0.9357; 0.9780] | 0.9623 | 14 | 0.9103 (Sagor) | 0.9695 |
+| CNN | a_vgg16 (biến thể: a_vgg16_lr1e-3_adam1e-3_b16) | 0.9933 | [0.9826; 1.0000] | 0.9946 | 2 | 0.9851 (Bangla) | 0.9933 |
+
+### So sánh mô hình tốt nhất của hai nhóm trên tập test
+
+| Mô hình 1 | Mô hình 2 | Cả hai sai | Chỉ mô hình 1 sai | Chỉ mô hình 2 sai | Cả hai đúng |
+|---|---|---|---|---|---|
+| trad_fusion | a_vgg16 | 0 | 0 | 2 | 369 |
+
+### Accuracy trên test tách theo việc có ảnh gần trùng (pHash) trong tập huấn luyện
+
+| Ngưỡng Hamming | Mô hình | Ảnh test có ảnh gần trùng trong train+val | Accuracy trên nhóm đó | Ảnh test không có | Accuracy trên nhóm không có |
+|---|---|---|---|---|---|
+| ≤ 2 | trad_fusion | 9 | 1.0000 | 362 | 1.0000 |
+| ≤ 2 | a_vgg16 | 9 | 0.8889 | 362 | 0.9972 |
+| ≤ 4 | trad_fusion | 50 | 1.0000 | 321 | 1.0000 |
+| ≤ 4 | a_vgg16 | 50 | 0.9800 | 321 | 0.9969 |
+

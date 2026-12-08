@@ -1,0 +1,21 @@
+
+===== 2026-12-08 09:12:53 python -m src.experiments.khoa.segment_cnn --only S2CNN
+usage: segment_cnn.py [-h]
+segment_cnn.py: error: unrecognized arguments: --only S2CNN
+
+===== 2026-12-08 09:13:59 python -m src.experiments.khoa.segment_cnn --only S2CNN
+===== S2CNN =====
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796696042.608305   24544 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796696047.064634   24544 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+{'Mô hình (học trên ảnh đầy đủ)': 'a_lenet_s128_sgd1e-3_b16', 'Toàn ảnh': '0.969', 'Chỉ vùng chuối': '0.934', 'Chỉ vùng nền': '0.204'}
+{'Mô hình (học trên ảnh đầy đủ)': 'a_vgg16_lr1e-3_adam1e-3_b16', 'Toàn ảnh': '0.993', 'Chỉ vùng chuối': '0.925', 'Chỉ vùng nền': '0.868'}
+### S2: CNN học trên ảnh đầy đủ, dự đoán trên ảnh val đã bỏ nền hoặc bỏ quả chuối (macro-F1, 371 ảnh)
+
+| Mô hình (học trên ảnh đầy đủ) | Toàn ảnh | Chỉ vùng chuối | Chỉ vùng nền |
+|---|---|---|---|
+| a_lenet_s128_sgd1e-3_b16 | 0.969 | 0.934 | 0.204 |
+| a_vgg16_lr1e-3_adam1e-3_b16 | 0.993 | 0.925 | 0.868 |
+

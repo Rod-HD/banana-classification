@@ -1,0 +1,83 @@
+{
+  "accuracy": 0.9649595687331537,
+  "macro_f1": 0.9583230153143323,
+  "macro_precision": 0.9596572401921373,
+  "macro_recall": 0.9577404457634304,
+  "per_class": {
+    "Bangla Kola": {
+      "precision": 0.8985507246376812,
+      "recall": 0.9393939393939394,
+      "f1": 0.9185185185185185,
+      "support": 66
+    },
+    "Champa Kola": {
+      "precision": 0.9802631578947368,
+      "recall": 0.9933333333333333,
+      "f1": 0.9867549668874173,
+      "support": 150
+    },
+    "Sabri Kola": {
+      "precision": 0.9868421052631579,
+      "recall": 0.9868421052631579,
+      "f1": 0.9868421052631579,
+      "support": 76
+    },
+    "Sagor Kola": {
+      "precision": 0.972972972972973,
+      "recall": 0.9113924050632911,
+      "f1": 0.9411764705882353,
+      "support": 79
+    }
+  },
+  "confusion_matrix": [
+    [
+      62,
+      2,
+      1,
+      1
+    ],
+    [
+      0,
+      149,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      75,
+      0
+    ],
+    [
+      6,
+      1,
+      0,
+      72
+    ]
+  ],
+  "run": "a_lenet_s128_adam1e-3_b16",
+  "model": "a_lenet",
+  "eval_set": "val",
+  "input_size": 128,
+  "frac": 1.0,
+  "n_train": 1729,
+  "lr": 0.001,
+  "batch": 16,
+  "seed": 42,
+  "frozen_backbone": false,
+  "params": {
+    "total": 1628216,
+    "trainable": 1628216,
+    "non_trainable": 0
+  },
+  "epochs_run": 22,
+  "best_epoch": 12,
+  "train_time_s": 32.72119484200002,
+  "time_per_epoch_s": 1.487327038272728,
+  "backbone_feature_time_s_all_2471_images": 0.0,
+  "val_loss": 0.20692583918571472,
+  "train_accuracy_inference_mode": 1.0,
+  "train_macro_f1_inference_mode": 1.0,
+  "predict_ms_per_image_batched_val": 1.436579954177857,
+  "best_model_file_mb": 6.551165
+}

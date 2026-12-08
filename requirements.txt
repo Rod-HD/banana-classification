@@ -1,0 +1,22 @@
+# Phiên bản đã dùng để sinh toàn bộ kết quả trong results/ (Python 3.13, TensorFlow 2.21 trên WSL2 Ubuntu 24.04, GPU RTX 4060). Bản tensorflow-cpu dưới đây đủ để chạy lại trên CPU; muốn dùng GPU trên Linux/WSL2 thì thay bằng tensorflow[and-cuda]==2.21.0.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+scikit-image==0.26.0
+opencv-python-headless==5.0.0.93
+pillow==12.3.0
+imagehash==4.3.2
+matplotlib==3.11.2
+joblib==1.6.0
+tensorflow-cpu==2.21.0
+keras==3.15.1
+gradio==6.31.0
+python-docx==1.2.0
+python-pptx==1.0.2
+# chạy notebook (notebooks/build_notebooks.py, jupyter nbconvert --execute)
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+# chỉ dùng cho tests/test_slides.py (đọc PDF slide đã dựng)
+pymupdf==2.1

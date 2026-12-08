@@ -1,0 +1,5252 @@
+[
+  {
+    "feature": "Hist RGB",
+    "family": "màu",
+    "clf": "logreg",
+    "config": "C=1000",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9675956693371219,
+    "macro_f1_std": 0.015479317356455326,
+    "accuracy": 0.9714285714285713,
+    "accuracy_std": 0.012688488185213547,
+    "n_features": 96,
+    "fit_time_s": 0.04873103840000113,
+    "predict_ms_per_image": 0.002513745714081562,
+    "test_macro_f1": 0.9822371564362411,
+    "test_accuracy": 0.9838274932614556,
+    "test_errors": 6,
+    "key": "Hist RGB"
+  },
+  {
+    "feature": "Hist RGB",
+    "family": "màu",
+    "clf": "logreg",
+    "config": "C=10000",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9632858426008646,
+    "macro_f1_std": 0.01336011646287127,
+    "accuracy": 0.9671428571428571,
+    "accuracy_std": 0.010795984808337744,
+    "n_features": 96,
+    "fit_time_s": 0.04115915340007632,
+    "predict_ms_per_image": 0.002217154285192789,
+    "test_macro_f1": 0.9822371564362411,
+    "test_accuracy": 0.9838274932614556,
+    "test_errors": 6,
+    "key": "Hist RGB"
+  },
+  {
+    "feature": "Hist HSV",
+    "family": "màu",
+    "clf": "logreg",
+    "config": "C=1000",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9886026701737967,
+    "macro_f1_std": 0.004952012066656418,
+    "accuracy": 0.99,
+    "accuracy_std": 0.004616837959444107,
+    "n_features": 512,
+    "fit_time_s": 0.03803255940001691,
+    "predict_ms_per_image": 0.003631351428339258,
+    "test_macro_f1": 0.994058373898929,
+    "test_accuracy": 0.9946091644204852,
+    "test_errors": 2,
+    "key": "Hist HSV"
+  },
+  {
+    "feature": "Hist HSV",
+    "family": "màu",
+    "clf": "logreg",
+    "config": "C=10000",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9886026701737967,
+    "macro_f1_std": 0.004952012066656418,
+    "accuracy": 0.99,
+    "accuracy_std": 0.004616837959444107,
+    "n_features": 512,
+    "fit_time_s": 0.05714713100023801,
+    "predict_ms_per_image": 0.005238346667673406,
+    "test_macro_f1": 0.994058373898929,
+    "test_accuracy": 0.9946091644204852,
+    "test_errors": 2,
+    "key": "Hist HSV"
+  },
+  {
+    "feature": "Hist H-S",
+    "family": "màu",
+    "clf": "logreg",
+    "config": "C=1000",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9754663639515677,
+    "macro_f1_std": 0.010747746608921723,
+    "accuracy": 0.9761904761904763,
+    "accuracy_std": 0.009642122253007908,
+    "n_features": 64,
+    "fit_time_s": 0.0705117148005229,
+    "predict_ms_per_image": 0.0022759647617931478,
+    "test_macro_f1": 0.9559946981962606,
+    "test_accuracy": 0.9568733153638814,
+    "test_errors": 16,
+    "key": "Hist H-S"
+  },
+  {
+    "feature": "Hist H-S",
+    "family": "màu",
+    "clf": "logreg",
+    "config": "C=10000",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9736427425591471,
+    "macro_f1_std": 0.008760266536031321,
+    "accuracy": 0.9742857142857144,
+    "accuracy_std": 0.007882354932022313,
+    "n_features": 64,
+    "fit_time_s": 0.08274429660013993,
+    "predict_ms_per_image": 0.0024018038103739464,
+    "test_macro_f1": 0.9524804280149675,
+    "test_accuracy": 0.954177897574124,
+    "test_errors": 17,
+    "key": "Hist H-S"
+  },
+  {
+    "feature": "Moment màu",
+    "family": "màu",
+    "clf": "logreg",
+    "config": "C=1000",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9114629077608043,
+    "macro_f1_std": 0.008505168619662,
+    "accuracy": 0.9266666666666665,
+    "accuracy_std": 0.00696606611348944,
+    "n_features": 9,
+    "fit_time_s": 0.08166241760009144,
+    "predict_ms_per_image": 0.001822302381783846,
+    "test_macro_f1": 0.9238482791608058,
+    "test_accuracy": 0.9380053908355795,
+    "test_errors": 23,
+    "key": "Moment màu"
+  },
+  {
+    "feature": "Moment màu",
+    "family": "màu",
+    "clf": "logreg",
+    "config": "C=10000",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.910808646451116,
+    "macro_f1_std": 0.008210594982140794,
+    "accuracy": 0.9261904761904761,
+    "accuracy_std": 0.006900655593423556,
+    "n_features": 9,
+    "fit_time_s": 0.07876967860029253,
+    "predict_ms_per_image": 0.0020963190477881915,
+    "test_macro_f1": 0.9238482791608058,
+    "test_accuracy": 0.9380053908355795,
+    "test_errors": 23,
+    "key": "Moment màu"
+  },
+  {
+    "feature": "Màu chủ đạo",
+    "family": "màu",
+    "clf": "logreg",
+    "config": "C=1000",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9092969496833818,
+    "macro_f1_std": 0.00837902432852098,
+    "accuracy": 0.9257142857142858,
+    "accuracy_std": 0.005909368402852811,
+    "n_features": 12,
+    "fit_time_s": 0.08602886220032815,
+    "predict_ms_per_image": 0.0030250604764400385,
+    "test_macro_f1": 0.9108317132464085,
+    "test_accuracy": 0.9272237196765498,
+    "test_errors": 27,
+    "key": "Màu chủ đạo"
+  },
+  {
+    "feature": "Màu chủ đạo",
+    "family": "màu",
+    "clf": "logreg",
+    "config": "C=10000",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9092969496833818,
+    "macro_f1_std": 0.00837902432852098,
+    "accuracy": 0.9257142857142858,
+    "accuracy_std": 0.005909368402852811,
+    "n_features": 12,
+    "fit_time_s": 0.09253479460021481,
+    "predict_ms_per_image": 0.002291954284980117,
+    "test_macro_f1": 0.9108317132464085,
+    "test_accuracy": 0.9272237196765498,
+    "test_errors": 27,
+    "key": "Màu chủ đạo"
+  },
+  {
+    "feature": "CCV",
+    "family": "màu",
+    "clf": "logreg",
+    "config": "C=1000",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9622004184635905,
+    "macro_f1_std": 0.009781065283586236,
+    "accuracy": 0.9671428571428571,
+    "accuracy_std": 0.007737179432986601,
+    "n_features": 128,
+    "fit_time_s": 0.032602083400342964,
+    "predict_ms_per_image": 0.002494342381743038,
+    "test_macro_f1": 0.9838582449462727,
+    "test_accuracy": 0.9865229110512129,
+    "test_errors": 5,
+    "key": "CCV"
+  },
+  {
+    "feature": "CCV",
+    "family": "màu",
+    "clf": "logreg",
+    "config": "C=10000",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9609987317057846,
+    "macro_f1_std": 0.007740089047768891,
+    "accuracy": 0.9657142857142856,
+    "accuracy_std": 0.005947617141331787,
+    "n_features": 128,
+    "fit_time_s": 0.03559636899954057,
+    "predict_ms_per_image": 0.002587368094931922,
+    "test_macro_f1": 0.9838582449462727,
+    "test_accuracy": 0.9865229110512129,
+    "test_errors": 5,
+    "key": "CCV"
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=1000",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9215751939304114,
+    "macro_f1_std": 0.005906558444823327,
+    "accuracy": 0.9314285714285715,
+    "accuracy_std": 0.005084322977157749,
+    "n_features": 512,
+    "fit_time_s": 0.1164699342003587,
+    "predict_ms_per_image": 0.005044807619144974,
+    "test_macro_f1": 0.9502882044096932,
+    "test_accuracy": 0.9568733153638814,
+    "test_errors": 16,
+    "key": "Cạnh Roberts"
+  },
+  {
+    "feature": "Cạnh Roberts",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=10000",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9208226234448487,
+    "macro_f1_std": 0.007790298549597981,
+    "accuracy": 0.930952380952381,
+    "accuracy_std": 0.006563832739090599,
+    "n_features": 512,
+    "fit_time_s": 0.1127618276001158,
+    "predict_ms_per_image": 0.005957677618599042,
+    "test_macro_f1": 0.9502882044096932,
+    "test_accuracy": 0.9568733153638814,
+    "test_errors": 16,
+    "key": "Cạnh Roberts"
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=1000",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.8711795462768996,
+    "macro_f1_std": 0.012856780639842734,
+    "accuracy": 0.8795238095238096,
+    "accuracy_std": 0.012103109549656056,
+    "n_features": 512,
+    "fit_time_s": 0.20527221800039114,
+    "predict_ms_per_image": 0.0060532542859922005,
+    "test_macro_f1": 0.888748469755664,
+    "test_accuracy": 0.8921832884097035,
+    "test_errors": 40,
+    "key": "Cạnh Prewitt"
+  },
+  {
+    "feature": "Cạnh Prewitt",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=10000",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.8701738889284789,
+    "macro_f1_std": 0.012585908698379542,
+    "accuracy": 0.8785714285714287,
+    "accuracy_std": 0.011761037176408091,
+    "n_features": 512,
+    "fit_time_s": 0.23872499740027706,
+    "predict_ms_per_image": 0.005185160474259949,
+    "test_macro_f1": 0.8851932355574048,
+    "test_accuracy": 0.889487870619946,
+    "test_errors": 41,
+    "key": "Cạnh Prewitt"
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=1000",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.8700080073573238,
+    "macro_f1_std": 0.0146421603622737,
+    "accuracy": 0.8790476190476191,
+    "accuracy_std": 0.014784928282152408,
+    "n_features": 512,
+    "fit_time_s": 0.19749698620034906,
+    "predict_ms_per_image": 0.005112074286444113,
+    "test_macro_f1": 0.8878758520371877,
+    "test_accuracy": 0.8921832884097035,
+    "test_errors": 40,
+    "key": "Cạnh Sobel"
+  },
+  {
+    "feature": "Cạnh Sobel",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=10000",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.8656220789328527,
+    "macro_f1_std": 0.013120647745567812,
+    "accuracy": 0.8747619047619046,
+    "accuracy_std": 0.012741988724056807,
+    "n_features": 512,
+    "fit_time_s": 0.20434744119957032,
+    "predict_ms_per_image": 0.006526741904270325,
+    "test_macro_f1": 0.8905870742844473,
+    "test_accuracy": 0.894878706199461,
+    "test_errors": 39,
+    "key": "Cạnh Sobel"
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=1000",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.8968967620017809,
+    "macro_f1_std": 0.01729132397805478,
+    "accuracy": 0.9076190476190475,
+    "accuracy_std": 0.015312319229346222,
+    "n_features": 512,
+    "fit_time_s": 0.14190893880040675,
+    "predict_ms_per_image": 0.004685772381067398,
+    "test_macro_f1": 0.90803443223281,
+    "test_accuracy": 0.9164420485175202,
+    "test_errors": 31,
+    "key": "Cạnh Laplacian"
+  },
+  {
+    "feature": "Cạnh Laplacian",
+    "family": "cạnh",
+    "clf": "logreg",
+    "config": "C=10000",
+    "cfg": {
+      "parts": [
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.8957935025451537,
+    "macro_f1_std": 0.017048994087925547,
+    "accuracy": 0.9066666666666666,
+    "accuracy_std": 0.014937511563198197,
+    "n_features": 512,
+    "fit_time_s": 0.17668670660023053,
+    "predict_ms_per_image": 0.004315149523920679,
+    "test_macro_f1": 0.90803443223281,
+    "test_accuracy": 0.9164420485175202,
+    "test_errors": 31,
+    "key": "Cạnh Laplacian"
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "logreg",
+    "config": "C=1000",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9857143387962426,
+    "macro_f1_std": 0.00414814108674323,
+    "accuracy": 0.9880952380952381,
+    "accuracy_std": 0.0033671751485073883,
+    "n_features": 3780,
+    "fit_time_s": 0.28949104100029216,
+    "predict_ms_per_image": 0.025270681904831213,
+    "test_macro_f1": 0.9863779006965396,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4,
+    "key": "HOG"
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "logreg",
+    "config": "C=10000",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9857143387962426,
+    "macro_f1_std": 0.00414814108674323,
+    "accuracy": 0.9880952380952381,
+    "accuracy_std": 0.0033671751485073883,
+    "n_features": 3780,
+    "fit_time_s": 0.33039567199957676,
+    "predict_ms_per_image": 0.02893230761834448,
+    "test_macro_f1": 0.9863779006965396,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4,
+    "key": "HOG"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9701077014543508,
+    "macro_f1_std": 0.0064905890635749775,
+    "accuracy": 0.9738095238095237,
+    "accuracy_std": 0.0054294067861863525,
+    "n_features": 608,
+    "fit_time_s": 0.07177485600041109,
+    "predict_ms_per_image": 0.004571262856881644,
+    "test_macro_f1": 0.9741130341816839,
+    "test_accuracy": 0.9757412398921833,
+    "test_errors": 9,
+    "key": "Hist RGB + Cạnh Roberts"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9701077014543508,
+    "macro_f1_std": 0.0064905890635749775,
+    "accuracy": 0.9738095238095237,
+    "accuracy_std": 0.0054294067861863525,
+    "n_features": 608,
+    "fit_time_s": 0.08433288579981309,
+    "predict_ms_per_image": 0.0049090466659219515,
+    "test_macro_f1": 0.9741130341816839,
+    "test_accuracy": 0.9757412398921833,
+    "test_errors": 9,
+    "key": "Hist RGB + Cạnh Roberts"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9788480539045226,
+    "macro_f1_std": 0.013547003410980352,
+    "accuracy": 0.980952380952381,
+    "accuracy_std": 0.011566626477610595,
+    "n_features": 608,
+    "fit_time_s": 0.1273800663999282,
+    "predict_ms_per_image": 0.006093611904188514,
+    "test_macro_f1": 0.9873599155888158,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4,
+    "key": "Hist RGB + Cạnh Roberts"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.976918126143687,
+    "macro_f1_std": 0.011935722259269118,
+    "accuracy": 0.9790476190476192,
+    "accuracy_std": 0.009920317455237943,
+    "n_features": 608,
+    "fit_time_s": 0.13114861579997522,
+    "predict_ms_per_image": 0.0064359571435835235,
+    "test_macro_f1": 0.985553689364241,
+    "test_accuracy": 0.9865229110512129,
+    "test_errors": 5,
+    "key": "Hist RGB + Cạnh Roberts"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9565329039161666,
+    "macro_f1_std": 0.007984979639609978,
+    "accuracy": 0.9595238095238094,
+    "accuracy_std": 0.007377111135633185,
+    "n_features": 608,
+    "fit_time_s": 0.10638751999977103,
+    "predict_ms_per_image": 0.006128585238392199,
+    "test_macro_f1": 0.9628221664808863,
+    "test_accuracy": 0.9649595687331537,
+    "test_errors": 13,
+    "key": "Hist RGB + Cạnh Prewitt"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9565329039161666,
+    "macro_f1_std": 0.007984979639609978,
+    "accuracy": 0.9595238095238094,
+    "accuracy_std": 0.007377111135633185,
+    "n_features": 608,
+    "fit_time_s": 0.11892383380036335,
+    "predict_ms_per_image": 0.008042532379996763,
+    "test_macro_f1": 0.9628221664808863,
+    "test_accuracy": 0.9649595687331537,
+    "test_errors": 13,
+    "key": "Hist RGB + Cạnh Prewitt"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9764850703526718,
+    "macro_f1_std": 0.010335507504354672,
+    "accuracy": 0.9780952380952381,
+    "accuracy_std": 0.00920908552657797,
+    "n_features": 608,
+    "fit_time_s": 0.11816628600063268,
+    "predict_ms_per_image": 0.006590018096002972,
+    "test_macro_f1": 0.9781656346749226,
+    "test_accuracy": 0.9784366576819407,
+    "test_errors": 8,
+    "key": "Hist RGB + Cạnh Prewitt"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9743928145319334,
+    "macro_f1_std": 0.012071585273770967,
+    "accuracy": 0.9766666666666668,
+    "accuracy_std": 0.01014632178698216,
+    "n_features": 608,
+    "fit_time_s": 0.11869408240017947,
+    "predict_ms_per_image": 0.006387695236861916,
+    "test_macro_f1": 0.9747385620915032,
+    "test_accuracy": 0.9757412398921833,
+    "test_errors": 9,
+    "key": "Hist RGB + Cạnh Prewitt"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9568216097648691,
+    "macro_f1_std": 0.0075703825448009965,
+    "accuracy": 0.96,
+    "accuracy_std": 0.006801360408136056,
+    "n_features": 608,
+    "fit_time_s": 0.10046576179956901,
+    "predict_ms_per_image": 0.006318656665999221,
+    "test_macro_f1": 0.9547340577216366,
+    "test_accuracy": 0.9568733153638814,
+    "test_errors": 16,
+    "key": "Hist RGB + Cạnh Sobel"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9568216097648691,
+    "macro_f1_std": 0.0075703825448009965,
+    "accuracy": 0.96,
+    "accuracy_std": 0.006801360408136056,
+    "n_features": 608,
+    "fit_time_s": 0.1149211985997681,
+    "predict_ms_per_image": 0.007436942381727498,
+    "test_macro_f1": 0.9547340577216366,
+    "test_accuracy": 0.9568733153638814,
+    "test_errors": 16,
+    "key": "Hist RGB + Cạnh Sobel"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9762784009816997,
+    "macro_f1_std": 0.00902870484737661,
+    "accuracy": 0.9780952380952381,
+    "accuracy_std": 0.007882354932022323,
+    "n_features": 608,
+    "fit_time_s": 0.11600432560044283,
+    "predict_ms_per_image": 0.006089627619249292,
+    "test_macro_f1": 0.9799183006535949,
+    "test_accuracy": 0.9811320754716981,
+    "test_errors": 7,
+    "key": "Hist RGB + Cạnh Sobel"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9743902332642275,
+    "macro_f1_std": 0.012203031077944718,
+    "accuracy": 0.9766666666666668,
+    "accuracy_std": 0.01014632178698216,
+    "n_features": 608,
+    "fit_time_s": 0.11026872459988227,
+    "predict_ms_per_image": 0.006366195238591726,
+    "test_macro_f1": 0.9771337257873365,
+    "test_accuracy": 0.9784366576819407,
+    "test_errors": 8,
+    "key": "Hist RGB + Cạnh Sobel"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9667099286267258,
+    "macro_f1_std": 0.013285264772073556,
+    "accuracy": 0.9695238095238095,
+    "accuracy_std": 0.012177820811947066,
+    "n_features": 608,
+    "fit_time_s": 0.10473852319955768,
+    "predict_ms_per_image": 0.006263472382020804,
+    "test_macro_f1": 0.9583824836729997,
+    "test_accuracy": 0.9622641509433962,
+    "test_errors": 14,
+    "key": "Hist RGB + Cạnh Laplacian"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9673226946928555,
+    "macro_f1_std": 0.013303819497724273,
+    "accuracy": 0.97,
+    "accuracy_std": 0.012103109549656032,
+    "n_features": 608,
+    "fit_time_s": 0.10375710820044333,
+    "predict_ms_per_image": 0.005458338095888307,
+    "test_macro_f1": 0.9583824836729997,
+    "test_accuracy": 0.9622641509433962,
+    "test_errors": 14,
+    "key": "Hist RGB + Cạnh Laplacian"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9726001774586124,
+    "macro_f1_std": 0.01591971130125135,
+    "accuracy": 0.9747619047619048,
+    "accuracy_std": 0.014253932901995996,
+    "n_features": 608,
+    "fit_time_s": 0.12432437579991529,
+    "predict_ms_per_image": 0.006762624286368789,
+    "test_macro_f1": 0.9786212786962974,
+    "test_accuracy": 0.9811320754716981,
+    "test_errors": 7,
+    "key": "Hist RGB + Cạnh Laplacian"
+  },
+  {
+    "feature": "Hist RGB + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9716617312364194,
+    "macro_f1_std": 0.012436937765598007,
+    "accuracy": 0.9738095238095237,
+    "accuracy_std": 0.010858813572372705,
+    "n_features": 608,
+    "fit_time_s": 0.1236992221998662,
+    "predict_ms_per_image": 0.006633850952355368,
+    "test_macro_f1": 0.9788821949164667,
+    "test_accuracy": 0.9811320754716981,
+    "test_errors": 7,
+    "key": "Hist RGB + Cạnh Laplacian"
+  },
+  {
+    "feature": "Hist RGB + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9895317271697011,
+    "macro_f1_std": 0.004393106358773788,
+    "accuracy": 0.9914285714285714,
+    "accuracy_std": 0.0035634832254989794,
+    "n_features": 3876,
+    "fit_time_s": 0.3236908340000809,
+    "predict_ms_per_image": 0.030246628570499264,
+    "test_macro_f1": 0.9933090330149154,
+    "test_accuracy": 0.9946091644204852,
+    "test_errors": 2,
+    "key": "Hist RGB + HOG"
+  },
+  {
+    "feature": "Hist RGB + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9895317271697011,
+    "macro_f1_std": 0.004393106358773788,
+    "accuracy": 0.9914285714285714,
+    "accuracy_std": 0.0035634832254989794,
+    "n_features": 3876,
+    "fit_time_s": 0.3142233162005141,
+    "predict_ms_per_image": 0.027334617619393004,
+    "test_macro_f1": 0.9933090330149154,
+    "test_accuracy": 0.9946091644204852,
+    "test_errors": 2,
+    "key": "Hist RGB + HOG"
+  },
+  {
+    "feature": "Hist RGB + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9897143517520472,
+    "macro_f1_std": 0.005284854191787079,
+    "accuracy": 0.990952380952381,
+    "accuracy_std": 0.004616837959444107,
+    "n_features": 3876,
+    "fit_time_s": 0.39374710920019423,
+    "predict_ms_per_image": 0.0291117114284134,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist RGB + HOG"
+  },
+  {
+    "feature": "Hist RGB + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "rgb_hist",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9895779831734701,
+    "macro_f1_std": 0.00533883075164262,
+    "accuracy": 0.990952380952381,
+    "accuracy_std": 0.004616837959444107,
+    "n_features": 3876,
+    "fit_time_s": 0.3712598015994445,
+    "predict_ms_per_image": 0.034590286666657664,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist RGB + HOG"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9898549190254045,
+    "macro_f1_std": 0.004151871149901347,
+    "accuracy": 0.9914285714285714,
+    "accuracy_std": 0.003868589716493301,
+    "n_features": 1024,
+    "fit_time_s": 0.1457773317997635,
+    "predict_ms_per_image": 0.008789409522640719,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + Cạnh Roberts"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9898549190254045,
+    "macro_f1_std": 0.004151871149901347,
+    "accuracy": 0.9914285714285714,
+    "accuracy_std": 0.003868589716493301,
+    "n_features": 1024,
+    "fit_time_s": 0.16202058519993442,
+    "predict_ms_per_image": 0.012889693808531211,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + Cạnh Roberts"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9859330363286333,
+    "macro_f1_std": 0.0045839605491132165,
+    "accuracy": 0.9876190476190476,
+    "accuracy_std": 0.004616837959444159,
+    "n_features": 1024,
+    "fit_time_s": 0.13855558660034148,
+    "predict_ms_per_image": 0.010432410000205328,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + Cạnh Roberts"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9859260281507816,
+    "macro_f1_std": 0.004579782283444093,
+    "accuracy": 0.9876190476190476,
+    "accuracy_std": 0.004616837959444159,
+    "n_features": 1024,
+    "fit_time_s": 0.14080918619984004,
+    "predict_ms_per_image": 0.009249171903537075,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + Cạnh Roberts"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9887675153224247,
+    "macro_f1_std": 0.004090680308337236,
+    "accuracy": 0.9904761904761905,
+    "accuracy_std": 0.00301169300968416,
+    "n_features": 1024,
+    "fit_time_s": 0.12037060220063722,
+    "predict_ms_per_image": 0.00905506285648915,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + Cạnh Prewitt"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9887675153224247,
+    "macro_f1_std": 0.004090680308337236,
+    "accuracy": 0.9904761904761905,
+    "accuracy_std": 0.00301169300968416,
+    "n_features": 1024,
+    "fit_time_s": 0.11342411280020315,
+    "predict_ms_per_image": 0.007439998095963217,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + Cạnh Prewitt"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9847928791090874,
+    "macro_f1_std": 0.005110252111736811,
+    "accuracy": 0.9861904761904763,
+    "accuracy_std": 0.004616837959444159,
+    "n_features": 1024,
+    "fit_time_s": 0.13426693720030017,
+    "predict_ms_per_image": 0.009065777142365863,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + Cạnh Prewitt"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9854752845404547,
+    "macro_f1_std": 0.005055899785719312,
+    "accuracy": 0.9871428571428572,
+    "accuracy_std": 0.0044160088073789405,
+    "n_features": 1024,
+    "fit_time_s": 0.14442298379981366,
+    "predict_ms_per_image": 0.008297115713330208,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + Cạnh Prewitt"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.987714488330749,
+    "macro_f1_std": 0.0035306859545439083,
+    "accuracy": 0.9895238095238096,
+    "accuracy_std": 0.00242810453028227,
+    "n_features": 1024,
+    "fit_time_s": 0.11685069060040405,
+    "predict_ms_per_image": 0.00797735523866279,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + Cạnh Sobel"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.987714488330749,
+    "macro_f1_std": 0.0035306859545439083,
+    "accuracy": 0.9895238095238096,
+    "accuracy_std": 0.00242810453028227,
+    "n_features": 1024,
+    "fit_time_s": 0.10784946259955178,
+    "predict_ms_per_image": 0.007228048569751471,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + Cạnh Sobel"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9847928791090874,
+    "macro_f1_std": 0.005110252111736811,
+    "accuracy": 0.9861904761904763,
+    "accuracy_std": 0.004616837959444159,
+    "n_features": 1024,
+    "fit_time_s": 0.14474880400011897,
+    "predict_ms_per_image": 0.009392138571066815,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + Cạnh Sobel"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9846225660439931,
+    "macro_f1_std": 0.0051801059945004455,
+    "accuracy": 0.9861904761904763,
+    "accuracy_std": 0.004616837959444159,
+    "n_features": 1024,
+    "fit_time_s": 0.1524316305996763,
+    "predict_ms_per_image": 0.00999310047648448,
+    "test_macro_f1": 0.997565892470351,
+    "test_accuracy": 0.9973045822102425,
+    "test_errors": 1,
+    "key": "Hist HSV + Cạnh Sobel"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9883110537843386,
+    "macro_f1_std": 0.005160882893703307,
+    "accuracy": 0.99,
+    "accuracy_std": 0.004616837959444138,
+    "n_features": 1024,
+    "fit_time_s": 0.12276937760034343,
+    "predict_ms_per_image": 0.008617921428681473,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + Cạnh Laplacian"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9883110537843386,
+    "macro_f1_std": 0.005160882893703307,
+    "accuracy": 0.99,
+    "accuracy_std": 0.004616837959444138,
+    "n_features": 1024,
+    "fit_time_s": 0.12443789779972576,
+    "predict_ms_per_image": 0.00673302380857335,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + Cạnh Laplacian"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9874660769102735,
+    "macro_f1_std": 0.004810893579813271,
+    "accuracy": 0.9890476190476191,
+    "accuracy_std": 0.004416008807378932,
+    "n_features": 1024,
+    "fit_time_s": 0.13875651720009047,
+    "predict_ms_per_image": 0.010477039047275736,
+    "test_macro_f1": 0.9940790521454137,
+    "test_accuracy": 0.9946091644204852,
+    "test_errors": 2,
+    "key": "Hist HSV + Cạnh Laplacian"
+  },
+  {
+    "feature": "Hist HSV + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9865447991831218,
+    "macro_f1_std": 0.0048525241594920806,
+    "accuracy": 0.9885714285714287,
+    "accuracy_std": 0.004364357804719871,
+    "n_features": 1024,
+    "fit_time_s": 0.1481543411999155,
+    "predict_ms_per_image": 0.009971716666595534,
+    "test_macro_f1": 0.9940790521454137,
+    "test_accuracy": 0.9946091644204852,
+    "test_errors": 2,
+    "key": "Hist HSV + Cạnh Laplacian"
+  },
+  {
+    "feature": "Hist HSV + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9927318065640651,
+    "macro_f1_std": 0.0029126660779512834,
+    "accuracy": 0.9933333333333334,
+    "accuracy_std": 0.002332847374079209,
+    "n_features": 4292,
+    "fit_time_s": 0.3409747289999359,
+    "predict_ms_per_image": 0.026934329999632956,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + HOG"
+  },
+  {
+    "feature": "Hist HSV + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9927318065640651,
+    "macro_f1_std": 0.0029126660779512834,
+    "accuracy": 0.9933333333333334,
+    "accuracy_std": 0.002332847374079209,
+    "n_features": 4292,
+    "fit_time_s": 0.35412938900008156,
+    "predict_ms_per_image": 0.028590588571248753,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + HOG"
+  },
+  {
+    "feature": "Hist HSV + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9949828034699848,
+    "macro_f1_std": 0.0034618274710442806,
+    "accuracy": 0.9957142857142858,
+    "accuracy_std": 0.0027766437594501335,
+    "n_features": 4292,
+    "fit_time_s": 0.42417180100019325,
+    "predict_ms_per_image": 0.037224722856037604,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + HOG"
+  },
+  {
+    "feature": "Hist HSV + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hsv_hist",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9943636369001385,
+    "macro_f1_std": 0.0033293383217771217,
+    "accuracy": 0.9952380952380953,
+    "accuracy_std": 0.002608202654786496,
+    "n_features": 4292,
+    "fit_time_s": 0.41384755639955983,
+    "predict_ms_per_image": 0.04094168761921104,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_errors": 0,
+    "key": "Hist HSV + HOG"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9792595966601679,
+    "macro_f1_std": 0.003295519280840343,
+    "accuracy": 0.9823809523809525,
+    "accuracy_std": 0.0028571428571428983,
+    "n_features": 576,
+    "fit_time_s": 0.0990167278003355,
+    "predict_ms_per_image": 0.0054266661902060845,
+    "test_macro_f1": 0.9856494689426474,
+    "test_accuracy": 0.9865229110512129,
+    "test_errors": 5,
+    "key": "Hist H-S + Cạnh Roberts"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9792595966601679,
+    "macro_f1_std": 0.003295519280840343,
+    "accuracy": 0.9823809523809525,
+    "accuracy_std": 0.0028571428571428983,
+    "n_features": 576,
+    "fit_time_s": 0.09279091119969962,
+    "predict_ms_per_image": 0.0052104304753205115,
+    "test_macro_f1": 0.9856494689426474,
+    "test_accuracy": 0.9865229110512129,
+    "test_errors": 5,
+    "key": "Hist H-S + Cạnh Roberts"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9882721719508725,
+    "macro_f1_std": 0.004157204129608454,
+    "accuracy": 0.9895238095238096,
+    "accuracy_std": 0.004416008807378922,
+    "n_features": 576,
+    "fit_time_s": 0.08647342459953507,
+    "predict_ms_per_image": 0.00653162952360054,
+    "test_macro_f1": 0.9878310724299444,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4,
+    "key": "Hist H-S + Cạnh Roberts"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9895114620365518,
+    "macro_f1_std": 0.0032391764478420324,
+    "accuracy": 0.9904761904761905,
+    "accuracy_std": 0.003367175148507357,
+    "n_features": 576,
+    "fit_time_s": 0.09106665740036987,
+    "predict_ms_per_image": 0.0066517738092183466,
+    "test_macro_f1": 0.9878310724299444,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4,
+    "key": "Hist H-S + Cạnh Roberts"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9754931603419108,
+    "macro_f1_std": 0.003947702271992225,
+    "accuracy": 0.9790476190476192,
+    "accuracy_std": 0.004096345365258415,
+    "n_features": 576,
+    "fit_time_s": 0.09382225520021166,
+    "predict_ms_per_image": 0.005642842857230876,
+    "test_macro_f1": 0.986407356440469,
+    "test_accuracy": 0.9865229110512129,
+    "test_errors": 5,
+    "key": "Hist H-S + Cạnh Prewitt"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9748746514727522,
+    "macro_f1_std": 0.00403361266879535,
+    "accuracy": 0.9785714285714284,
+    "accuracy_std": 0.004259177099999621,
+    "n_features": 576,
+    "fit_time_s": 0.10069578699985868,
+    "predict_ms_per_image": 0.005324990952864201,
+    "test_macro_f1": 0.986407356440469,
+    "test_accuracy": 0.9865229110512129,
+    "test_errors": 5,
+    "key": "Hist H-S + Cạnh Prewitt"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9898210963929757,
+    "macro_f1_std": 0.00563467893017573,
+    "accuracy": 0.9904761904761905,
+    "accuracy_std": 0.0054294067861863525,
+    "n_features": 576,
+    "fit_time_s": 0.07988733379970654,
+    "predict_ms_per_image": 0.0063182023820575394,
+    "test_macro_f1": 0.9913403263403263,
+    "test_accuracy": 0.9919137466307277,
+    "test_errors": 3,
+    "key": "Hist H-S + Cạnh Prewitt"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9902542463029287,
+    "macro_f1_std": 0.005428991629873293,
+    "accuracy": 0.990952380952381,
+    "accuracy_std": 0.005302632726504764,
+    "n_features": 576,
+    "fit_time_s": 0.08377446180020343,
+    "predict_ms_per_image": 0.0064616109522744195,
+    "test_macro_f1": 0.9913403263403263,
+    "test_accuracy": 0.9919137466307277,
+    "test_errors": 3,
+    "key": "Hist H-S + Cạnh Prewitt"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9752477277283124,
+    "macro_f1_std": 0.006034369571405835,
+    "accuracy": 0.9785714285714284,
+    "accuracy_std": 0.006208764195431106,
+    "n_features": 576,
+    "fit_time_s": 0.10565715000011551,
+    "predict_ms_per_image": 0.005146134762547999,
+    "test_macro_f1": 0.986407356440469,
+    "test_accuracy": 0.9865229110512129,
+    "test_errors": 5,
+    "key": "Hist H-S + Cạnh Sobel"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9746292188591539,
+    "macro_f1_std": 0.006065945067448256,
+    "accuracy": 0.9780952380952381,
+    "accuracy_std": 0.006281383789653785,
+    "n_features": 576,
+    "fit_time_s": 0.09245779539996875,
+    "predict_ms_per_image": 0.005020519999691585,
+    "test_macro_f1": 0.986407356440469,
+    "test_accuracy": 0.9865229110512129,
+    "test_errors": 5,
+    "key": "Hist H-S + Cạnh Sobel"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9898210963929757,
+    "macro_f1_std": 0.00563467893017573,
+    "accuracy": 0.9904761904761905,
+    "accuracy_std": 0.0054294067861863525,
+    "n_features": 576,
+    "fit_time_s": 0.08526597499985655,
+    "predict_ms_per_image": 0.0067555066665850715,
+    "test_macro_f1": 0.9913403263403263,
+    "test_accuracy": 0.9919137466307277,
+    "test_errors": 3,
+    "key": "Hist H-S + Cạnh Sobel"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9902542463029287,
+    "macro_f1_std": 0.005428991629873293,
+    "accuracy": 0.990952380952381,
+    "accuracy_std": 0.005302632726504764,
+    "n_features": 576,
+    "fit_time_s": 0.09163492399966344,
+    "predict_ms_per_image": 0.006257250001259048,
+    "test_macro_f1": 0.9913403263403263,
+    "test_accuracy": 0.9919137466307277,
+    "test_errors": 3,
+    "key": "Hist H-S + Cạnh Sobel"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9797385874335225,
+    "macro_f1_std": 0.005870929063426978,
+    "accuracy": 0.981904761904762,
+    "accuracy_std": 0.005753831415997442,
+    "n_features": 576,
+    "fit_time_s": 0.09822335859971645,
+    "predict_ms_per_image": 0.005532234761284642,
+    "test_macro_f1": 0.9751011650892968,
+    "test_accuracy": 0.9784366576819407,
+    "test_errors": 8,
+    "key": "Hist H-S + Cạnh Laplacian"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9797385874335225,
+    "macro_f1_std": 0.005870929063426978,
+    "accuracy": 0.981904761904762,
+    "accuracy_std": 0.005753831415997442,
+    "n_features": 576,
+    "fit_time_s": 0.09849805259982532,
+    "predict_ms_per_image": 0.00546047571420093,
+    "test_macro_f1": 0.9751011650892968,
+    "test_accuracy": 0.9784366576819407,
+    "test_errors": 8,
+    "key": "Hist H-S + Cạnh Laplacian"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9857089144661197,
+    "macro_f1_std": 0.004579236211328154,
+    "accuracy": 0.9871428571428572,
+    "accuracy_std": 0.0044160088073789405,
+    "n_features": 576,
+    "fit_time_s": 0.09588811000030546,
+    "predict_ms_per_image": 0.006539096668261447,
+    "test_macro_f1": 0.9888817171825424,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4,
+    "key": "Hist H-S + Cạnh Laplacian"
+  },
+  {
+    "feature": "Hist H-S + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9871379637425729,
+    "macro_f1_std": 0.004343451315405866,
+    "accuracy": 0.9880952380952381,
+    "accuracy_std": 0.004259177099999621,
+    "n_features": 576,
+    "fit_time_s": 0.09284826579969377,
+    "predict_ms_per_image": 0.006120870951971959,
+    "test_macro_f1": 0.984311911716975,
+    "test_accuracy": 0.9865229110512129,
+    "test_errors": 5,
+    "key": "Hist H-S + Cạnh Laplacian"
+  },
+  {
+    "feature": "Hist H-S + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9894269443695668,
+    "macro_f1_std": 0.0034831998824561405,
+    "accuracy": 0.990952380952381,
+    "accuracy_std": 0.0027766437594501335,
+    "n_features": 3844,
+    "fit_time_s": 0.3723214942001505,
+    "predict_ms_per_image": 0.032357115237356904,
+    "test_macro_f1": 0.9930766392578537,
+    "test_accuracy": 0.9946091644204852,
+    "test_errors": 2,
+    "key": "Hist H-S + HOG"
+  },
+  {
+    "feature": "Hist H-S + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9894269443695668,
+    "macro_f1_std": 0.0034831998824561405,
+    "accuracy": 0.990952380952381,
+    "accuracy_std": 0.0027766437594501335,
+    "n_features": 3844,
+    "fit_time_s": 0.3783668436004518,
+    "predict_ms_per_image": 0.02958658809542872,
+    "test_macro_f1": 0.9930766392578537,
+    "test_accuracy": 0.9946091644204852,
+    "test_errors": 2,
+    "key": "Hist H-S + HOG"
+  },
+  {
+    "feature": "Hist H-S + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9939802360231849,
+    "macro_f1_std": 0.004477728677244868,
+    "accuracy": 0.9947619047619047,
+    "accuracy_std": 0.003809523809523796,
+    "n_features": 3844,
+    "fit_time_s": 0.38411268159979955,
+    "predict_ms_per_image": 0.03150543380841208,
+    "test_macro_f1": 0.9975509763728557,
+    "test_accuracy": 0.9973045822102425,
+    "test_errors": 1,
+    "key": "Hist H-S + HOG"
+  },
+  {
+    "feature": "Hist H-S + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "hs_hist",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9950881142022965,
+    "macro_f1_std": 0.0027686850460118518,
+    "accuracy": 0.9957142857142858,
+    "accuracy_std": 0.002332847374079209,
+    "n_features": 3844,
+    "fit_time_s": 0.4003966963995481,
+    "predict_ms_per_image": 0.0337309533331011,
+    "test_macro_f1": 0.9975509763728557,
+    "test_accuracy": 0.9973045822102425,
+    "test_errors": 1,
+    "key": "Hist H-S + HOG"
+  },
+  {
+    "feature": "Moment màu + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9524177736234988,
+    "macro_f1_std": 0.005913829681441702,
+    "accuracy": 0.9595238095238094,
+    "accuracy_std": 0.003367175148507357,
+    "n_features": 521,
+    "fit_time_s": 0.10914739240070048,
+    "predict_ms_per_image": 0.005642625237669563,
+    "test_macro_f1": 0.9559946464434095,
+    "test_accuracy": 0.9622641509433962,
+    "test_errors": 14,
+    "key": "Moment màu + Cạnh Roberts"
+  },
+  {
+    "feature": "Moment màu + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9524177736234988,
+    "macro_f1_std": 0.005913829681441702,
+    "accuracy": 0.9595238095238094,
+    "accuracy_std": 0.003367175148507357,
+    "n_features": 521,
+    "fit_time_s": 0.11964436900016154,
+    "predict_ms_per_image": 0.007319996189575509,
+    "test_macro_f1": 0.9559946464434095,
+    "test_accuracy": 0.9622641509433962,
+    "test_errors": 14,
+    "key": "Moment màu + Cạnh Roberts"
+  },
+  {
+    "feature": "Moment màu + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9582290681933638,
+    "macro_f1_std": 0.010302423300607074,
+    "accuracy": 0.9633333333333333,
+    "accuracy_std": 0.008857654875113473,
+    "n_features": 521,
+    "fit_time_s": 0.16980614039966896,
+    "predict_ms_per_image": 0.005936674760527066,
+    "test_macro_f1": 0.9603268793856892,
+    "test_accuracy": 0.9649595687331537,
+    "test_errors": 13,
+    "key": "Moment màu + Cạnh Roberts"
+  },
+  {
+    "feature": "Moment màu + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.955622879839043,
+    "macro_f1_std": 0.009102351070510457,
+    "accuracy": 0.9609523809523809,
+    "accuracy_std": 0.007468755781599118,
+    "n_features": 521,
+    "fit_time_s": 0.1522252742001001,
+    "predict_ms_per_image": 0.005721665237658834,
+    "test_macro_f1": 0.965387268325524,
+    "test_accuracy": 0.9703504043126685,
+    "test_errors": 11,
+    "key": "Moment màu + Cạnh Roberts"
+  },
+  {
+    "feature": "Moment màu + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9318427441916552,
+    "macro_f1_std": 0.010303638058324084,
+    "accuracy": 0.9390476190476191,
+    "accuracy_std": 0.007766431633476206,
+    "n_features": 521,
+    "fit_time_s": 0.14358976839976095,
+    "predict_ms_per_image": 0.005285513334023389,
+    "test_macro_f1": 0.9372979940891657,
+    "test_accuracy": 0.9433962264150944,
+    "test_errors": 21,
+    "key": "Moment màu + Cạnh Prewitt"
+  },
+  {
+    "feature": "Moment màu + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9295836918551309,
+    "macro_f1_std": 0.008514834779248031,
+    "accuracy": 0.9371428571428572,
+    "accuracy_std": 0.006135285107964323,
+    "n_features": 521,
+    "fit_time_s": 0.11453978460049256,
+    "predict_ms_per_image": 0.005218431428407452,
+    "test_macro_f1": 0.9372979940891657,
+    "test_accuracy": 0.9433962264150944,
+    "test_errors": 21,
+    "key": "Moment màu + Cạnh Prewitt"
+  },
+  {
+    "feature": "Moment màu + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9503377501370018,
+    "macro_f1_std": 0.015323262972234792,
+    "accuracy": 0.9552380952380952,
+    "accuracy_std": 0.012634761106115808,
+    "n_features": 521,
+    "fit_time_s": 0.17457395759956854,
+    "predict_ms_per_image": 0.007438565238165514,
+    "test_macro_f1": 0.9554526457168782,
+    "test_accuracy": 0.9595687331536388,
+    "test_errors": 15,
+    "key": "Moment màu + Cạnh Prewitt"
+  },
+  {
+    "feature": "Moment màu + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9442251648621103,
+    "macro_f1_std": 0.01333566027455021,
+    "accuracy": 0.9495238095238095,
+    "accuracy_std": 0.010690449676496978,
+    "n_features": 521,
+    "fit_time_s": 0.15981362700003957,
+    "predict_ms_per_image": 0.0064383585716617136,
+    "test_macro_f1": 0.9530216253167935,
+    "test_accuracy": 0.9568733153638814,
+    "test_errors": 16,
+    "key": "Moment màu + Cạnh Prewitt"
+  },
+  {
+    "feature": "Moment màu + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9350222174167697,
+    "macro_f1_std": 0.00974139140199544,
+    "accuracy": 0.9423809523809524,
+    "accuracy_std": 0.007126966450997959,
+    "n_features": 521,
+    "fit_time_s": 0.1322148648003349,
+    "predict_ms_per_image": 0.005302905237407512,
+    "test_macro_f1": 0.9372979940891657,
+    "test_accuracy": 0.9433962264150944,
+    "test_errors": 21,
+    "key": "Moment màu + Cạnh Sobel"
+  },
+  {
+    "feature": "Moment màu + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.934578374316998,
+    "macro_f1_std": 0.00967981979455926,
+    "accuracy": 0.9419047619047619,
+    "accuracy_std": 0.007315376902731982,
+    "n_features": 521,
+    "fit_time_s": 0.14395508359993983,
+    "predict_ms_per_image": 0.005278879047442128,
+    "test_macro_f1": 0.9372979940891657,
+    "test_accuracy": 0.9433962264150944,
+    "test_errors": 21,
+    "key": "Moment màu + Cạnh Sobel"
+  },
+  {
+    "feature": "Moment màu + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9480311388910732,
+    "macro_f1_std": 0.011420604224360522,
+    "accuracy": 0.9533333333333334,
+    "accuracy_std": 0.009355658430661202,
+    "n_features": 521,
+    "fit_time_s": 0.18411734000001162,
+    "predict_ms_per_image": 0.00623443190609881,
+    "test_macro_f1": 0.9506244899453262,
+    "test_accuracy": 0.954177897574124,
+    "test_errors": 17,
+    "key": "Moment màu + Cạnh Sobel"
+  },
+  {
+    "feature": "Moment màu + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9446380559209798,
+    "macro_f1_std": 0.013238302247973177,
+    "accuracy": 0.95,
+    "accuracy_std": 0.010753895038701168,
+    "n_features": 521,
+    "fit_time_s": 0.16261423360047048,
+    "predict_ms_per_image": 0.006673081427704476,
+    "test_macro_f1": 0.9505417410050551,
+    "test_accuracy": 0.954177897574124,
+    "test_errors": 17,
+    "key": "Moment màu + Cạnh Sobel"
+  },
+  {
+    "feature": "Moment màu + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9350190272362628,
+    "macro_f1_std": 0.005603536415770537,
+    "accuracy": 0.9433333333333334,
+    "accuracy_std": 0.00485620906056454,
+    "n_features": 521,
+    "fit_time_s": 0.12369577860044956,
+    "predict_ms_per_image": 0.004372514761468794,
+    "test_macro_f1": 0.9462074443421458,
+    "test_accuracy": 0.9514824797843666,
+    "test_errors": 18,
+    "key": "Moment màu + Cạnh Laplacian"
+  },
+  {
+    "feature": "Moment màu + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.934407784785399,
+    "macro_f1_std": 0.007198510241382659,
+    "accuracy": 0.9428571428571428,
+    "accuracy_std": 0.006734350297014714,
+    "n_features": 521,
+    "fit_time_s": 0.12634417919980478,
+    "predict_ms_per_image": 0.005568861905062693,
+    "test_macro_f1": 0.9462074443421458,
+    "test_accuracy": 0.9514824797843666,
+    "test_errors": 18,
+    "key": "Moment màu + Cạnh Laplacian"
+  },
+  {
+    "feature": "Moment màu + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9486647133845502,
+    "macro_f1_std": 0.010552106630969098,
+    "accuracy": 0.9538095238095238,
+    "accuracy_std": 0.009828460685976342,
+    "n_features": 521,
+    "fit_time_s": 0.19473532020019774,
+    "predict_ms_per_image": 0.006151685715199814,
+    "test_macro_f1": 0.9494777675594461,
+    "test_accuracy": 0.954177897574124,
+    "test_errors": 17,
+    "key": "Moment màu + Cạnh Laplacian"
+  },
+  {
+    "feature": "Moment màu + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.943956793380746,
+    "macro_f1_std": 0.010101607431802792,
+    "accuracy": 0.95,
+    "accuracy_std": 0.009404008408634057,
+    "n_features": 521,
+    "fit_time_s": 0.1676461642004142,
+    "predict_ms_per_image": 0.006115339522996995,
+    "test_macro_f1": 0.9565283245513092,
+    "test_accuracy": 0.9595687331536388,
+    "test_errors": 15,
+    "key": "Moment màu + Cạnh Laplacian"
+  },
+  {
+    "feature": "Moment màu + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9862776313250793,
+    "macro_f1_std": 0.005744603806696527,
+    "accuracy": 0.9885714285714287,
+    "accuracy_std": 0.004616837959444143,
+    "n_features": 3789,
+    "fit_time_s": 0.35200913720036625,
+    "predict_ms_per_image": 0.024523012858220943,
+    "test_macro_f1": 0.989828927522426,
+    "test_accuracy": 0.9919137466307277,
+    "test_errors": 3,
+    "key": "Moment màu + HOG"
+  },
+  {
+    "feature": "Moment màu + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9862776313250793,
+    "macro_f1_std": 0.005744603806696527,
+    "accuracy": 0.9885714285714287,
+    "accuracy_std": 0.004616837959444143,
+    "n_features": 3789,
+    "fit_time_s": 0.3343625001998589,
+    "predict_ms_per_image": 0.025364540000563943,
+    "test_macro_f1": 0.989828927522426,
+    "test_accuracy": 0.9919137466307277,
+    "test_errors": 3,
+    "key": "Moment màu + HOG"
+  },
+  {
+    "feature": "Moment màu + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9838336314894176,
+    "macro_f1_std": 0.006011033311181313,
+    "accuracy": 0.9866666666666667,
+    "accuracy_std": 0.004416008807378924,
+    "n_features": 3789,
+    "fit_time_s": 0.3794980853999732,
+    "predict_ms_per_image": 0.03193082095267961,
+    "test_macro_f1": 0.9933090330149154,
+    "test_accuracy": 0.9946091644204852,
+    "test_errors": 2,
+    "key": "Moment màu + HOG"
+  },
+  {
+    "feature": "Moment màu + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "moments",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.983228390197756,
+    "macro_f1_std": 0.006564831488240511,
+    "accuracy": 0.9861904761904763,
+    "accuracy_std": 0.004856209060564577,
+    "n_features": 3789,
+    "fit_time_s": 0.38994577119992757,
+    "predict_ms_per_image": 0.03501540904922183,
+    "test_macro_f1": 0.9933090330149154,
+    "test_accuracy": 0.9946091644204852,
+    "test_errors": 2,
+    "key": "Moment màu + HOG"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9353635486221167,
+    "macro_f1_std": 0.016316497663548365,
+    "accuracy": 0.9428571428571428,
+    "accuracy_std": 0.01444357227438389,
+    "n_features": 524,
+    "fit_time_s": 0.11928958799981046,
+    "predict_ms_per_image": 0.005222966190645127,
+    "test_macro_f1": 0.9423682844597357,
+    "test_accuracy": 0.9514824797843666,
+    "test_errors": 18,
+    "key": "Màu chủ đạo + Cạnh Roberts"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.93539348267749,
+    "macro_f1_std": 0.016822979189100994,
+    "accuracy": 0.9428571428571428,
+    "accuracy_std": 0.014982983545287865,
+    "n_features": 524,
+    "fit_time_s": 0.12678373999951872,
+    "predict_ms_per_image": 0.005583702381305297,
+    "test_macro_f1": 0.9423682844597357,
+    "test_accuracy": 0.9514824797843666,
+    "test_errors": 18,
+    "key": "Màu chủ đạo + Cạnh Roberts"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.955363273928382,
+    "macro_f1_std": 0.008020691947433671,
+    "accuracy": 0.9609523809523809,
+    "accuracy_std": 0.00699854212223767,
+    "n_features": 524,
+    "fit_time_s": 0.16641858980037796,
+    "predict_ms_per_image": 0.00586094000027515,
+    "test_macro_f1": 0.9706383627690929,
+    "test_accuracy": 0.9757412398921833,
+    "test_errors": 9,
+    "key": "Màu chủ đạo + Cạnh Roberts"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9516735773695485,
+    "macro_f1_std": 0.00854700431186889,
+    "accuracy": 0.9576190476190476,
+    "accuracy_std": 0.007882354932022323,
+    "n_features": 524,
+    "fit_time_s": 0.15384261719991627,
+    "predict_ms_per_image": 0.005683258094948195,
+    "test_macro_f1": 0.9459990772256824,
+    "test_accuracy": 0.954177897574124,
+    "test_errors": 17,
+    "key": "Màu chủ đạo + Cạnh Roberts"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9053213433725192,
+    "macro_f1_std": 0.007315937911886361,
+    "accuracy": 0.9133333333333333,
+    "accuracy_std": 0.005947617141331787,
+    "n_features": 524,
+    "fit_time_s": 0.14325334299974202,
+    "predict_ms_per_image": 0.005427282379796019,
+    "test_macro_f1": 0.9207805776821983,
+    "test_accuracy": 0.9299191374663073,
+    "test_errors": 26,
+    "key": "Màu chủ đạo + Cạnh Prewitt"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9032459636631225,
+    "macro_f1_std": 0.0076495582559592025,
+    "accuracy": 0.9114285714285714,
+    "accuracy_std": 0.0059093684028527676,
+    "n_features": 524,
+    "fit_time_s": 0.15672229579977284,
+    "predict_ms_per_image": 0.008175168094610507,
+    "test_macro_f1": 0.9207805776821983,
+    "test_accuracy": 0.9299191374663073,
+    "test_errors": 26,
+    "key": "Màu chủ đạo + Cạnh Prewitt"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9496887252833865,
+    "macro_f1_std": 0.009049938153464708,
+    "accuracy": 0.9542857142857143,
+    "accuracy_std": 0.007882354932022332,
+    "n_features": 524,
+    "fit_time_s": 0.06898194599962153,
+    "predict_ms_per_image": 0.0029922019062463994,
+    "test_macro_f1": 0.9441996338974781,
+    "test_accuracy": 0.9514824797843666,
+    "test_errors": 18,
+    "key": "Màu chủ đạo + Cạnh Prewitt"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9436857279802713,
+    "macro_f1_std": 0.0166109006731392,
+    "accuracy": 0.9485714285714286,
+    "accuracy_std": 0.015252968931473331,
+    "n_features": 524,
+    "fit_time_s": 0.07011591740047152,
+    "predict_ms_per_image": 0.003224427618122371,
+    "test_macro_f1": 0.9394934997461492,
+    "test_accuracy": 0.9487870619946092,
+    "test_errors": 19,
+    "key": "Màu chủ đạo + Cạnh Prewitt"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9064077438568818,
+    "macro_f1_std": 0.006122050483382169,
+    "accuracy": 0.9142857142857143,
+    "accuracy_std": 0.005216405309572993,
+    "n_features": 524,
+    "fit_time_s": 0.14906278359994757,
+    "predict_ms_per_image": 0.005227036666231773,
+    "test_macro_f1": 0.9157848790730421,
+    "test_accuracy": 0.9245283018867925,
+    "test_errors": 28,
+    "key": "Màu chủ đạo + Cạnh Sobel"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9051731607729824,
+    "macro_f1_std": 0.006944603083582588,
+    "accuracy": 0.9133333333333333,
+    "accuracy_std": 0.005753831415997394,
+    "n_features": 524,
+    "fit_time_s": 0.15062514899982488,
+    "predict_ms_per_image": 0.005171047143362341,
+    "test_macro_f1": 0.9157848790730421,
+    "test_accuracy": 0.9245283018867925,
+    "test_errors": 28,
+    "key": "Màu chủ đạo + Cạnh Sobel"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9460099878268785,
+    "macro_f1_std": 0.009921588165653009,
+    "accuracy": 0.9514285714285714,
+    "accuracy_std": 0.008857654875113481,
+    "n_features": 524,
+    "fit_time_s": 0.07835064800055988,
+    "predict_ms_per_image": 0.0028939342874288003,
+    "test_macro_f1": 0.9441996338974781,
+    "test_accuracy": 0.9514824797843666,
+    "test_errors": 18,
+    "key": "Màu chủ đạo + Cạnh Sobel"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.942957427184607,
+    "macro_f1_std": 0.01480103029177061,
+    "accuracy": 0.9476190476190476,
+    "accuracy_std": 0.013883218797250742,
+    "n_features": 524,
+    "fit_time_s": 0.06632069519946526,
+    "predict_ms_per_image": 0.003016362858207209,
+    "test_macro_f1": 0.939540241665916,
+    "test_accuracy": 0.9487870619946092,
+    "test_errors": 19,
+    "key": "Màu chủ đạo + Cạnh Sobel"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.92228158488008,
+    "macro_f1_std": 0.01445737556141546,
+    "accuracy": 0.930952380952381,
+    "accuracy_std": 0.012865958177244124,
+    "n_features": 524,
+    "fit_time_s": 0.14816861840081402,
+    "predict_ms_per_image": 0.005236832380649589,
+    "test_macro_f1": 0.9360357872558317,
+    "test_accuracy": 0.9433962264150944,
+    "test_errors": 21,
+    "key": "Màu chủ đạo + Cạnh Laplacian"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.921834423413659,
+    "macro_f1_std": 0.014274844386100702,
+    "accuracy": 0.9304761904761906,
+    "accuracy_std": 0.012544704640304272,
+    "n_features": 524,
+    "fit_time_s": 0.16014598499968996,
+    "predict_ms_per_image": 0.005563811904548423,
+    "test_macro_f1": 0.9360357872558317,
+    "test_accuracy": 0.9433962264150944,
+    "test_errors": 21,
+    "key": "Màu chủ đạo + Cạnh Laplacian"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.94875307963623,
+    "macro_f1_std": 0.007147074606930157,
+    "accuracy": 0.9542857142857143,
+    "accuracy_std": 0.00696606611348945,
+    "n_features": 524,
+    "fit_time_s": 0.22680970559958952,
+    "predict_ms_per_image": 0.006139630000862304,
+    "test_macro_f1": 0.9510407467816047,
+    "test_accuracy": 0.9568733153638814,
+    "test_errors": 16,
+    "key": "Màu chủ đạo + Cạnh Laplacian"
+  },
+  {
+    "feature": "Màu chủ đạo + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9421953084126452,
+    "macro_f1_std": 0.011908409233548464,
+    "accuracy": 0.9476190476190476,
+    "accuracy_std": 0.011167656571008168,
+    "n_features": 524,
+    "fit_time_s": 0.1791658911999548,
+    "predict_ms_per_image": 0.006066924284996709,
+    "test_macro_f1": 0.9484476979895712,
+    "test_accuracy": 0.954177897574124,
+    "test_errors": 17,
+    "key": "Màu chủ đạo + Cạnh Laplacian"
+  },
+  {
+    "feature": "Màu chủ đạo + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9857143387962426,
+    "macro_f1_std": 0.00414814108674323,
+    "accuracy": 0.9880952380952381,
+    "accuracy_std": 0.0033671751485073883,
+    "n_features": 3792,
+    "fit_time_s": 0.33289590160020455,
+    "predict_ms_per_image": 0.028407255714617868,
+    "test_macro_f1": 0.989828927522426,
+    "test_accuracy": 0.9919137466307277,
+    "test_errors": 3,
+    "key": "Màu chủ đạo + HOG"
+  },
+  {
+    "feature": "Màu chủ đạo + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9857143387962426,
+    "macro_f1_std": 0.00414814108674323,
+    "accuracy": 0.9880952380952381,
+    "accuracy_std": 0.0033671751485073883,
+    "n_features": 3792,
+    "fit_time_s": 0.3330771140004799,
+    "predict_ms_per_image": 0.027442402380464564,
+    "test_macro_f1": 0.989828927522426,
+    "test_accuracy": 0.9919137466307277,
+    "test_errors": 3,
+    "key": "Màu chủ đạo + HOG"
+  },
+  {
+    "feature": "Màu chủ đạo + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9841716830851149,
+    "macro_f1_std": 0.00547678554451013,
+    "accuracy": 0.9866666666666667,
+    "accuracy_std": 0.004416008807378936,
+    "n_features": 3792,
+    "fit_time_s": 0.33844998439999474,
+    "predict_ms_per_image": 0.026403679046433398,
+    "test_macro_f1": 0.9943247644654294,
+    "test_accuracy": 0.9946091644204852,
+    "test_errors": 2,
+    "key": "Màu chủ đạo + HOG"
+  },
+  {
+    "feature": "Màu chủ đạo + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "dominant",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9847686462328461,
+    "macro_f1_std": 0.004862653657832025,
+    "accuracy": 0.9871428571428572,
+    "accuracy_std": 0.0035634832254990176,
+    "n_features": 3792,
+    "fit_time_s": 0.3497671214001457,
+    "predict_ms_per_image": 0.02711103381010443,
+    "test_macro_f1": 0.9943247644654294,
+    "test_accuracy": 0.9946091644204852,
+    "test_errors": 2,
+    "key": "Màu chủ đạo + HOG"
+  },
+  {
+    "feature": "CCV + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9693608240841293,
+    "macro_f1_std": 0.004024507416735821,
+    "accuracy": 0.9733333333333333,
+    "accuracy_std": 0.003809523809523796,
+    "n_features": 640,
+    "fit_time_s": 0.09868484720027482,
+    "predict_ms_per_image": 0.006495238094863626,
+    "test_macro_f1": 0.9884093907468521,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4,
+    "key": "CCV + Cạnh Roberts"
+  },
+  {
+    "feature": "CCV + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9693608240841293,
+    "macro_f1_std": 0.004024507416735821,
+    "accuracy": 0.9733333333333333,
+    "accuracy_std": 0.003809523809523796,
+    "n_features": 640,
+    "fit_time_s": 0.1026050236006995,
+    "predict_ms_per_image": 0.0058323928576664045,
+    "test_macro_f1": 0.9884093907468521,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4,
+    "key": "CCV + Cạnh Roberts"
+  },
+  {
+    "feature": "CCV + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.973012708902032,
+    "macro_f1_std": 0.007091062849550783,
+    "accuracy": 0.976190476190476,
+    "accuracy_std": 0.006563832739090558,
+    "n_features": 640,
+    "fit_time_s": 0.12089672819965927,
+    "predict_ms_per_image": 0.007462113810019912,
+    "test_macro_f1": 0.9933217568617498,
+    "test_accuracy": 0.9946091644204852,
+    "test_errors": 2,
+    "key": "CCV + Cạnh Roberts"
+  },
+  {
+    "feature": "CCV + Cạnh Roberts",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "roberts"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9711314809335448,
+    "macro_f1_std": 0.009469269127300426,
+    "accuracy": 0.9747619047619047,
+    "accuracy_std": 0.008597842897746576,
+    "n_features": 640,
+    "fit_time_s": 0.10481194219937606,
+    "predict_ms_per_image": 0.007498743809611326,
+    "test_macro_f1": 0.9874030825642195,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4,
+    "key": "CCV + Cạnh Roberts"
+  },
+  {
+    "feature": "CCV + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9594578241931876,
+    "macro_f1_std": 0.003912088548726568,
+    "accuracy": 0.9628571428571429,
+    "accuracy_std": 0.003229680944345354,
+    "n_features": 640,
+    "fit_time_s": 0.10731871579992003,
+    "predict_ms_per_image": 0.005250642856740991,
+    "test_macro_f1": 0.9692356651738803,
+    "test_accuracy": 0.9703504043126685,
+    "test_errors": 11,
+    "key": "CCV + Cạnh Prewitt"
+  },
+  {
+    "feature": "CCV + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9594578241931876,
+    "macro_f1_std": 0.003912088548726568,
+    "accuracy": 0.9628571428571429,
+    "accuracy_std": 0.003229680944345354,
+    "n_features": 640,
+    "fit_time_s": 0.10013284259912325,
+    "predict_ms_per_image": 0.005743628572374638,
+    "test_macro_f1": 0.9692356651738803,
+    "test_accuracy": 0.9703504043126685,
+    "test_errors": 11,
+    "key": "CCV + Cạnh Prewitt"
+  },
+  {
+    "feature": "CCV + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9703598591277134,
+    "macro_f1_std": 0.005015202016964118,
+    "accuracy": 0.9738095238095237,
+    "accuracy_std": 0.004259177099999584,
+    "n_features": 640,
+    "fit_time_s": 0.11877764819982986,
+    "predict_ms_per_image": 0.0062708628562783515,
+    "test_macro_f1": 0.9908672397013503,
+    "test_accuracy": 0.9919137466307277,
+    "test_errors": 3,
+    "key": "CCV + Cạnh Prewitt"
+  },
+  {
+    "feature": "CCV + Cạnh Prewitt",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "prewitt"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.96858214159501,
+    "macro_f1_std": 0.007408658994551143,
+    "accuracy": 0.9719047619047618,
+    "accuracy_std": 0.006966066113489401,
+    "n_features": 640,
+    "fit_time_s": 0.10759871439950075,
+    "predict_ms_per_image": 0.006705592381227429,
+    "test_macro_f1": 0.9874030825642195,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4,
+    "key": "CCV + Cạnh Prewitt"
+  },
+  {
+    "feature": "CCV + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9591598226403415,
+    "macro_f1_std": 0.004582367979961702,
+    "accuracy": 0.9628571428571429,
+    "accuracy_std": 0.00441600880737889,
+    "n_features": 640,
+    "fit_time_s": 0.10431162320019212,
+    "predict_ms_per_image": 0.005732183809803766,
+    "test_macro_f1": 0.9692356651738803,
+    "test_accuracy": 0.9703504043126685,
+    "test_errors": 11,
+    "key": "CCV + Cạnh Sobel"
+  },
+  {
+    "feature": "CCV + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9594508329681435,
+    "macro_f1_std": 0.004761557529206067,
+    "accuracy": 0.9628571428571429,
+    "accuracy_std": 0.00441600880737889,
+    "n_features": 640,
+    "fit_time_s": 0.10262255300003745,
+    "predict_ms_per_image": 0.006254095237853194,
+    "test_macro_f1": 0.9692356651738803,
+    "test_accuracy": 0.9703504043126685,
+    "test_errors": 11,
+    "key": "CCV + Cạnh Sobel"
+  },
+  {
+    "feature": "CCV + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9680073157981951,
+    "macro_f1_std": 0.007052514371841228,
+    "accuracy": 0.9714285714285713,
+    "accuracy_std": 0.006208764195431072,
+    "n_features": 640,
+    "fit_time_s": 0.12066163040035463,
+    "predict_ms_per_image": 0.006725658571494499,
+    "test_macro_f1": 0.9860811746237705,
+    "test_accuracy": 0.9865229110512129,
+    "test_errors": 5,
+    "key": "CCV + Cạnh Sobel"
+  },
+  {
+    "feature": "CCV + Cạnh Sobel",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "sobel"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9682256153943761,
+    "macro_f1_std": 0.006565452729110752,
+    "accuracy": 0.9719047619047618,
+    "accuracy_std": 0.0055123032870429455,
+    "n_features": 640,
+    "fit_time_s": 0.09993891279991658,
+    "predict_ms_per_image": 0.006121015236810005,
+    "test_macro_f1": 0.9908672397013503,
+    "test_accuracy": 0.9919137466307277,
+    "test_errors": 3,
+    "key": "CCV + Cạnh Sobel"
+  },
+  {
+    "feature": "CCV + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9645139606492862,
+    "macro_f1_std": 0.011080041668703767,
+    "accuracy": 0.9690476190476189,
+    "accuracy_std": 0.009988655696858587,
+    "n_features": 640,
+    "fit_time_s": 0.11343660919992545,
+    "predict_ms_per_image": 0.00598487238069841,
+    "test_macro_f1": 0.9814448640454833,
+    "test_accuracy": 0.9838274932614556,
+    "test_errors": 6,
+    "key": "CCV + Cạnh Laplacian"
+  },
+  {
+    "feature": "CCV + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9645139606492862,
+    "macro_f1_std": 0.011080041668703767,
+    "accuracy": 0.9690476190476189,
+    "accuracy_std": 0.009988655696858587,
+    "n_features": 640,
+    "fit_time_s": 0.10568328640001709,
+    "predict_ms_per_image": 0.005939746190831231,
+    "test_macro_f1": 0.9814448640454833,
+    "test_accuracy": 0.9838274932614556,
+    "test_errors": 6,
+    "key": "CCV + Cạnh Laplacian"
+  },
+  {
+    "feature": "CCV + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9727865148822101,
+    "macro_f1_std": 0.011325013490341108,
+    "accuracy": 0.9761904761904763,
+    "accuracy_std": 0.009404008408634042,
+    "n_features": 640,
+    "fit_time_s": 0.13566539800012833,
+    "predict_ms_per_image": 0.007425914286397442,
+    "test_macro_f1": 0.9874863834422658,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4,
+    "key": "CCV + Cạnh Laplacian"
+  },
+  {
+    "feature": "CCV + Cạnh Laplacian",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "edge",
+          {
+            "op": "laplacian"
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9670474306267932,
+    "macro_f1_std": 0.008402919844809172,
+    "accuracy": 0.9714285714285713,
+    "accuracy_std": 0.006563832739090558,
+    "n_features": 640,
+    "fit_time_s": 0.12520366759963508,
+    "predict_ms_per_image": 0.00741501952212448,
+    "test_macro_f1": 0.9898611531519412,
+    "test_accuracy": 0.9919137466307277,
+    "test_errors": 3,
+    "key": "CCV + Cạnh Laplacian"
+  },
+  {
+    "feature": "CCV + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9878658074725258,
+    "macro_f1_std": 0.005536566042652381,
+    "accuracy": 0.99,
+    "accuracy_std": 0.004616837959444138,
+    "n_features": 3908,
+    "fit_time_s": 0.33786971799963794,
+    "predict_ms_per_image": 0.02523416571334348,
+    "test_macro_f1": 0.9967736563839973,
+    "test_accuracy": 0.9973045822102425,
+    "test_errors": 1,
+    "key": "CCV + HOG"
+  },
+  {
+    "feature": "CCV + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, z-score chung",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "plain",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9878658074725258,
+    "macro_f1_std": 0.005536566042652381,
+    "accuracy": 0.99,
+    "accuracy_std": 0.004616837959444138,
+    "n_features": 3908,
+    "fit_time_s": 0.2989368595997803,
+    "predict_ms_per_image": 0.023061296190765763,
+    "test_macro_f1": 0.9967736563839973,
+    "test_accuracy": 0.9973045822102425,
+    "test_errors": 1,
+    "key": "CCV + HOG"
+  },
+  {
+    "feature": "CCV + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=1000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1000.0
+      }
+    },
+    "macro_f1": 0.9923447119858437,
+    "macro_f1_std": 0.003909972046054065,
+    "accuracy": 0.9938095238095238,
+    "accuracy_std": 0.003229680944345354,
+    "n_features": 3908,
+    "fit_time_s": 0.15295303000020793,
+    "predict_ms_per_image": 0.012360427619049525,
+    "test_macro_f1": 0.9967736563839973,
+    "test_accuracy": 0.9973045822102425,
+    "test_errors": 1,
+    "key": "CCV + HOG"
+  },
+  {
+    "feature": "CCV + HOG",
+    "family": "ghép",
+    "clf": "logreg",
+    "config": "C=10000, chuẩn hóa từng phần",
+    "cfg": {
+      "parts": [
+        [
+          "ccv",
+          {}
+        ],
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "fusion": "balanced",
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10000.0
+      }
+    },
+    "macro_f1": 0.9917730024479223,
+    "macro_f1_std": 0.003744024340845316,
+    "accuracy": 0.9933333333333334,
+    "accuracy_std": 0.003158690276528941,
+    "n_features": 3908,
+    "fit_time_s": 0.15031884319978417,
+    "predict_ms_per_image": 0.012758284285934809,
+    "test_macro_f1": 0.9967736563839973,
+    "test_accuracy": 0.9973045822102425,
+    "test_errors": 1,
+    "key": "CCV + HOG"
+  }
+]

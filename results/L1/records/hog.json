@@ -1,0 +1,1702 @@
+[
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=1, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.966540388622558,
+    "macro_f1_std": 0.01098276870892917,
+    "accuracy": 0.9685714285714285,
+    "accuracy_std": 0.00980536203903524,
+    "n_features": 3780,
+    "fit_time_s": 0.09837308780042804,
+    "predict_ms_per_image": 0.6348047038088789,
+    "test_macro_f1": 0.9693264365235781,
+    "test_accuracy": 0.9730458221024259,
+    "test_errors": 10
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=1, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.966540388622558,
+    "macro_f1_std": 0.01098276870892917,
+    "accuracy": 0.9685714285714285,
+    "accuracy_std": 0.00980536203903524,
+    "n_features": 3780,
+    "fit_time_s": 0.06143153079992771,
+    "predict_ms_per_image": 0.4804331328571044,
+    "test_macro_f1": 0.9693264365235781,
+    "test_accuracy": 0.9730458221024259,
+    "test_errors": 10
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=1, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9830964386006495,
+    "macro_f1_std": 0.0040204453427238615,
+    "accuracy": 0.9838095238095239,
+    "accuracy_std": 0.002776643759450183,
+    "n_features": 3780,
+    "fit_time_s": 0.06090311160023702,
+    "predict_ms_per_image": 6.142405717142711,
+    "test_macro_f1": 0.9777065406498331,
+    "test_accuracy": 0.9811320754716981,
+    "test_errors": 7
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=1, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9830964386006495,
+    "macro_f1_std": 0.0040204453427238615,
+    "accuracy": 0.9838095238095239,
+    "accuracy_std": 0.002776643759450183,
+    "n_features": 3780,
+    "fit_time_s": 0.0812077511998723,
+    "predict_ms_per_image": 6.310755836665997,
+    "test_macro_f1": 0.9777065406498331,
+    "test_accuracy": 0.9811320754716981,
+    "test_errors": 7
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=1, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.973098322115359,
+    "macro_f1_std": 0.006668546161876802,
+    "accuracy": 0.9757142857142856,
+    "accuracy_std": 0.006098213559459834,
+    "n_features": 3780,
+    "fit_time_s": 0.03445137480011908,
+    "predict_ms_per_image": 0.5803850180953825,
+    "test_macro_f1": 0.9719394375538164,
+    "test_accuracy": 0.9757412398921833,
+    "test_errors": 9
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=1, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.973098322115359,
+    "macro_f1_std": 0.006668546161876802,
+    "accuracy": 0.9757142857142856,
+    "accuracy_std": 0.006098213559459834,
+    "n_features": 3780,
+    "fit_time_s": 0.038400268599798434,
+    "predict_ms_per_image": 0.6055328890488454,
+    "test_macro_f1": 0.9719394375538164,
+    "test_accuracy": 0.9757412398921833,
+    "test_errors": 9
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=1, Hellinger, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "hellinger",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9711034490933308,
+    "macro_f1_std": 0.007723185333143203,
+    "accuracy": 0.9742857142857144,
+    "accuracy_std": 0.007438333024673011,
+    "n_features": 3780,
+    "fit_time_s": 0.03942775359992083,
+    "predict_ms_per_image": 0.6402717014285978,
+    "test_macro_f1": 0.9770255172490661,
+    "test_accuracy": 0.9811320754716981,
+    "test_errors": 7
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=1, Hellinger, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "hellinger",
+      "cparams": {
+        "n_neighbors": 1,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9711034490933308,
+    "macro_f1_std": 0.007723185333143203,
+    "accuracy": 0.9742857142857144,
+    "accuracy_std": 0.007438333024673011,
+    "n_features": 3780,
+    "fit_time_s": 0.07136695120025252,
+    "predict_ms_per_image": 0.5804299423808905,
+    "test_macro_f1": 0.9770255172490661,
+    "test_accuracy": 0.9811320754716981,
+    "test_errors": 7
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=3, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9548153432966039,
+    "macro_f1_std": 0.010439391633620714,
+    "accuracy": 0.959047619047619,
+    "accuracy_std": 0.008832017614757827,
+    "n_features": 3780,
+    "fit_time_s": 0.12480475719985407,
+    "predict_ms_per_image": 0.6161300652374415,
+    "test_macro_f1": 0.9657339386178063,
+    "test_accuracy": 0.9703504043126685,
+    "test_errors": 11
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=3, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9564037458442154,
+    "macro_f1_std": 0.010425655806811316,
+    "accuracy": 0.96,
+    "accuracy_std": 0.009209085526577964,
+    "n_features": 3780,
+    "fit_time_s": 0.10684782680000353,
+    "predict_ms_per_image": 0.581526506665839,
+    "test_macro_f1": 0.9692975327838612,
+    "test_accuracy": 0.9730458221024259,
+    "test_errors": 10
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=3, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9810557723904371,
+    "macro_f1_std": 0.008285210216231409,
+    "accuracy": 0.981904761904762,
+    "accuracy_std": 0.007158712561129969,
+    "n_features": 3780,
+    "fit_time_s": 0.13438554620024662,
+    "predict_ms_per_image": 6.717966610476651,
+    "test_macro_f1": 0.9881209150326797,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=3, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9818266896107547,
+    "macro_f1_std": 0.007808361741630636,
+    "accuracy": 0.9823809523809525,
+    "accuracy_std": 0.007158712561129966,
+    "n_features": 3780,
+    "fit_time_s": 0.11553002760010714,
+    "predict_ms_per_image": 6.668994796666864,
+    "test_macro_f1": 0.9881209150326797,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=3, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9646436779286056,
+    "macro_f1_std": 0.006956327591772183,
+    "accuracy": 0.9690476190476189,
+    "accuracy_std": 0.006208764195431072,
+    "n_features": 3780,
+    "fit_time_s": 0.038693307000175994,
+    "predict_ms_per_image": 0.6446903999997067,
+    "test_macro_f1": 0.9718005419362272,
+    "test_accuracy": 0.9757412398921833,
+    "test_errors": 9
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=3, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9643494073106094,
+    "macro_f1_std": 0.007883092192734396,
+    "accuracy": 0.9685714285714285,
+    "accuracy_std": 0.0068013604081360235,
+    "n_features": 3780,
+    "fit_time_s": 0.037743419800062836,
+    "predict_ms_per_image": 0.5779862223811333,
+    "test_macro_f1": 0.9753166547939506,
+    "test_accuracy": 0.9784366576819407,
+    "test_errors": 8
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=3, Hellinger, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "hellinger",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9638867875680385,
+    "macro_f1_std": 0.007372731636013311,
+    "accuracy": 0.9685714285714285,
+    "accuracy_std": 0.006966066113489401,
+    "n_features": 3780,
+    "fit_time_s": 0.0377267073998155,
+    "predict_ms_per_image": 0.607748484761985,
+    "test_macro_f1": 0.9699902754207359,
+    "test_accuracy": 0.9757412398921833,
+    "test_errors": 9
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=3, Hellinger, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "hellinger",
+      "cparams": {
+        "n_neighbors": 3,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9653532206322721,
+    "macro_f1_std": 0.006533276304804304,
+    "accuracy": 0.9695238095238095,
+    "accuracy_std": 0.006281383789653748,
+    "n_features": 3780,
+    "fit_time_s": 0.037186245000157214,
+    "predict_ms_per_image": 0.7007131733328043,
+    "test_macro_f1": 0.9769229366346377,
+    "test_accuracy": 0.9811320754716981,
+    "test_errors": 7
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=5, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9461875195939105,
+    "macro_f1_std": 0.00742666674842178,
+    "accuracy": 0.9504761904761905,
+    "accuracy_std": 0.00696606611348945,
+    "n_features": 3780,
+    "fit_time_s": 0.11731161480001902,
+    "predict_ms_per_image": 0.6337338400005267,
+    "test_macro_f1": 0.9694979103078738,
+    "test_accuracy": 0.9730458221024259,
+    "test_errors": 10
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=5, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.94868331237573,
+    "macro_f1_std": 0.00767700489403547,
+    "accuracy": 0.9528571428571428,
+    "accuracy_std": 0.007284313590846863,
+    "n_features": 3780,
+    "fit_time_s": 0.1081236281999736,
+    "predict_ms_per_image": 0.5936703376188407,
+    "test_macro_f1": 0.9723565381066014,
+    "test_accuracy": 0.9757412398921833,
+    "test_errors": 9
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=5, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9750911491681864,
+    "macro_f1_std": 0.009904341574515127,
+    "accuracy": 0.9757142857142858,
+    "accuracy_std": 0.010146321786982137,
+    "n_features": 3780,
+    "fit_time_s": 0.11434000919962273,
+    "predict_ms_per_image": 6.776305403332766,
+    "test_macro_f1": 0.9831001385101502,
+    "test_accuracy": 0.9838274932614556,
+    "test_errors": 6
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=5, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9770058956750223,
+    "macro_f1_std": 0.010099796905113565,
+    "accuracy": 0.9776190476190477,
+    "accuracy_std": 0.010279539592820434,
+    "n_features": 3780,
+    "fit_time_s": 0.12722286460029864,
+    "predict_ms_per_image": 6.760926958095297,
+    "test_macro_f1": 0.9831001385101502,
+    "test_accuracy": 0.9838274932614556,
+    "test_errors": 6
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=5, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9542059377715999,
+    "macro_f1_std": 0.007561581924995388,
+    "accuracy": 0.9595238095238094,
+    "accuracy_std": 0.007221786137191979,
+    "n_features": 3780,
+    "fit_time_s": 0.0431686644002184,
+    "predict_ms_per_image": 0.642070220475857,
+    "test_macro_f1": 0.9735139257009103,
+    "test_accuracy": 0.9757412398921833,
+    "test_errors": 9
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=5, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9587367074766877,
+    "macro_f1_std": 0.007003259249086063,
+    "accuracy": 0.9633333333333333,
+    "accuracy_std": 0.0068346190925748914,
+    "n_features": 3780,
+    "fit_time_s": 0.04491941199994472,
+    "predict_ms_per_image": 0.6712924180950116,
+    "test_macro_f1": 0.9735139257009103,
+    "test_accuracy": 0.9757412398921833,
+    "test_errors": 9
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=5, Hellinger, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "hellinger",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9568854085774738,
+    "macro_f1_std": 0.010559995666279576,
+    "accuracy": 0.9623809523809523,
+    "accuracy_std": 0.009209085526577964,
+    "n_features": 3780,
+    "fit_time_s": 0.03723574740015465,
+    "predict_ms_per_image": 0.5944514095236151,
+    "test_macro_f1": 0.9660678946569138,
+    "test_accuracy": 0.9703504043126685,
+    "test_errors": 11
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=5, Hellinger, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "hellinger",
+      "cparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9579766804948658,
+    "macro_f1_std": 0.010807448304778257,
+    "accuracy": 0.9633333333333333,
+    "accuracy_std": 0.009355658430661195,
+    "n_features": 3780,
+    "fit_time_s": 0.03811947300000611,
+    "predict_ms_per_image": 0.6457941909524206,
+    "test_macro_f1": 0.9660678946569138,
+    "test_accuracy": 0.9703504043126685,
+    "test_errors": 11
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=7, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.938069846692726,
+    "macro_f1_std": 0.014708541098307423,
+    "accuracy": 0.9428571428571428,
+    "accuracy_std": 0.013636020060263196,
+    "n_features": 3780,
+    "fit_time_s": 0.11271249220008031,
+    "predict_ms_per_image": 0.695061108094922,
+    "test_macro_f1": 0.9691445556785135,
+    "test_accuracy": 0.9703504043126685,
+    "test_errors": 11
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=7, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9434676736069308,
+    "macro_f1_std": 0.012064180065185252,
+    "accuracy": 0.9476190476190476,
+    "accuracy_std": 0.011368891796488884,
+    "n_features": 3780,
+    "fit_time_s": 0.11183678419984062,
+    "predict_ms_per_image": 0.6234051661903366,
+    "test_macro_f1": 0.9683965230409965,
+    "test_accuracy": 0.9703504043126685,
+    "test_errors": 11
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=7, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9695707469875957,
+    "macro_f1_std": 0.00906964000680889,
+    "accuracy": 0.9704761904761904,
+    "accuracy_std": 0.008857654875113433,
+    "n_features": 3780,
+    "fit_time_s": 0.10632748140014883,
+    "predict_ms_per_image": 6.665880141428196,
+    "test_macro_f1": 0.9831001385101502,
+    "test_accuracy": 0.9838274932614556,
+    "test_errors": 6
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=7, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9713999717436783,
+    "macro_f1_std": 0.008094015081029218,
+    "accuracy": 0.9723809523809523,
+    "accuracy_std": 0.007911070345636232,
+    "n_features": 3780,
+    "fit_time_s": 0.10066195360013808,
+    "predict_ms_per_image": 6.54238346190444,
+    "test_macro_f1": 0.9831001385101502,
+    "test_accuracy": 0.9838274932614556,
+    "test_errors": 6
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=7, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9524451461144728,
+    "macro_f1_std": 0.00828478973129909,
+    "accuracy": 0.9576190476190476,
+    "accuracy_std": 0.007882354932022332,
+    "n_features": 3780,
+    "fit_time_s": 0.03668033499998273,
+    "predict_ms_per_image": 0.5901749104759801,
+    "test_macro_f1": 0.9654458806876618,
+    "test_accuracy": 0.967654986522911,
+    "test_errors": 12
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=7, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.957785088912955,
+    "macro_f1_std": 0.00696076025048984,
+    "accuracy": 0.9623809523809523,
+    "accuracy_std": 0.006632565846278162,
+    "n_features": 3780,
+    "fit_time_s": 0.03718766419988242,
+    "predict_ms_per_image": 0.6323050323810874,
+    "test_macro_f1": 0.9654458806876618,
+    "test_accuracy": 0.967654986522911,
+    "test_errors": 12
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=7, Hellinger, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "hellinger",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.95070988441321,
+    "macro_f1_std": 0.010643553351905696,
+    "accuracy": 0.9571428571428571,
+    "accuracy_std": 0.009035079029052527,
+    "n_features": 3780,
+    "fit_time_s": 0.041075345600074795,
+    "predict_ms_per_image": 0.66358256285769,
+    "test_macro_f1": 0.962718841988075,
+    "test_accuracy": 0.967654986522911,
+    "test_errors": 12
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=7, Hellinger, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "hellinger",
+      "cparams": {
+        "n_neighbors": 7,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9524572630676442,
+    "macro_f1_std": 0.010501503388078664,
+    "accuracy": 0.9585714285714285,
+    "accuracy_std": 0.00898474393529202,
+    "n_features": 3780,
+    "fit_time_s": 0.03632908100007626,
+    "predict_ms_per_image": 0.57964528285733,
+    "test_macro_f1": 0.962718841988075,
+    "test_accuracy": 0.967654986522911,
+    "test_errors": 12
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=9, Euclidean, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9321660369774047,
+    "macro_f1_std": 0.013503633710419507,
+    "accuracy": 0.9376190476190477,
+    "accuracy_std": 0.012634761106115793,
+    "n_features": 3780,
+    "fit_time_s": 0.11472431420024805,
+    "predict_ms_per_image": 0.667351511428933,
+    "test_macro_f1": 0.954690943652402,
+    "test_accuracy": 0.9568733153638814,
+    "test_errors": 16
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=9, Euclidean, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9361191625306098,
+    "macro_f1_std": 0.011663839976037097,
+    "accuracy": 0.940952380952381,
+    "accuracy_std": 0.010795984808337737,
+    "n_features": 3780,
+    "fit_time_s": 0.09759354939978948,
+    "predict_ms_per_image": 0.5929168733330569,
+    "test_macro_f1": 0.9601301017533719,
+    "test_accuracy": 0.9622641509433962,
+    "test_errors": 14
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=9, Manhattan, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "manhattan",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9652107724289645,
+    "macro_f1_std": 0.006304440955623954,
+    "accuracy": 0.9661904761904762,
+    "accuracy_std": 0.007126966450997959,
+    "n_features": 3780,
+    "fit_time_s": 0.09837688740008162,
+    "predict_ms_per_image": 6.5137300319050455,
+    "test_macro_f1": 0.980564129942406,
+    "test_accuracy": 0.9811320754716981,
+    "test_errors": 7
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=9, Manhattan, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "standard",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "manhattan",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9670886781588532,
+    "macro_f1_std": 0.006332344579054972,
+    "accuracy": 0.968095238095238,
+    "accuracy_std": 0.006666666666666643,
+    "n_features": 3780,
+    "fit_time_s": 0.11115761699984432,
+    "predict_ms_per_image": 6.502681244285971,
+    "test_macro_f1": 0.9831001385101502,
+    "test_accuracy": 0.9838274932614556,
+    "test_errors": 6
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=9, Euclidean trên vector đơn vị, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9451221103809171,
+    "macro_f1_std": 0.009232791896260245,
+    "accuracy": 0.950952380952381,
+    "accuracy_std": 0.008597842897746576,
+    "n_features": 3780,
+    "fit_time_s": 0.037955953599703204,
+    "predict_ms_per_image": 0.6322612028569503,
+    "test_macro_f1": 0.9628054083231298,
+    "test_accuracy": 0.9649595687331537,
+    "test_errors": 13
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=9, Euclidean trên vector đơn vị, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "unit",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9494877348321588,
+    "macro_f1_std": 0.006994952797670536,
+    "accuracy": 0.9547619047619047,
+    "accuracy_std": 0.006388765649999417,
+    "n_features": 3780,
+    "fit_time_s": 0.03696548100015207,
+    "predict_ms_per_image": 0.5845896328563478,
+    "test_macro_f1": 0.9654458806876618,
+    "test_accuracy": 0.967654986522911,
+    "test_errors": 12
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=9, Hellinger, bình chọn số đông",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "hellinger",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "uniform"
+      }
+    },
+    "macro_f1": 0.9487613985312267,
+    "macro_f1_std": 0.010496821494503691,
+    "accuracy": 0.9547619047619047,
+    "accuracy_std": 0.009159706696033993,
+    "n_features": 3780,
+    "fit_time_s": 0.03675505820010585,
+    "predict_ms_per_image": 0.6011491561903746,
+    "test_macro_f1": 0.9603472253536349,
+    "test_accuracy": 0.9649595687331537,
+    "test_errors": 13
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "knn",
+    "config": "k=9, Hellinger, ưu tiên điểm gần",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "knn",
+      "scale": "hellinger",
+      "cparams": {
+        "n_neighbors": 9,
+        "metric": "euclidean",
+        "weights": "distance"
+      }
+    },
+    "macro_f1": 0.9495259018609212,
+    "macro_f1_std": 0.009415667478266571,
+    "accuracy": 0.9557142857142857,
+    "accuracy_std": 0.007766431633476252,
+    "n_features": 3780,
+    "fit_time_s": 0.03997300480004924,
+    "predict_ms_per_image": 0.6192618747618759,
+    "test_macro_f1": 0.9637020733458814,
+    "test_accuracy": 0.967654986522911,
+    "test_errors": 12
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "logreg",
+    "config": "C=0.01",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.01
+      }
+    },
+    "macro_f1": 0.9840844834379556,
+    "macro_f1_std": 0.005503786454973268,
+    "accuracy": 0.9866666666666667,
+    "accuracy_std": 0.004416008807378936,
+    "n_features": 3780,
+    "fit_time_s": 0.9655520371999955,
+    "predict_ms_per_image": 0.02635993714301592,
+    "test_macro_f1": 0.9933090330149154,
+    "test_accuracy": 0.9946091644204852,
+    "test_errors": 2
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "logreg",
+    "config": "C=0.1",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 0.1
+      }
+    },
+    "macro_f1": 0.9861492479343161,
+    "macro_f1_std": 0.0068672475157437905,
+    "accuracy": 0.9885714285714287,
+    "accuracy_std": 0.005512303287042997,
+    "n_features": 3780,
+    "fit_time_s": 0.8012424718002876,
+    "predict_ms_per_image": 0.024659067619376446,
+    "test_macro_f1": 0.9898575997246191,
+    "test_accuracy": 0.9919137466307277,
+    "test_errors": 3
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "logreg",
+    "config": "C=1",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 1.0
+      }
+    },
+    "macro_f1": 0.9852921238212499,
+    "macro_f1_std": 0.0042246104310859215,
+    "accuracy": 0.9876190476190476,
+    "accuracy_std": 0.0034992710611188404,
+    "n_features": 3780,
+    "fit_time_s": 0.3235190130000774,
+    "predict_ms_per_image": 0.025723221428745006,
+    "test_macro_f1": 0.9863779006965396,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "logreg",
+    "config": "C=10",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 10.0
+      }
+    },
+    "macro_f1": 0.9852921238212499,
+    "macro_f1_std": 0.0042246104310859215,
+    "accuracy": 0.9876190476190476,
+    "accuracy_std": 0.0034992710611188404,
+    "n_features": 3780,
+    "fit_time_s": 0.34492768159998377,
+    "predict_ms_per_image": 0.027783820952165462,
+    "test_macro_f1": 0.9863779006965396,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4
+  },
+  {
+    "feature": "HOG",
+    "family": "HOG",
+    "clf": "logreg",
+    "config": "C=100",
+    "cfg": {
+      "parts": [
+        [
+          "hog",
+          {
+            "size": [
+              64,
+              128
+            ],
+            "cell": 8,
+            "bins": 9
+          }
+        ]
+      ],
+      "clf": "logreg",
+      "scale": "standard",
+      "cparams": {
+        "C": 100.0
+      }
+    },
+    "macro_f1": 0.9857143387962426,
+    "macro_f1_std": 0.00414814108674323,
+    "accuracy": 0.9880952380952381,
+    "accuracy_std": 0.0033671751485073883,
+    "n_features": 3780,
+    "fit_time_s": 0.3165723011999944,
+    "predict_ms_per_image": 0.0252932738099584,
+    "test_macro_f1": 0.9863779006965396,
+    "test_accuracy": 0.9892183288409704,
+    "test_errors": 4
+  }
+]

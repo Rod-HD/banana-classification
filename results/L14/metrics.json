@@ -1,0 +1,18 @@
+{
+  "a_vgg16": {
+    "n_cells": 12,
+    "pick": "a_vgg16_lr1e-3_adam1e-3_b16",
+    "seed_runs": [
+      "a_vgg16_lr1e-3_adam1e-3_b16",
+      "a_vgg16_lr1e-3_adam1e-3_b16_seed43",
+      "a_vgg16_lr1e-3_adam1e-3_b16_seed44"
+    ],
+    "test_macro_f1_seeds": [
+      0.9932811908172283,
+      0.9843771402726627,
+      0.9861524569341907
+    ],
+    "val_macro_f1_mean": 0.991031910640606,
+    "val_macro_f1_std": 0.0015758556589729419
+  }
+}

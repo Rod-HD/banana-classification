@@ -1,0 +1,74 @@
+{
+  "accuracy": 0.9622641509433962,
+  "macro_f1": 0.9583008790475129,
+  "macro_precision": 0.9607185577580314,
+  "macro_recall": 0.9560362714850343,
+  "per_class": {
+    "Bangla Kola": {
+      "precision": 0.9545454545454546,
+      "recall": 0.9402985074626866,
+      "f1": 0.9473684210526315,
+      "support": 67
+    },
+    "Champa Kola": {
+      "precision": 0.9671052631578947,
+      "recall": 0.9865771812080537,
+      "f1": 0.9767441860465116,
+      "support": 149
+    },
+    "Sabri Kola": {
+      "precision": 0.987012987012987,
+      "recall": 0.987012987012987,
+      "f1": 0.987012987012987,
+      "support": 77
+    },
+    "Sagor Kola": {
+      "precision": 0.9342105263157895,
+      "recall": 0.9102564102564102,
+      "f1": 0.922077922077922,
+      "support": 78
+    }
+  },
+  "confusion_matrix": [
+    [
+      63,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      147,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      76,
+      1
+    ],
+    [
+      3,
+      4,
+      0,
+      71
+    ]
+  ],
+  "config": "a_lenet (biến thể: a_lenet_s128_sgd1e-3_b16)",
+  "group": "CNN",
+  "eval_set": "test (371 ảnh)",
+  "macro_f1_ci95": [
+    0.9357202997637717,
+    0.9779646243614796
+  ],
+  "accuracy_ci95": [
+    0.9433288409703504,
+    0.9811320754716981
+  ],
+  "n_errors": 14,
+  "dev_score": "0.9695",
+  "dev_score_kind": "Macro-F1 lúc chọn (5-fold CV hoặc val)",
+  "run": "a_lenet_s128_sgd1e-3_b16",
+  "n_train": 1729
+}

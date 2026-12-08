@@ -1,0 +1,113 @@
+{
+  "moments|brute": {
+    "build_time_s": 0.000774796000087008,
+    "predict_time_s": 0.002336861999992834,
+    "predict_ms_per_image": 0.005563957142840081,
+    "same_predictions_as_brute": true,
+    "same_neighbor_distances_as_brute": true
+  },
+  "moments|kd_tree": {
+    "build_time_s": 0.00162805100001151,
+    "predict_time_s": 0.0033561660000032134,
+    "predict_ms_per_image": 0.00799087142857908,
+    "same_predictions_as_brute": true,
+    "same_neighbor_distances_as_brute": true
+  },
+  "moments|ball_tree": {
+    "build_time_s": 0.0010340070000438573,
+    "predict_time_s": 0.003770184000018162,
+    "predict_ms_per_image": 0.008976628571471815,
+    "same_predictions_as_brute": true,
+    "same_neighbor_distances_as_brute": true
+  },
+  "hsv_hist|brute": {
+    "build_time_s": 0.0031392939999932423,
+    "predict_time_s": 0.017054178999956093,
+    "predict_ms_per_image": 0.040605188095133554,
+    "same_predictions_as_brute": true,
+    "same_neighbor_distances_as_brute": true
+  },
+  "hsv_hist|kd_tree": {
+    "build_time_s": 0.021952634000058424,
+    "predict_time_s": 0.22450579299993478,
+    "predict_ms_per_image": 0.5345376023807971,
+    "same_predictions_as_brute": true,
+    "same_neighbor_distances_as_brute": true
+  },
+  "hsv_hist|ball_tree": {
+    "build_time_s": 0.01748410300001524,
+    "predict_time_s": 0.17783019399996647,
+    "predict_ms_per_image": 0.42340522380944395,
+    "same_predictions_as_brute": true,
+    "same_neighbor_distances_as_brute": true
+  },
+  "hog|brute": {
+    "build_time_s": 0.006064369999990049,
+    "predict_time_s": 0.07623450400001275,
+    "predict_ms_per_image": 0.18151072380955416,
+    "same_predictions_as_brute": true,
+    "same_neighbor_distances_as_brute": true
+  },
+  "hog|kd_tree": {
+    "build_time_s": 0.19816270699993765,
+    "predict_time_s": 2.318012716999988,
+    "predict_ms_per_image": 5.5190778976190185,
+    "same_predictions_as_brute": true,
+    "same_neighbor_distances_as_brute": true
+  },
+  "hog|ball_tree": {
+    "build_time_s": 0.16155344100002367,
+    "predict_time_s": 1.9229310010000518,
+    "predict_ms_per_image": 4.578407145238218,
+    "same_predictions_as_brute": true,
+    "same_neighbor_distances_as_brute": true
+  },
+  "moments_x1|brute": {
+    "n_reference": 1680,
+    "predict_time_s": 0.005277987999988909
+  },
+  "moments_x1|kd_tree": {
+    "n_reference": 1680,
+    "predict_time_s": 0.004987438000057409
+  },
+  "moments_x1|ball_tree": {
+    "n_reference": 1680,
+    "predict_time_s": 0.003798801000016283
+  },
+  "moments_x5|brute": {
+    "n_reference": 8400,
+    "predict_time_s": 0.02549619800004166
+  },
+  "moments_x5|kd_tree": {
+    "n_reference": 8400,
+    "predict_time_s": 0.005901483000002372
+  },
+  "moments_x5|ball_tree": {
+    "n_reference": 8400,
+    "predict_time_s": 0.011054416000092715
+  },
+  "moments_x20|brute": {
+    "n_reference": 33600,
+    "predict_time_s": 0.12547378600004322
+  },
+  "moments_x20|kd_tree": {
+    "n_reference": 33600,
+    "predict_time_s": 0.008312402999990809
+  },
+  "moments_x20|ball_tree": {
+    "n_reference": 33600,
+    "predict_time_s": 0.013525920000006408
+  },
+  "moments_x60|brute": {
+    "n_reference": 100800,
+    "predict_time_s": 0.34751637199997276
+  },
+  "moments_x60|kd_tree": {
+    "n_reference": 100800,
+    "predict_time_s": 0.014575187999980699
+  },
+  "moments_x60|ball_tree": {
+    "n_reference": 100800,
+    "predict_time_s": 0.041959283999972286
+  }
+}

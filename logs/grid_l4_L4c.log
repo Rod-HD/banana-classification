@@ -1,0 +1,27 @@
+
+===== 2026-12-08 08:54:24 python -m src.experiments.quocduy.grid_l4 --only L4c
+===== L4c =====
+L4c: 11 bộ đặc trưng, 495 cấu hình; còn 0 bộ, 0 cấu hình
+### L4c: tham số HOG × bộ phân lớp, macro-F1 5-fold CV của cấu hình tốt nhất mỗi bộ phân lớp
+
+| Kích thước (rộng×cao) | Cell | Số bin | Số chiều | KNN | LogReg | Tốt nhất | Nguồn |
+|---|---|---|---|---|---|---|---|
+| 64×128 | 8 | 6 | 2520 | 0.9850 ± 0.0066 (k=3, Manhattan, ưu tiên điểm gần) | 0.9825 ± 0.0058 (C=10) | 0.9850 | L4c |
+| 64×128 | 8 | 9 | 3780 | 0.9831 ± 0.0040 (k=1, Manhattan, bình chọn số đông) | 0.9861 ± 0.0069 (C=0.1) | 0.9861 | L1 |
+| 64×128 | 8 | 12 | 5040 | 0.9827 ± 0.0038 (k=1, Manhattan, bình chọn số đông) | 0.9858 ± 0.0057 (C=10) | 0.9858 | L4c |
+| 64×128 | 16 | 6 | 504 | 0.9561 ± 0.0078 (k=3, Hellinger, ưu tiên điểm gần) | 0.9588 ± 0.0062 (C=1) | 0.9588 | L4c |
+| 64×128 | 16 | 9 | 756 | 0.9541 ± 0.0059 (k=1, Manhattan, bình chọn số đông) | 0.9609 ± 0.0067 (C=10) | 0.9609 | L4c |
+| 64×128 | 16 | 12 | 1008 | 0.9544 ± 0.0048 (k=1, Hellinger, bình chọn số đông) | 0.9622 ± 0.0068 (C=0.1) | 0.9622 | L4c |
+| 128×128 | 8 | 6 | 5400 | 0.9850 ± 0.0057 (k=1, Manhattan, bình chọn số đông) | 0.9857 ± 0.0054 (C=1) | 0.9857 | L4c |
+| 128×128 | 8 | 9 | 8100 | 0.9817 ± 0.0061 (k=1, Manhattan, bình chọn số đông) | 0.9861 ± 0.0040 (C=1) | 0.9861 | L4c |
+| 128×128 | 8 | 12 | 10800 | 0.9846 ± 0.0068 (k=1, Manhattan, bình chọn số đông) | 0.9871 ± 0.0045 (C=0.01) | 0.9871 | L4c |
+| 128×128 | 16 | 6 | 1176 | 0.9814 ± 0.0092 (k=1, Manhattan, bình chọn số đông) | 0.9834 ± 0.0069 (C=1) | 0.9834 | L4c |
+| 128×128 | 16 | 9 | 1764 | 0.9802 ± 0.0053 (k=1, Manhattan, bình chọn số đông) | 0.9833 ± 0.0056 (C=10) | 0.9833 | L4c |
+| 128×128 | 16 | 12 | 2352 | 0.9799 ± 0.0055 (k=1, Manhattan, bình chọn số đông) | 0.9842 ± 0.0059 (C=1) | 0.9842 | L4c |
+
+### L4c: quy tắc ghi trước khi chạy: chỉ thay cấu hình đã chốt khi cấu hình mới hơn nó quá một độ lệch chuẩn CV
+
+| Mô hình | Cấu hình đã chốt | CV đã chốt | Cấu hình mới tốt nhất | CV mới | Chênh (mới - đã chốt) | Quyết định |
+|---|---|---|---|---|---|---|
+| trad_hog | HOG 64×128 + LogReg C=0.1 | 0.9861 ± 0.0069 | HOG 128×128, cell 8, 12 bin + LogReg C=0.01 | 0.9871 ± 0.0045 | +0.0009 | giữ (chưa đủ cơ sở phân biệt) |
+

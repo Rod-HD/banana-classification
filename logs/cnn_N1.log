@@ -1,0 +1,25 @@
+
+===== 2026-12-08 09:04:02 python -m src.experiments.khoa.cnn --only N1
+===== N1 =====
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796695446.006756    6180 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796695449.554117    6180 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+### N1: Số tham số từng lớp: tính tay theo công thức so với Keras
+
+| Mô hình | Lớp | Công thức | Tính tay | model.summary() | Khớp | Ghi chú |
+|---|---|---|---|---|---|---|
+| a_lenet | conv1 | (5×5×3+1)×6 | 456 | 456 | có |  |
+| a_lenet | conv2 | (5×5×6+1)×16 | 2416 | 2416 | có |  |
+| a_lenet | fc1 | (13456+1)×120 | 1614840 | 1614840 | có | Flatten: 29×29×16 = 13456 |
+| a_lenet | fc2 | (120+1)×84 | 10164 | 10164 | có |  |
+| a_lenet | softmax | (84+1)×4 | 340 | 340 | có |  |
+| a_lenet | Tổng |  | 1628216 | 1628216 | có | đầu vào 128×128×3 |
+
+### N1: Tổng số tham số của hai CNN
+
+| Mô hình | Tổng số tham số | Tham số được huấn luyện |
+|---|---|---|
+| a_lenet | 1628216 | 1628216 |
+| a_vgg16 | 40669252 | 25954564 |
+

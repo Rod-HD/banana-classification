@@ -1,0 +1,7 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796696512.587034   23312 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796696516.700897   23312 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+{'key': 'a_lenet', 'label': 'CNN: LeNet huấn luyện từ đầu', 'type': 'keras', 'file': 'a_lenet.keras', 'input_size': 128, 'run': 'a_lenet_s128_sgd1e-3_b16', 'size_mb': 6.55, 'test': {'macro_f1_test': 0.9583, 'accuracy_test': 0.9623}}
+{'key': 'trad_best', 'label': 'Truyền thống: Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần', 'type': 'joblib', 'file': 'trad_best.joblib', 'input_size': 256, 'size_mb': 0.15, 'test': {'macro_f1_test': 1.0, 'accuracy_test': 1.0}}

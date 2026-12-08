@@ -1,0 +1,652 @@
+[
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: CCV (8 mức, ngưỡng 0.5%)",
+    "condition": "clean",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 1.0,
+    "macro_f1_std": null,
+    "accuracy": 1.0
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: CCV (8 mức, ngưỡng 0.5%)",
+    "condition": "shuffle4",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9861,
+    "macro_f1_std": null,
+    "accuracy": 0.9892
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: CCV (8 mức, ngưỡng 0.5%)",
+    "condition": "v0.6",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.1572,
+    "macro_f1_std": null,
+    "accuracy": 0.2399
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: CCV (8 mức, ngưỡng 0.5%)",
+    "condition": "v1.4",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.4696,
+    "macro_f1_std": null,
+    "accuracy": 0.5256
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: CCV (8 mức, ngưỡng 0.5%)",
+    "condition": "gray",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.3023,
+    "macro_f1_std": null,
+    "accuracy": 0.345
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: CCV (8 mức, ngưỡng 0.5%)",
+    "condition": "noise5",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9041,
+    "macro_f1_std": null,
+    "accuracy": 0.9245
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: CCV (8 mức, ngưỡng 0.5%)",
+    "condition": "noise10",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.7812,
+    "macro_f1_std": null,
+    "accuracy": 0.7898
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: CCV (8 mức, ngưỡng 0.5%)",
+    "condition": "noise20",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.3788,
+    "macro_f1_std": null,
+    "accuracy": 0.3531
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: CCV (8 mức, ngưỡng 0.5%)",
+    "condition": "occlude25",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.289,
+    "macro_f1_std": null,
+    "accuracy": 0.4097
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: CCV (8 mức, ngưỡng 0.5%)",
+    "condition": "rot-30",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 1.0,
+    "macro_f1_std": null,
+    "accuracy": 1.0
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: CCV (8 mức, ngưỡng 0.5%)",
+    "condition": "rot-15",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 1.0,
+    "macro_f1_std": null,
+    "accuracy": 1.0
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: CCV (8 mức, ngưỡng 0.5%)",
+    "condition": "rot15",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 1.0,
+    "macro_f1_std": null,
+    "accuracy": 1.0
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: CCV (8 mức, ngưỡng 0.5%)",
+    "condition": "rot30",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9965,
+    "macro_f1_std": null,
+    "accuracy": 0.9973
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: HOG 64×128",
+    "condition": "clean",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9834,
+    "macro_f1_std": null,
+    "accuracy": 0.9865
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: HOG 64×128",
+    "condition": "shuffle4",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.3019,
+    "macro_f1_std": null,
+    "accuracy": 0.3477
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: HOG 64×128",
+    "condition": "v0.6",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9835,
+    "macro_f1_std": null,
+    "accuracy": 0.9865
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: HOG 64×128",
+    "condition": "v1.4",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.7996,
+    "macro_f1_std": null,
+    "accuracy": 0.8356
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: HOG 64×128",
+    "condition": "gray",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9805,
+    "macro_f1_std": null,
+    "accuracy": 0.9838
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: HOG 64×128",
+    "condition": "noise5",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.537,
+    "macro_f1_std": null,
+    "accuracy": 0.5606
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: HOG 64×128",
+    "condition": "noise10",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.4606,
+    "macro_f1_std": null,
+    "accuracy": 0.4771
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: HOG 64×128",
+    "condition": "noise20",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.3189,
+    "macro_f1_std": null,
+    "accuracy": 0.3801
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: HOG 64×128",
+    "condition": "occlude25",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.8007,
+    "macro_f1_std": null,
+    "accuracy": 0.8437
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: HOG 64×128",
+    "condition": "rot-30",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.6786,
+    "macro_f1_std": null,
+    "accuracy": 0.6496
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: HOG 64×128",
+    "condition": "rot-15",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9291,
+    "macro_f1_std": null,
+    "accuracy": 0.9353
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: HOG 64×128",
+    "condition": "rot15",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.8864,
+    "macro_f1_std": null,
+    "accuracy": 0.9057
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: HOG 64×128",
+    "condition": "rot30",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.5503,
+    "macro_f1_std": null,
+    "accuracy": 0.5121
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: Hist H-S + HOG",
+    "condition": "clean",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9976,
+    "macro_f1_std": null,
+    "accuracy": 0.9973
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: Hist H-S + HOG",
+    "condition": "shuffle4",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.8984,
+    "macro_f1_std": null,
+    "accuracy": 0.9137
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: Hist H-S + HOG",
+    "condition": "v0.6",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9952,
+    "macro_f1_std": null,
+    "accuracy": 0.9946
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: Hist H-S + HOG",
+    "condition": "v1.4",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.8883,
+    "macro_f1_std": null,
+    "accuracy": 0.9137
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: Hist H-S + HOG",
+    "condition": "gray",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.7701,
+    "macro_f1_std": null,
+    "accuracy": 0.7601
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: Hist H-S + HOG",
+    "condition": "noise5",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.7065,
+    "macro_f1_std": null,
+    "accuracy": 0.6873
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: Hist H-S + HOG",
+    "condition": "noise10",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.18,
+    "macro_f1_std": null,
+    "accuracy": 0.2183
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: Hist H-S + HOG",
+    "condition": "noise20",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.101,
+    "macro_f1_std": null,
+    "accuracy": 0.1887
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: Hist H-S + HOG",
+    "condition": "occlude25",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9184,
+    "macro_f1_std": null,
+    "accuracy": 0.9353
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: Hist H-S + HOG",
+    "condition": "rot-30",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9778,
+    "macro_f1_std": null,
+    "accuracy": 0.9811
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: Hist H-S + HOG",
+    "condition": "rot-15",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9871,
+    "macro_f1_std": null,
+    "accuracy": 0.9892
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: Hist H-S + HOG",
+    "condition": "rot15",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9881,
+    "macro_f1_std": null,
+    "accuracy": 0.9892
+  },
+  {
+    "experiment": "N8",
+    "group": "Truyền thống",
+    "config": "Truyền thống: Hist H-S + HOG",
+    "condition": "rot30",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9741,
+    "macro_f1_std": null,
+    "accuracy": 0.9784
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_lenet_s128_sgd1e-3_b16",
+    "condition": "clean",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9695,
+    "macro_f1_std": null,
+    "accuracy": 0.973
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_lenet_s128_sgd1e-3_b16",
+    "condition": "shuffle4",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.2572,
+    "macro_f1_std": null,
+    "accuracy": 0.3181
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_lenet_s128_sgd1e-3_b16",
+    "condition": "v0.6",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.8984,
+    "macro_f1_std": null,
+    "accuracy": 0.9057
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_lenet_s128_sgd1e-3_b16",
+    "condition": "v1.4",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.933,
+    "macro_f1_std": null,
+    "accuracy": 0.938
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_lenet_s128_sgd1e-3_b16",
+    "condition": "gray",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.6491,
+    "macro_f1_std": null,
+    "accuracy": 0.6442
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_lenet_s128_sgd1e-3_b16",
+    "condition": "noise5",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9695,
+    "macro_f1_std": null,
+    "accuracy": 0.973
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_lenet_s128_sgd1e-3_b16",
+    "condition": "noise10",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9668,
+    "macro_f1_std": null,
+    "accuracy": 0.9704
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_lenet_s128_sgd1e-3_b16",
+    "condition": "noise20",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9668,
+    "macro_f1_std": null,
+    "accuracy": 0.9704
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_lenet_s128_sgd1e-3_b16",
+    "condition": "occlude25",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.4075,
+    "macro_f1_std": null,
+    "accuracy": 0.4987
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_lenet_s128_sgd1e-3_b16",
+    "condition": "rot-30",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.8372,
+    "macro_f1_std": null,
+    "accuracy": 0.8491
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_lenet_s128_sgd1e-3_b16",
+    "condition": "rot-15",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9351,
+    "macro_f1_std": null,
+    "accuracy": 0.9407
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_lenet_s128_sgd1e-3_b16",
+    "condition": "rot15",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9256,
+    "macro_f1_std": null,
+    "accuracy": 0.9299
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_lenet_s128_sgd1e-3_b16",
+    "condition": "rot30",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.8219,
+    "macro_f1_std": null,
+    "accuracy": 0.8194
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_vgg16_lr1e-3_adam1e-3_b16",
+    "condition": "clean",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9933,
+    "macro_f1_std": null,
+    "accuracy": 0.9946
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_vgg16_lr1e-3_adam1e-3_b16",
+    "condition": "shuffle4",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.1283,
+    "macro_f1_std": null,
+    "accuracy": 0.2372
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_vgg16_lr1e-3_adam1e-3_b16",
+    "condition": "v0.6",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9869,
+    "macro_f1_std": null,
+    "accuracy": 0.9892
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_vgg16_lr1e-3_adam1e-3_b16",
+    "condition": "v1.4",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9767,
+    "macro_f1_std": null,
+    "accuracy": 0.9811
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_vgg16_lr1e-3_adam1e-3_b16",
+    "condition": "gray",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9841,
+    "macro_f1_std": null,
+    "accuracy": 0.9865
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_vgg16_lr1e-3_adam1e-3_b16",
+    "condition": "noise5",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.979,
+    "macro_f1_std": null,
+    "accuracy": 0.9838
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_vgg16_lr1e-3_adam1e-3_b16",
+    "condition": "noise10",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9746,
+    "macro_f1_std": null,
+    "accuracy": 0.9784
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_vgg16_lr1e-3_adam1e-3_b16",
+    "condition": "noise20",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.955,
+    "macro_f1_std": null,
+    "accuracy": 0.9596
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_vgg16_lr1e-3_adam1e-3_b16",
+    "condition": "occlude25",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.8622,
+    "macro_f1_std": null,
+    "accuracy": 0.8841
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_vgg16_lr1e-3_adam1e-3_b16",
+    "condition": "rot-30",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9256,
+    "macro_f1_std": null,
+    "accuracy": 0.9245
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_vgg16_lr1e-3_adam1e-3_b16",
+    "condition": "rot-15",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9827,
+    "macro_f1_std": null,
+    "accuracy": 0.9865
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_vgg16_lr1e-3_adam1e-3_b16",
+    "condition": "rot15",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.9782,
+    "macro_f1_std": null,
+    "accuracy": 0.9811
+  },
+  {
+    "experiment": "N8",
+    "group": "CNN",
+    "config": "CNN: a_vgg16_lr1e-3_adam1e-3_b16",
+    "condition": "rot30",
+    "eval_set": "val (học trên train)",
+    "macro_f1": 0.934,
+    "macro_f1_std": null,
+    "accuracy": 0.9299
+  }
+]

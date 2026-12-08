@@ -1,0 +1,26 @@
+{
+  "a_lenet_s128_sgd1e-3_b16|Toàn ảnh": {
+    "macro_f1": 0.969469696969697,
+    "accuracy": 0.9730458221024259
+  },
+  "a_lenet_s128_sgd1e-3_b16|Chỉ vùng chuối": {
+    "macro_f1": 0.9340225722947793,
+    "accuracy": 0.9353099730458221
+  },
+  "a_lenet_s128_sgd1e-3_b16|Chỉ vùng nền": {
+    "macro_f1": 0.20431140883027,
+    "accuracy": 0.2641509433962264
+  },
+  "a_vgg16_lr1e-3_adam1e-3_b16|Toàn ảnh": {
+    "macro_f1": 0.9932524931187838,
+    "accuracy": 0.9946091644204852
+  },
+  "a_vgg16_lr1e-3_adam1e-3_b16|Chỉ vùng chuối": {
+    "macro_f1": 0.9254170209960991,
+    "accuracy": 0.9326145552560647
+  },
+  "a_vgg16_lr1e-3_adam1e-3_b16|Chỉ vùng nền": {
+    "macro_f1": 0.8680711454802984,
+    "accuracy": 0.8867924528301887
+  }
+}

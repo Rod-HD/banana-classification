@@ -1,0 +1,10 @@
+              precision    recall  f1-score   support
+
+ Bangla Kola     0.9062    0.8788    0.8923        66
+ Champa Kola     0.9548    0.9867    0.9705       150
+  Sabri Kola     1.0000    0.9737    0.9867        76
+  Sagor Kola     0.9103    0.8987    0.9045        79
+
+    accuracy                         0.9461       371
+   macro avg     0.9428    0.9345    0.9385       371
+weighted avg     0.9460    0.9461    0.9458       371

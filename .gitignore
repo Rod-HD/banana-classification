@@ -1,0 +1,39 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# file trung gian, tự sinh lại khi chạy
+data/cache/
+*.zip
+# checkpoints/<run>/ chỉ commit best.keras (kiến trúc + trọng số tốt nhất) và state.json (lịch sử huấn luyện)
+checkpoints/*/last.keras
+checkpoints/*/full.keras
+checkpoints/*/best.weights.h5
+checkpoints/*/*.tmp.keras
+# VGG16: mỗi best.keras ~99 MiB (GitHub cảnh báo > 50 MB, chặn > 100 MB): chỉ commit state.json,
+# trừ run được chọn (seed 42) để chạy lại final, G, N7, N8, S2 với a_vgg16 không phải huấn luyện lại
+checkpoints/a_vgg16*/best.keras
+!checkpoints/a_vgg16_lr1e-3_adam1e-3_b16/best.keras
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# file trung gian của LaTeX
+slides/*.aux
+slides/*.log
+slides/*.nav
+slides/*.out
+slides/*.snm
+slides/*.toc
+slides/*.vrb
+report/latex/*.aux
+report/latex/*.log
+report/latex/*.out
+report/latex/*.toc
+# bản PDF trung gian, bản chính thức là report/report.pdf
+report/latex/report.pdf

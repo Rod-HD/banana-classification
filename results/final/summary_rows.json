@@ -1,0 +1,74 @@
+[
+  {
+    "experiment": "final",
+    "group": "Truyền thống (màu)",
+    "config": "CCV (8 mức, ngưỡng 0.5%) + LogReg C=10",
+    "condition": "clean",
+    "eval_set": "test",
+    "macro_f1": 0.9965,
+    "macro_f1_std": null,
+    "accuracy": 0.9973,
+    "macro_f1_ci95_low": 0.9884,
+    "macro_f1_ci95_high": 1.0
+  },
+  {
+    "experiment": "final",
+    "group": "Truyền thống (cạnh)",
+    "config": "Cạnh Roberts + KNN k=1, Manhattan, ưu tiên điểm gần",
+    "condition": "clean",
+    "eval_set": "test",
+    "macro_f1": 0.9641,
+    "macro_f1_std": null,
+    "accuracy": 0.9677,
+    "macro_f1_ci95_low": 0.9437,
+    "macro_f1_ci95_high": 0.9824
+  },
+  {
+    "experiment": "final",
+    "group": "Truyền thống (HOG)",
+    "config": "HOG 64×128 + LogReg C=0.1",
+    "condition": "clean",
+    "eval_set": "test",
+    "macro_f1": 0.9899,
+    "macro_f1_std": null,
+    "accuracy": 0.9919,
+    "macro_f1_ci95_low": 0.9765,
+    "macro_f1_ci95_high": 1.0
+  },
+  {
+    "experiment": "final",
+    "group": "Truyền thống (ghép)",
+    "config": "Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần",
+    "condition": "clean",
+    "eval_set": "test",
+    "macro_f1": 1.0,
+    "macro_f1_std": null,
+    "accuracy": 1.0,
+    "macro_f1_ci95_low": 1.0,
+    "macro_f1_ci95_high": 1.0
+  },
+  {
+    "experiment": "final",
+    "group": "CNN",
+    "config": "a_lenet (biến thể: a_lenet_s128_sgd1e-3_b16)",
+    "condition": "clean",
+    "eval_set": "test",
+    "macro_f1": 0.9583,
+    "macro_f1_std": null,
+    "accuracy": 0.9623,
+    "macro_f1_ci95_low": 0.9357,
+    "macro_f1_ci95_high": 0.978
+  },
+  {
+    "experiment": "final",
+    "group": "CNN",
+    "config": "a_vgg16 (biến thể: a_vgg16_lr1e-3_adam1e-3_b16)",
+    "condition": "clean",
+    "eval_set": "test",
+    "macro_f1": 0.9933,
+    "macro_f1_std": null,
+    "accuracy": 0.9946,
+    "macro_f1_ci95_low": 0.9826,
+    "macro_f1_ci95_high": 1.0
+  }
+]

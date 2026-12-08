@@ -1,0 +1,84 @@
+{
+  "accuracy": 0.9865229110512129,
+  "macro_f1": 0.9827452115762345,
+  "macro_precision": 0.9827256077256077,
+  "macro_recall": 0.9828056548159813,
+  "per_class": {
+    "Bangla Kola": {
+      "precision": 0.9696969696969697,
+      "recall": 0.9696969696969697,
+      "f1": 0.9696969696969697,
+      "support": 66
+    },
+    "Champa Kola": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 150
+    },
+    "Sabri Kola": {
+      "precision": 0.974025974025974,
+      "recall": 0.9868421052631579,
+      "f1": 0.9803921568627451,
+      "support": 76
+    },
+    "Sagor Kola": {
+      "precision": 0.9871794871794872,
+      "recall": 0.9746835443037974,
+      "f1": 0.9808917197452229,
+      "support": 79
+    }
+  },
+  "confusion_matrix": [
+    [
+      64,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      150,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      75,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      77
+    ]
+  ],
+  "run": "a_vgg16_lr1e-3_sgd1e-3_b16_seed43",
+  "model": "a_vgg16",
+  "eval_set": "val",
+  "input_size": 224,
+  "frac": 1.0,
+  "n_train": 1729,
+  "lr": 0.001,
+  "batch": 16,
+  "seed": 43,
+  "frozen_backbone": true,
+  "params": {
+    "total": 25954564,
+    "trainable": 25954564,
+    "non_trainable": 0
+  },
+  "epochs_run": 23,
+  "best_epoch": 15,
+  "train_time_s": 31.413026249999803,
+  "time_per_epoch_s": 1.3657837499999914,
+  "backbone_feature_time_s_all_2471_images": 12.484101098999417,
+  "val_loss": 0.1096934825181961,
+  "train_accuracy_inference_mode": 1.0,
+  "train_macro_f1_inference_mode": 1.0,
+  "predict_ms_per_image_batched_val": 0.9098786010775495,
+  "best_model_file_mb": 103.84146,
+  "optimizer": "sgd"
+}

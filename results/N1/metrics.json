@@ -1,0 +1,70 @@
+{
+  "a_lenet": [
+    {
+      "Mô hình": "a_lenet",
+      "Lớp": "conv1",
+      "Công thức": "(5×5×3+1)×6",
+      "Tính tay": 456,
+      "model.summary()": 456,
+      "Khớp": "có",
+      "Ghi chú": ""
+    },
+    {
+      "Mô hình": "a_lenet",
+      "Lớp": "conv2",
+      "Công thức": "(5×5×6+1)×16",
+      "Tính tay": 2416,
+      "model.summary()": 2416,
+      "Khớp": "có",
+      "Ghi chú": ""
+    },
+    {
+      "Mô hình": "a_lenet",
+      "Lớp": "fc1",
+      "Công thức": "(13456+1)×120",
+      "Tính tay": 1614840,
+      "model.summary()": 1614840,
+      "Khớp": "có",
+      "Ghi chú": "Flatten: 29×29×16 = 13456"
+    },
+    {
+      "Mô hình": "a_lenet",
+      "Lớp": "fc2",
+      "Công thức": "(120+1)×84",
+      "Tính tay": 10164,
+      "model.summary()": 10164,
+      "Khớp": "có",
+      "Ghi chú": ""
+    },
+    {
+      "Mô hình": "a_lenet",
+      "Lớp": "softmax",
+      "Công thức": "(84+1)×4",
+      "Tính tay": 340,
+      "model.summary()": 340,
+      "Khớp": "có",
+      "Ghi chú": ""
+    },
+    {
+      "Mô hình": "a_lenet",
+      "Lớp": "Tổng",
+      "Công thức": "",
+      "Tính tay": 1628216,
+      "model.summary()": 1628216,
+      "Khớp": "có",
+      "Ghi chú": "đầu vào 128×128×3"
+    }
+  ],
+  "totals": {
+    "a_lenet": {
+      "total": 1628216,
+      "trainable": 1628216,
+      "non_trainable": 0
+    },
+    "a_vgg16": {
+      "total": 40669252,
+      "trainable": 25954564,
+      "non_trainable": 14714688
+    }
+  }
+}

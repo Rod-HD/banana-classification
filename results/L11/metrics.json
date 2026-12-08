@@ -1,0 +1,18 @@
+{
+  "a_lenet": {
+    "n_cells": 9,
+    "pick": "a_lenet_s128",
+    "seed_runs": [
+      "a_lenet_s128",
+      "a_lenet_s128_seed43",
+      "a_lenet_s128_seed44"
+    ],
+    "test_macro_f1_seeds": [
+      0.9801838857468437,
+      0.9654816289903561,
+      0.9678394450966271
+    ],
+    "val_macro_f1_mean": 0.9633231047695295,
+    "val_macro_f1_std": 0.003473637365876281
+  }
+}

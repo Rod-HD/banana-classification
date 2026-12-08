@@ -1,0 +1,80 @@
+[
+  {
+    "experiment": "P5",
+    "group": "truyền thống",
+    "config": "moments + knn",
+    "condition": "clean",
+    "eval_set": "5-fold CV (train+val)",
+    "macro_f1": 0.9716,
+    "macro_f1_std": 0.0084,
+    "accuracy": 0.9748,
+    "n_features": 9,
+    "fit_time_s": 0.0022,
+    "predict_ms_per_image": 0.0505
+  },
+  {
+    "experiment": "P5",
+    "group": "truyền thống",
+    "config": "moments + logreg",
+    "condition": "clean",
+    "eval_set": "5-fold CV (train+val)",
+    "macro_f1": 0.9079,
+    "macro_f1_std": 0.0093,
+    "accuracy": 0.9248,
+    "n_features": 9,
+    "fit_time_s": 0.0299,
+    "predict_ms_per_image": 0.0013
+  },
+  {
+    "experiment": "P5",
+    "group": "truyền thống",
+    "config": "hsv_hist + knn",
+    "condition": "clean",
+    "eval_set": "5-fold CV (train+val)",
+    "macro_f1": 0.9645,
+    "macro_f1_std": 0.0139,
+    "accuracy": 0.9671,
+    "n_features": 512,
+    "fit_time_s": 0.0125,
+    "predict_ms_per_image": 0.0716
+  },
+  {
+    "experiment": "P5",
+    "group": "truyền thống",
+    "config": "hsv_hist + logreg",
+    "condition": "clean",
+    "eval_set": "5-fold CV (train+val)",
+    "macro_f1": 0.9913,
+    "macro_f1_std": 0.0051,
+    "accuracy": 0.9924,
+    "n_features": 512,
+    "fit_time_s": 0.198,
+    "predict_ms_per_image": 0.0041
+  },
+  {
+    "experiment": "P5",
+    "group": "truyền thống",
+    "config": "hog + knn",
+    "condition": "clean",
+    "eval_set": "5-fold CV (train+val)",
+    "macro_f1": 0.9462,
+    "macro_f1_std": 0.0074,
+    "accuracy": 0.9505,
+    "n_features": 3780,
+    "fit_time_s": 0.0824,
+    "predict_ms_per_image": 0.2764
+  },
+  {
+    "experiment": "P5",
+    "group": "truyền thống",
+    "config": "hog + logreg",
+    "condition": "clean",
+    "eval_set": "5-fold CV (train+val)",
+    "macro_f1": 0.9853,
+    "macro_f1_std": 0.0042,
+    "accuracy": 0.9876,
+    "n_features": 3780,
+    "fit_time_s": 0.5239,
+    "predict_ms_per_image": 0.0151
+  }
+]

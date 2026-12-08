@@ -1,0 +1,18 @@
+
+===== 2026-12-08 09:04:15 python -m src.experiments.khoa.cnn --only N7
+===== N7 =====
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796695458.854887   11616 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796695461.840338   11616 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+### N7: Feature vector thủ công so với embedding của CNN: học trên train (1729 ảnh), macro-F1 trên val (371 ảnh)
+
+| Đặc trưng | Loại | Số chiều | KNN (k=5) | LogReg |
+|---|---|---|---|---|
+| Hist HSV (8,8,8) | thủ công | 512 | 0.982 | 0.997 |
+| HOG 64×128 | thủ công | 3780 | 0.945 | 0.987 |
+| Hist H-S + HOG (ghép, chuẩn hóa từng phần) | thủ công | 3844 | 0.990 | 0.998 |
+| VGG16 ImageNet, trung bình 7×7 (chưa học trên chuối) | embedding | 512 | 0.932 | 0.986 |
+| a_vgg16, lớp Dense(256) áp chót | embedding | 256 | 0.990 | 0.991 |
+

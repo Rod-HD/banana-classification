@@ -1,0 +1,21 @@
+
+===== 2026-12-08 08:54:31 python -m src.experiments.thaiduy.grid --only L5
+===== L5 =====
+L5: 51 bộ đặc trưng, 2175 cấu hình; còn 0 bộ, 0 cấu hình
+### L5: vùng ảnh đưa vào rút đặc trưng; chọn theo 5-fold CV, test gốc và test nền hoán đổi chỉ chấm cho cấu hình được chọn
+
+| Vùng ảnh | Cấu hình tốt nhất (theo CV) | Macro-F1 5-fold CV | Macro-F1 test gốc | Macro-F1 test nền hoán đổi |
+|---|---|---|---|---|
+| Toàn ảnh | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần | 0.9964 ± 0.0031 | 1.0000 | 0.4099 |
+| Nền phẳng | Hist HSV + KNN k=1, Hellinger, bình chọn số đông | 0.9928 ± 0.0029 | 0.9906 | 0.9217 |
+| Cắt theo khung bao, giữ nền | Hist HSV + KNN k=1, Hellinger, bình chọn số đông | 0.9904 ± 0.0052 | 0.9864 | 0.1757 |
+| Nền phẳng + cắt | Hist HSV + KNN k=1, Hellinger, bình chọn số đông | 0.9945 ± 0.0016 | 0.9931 | 0.9208 |
+
+### L5: quy tắc ghi trước khi chạy: chỉ thay cấu hình đã chốt khi cấu hình mới hơn nó quá một độ lệch chuẩn CV
+
+| Mô hình | Cấu hình đã chốt | CV đã chốt | Cấu hình mới tốt nhất | CV mới | Chênh (mới - đã chốt) | Quyết định |
+|---|---|---|---|---|---|---|
+| trad_fusion | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần | 0.9964 ± 0.0031 | Hist HSV [bg] + KNN k=1, Hellinger, bình chọn số đông | 0.9928 ± 0.0029 | -0.0036 | giữ (kém hơn quá 1 ĐLC) |
+| trad_fusion | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần | 0.9964 ± 0.0031 | Hist HSV [crop] + KNN k=1, Hellinger, bình chọn số đông | 0.9904 ± 0.0052 | -0.0060 | giữ (kém hơn quá 1 ĐLC) |
+| trad_fusion | Hist H-S + HOG + LogReg C=100, chuẩn hóa từng phần | 0.9964 ± 0.0031 | Hist HSV [bg+crop] + KNN k=1, Hellinger, bình chọn số đông | 0.9945 ± 0.0016 | -0.0019 | giữ (chưa đủ cơ sở phân biệt) |
+

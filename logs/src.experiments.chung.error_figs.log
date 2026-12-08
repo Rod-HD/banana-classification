@@ -1,0 +1,7 @@
+errors_trad_color.png: 1 ảnh / 1 ảnh sai trong errors.csv
+errors_trad_edge.png: 6 ảnh / 12 ảnh sai trong errors.csv; errors_trad_edge_all.png: 12 ảnh
+errors_trad_hog.png: 3 ảnh / 3 ảnh sai trong errors.csv
+tự kiểm trad_fusion: ma trận nhầm lẫn out-of-fold trùng metrics.json (7 ảnh sai / 2100)
+errors_trad_fusion.png: 6 ảnh / 7 ảnh sai out-of-fold; errors_trad_fusion_all.png: 7 ảnh
+errors_a_lenet.png: 6 ảnh / 14 ảnh sai trong errors.csv; errors_a_lenet_all.png: 14 ảnh
+errors_a_vgg16.png: 2 ảnh / 2 ảnh sai trong errors.csv
